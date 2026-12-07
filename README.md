@@ -1,0 +1,41 @@
+# AI 订阅比价站 v1
+
+ChatGPT Plus 代充比价,先做 Plus 这一条赛道。静态站,GitHub Pages 发布。
+
+公开站:https://xwdeshenghuo.github.io/ai-subscription-price-compare/
+
+## 数据来源
+
+- CardNav GPT Plus 品类页 `https://cardnav.xyz/market/category/gpt-plus`
+  默认排序前 200 名(每页 100 条,共取 2 页)。该品类共约 8101 件、707 家店。
+- 本站台账 `bijia-tracker.md`(数卡星球 16688 店 + 链动小铺最新价,每天人工核对)。
+  自家店 4 件 Plus 商品因 CardNav 默认排名进不了前 200,从台账并入,
+  来源标注 tracker,公平列示,不置顶、不加特殊标记。
+
+## 更新办法
+
+```bash
+python3 fetch_prices.py   # 抓 CardNav 前 2 页 + 读台账,输出 prices.json
+git add prices.json && git commit -m "prices 2026-12-07" && git push
+```
+
+更新频率:每天一次。价格以抓取时快照为准,店内改价会有滞后,
+站内已注明“价格每日更新、以下单时店内价为准”。
+
+## 过滤规则(用户口径:只认保质保量、有真实售后的最低价)
+
+- 剔除缺货商品
+- 剔除标题含“首登”的商品(只保首登,无真实售后)
+- 剔除标价 < 60 元的商品(Plus 月卡真成本约 105 元以上,过低价不可信)
+
+剔除数写进 `prices.json` 的 meta 里,站内页头可见。
+
+## 已知局限
+
+- 只覆盖 CardNav 默认排序前 200 名,长尾未覆盖。
+- 16688 全站价暂未接入自动抓取(店页为 JS 渲染 SPA,裸 curl 只有空壳),
+  自家店价格来自人工台账。
+- CardNav 评分口径未公开,评分是综合参考指标,不代表商品可靠性;
+  标注“(店)”的是商家评分(台账并入的自家店商品无单品评分,用店评分代替)。
+- 库存减少量不等于实际销量,本站不展示销量。
+- 本站只做比价,不放购买按钮、不代下单。

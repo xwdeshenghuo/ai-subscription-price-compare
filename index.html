@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT Plus 代充比价 - AI 订阅比价站</title>
+<meta name="description" content="ChatGPT Plus 代充全网比价:CardNav 默认排序前 200 名报价,每日更新,价格以下单时店内价为准。">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         color: #222; background: #f7f7f5; line-height: 1.5; }
+  header { background: #111; color: #fff; padding: 28px 16px 20px; }
+  header h1 { margin: 0 0 6px; font-size: 24px; }
+  header p { margin: 4px 0; color: #ccc; font-size: 14px; }
+  main { max-width: 980px; margin: 0 auto; padding: 16px; }
+  .meta { background: #fff; border: 1px solid #e3e3e0; border-radius: 8px;
+          padding: 12px 16px; font-size: 14px; margin-bottom: 14px; }
+  .meta b { color: #111; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .controls input { flex: 1; min-width: 180px; padding: 9px 12px; font-size: 15px;
+                    border: 1px solid #ccc; border-radius: 6px; }
+  .controls button { padding: 9px 14px; font-size: 14px; border: 1px solid #ccc;
+                     border-radius: 6px; background: #fff; cursor: pointer; }
+  .controls button.active { background: #111; color: #fff; border-color: #111; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid #eee; text-align: left;
+           vertical-align: top; }
+  th { background: #f0f0ee; position: sticky; top: 0; }
+  td.price { font-weight: 700; white-space: nowrap; }
+  td.score { white-space: nowrap; }
+  a { color: #0b5fff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .shop { font-weight: 600; }
+  .variant { color: #888; font-size: 12px; }
+  .count { color: #666; font-size: 13px; margin: 8px 0; }
+  footer { max-width: 980px; margin: 0 auto; padding: 8px 16px 32px;
+           color: #666; font-size: 13px; }
+  footer h2 { font-size: 15px; color: #333; margin: 18px 0 6px; }
+  footer ul { margin: 4px 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ChatGPT Plus 代充比价</h1>
+  <p>AI 订阅比价站 v1 · 先做 Plus 这一条赛道</p>
+  <p>价格每日更新、以下单时店内价为准。本站只做比价,不卖货、不代下单、不收佣金。</p>
+</header>
+<main>
+  <div class="meta" id="meta">正在加载报价数据……</div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="按店名或商品名搜索,例如:数卡星球" aria-label="搜索">
+    <button data-sort="price" class="active">价格从低到高</button>
+    <button data-sort="score">评分从高到低</button>
+    <button data-sort="rank">CardNav 默认排名</button>
+  </div>
+  <div class="count" id="count"></div>
+  <table>
+    <thead>
+      <tr><th>#</th><th>商品</th><th>商家</th><th>价格</th><th>评分</th><th>来源</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<footer>
+  <h2>数据说明</h2>
+  <ul>
+    <li>数据来源:CardNav GPT Plus 品类页(<a href="https://cardnav.xyz/market/category/gpt-plus">cardnav.xyz/market/category/gpt-plus</a>,默认排序前 200 名)+ 本站台账(数卡星球两家店最新价,每天人工核对)。</li>
+    <li>更新频率:每天一次;CardNav 侧价格以抓取时快照为准,店内改价会有滞后,下单前请以店内价为准。</li>
+    <li>已剔除:只保首登的商品、标价低于 60 元的商品、缺货商品。剔除数见页头统计。</li>
+    <li>评分是 CardNav 的综合参考指标,未公开计算口径,不代表商品可靠性。购买前请核对商品详情、交付条件与售后说明。</li>
+    <li>标注“(店)”的评分是商家评分(台账并入的自家店商品无单品评分,用店评分代替,已注明)。</li>
+  </ul>
+  <h2>已知局限</h2>
+  <ul>
+    <li>只覆盖 CardNav 默认排序前 200 名,该品类共约 8101 件,长尾未覆盖。</li>
+    <li>16688 全站价暂未接入自动抓取(店页为 JS 渲染),自家店价格来自人工台账,每天更新。</li>
+    <li>CardNav 评分口径未公开;库存减少量不等于实际销量,本站不展示销量。</li>
+  </ul>
+</footer>
+<script>
+let DATA = null;
+let sortKey = 'price';
+let query = '';
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function sortedItems() {
+  let list = DATA.items.slice();
+  if (query) {
+    const q = query.toLowerCase();
+    list = list.filter(it =>
+      (it.shop + ' ' + it.title).toLowerCase().includes(q));
+  }
+  if (sortKey === 'price') {
+    list.sort((a, b) => a.price - b.price || (b.score || 0) - (a.score || 0));
+  } else if (sortKey === 'score') {
+    list.sort((a, b) => (b.score || 0) - (a.score || 0) || a.price - b.price);
+  } else {
+    list.sort((a, b) => (a.rank || 9999) - (b.rank || 9999));
+  }
+  return list;
+}
+
+function render() {
+  const list = sortedItems();
+  document.getElementById('count').textContent =
+    '共 ' + list.length + ' 条报价(全部 ' + DATA.items.length + ' 条)';
+  document.getElementById('rows').innerHTML = list.map((it, i) => {
+    const score = it.score == null ? '—'
+      : it.score + (it.score_type === 'shop' ? '(店)' : '');
+    return '<tr><td>' + (i + 1) + '</td>'
+      + '<td><a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a>'
+      + (it.variant ? '<br><span class="variant">' + esc(it.variant) + '</span>' : '') + '</td>'
+      + '<td><a class="shop" href="' + esc(it.shop_url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.shop) + '</a></td>'
+      + '<td class="price">¥' + it.price + '</td>'
+      + '<td class="score">' + score + '</td>'
+      + '<td>' + (it.source === 'cardnav'
+          ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">CardNav</a>'
+          : '台账') + '</td></tr>';
+  }).join('');
+}
+
+fetch('prices.json')
+  .then(r => r.json())
+  .then(d => {
+    DATA = d;
+    const m = d.meta;
+    const dropped = m.dropped;
+    document.getElementById('meta').innerHTML =
+      '数据日期:<b>' + esc(m.fetched_at.slice(0, 10)) + ' ' + esc(m.fetched_at.slice(11, 16)) + '</b>'
+      + ' · CardNav 该品类共约 ' + (m.cardnav_total_items || '?') + ' 件,本站收录默认排序前 200 名'
+      + ' · 共 <b>' + m.listed + '</b> 条报价、<b>' + new Set(d.items.map(x => x.shop)).size + '</b> 家店'
+      + ' · 已剔除 ' + (dropped.first_login_only + dropped.price_below_60 + dropped.out_of_stock)
+      + ' 条(只保首登 ' + dropped.first_login_only + ' / 低于60元 ' + dropped.price_below_60
+      + ' / 缺货 ' + dropped.out_of_stock + ')'
+      + ' · 价格每日更新、<b>以下单时店内价为准</b>';
+    render();
+  })
+  .catch(() => {
+    document.getElementById('meta').textContent = '报价数据加载失败,请稍后刷新重试。';
+  });
+
+document.getElementById('q').addEventListener('input', e => {
+  query = e.target.value.trim();
+  if (DATA) render();
+});
+document.querySelectorAll('.controls button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    sortKey = btn.dataset.sort;
+    document.querySelectorAll('.controls button').forEach(b =>
+      b.classList.toggle('active', b === btn));
+    if (DATA) render();
+  });
+});
+</script>
+</body>
+</html>
