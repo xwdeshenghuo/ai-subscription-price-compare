@@ -24,6 +24,16 @@
   改价只改 PINNED_RENEWAL 一处。
 
 由 fetch_prices.py 在写完 prices.json 后自动触发: build_static.build(args.out)。
+
+博客模块(Gemini 第 65 轮指令,2026-12-10 上线):
+- posts/*.md(顶部 frontmatter:title/date/category/excerpt)为源,构建生成
+  posts/<slug>/index.html 文章页 + posts/index.html 列表页,URL 写进 sitemap.xml。
+- 构建与比价构建互相独立:build() 里顺带调 build_blog(),每日抓数重建 index.html 时
+  博客页一起重建,不丢失;也可单独跑 python3 -c "import build_static; build_static.build_blog()"。
+- 转换器为轻量手写(md_to_html),只支持标题/段落/列表/加粗/行内代码/代码块/链接/分割线,
+  不装重型依赖;文章页套用 v4 视觉(暖白底/宋体标题/墨色/翡翠绿,本地 tailwind-v4.css)。
+- tailwind-v4.config.js 的 content 须同时扫 template_v2.html 与本文件,否则博客页用的
+  class 编译不进 assets/tailwind-v4.css。
 """
 import html
 import json
@@ -233,6 +243,294 @@ def must_replace(page, old, new, what):
     return page.replace(old, new, 1)
 
 
+# ================= 博客模块 =================
+POSTS_DIR = os.path.join(BASE, "posts")
+
+
+def _md_inline(text):
+    """行内格式:先转义,再套加粗/行内代码/链接。"""
+    text = html.escape(text, quote=False)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"`([^`]+?)`", r'<code class="px-1 py-0.5 rounded bg-paper border border-line text-[13px]">\1</code>', text)
+    text = re.sub(r"\[([^\]]+?)\]\((https?://[^)\s]+?)\)",
+                  r'<a href="\2" target="_blank" rel="noopener noreferrer" class="text-emeraldbrand font-medium hover:underline">\1</a>', text)
+    return text
+
+
+def md_to_html(md):
+    """轻量 Markdown 转 HTML:标题/段落/无序列表/有序列表/加粗/行内代码/代码块/链接/分割线。"""
+    lines = md.split("\n")
+    out = []
+    buf = []  # 段落缓存
+    list_tag = None  # 当前列表 'ul' / 'ol'
+    in_code = False
+    code_buf = []
+
+    def flush_para():
+        if buf:
+            out.append('<p class="text-sm leading-relaxed text-ink/85 mt-3">%s</p>' % _md_inline(" ".join(buf)))
+            buf.clear()
+
+    def close_list():
+        nonlocal list_tag
+        if list_tag:
+            out.append("</%s>" % list_tag)
+            list_tag = None
+
+    for raw in lines:
+        line = raw.rstrip()
+        if line.strip().startswith("```"):
+            if in_code:
+                out.append('<pre class="mt-4 p-4 rounded-xl bg-obsidian text-white text-xs overflow-x-auto"><code>%s</code></pre>'
+                           % html.escape("\n".join(code_buf), quote=False))
+                code_buf = []
+                in_code = False
+            else:
+                flush_para()
+                close_list()
+                in_code = True
+            continue
+        if in_code:
+            code_buf.append(raw)
+            continue
+        if not line.strip():
+            flush_para()
+            close_list()
+            continue
+        m = re.match(r"^(#{1,3})\s+(.*)$", line)
+        if m:
+            flush_para()
+            close_list()
+            lv = len(m.group(1))
+            cls = {1: "font-serif text-2xl font-bold text-ink mt-8 mb-2",
+                   2: "font-serif text-xl font-bold text-ink mt-8 mb-2",
+                   3: "font-serif text-lg font-bold text-ink mt-6 mb-2"}[lv]
+            out.append('<h%d class="%s">%s</h%d>' % (lv, cls, _md_inline(m.group(2)), lv))
+            continue
+        if line.strip() == "---":
+            flush_para()
+            close_list()
+            out.append('<hr class="my-6 border-line" />')
+            continue
+        m = re.match(r"^\s*[-*]\s+(.*)$", line)
+        if m:
+            flush_para()
+            if list_tag != "ul":
+                close_list()
+                out.append('<ul class="list-disc pl-5 mt-3 space-y-1.5 text-sm leading-relaxed text-ink/85">')
+                list_tag = "ul"
+            out.append("<li>%s</li>" % _md_inline(m.group(1)))
+            continue
+        m = re.match(r"^\s*\d+[.)]\s+(.*)$", line)
+        if m:
+            flush_para()
+            if list_tag != "ol":
+                close_list()
+                out.append('<ol class="list-decimal pl-5 mt-3 space-y-1.5 text-sm leading-relaxed text-ink/85">')
+                list_tag = "ol"
+            out.append("<li>%s</li>" % _md_inline(m.group(1)))
+            continue
+        close_list()
+        buf.append(line.strip())
+    if in_code:  # 未闭合的代码块,照原样输出
+        out.append('<pre class="mt-4 p-4 rounded-xl bg-obsidian text-white text-xs overflow-x-auto"><code>%s</code></pre>'
+                   % html.escape("\n".join(code_buf), quote=False))
+    flush_para()
+    close_list()
+    return "\n".join(out)
+
+
+def parse_post(path):
+    """读一篇 md,frontmatter 必须含 title/date/category/excerpt,缺一不可。"""
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    m = re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)$", text, re.S)
+    if not m:
+        raise ValueError("%s: 缺少 frontmatter(--- 包裹的 title/date/category/excerpt)" % path)
+    fm = {}
+    for line in m.group(1).splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1)
+            fm[k.strip()] = v.strip().strip('"').strip("'")
+    for k in ("title", "date", "category", "excerpt"):
+        if not fm.get(k):
+            raise ValueError("%s: frontmatter 缺 %s" % (path, k))
+    slug = os.path.splitext(os.path.basename(path))[0]
+    if not re.match(r"^[0-9a-z-]+$", slug):
+        raise ValueError("%s: 文件名只能用小写字母/数字/连字符" % path)
+    return {"slug": slug, "title": fm["title"], "date": fm["date"],
+            "category": fm["category"], "excerpt": fm["excerpt"], "body": m.group(2)}
+
+
+def _blog_shell(title, desc, body, root):
+    """博客页外壳:v4 视觉(暖白底/宋体标题/墨色/翡翠绿),与 index.html 同款顶栏与页脚。
+    root 为到站根的相对路径:文章页 ../../,列表页 ../。"""
+    return """<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} · 数卡星球</title>
+  <meta name="description" content="{desc}" />
+  <link rel="stylesheet" href="{root}assets/tailwind-v4.css" />
+  <style>
+    body {{ background-color: #FAF9F5; color: #1C1B19; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }}
+    .tabular-nums {{ font-variant-numeric: tabular-nums; }}
+    .soft-card {{ box-shadow: 0 6px 20px -10px rgba(28, 27, 25, 0.06); }}
+  </style>
+</head>
+<body class="font-sans selection:bg-champagne/25 selection:text-ink">
+  <header class="sticky top-0 z-40 h-14 bg-paper/90 backdrop-blur-md border-b border-line">
+    <div class="max-w-[1200px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+      <a href="{root}" class="flex items-center gap-2.5 shrink-0">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldbrand opacity-50"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldbrand"></span>
+        </span>
+        <span class="font-serif font-bold text-base tracking-tight text-ink">数卡星球</span>
+        <span class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-md bg-white border border-line text-muted font-medium">AI 严选枢纽</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-[13px] font-medium text-muted">
+        <a href="{root}#flagship" class="hover:text-ink transition-colors">6大厂严选</a>
+        <a href="{root}#compare" class="hover:text-ink transition-colors">全网比价</a>
+        <a href="{root}#infra" class="hover:text-ink transition-colors">出海基建</a>
+        <a href="{root}#tools" class="hover:text-ink transition-colors">排障工具</a>
+      </nav>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="{tg}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obsidian text-white text-xs font-medium hover:bg-obsidian/85 transition-colors">
+          <span>TG 日报</span>
+          <span class="text-champagne">@wzrjjl</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-[1200px] mx-auto px-4 sm:px-6 pb-20">
+    <div class="mt-4 mb-4 px-3.5 py-2 rounded-xl bg-white border border-line text-[11.5px] text-muted flex flex-wrap items-center justify-between gap-2">
+      <span><strong class="text-ink font-medium">透明披露：</strong>本站由「数卡星球」维护，自营严选与独立第三方比价完全分开标注，公开算账、不卖黑卡。</span>
+    </div>
+{body}
+  </main>
+  <footer class="border-t border-line bg-white py-10 px-4 sm:px-6">
+    <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-muted">
+      <div class="space-y-1 max-w-2xl">
+        <div class="font-serif font-bold text-sm text-ink">数卡星球 · AI 订阅严选与出海枢纽</div>
+        <p class="leading-relaxed">
+          透明披露：本站由「数卡星球」维护，每日 11:00 自动抓取公开报价。标注「自营」为本站关联店铺，其余均为独立第三方，保留原始直达入口。价格与库存以商家实际下单页为准。
+        </p>
+      </div>
+      <div class="flex flex-col sm:items-end gap-1.5 shrink-0">
+        <a href="{tg}" target="_blank" rel="noopener noreferrer" class="font-medium text-ink hover:text-emeraldbrand transition-colors">
+          Telegram 每日行情与售后频道 @wzrjjl ↗
+        </a>
+        <span class="text-[11px] text-muted/80">© 2026 数卡星球 Shuka Planet. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>""".format(title=esc(title), desc=esc(desc), body=body, root=root, tg=TG_CHANNEL_URL)
+
+
+def _article_body(post, html_body, root):
+    return """
+    <article class="max-w-[720px] mx-auto pt-6">
+      <div class="flex flex-wrap items-center gap-2 text-[11px] font-medium">
+        <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70">{cat}</span>
+        <span class="text-muted tabular-nums">{date}</span>
+        <a href="{root}posts/" class="text-muted hover:text-ink">← 全部文章</a>
+      </div>
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink tracking-tight leading-snug mt-4">{title}</h1>
+      <p class="text-sm text-muted mt-3 leading-relaxed">{excerpt}</p>
+      <div class="mt-6 pt-2 border-t border-line">{body}</div>
+      <div class="mt-10 p-4 sm:p-5 rounded-2xl bg-white border border-line soft-card">
+        <div class="text-xs font-bold text-ink">相关入口</div>
+        <div class="mt-3 flex flex-wrap items-center gap-2">
+          <a href="{site}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-obsidian text-white text-xs font-medium hover:bg-obsidian/85 transition-colors">查看实时比价 →</a>
+          <a href="{tg}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white border border-line text-ink text-xs font-medium hover:border-ink/30 transition-colors">TG 每日行情 @wzrjjl ↗</a>
+        </div>
+      </div>
+    </article>""".format(cat=esc(post["category"]), date=esc(post["date"]), root=root,
+                         title=esc(post["title"]), excerpt=esc(post["excerpt"]),
+                         body=html_body, site=SITE_URL, tg=TG_CHANNEL_URL)
+
+
+def _list_body(posts):
+    cats = sorted({p["category"] for p in posts})
+    chips = ['<button type="button" data-cat="全部" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-obsidian text-white transition-colors">全部 <span class="opacity-70 ml-0.5 tabular-nums">%d</span></button>' % len(posts)]
+    for c in cats:
+        n = sum(1 for p in posts if p["category"] == c)
+        chips.append('<button type="button" data-cat="%s" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-line text-muted hover:text-ink transition-colors">%s <span class="opacity-70 ml-0.5 tabular-nums">%d</span></button>'
+                     % (esc(c), esc(c), n))
+    items = []
+    for p in posts:
+        items.append("""
+      <a href="./{slug}/" data-cat="{cat}" class="post-item block bg-white rounded-2xl border border-line p-5 soft-card hover:border-ink/25 transition-colors">
+        <div class="flex flex-wrap items-center gap-2 text-[11px] font-medium">
+          <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70">{cat}</span>
+          <span class="text-muted tabular-nums">{date}</span>
+        </div>
+        <h2 class="font-serif text-lg font-bold text-ink mt-2.5 leading-snug">{title}</h2>
+        <p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed">{excerpt}</p>
+      </a>""".format(slug=esc(p["slug"]), cat=esc(p["category"]), date=esc(p["date"]),
+                     title=esc(p["title"]), excerpt=esc(p["excerpt"])))
+    return """
+    <section class="pt-6">
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink tracking-tight">排障与避坑文章</h1>
+      <p class="text-xs sm:text-sm text-muted mt-2">海外 AI 订阅绑卡、付款、封号的实操排查，只写核实过的做法，不卖课、不喊口号。</p>
+      <div id="catChips" class="flex flex-wrap items-center gap-1.5 mt-5">
+        {chips}
+      </div>
+      <div id="postList" class="mt-5 grid grid-cols-1 gap-4">
+        {items}
+      </div>
+      <div id="postEmpty" class="hidden py-12 text-center bg-white rounded-2xl border border-line text-xs text-muted">这个分类下暂无文章。</div>
+    </section>
+    <script>
+      document.querySelectorAll("#catChips .cat-chip").forEach(function (btn) {{
+        btn.addEventListener("click", function () {{
+          var cat = btn.dataset.cat;
+          document.querySelectorAll("#catChips .cat-chip").forEach(function (b) {{
+            b.className = b === btn
+              ? "cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-obsidian text-white transition-colors"
+              : "cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-line text-muted hover:text-ink transition-colors";
+          }});
+          var shown = 0;
+          document.querySelectorAll("#postList .post-item").forEach(function (el) {{
+            var ok = cat === "全部" || el.dataset.cat === cat;
+            el.classList.toggle("hidden", !ok);
+            if (ok) shown++;
+          }});
+          document.getElementById("postEmpty").classList.toggle("hidden", shown > 0);
+        }});
+      }});
+    </script>""".format(chips="\n        ".join(chips), items="\n".join(items))
+
+
+def build_blog():
+    """扫描 posts/*.md,生成文章页 + 列表页。返回 sitemap 用的 [{url, lastmod}]。"""
+    import glob
+    os.makedirs(POSTS_DIR, exist_ok=True)
+    md_files = sorted(glob.glob(os.path.join(POSTS_DIR, "*.md")))
+    posts = [parse_post(p) for p in md_files]
+    posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
+    for post in posts:
+        html_body = md_to_html(post["body"])
+        page = _blog_shell(post["title"], post["excerpt"],
+                           _article_body(post, html_body, "../../"), "../../")
+        out = os.path.join(POSTS_DIR, post["slug"], "index.html")
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(page)
+    list_page = _blog_shell("排障与避坑文章", "海外 AI 订阅绑卡、付款、封号的实操排查文章。",
+                            _list_body(posts), "../")
+    with open(os.path.join(POSTS_DIR, "index.html"), "w", encoding="utf-8") as f:
+        f.write(list_page)
+    urls = [{"url": SITE_URL + "posts/", "lastmod": posts[0]["date"] if posts else datetime.now(CST).strftime("%Y-%m-%d")}]
+    for p in posts:
+        urls.append({"url": SITE_URL + "posts/%s/" % p["slug"], "lastmod": p["date"]})
+    print("博客: %d 篇(%s)" % (len(posts), "、".join("%s[%s]" % (p["slug"], p["date"]) for p in posts)))
+    return urls
+
+
 def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap.xml"):
     prices_path = os.path.join(BASE, prices_path) if not os.path.isabs(prices_path) else prices_path
     out_html = os.path.join(BASE, out_html) if not os.path.isabs(out_html) else out_html
@@ -385,11 +683,15 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     with open(out_html, "w", encoding="utf-8") as f:
         f.write(page)
 
-    # 5) sitemap
+    # 5) 博客(独立构建,每日重建不丢页) + sitemap(含博客 URL)
+    blog_urls = build_blog()
+    all_urls = [(SITE_URL, date_str, "daily", "1.0")]
+    all_urls += [(u["url"], u["lastmod"], "weekly", "0.8") for u in blog_urls]
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-               '  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>daily</changefreq>'
-               '<priority>1.0</priority></url>\n</urlset>\n' % (SITE_URL, date_str))
+               + "".join('  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq>'
+                         '<priority>%s</priority></url>\n' % u for u in all_urls)
+               + '</urlset>\n')
     with open(out_sitemap, "w", encoding="utf-8") as f:
         f.write(sitemap)
 

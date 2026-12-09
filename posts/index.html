@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>排障与避坑文章 · 数卡星球</title>
+  <meta name="description" content="海外 AI 订阅绑卡、付款、封号的实操排查文章。" />
+  <link rel="stylesheet" href="../assets/tailwind-v4.css" />
+  <style>
+    body { background-color: #FAF9F5; color: #1C1B19; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .soft-card { box-shadow: 0 6px 20px -10px rgba(28, 27, 25, 0.06); }
+  </style>
+</head>
+<body class="font-sans selection:bg-champagne/25 selection:text-ink">
+  <header class="sticky top-0 z-40 h-14 bg-paper/90 backdrop-blur-md border-b border-line">
+    <div class="max-w-[1200px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+      <a href="../" class="flex items-center gap-2.5 shrink-0">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldbrand opacity-50"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldbrand"></span>
+        </span>
+        <span class="font-serif font-bold text-base tracking-tight text-ink">数卡星球</span>
+        <span class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-md bg-white border border-line text-muted font-medium">AI 严选枢纽</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-[13px] font-medium text-muted">
+        <a href="../#flagship" class="hover:text-ink transition-colors">6大厂严选</a>
+        <a href="../#compare" class="hover:text-ink transition-colors">全网比价</a>
+        <a href="../#infra" class="hover:text-ink transition-colors">出海基建</a>
+        <a href="../#tools" class="hover:text-ink transition-colors">排障工具</a>
+      </nav>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obsidian text-white text-xs font-medium hover:bg-obsidian/85 transition-colors">
+          <span>TG 日报</span>
+          <span class="text-champagne">@wzrjjl</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-[1200px] mx-auto px-4 sm:px-6 pb-20">
+    <div class="mt-4 mb-4 px-3.5 py-2 rounded-xl bg-white border border-line text-[11.5px] text-muted flex flex-wrap items-center justify-between gap-2">
+      <span><strong class="text-ink font-medium">透明披露：</strong>本站由「数卡星球」维护，自营严选与独立第三方比价完全分开标注，公开算账、不卖黑卡。</span>
+    </div>
+
+    <section class="pt-6">
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink tracking-tight">排障与避坑文章</h1>
+      <p class="text-xs sm:text-sm text-muted mt-2">海外 AI 订阅绑卡、付款、封号的实操排查，只写核实过的做法，不卖课、不喊口号。</p>
+      <div id="catChips" class="flex flex-wrap items-center gap-1.5 mt-5">
+        <button type="button" data-cat="全部" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-obsidian text-white transition-colors">全部 <span class="opacity-70 ml-0.5 tabular-nums">1</span></button>
+        <button type="button" data-cat="排障" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-line text-muted hover:text-ink transition-colors">排障 <span class="opacity-70 ml-0.5 tabular-nums">1</span></button>
+      </div>
+      <div id="postList" class="mt-5 grid grid-cols-1 gap-4">
+        
+      <a href="./2026-12-10-chatgpt-card-declined/" data-cat="排障" class="post-item block bg-white rounded-2xl border border-line p-5 soft-card hover:border-ink/25 transition-colors">
+        <div class="flex flex-wrap items-center gap-2 text-[11px] font-medium">
+          <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70">排障</span>
+          <span class="text-muted tabular-nums">2026-12-10</span>
+        </div>
+        <h2 class="font-serif text-lg font-bold text-ink mt-2.5 leading-snug">ChatGPT Plus 绑卡被拒怎么办：Your card has been declined 3 步排查</h2>
+        <p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed">绑 ChatGPT Plus 时弹出 Your card has been declined，不一定是余额不够。按 IP、账单地址、重试次数三步查，不用急着换卡。</p>
+      </a>
+      </div>
+      <div id="postEmpty" class="hidden py-12 text-center bg-white rounded-2xl border border-line text-xs text-muted">这个分类下暂无文章。</div>
+    </section>
+    <script>
+      document.querySelectorAll("#catChips .cat-chip").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var cat = btn.dataset.cat;
+          document.querySelectorAll("#catChips .cat-chip").forEach(function (b) {
+            b.className = b === btn
+              ? "cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-obsidian text-white transition-colors"
+              : "cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-line text-muted hover:text-ink transition-colors";
+          });
+          var shown = 0;
+          document.querySelectorAll("#postList .post-item").forEach(function (el) {
+            var ok = cat === "全部" || el.dataset.cat === cat;
+            el.classList.toggle("hidden", !ok);
+            if (ok) shown++;
+          });
+          document.getElementById("postEmpty").classList.toggle("hidden", shown > 0);
+        });
+      });
+    </script>
+  </main>
+  <footer class="border-t border-line bg-white py-10 px-4 sm:px-6">
+    <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-muted">
+      <div class="space-y-1 max-w-2xl">
+        <div class="font-serif font-bold text-sm text-ink">数卡星球 · AI 订阅严选与出海枢纽</div>
+        <p class="leading-relaxed">
+          透明披露：本站由「数卡星球」维护，每日 11:00 自动抓取公开报价。标注「自营」为本站关联店铺，其余均为独立第三方，保留原始直达入口。价格与库存以商家实际下单页为准。
+        </p>
+      </div>
+      <div class="flex flex-col sm:items-end gap-1.5 shrink-0">
+        <a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer" class="font-medium text-ink hover:text-emeraldbrand transition-colors">
+          Telegram 每日行情与售后频道 @wzrjjl ↗
+        </a>
+        <span class="text-[11px] text-muted/80">© 2026 数卡星球 Shuka Planet. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 /* v4 模板(Gemini Canvas 定稿 template_v2.html)专用:与模板内联 tailwind.config 同款主题 */
 module.exports = {
-  content: ["./template_v2.html"],
+  content: ["./template_v2.html", "./build_static.py"],
   theme: {
     extend: {
       colors: {
