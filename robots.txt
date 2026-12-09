@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xwdeshenghuo.github.io/ai-subscription-price-compare/sitemap.xml

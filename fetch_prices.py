@@ -166,6 +166,7 @@ def parse_tracker(path):
                 print(f"WARN: 台账最新条目未见链动价 ¥{exp:g}({cfg['key']}),跳过")
                 continue
             price = exp
+        # D2 共识:链动 3 件未实时核实,不预设“有货”;仅 16688 Plus 当日后台核验
         is_16688 = "16688" in cfg["key"]
         out["items"].append({
             "rank": None,
@@ -175,7 +176,8 @@ def parse_tracker(path):
             "variant": cfg["variant"],
             "price": price,
             "currency": "CNY",
-            "stock": "有货",
+            "stock": "有货" if is_16688 else "",
+            "verified_live": is_16688,
             "score": score_16688 if is_16688 else score_wzyp,
             "score_type": "shop",
             "platform": "16688" if is_16688 else "链动小铺",
@@ -268,6 +270,12 @@ def main():
         json.dump(data, f, ensure_ascii=False, indent=2)
     print(f"crawled={len(uniq)} dropped={dropped} merged_own={merged} "
           f"listed={len(kept)} -> {args.out}")
+    # D2:写完 prices.json 后自动生成静态 index.html + sitemap.xml
+    try:
+        import build_static
+        build_static.build(args.out)
+    except Exception as e:  # 静态生成失败不破坏抓数结果
+        print(f"WARN: build_static 失败(prices.json 已写好): {e}")
 
 
 if __name__ == "__main__":
