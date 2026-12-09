@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数卡星球 · AI 订阅严选与出海枢纽</title>
+  <meta name="description" content="美国 6 大 AI 订阅严选与实时比价，帮你绕开绑卡拒付、黑卡封号与信息差。每日 11:00 自动校对全网 100+ 商户报价。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF9F5',
+            card: '#FFFFFF',
+            line: '#E7E5DF',
+            obsidian: '#141413',
+            champagne: '#C8A26A',
+            emeraldbrand: '#059669',
+            ink: '#1C1B19',
+            muted: '#6E6A63',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif SC"', '"Songti SC"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F5;
+      color: #1C1B19;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .obsidian-card {
+      background-color: #141413;
+      background-image:
+        radial-gradient(420px circle at 92% 8%, rgba(200, 162, 106, 0.16), transparent 60%),
+        radial-gradient(300px circle at 8% 95%, rgba(5, 150, 105, 0.12), transparent 65%);
+    }
+    .soft-card {
+      box-shadow: 0 6px 20px -10px rgba(28, 27, 25, 0.06);
+    }
+    /* 克制滚动条 */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF9F5; }
+    ::-webkit-scrollbar-thumb { background: rgba(28, 27, 25, 0.18); border-radius: 9999px; }
+  </style>
+</head>
+<body class="font-sans selection:bg-champagne/25 selection:text-ink">
+
+  <!-- ================= 1. 56px 极简悬浮顶栏 ================= -->
+  <header class="sticky top-0 z-40 h-14 bg-paper/90 backdrop-blur-md border-b border-line">
+    <div class="max-w-[1200px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+      <!-- 左侧品牌 -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldbrand opacity-50"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldbrand"></span>
+        </span>
+        <span class="font-serif font-bold text-base tracking-tight text-ink">数卡星球</span>
+        <span class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-md bg-white border border-line text-muted font-medium">AI 严选枢纽</span>
+      </a>
+
+      <!-- 中央 4 大直达导航 -->
+      <nav class="hidden md:flex items-center gap-6 text-[13px] font-medium text-muted">
+        <a href="#flagship" class="hover:text-ink transition-colors">6大厂严选</a>
+        <a href="#compare" class="hover:text-ink transition-colors">全网比价</a>
+        <a href="#infra" class="hover:text-ink transition-colors">出海基建</a>
+        <a href="#tools" class="hover:text-ink transition-colors">排障工具</a>
+      </nav>
+
+      <!-- 右侧更新状态 + TG 入口 -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="hidden lg:inline-flex items-center text-[11px] text-muted bg-white border border-line px-2.5 py-1 rounded-full tabular-nums">
+          每日 11:00 更新
+        </span>
+        <a
+          href="https://t.me/wzrjjl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obsidian text-white text-xs font-medium hover:bg-obsidian/85 transition-colors"
+        >
+          <span>TG 日报</span>
+          <span class="text-champagne">@wzrjjl</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-[1200px] mx-auto px-4 sm:px-6 pb-20">
+
+    <!-- ================= 2. 紧凑首屏 + 信任基建 (确保 6 大厂矩阵首屏可见) ================= -->
+    <section class="pt-4 pb-6">
+      <!-- 1 行极简透明披露 -->
+      <div class="mb-4 px-3.5 py-2 rounded-xl bg-white border border-line text-[11.5px] text-muted flex flex-wrap items-center justify-between gap-2">
+        <span><strong class="text-ink font-medium">透明披露：</strong>本站由「数卡星球」维护，自营严选与独立第三方比价完全分开标注，公开算账、不卖黑卡。</span>
+        <span class="text-[11px] text-emeraldbrand font-medium shrink-0">● 2026-12-09 实时在线</span>
+      </div>
+
+      <!-- 紧凑 2 行主标题 + 信任条 + 3 大意图分流 -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink tracking-tight leading-snug">
+            美国 6 大 AI 订阅严选与实时比价
+          </h1>
+          <p class="text-xs sm:text-sm text-muted">
+            帮你绕开绑卡拒付、黑卡封号与信息差——有稳货直接买，高风险教你怎么自充。
+          </p>
+          <!-- 3 项信任胶囊 -->
+          <div class="flex flex-wrap items-center gap-2 pt-1 text-[11.5px] font-medium text-ink">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emeraldbrand border border-emerald-200/70">✓ 区分官网直充与拼车</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emeraldbrand border border-emerald-200/70">✓ 30天掉线包赔</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-ink border border-line">✓ 公开算清美元汇率账</span>
+          </div>
+        </div>
+
+        <!-- 3 个快捷意图分流按钮 -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="#flagship" class="px-3.5 py-2 rounded-xl bg-obsidian text-white text-xs font-medium hover:bg-obsidian/85 transition-colors">
+            我想直接买最稳的
+          </a>
+          <a href="#compare" class="px-3.5 py-2 rounded-xl bg-white border border-line text-ink text-xs font-medium hover:border-ink/30 transition-colors">
+            我要全网货比三家
+          </a>
+          <a href="#tools" class="px-3.5 py-2 rounded-xl bg-white border border-line text-ink text-xs font-medium hover:border-ink/30 transition-colors">
+            自己充卡报错了
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. Section 1: 美国 6 大 AI 大厂首屏严选矩阵 ================= -->
+    <section id="flagship" class="scroll-mt-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <!-- Card 1: OpenAI ChatGPT Plus (旗舰黑金主推) -->
+        <div class="obsidian-card rounded-2xl p-5 text-white border border-white/10 shadow-lg flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-champagne">OpenAI</span>
+                <span class="text-[10.5px] px-2 py-0.5 rounded-full bg-champagne/20 text-champagne border border-champagne/30 font-medium">站长严选主力</span>
+              </div>
+              <span class="text-[11px] text-white/60 tabular-nums">官价 $20 ≈ ¥152</span>
+            </div>
+
+            <h2 class="font-serif text-xl font-bold text-white">ChatGPT Plus</h2>
+
+            <div class="mt-3 flex items-baseline gap-2.5">
+              <span class="text-3xl font-bold text-champagne tabular-nums">¥122</span>
+              <span class="text-xs text-white/70">严选官网直充</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-md bg-emeraldbrand/25 text-emerald-300 font-medium tabular-nums">TG老客续费 ¥119</span>
+            </div>
+
+            <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] text-white/80">
+              <span class="px-2 py-0.5 rounded-md bg-white/10">自己号直充</span>
+              <span class="px-2 py-0.5 rounded-md bg-white/10">24h自动发</span>
+              <span class="px-2 py-0.5 rounded-md bg-white/10">30天质保</span>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center gap-2">
+            <a
+              href="https://16688.com/shop/S833876"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 text-center py-2.5 px-3 rounded-xl bg-champagne text-obsidian text-xs font-bold hover:brightness-105 transition-all"
+            >
+              立即严选直充 →
+            </a>
+            <button
+              type="button"
+              onclick="jumpToCompareTab('成品号')"
+              class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-medium transition-colors whitespace-nowrap"
+            >
+              ¥68 独立成品号
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Anthropic Claude Pro -->
+        <div class="bg-card rounded-2xl p-5 border border-line soft-card flex flex-col justify-between hover:border-ink/25 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Anthropic</span>
+                <span class="text-[10.5px] px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-200 font-medium">极高封号风险</span>
+              </div>
+              <span class="text-[11px] text-muted tabular-nums">官价 $20 ≈ ¥152</span>
+            </div>
+
+            <h2 class="font-serif text-xl font-bold text-ink">Claude Pro</h2>
+            <p class="mt-2.5 text-xs text-muted leading-relaxed">
+              <strong class="text-ink font-medium">严选解法：</strong>慎买代充，IP 不纯极易秒封。强烈推荐「纯净住宅 IP + 虚拟卡」自充保号。
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-line flex items-center justify-between gap-2">
+            <span class="text-[11px] text-muted">避坑首选：自充保号</span>
+            <a
+              href="#infra"
+              onclick="filterInfra('ip')"
+              class="py-2 px-3.5 rounded-xl bg-paper border border-line text-ink text-xs font-semibold hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors"
+            >
+              看防封自充方案 →
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3: Cursor Pro -->
+        <div class="bg-card rounded-2xl p-5 border border-line soft-card flex flex-col justify-between hover:border-ink/25 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Cursor</span>
+                <span class="text-[10.5px] px-2 py-0.5 rounded-full bg-paper text-ink border border-line font-medium">程序员刚需</span>
+              </div>
+              <span class="text-[11px] text-muted tabular-nums">官价 $20 ≈ ¥152</span>
+            </div>
+
+            <h2 class="font-serif text-xl font-bold text-ink">Cursor Pro</h2>
+            <p class="mt-2.5 text-xs text-muted leading-relaxed">
+              <strong class="text-ink font-medium">严选解法：</strong>严选稳价代充 / 开发者自绑虚拟卡指南，解决 Stripe 频发拒付与额度焦虑。
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-line flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-ink tabular-nums">比价参考 ¥128起</span>
+            <button
+              type="button"
+              onclick="jumpToCompareTab('Cursor/其他')"
+              class="py-2 px-3.5 rounded-xl bg-paper border border-line text-ink text-xs font-semibold hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors"
+            >
+              查看严选与比价 →
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 4: Google Gemini AI Pro -->
+        <div class="bg-card rounded-2xl p-5 border border-line soft-card flex flex-col justify-between hover:border-ink/25 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Google</span>
+                <span class="text-[10.5px] px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand border border-emerald-200/70 font-medium">性价比极高</span>
+              </div>
+              <span class="text-[11px] text-muted tabular-nums">$19.99 ≈ ¥148 (含2TB)</span>
+            </div>
+
+            <h2 class="font-serif text-xl font-bold text-ink">Gemini AI Pro</h2>
+            <p class="mt-2.5 text-xs text-muted leading-relaxed">
+              <strong class="text-ink font-medium">严选解法：</strong>自带 2TB Google 云盘。提供家庭组拼车避坑标准与美区 iOS 官充/自充教程。
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-line flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-ink tabular-nums">直充参考 ¥139起</span>
+            <button
+              type="button"
+              onclick="jumpToCompareTab('Cursor/其他')"
+              class="py-2 px-3.5 rounded-xl bg-paper border border-line text-ink text-xs font-semibold hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors"
+            >
+              查看方案 →
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 5: Perplexity Pro -->
+        <div class="bg-card rounded-2xl p-5 border border-line soft-card flex flex-col justify-between hover:border-ink/25 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Perplexity</span>
+                <span class="text-[10.5px] px-2 py-0.5 rounded-full bg-paper text-ink border border-line font-medium">调研党必备</span>
+              </div>
+              <span class="text-[11px] text-muted tabular-nums">官价 $20 ≈ ¥152</span>
+            </div>
+
+            <h2 class="font-serif text-xl font-bold text-ink">Perplexity Pro</h2>
+            <p class="mt-2.5 text-xs text-muted leading-relaxed">
+              <strong class="text-ink font-medium">严选解法：</strong>AI 深度搜索与文献调研神器。提供严选特价权益渠道对比与官价防坑指南。
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-line flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-ink tabular-nums">特价权益监控中</span>
+            <button
+              type="button"
+              onclick="jumpToCompareTab('Cursor/其他')"
+              class="py-2 px-3.5 rounded-xl bg-paper border border-line text-ink text-xs font-semibold hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors"
+            >
+              查看方案 →
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 6: xAI SuperGrok / X Premium -->
+        <div class="bg-card rounded-2xl p-5 border border-line soft-card flex flex-col justify-between hover:border-ink/25 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">xAI</span>
+                <span class="text-[10.5px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-medium">网页端免苹果税</span>
+              </div>
+              <span class="text-[11px] text-muted tabular-nums">官价 $16–$30</span>
+            </div>
+
+            <h2 class="font-serif text-xl font-bold text-ink">SuperGrok / X Premium</h2>
+            <p class="mt-2.5 text-xs text-muted leading-relaxed">
+              <strong class="text-ink font-medium">严选解法：</strong>切勿在 iOS App 内直接买，走网页端配合海外虚拟卡直付立省 30% 苹果税。
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-line flex items-center justify-between gap-2">
+            <span class="text-[11px] text-muted">推荐：网页端自付</span>
+            <a
+              href="#infra"
+              onclick="filterInfra('card')"
+              class="py-2 px-3.5 rounded-xl bg-paper border border-line text-ink text-xs font-semibold hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors"
+            >
+              看自充攻略 →
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 4. 公开算账信任栏 (像雷军发布会一样把账摊开) ================= -->
+    <section class="mt-6">
+      <div class="bg-white rounded-2xl border border-line p-4 sm:p-5 soft-card">
+        <div class="flex items-center justify-between mb-3">
+          <div class="text-xs font-bold text-ink flex items-center gap-2">
+            <span class="w-1.5 h-4 rounded-full bg-champagne"></span>
+            <span>公开算账：为什么 ¥122 的官网直充是最划算的稳价选择？</span>
+          </div>
+          <a href="#tools" class="text-[11px] text-emeraldbrand font-medium hover:underline">用计算器自己算 →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <!-- 列 1: 官网自充 -->
+          <div class="p-3.5 rounded-xl bg-paper border border-line">
+            <div class="flex items-center justify-between text-muted mb-1">
+              <span>官网自充</span>
+              <span class="font-semibold text-ink tabular-nums">≈ ¥152/月</span>
+            </div>
+            <p class="text-[11.5px] text-muted leading-relaxed">
+              官价 $20 + 实时汇率与虚拟卡充值损耗，且需自备纯净 IP 与外币卡。
+            </p>
+          </div>
+
+          <!-- 列 2: 咸鱼/黑卡拼车 -->
+          <div class="p-3.5 rounded-xl bg-paper border border-line">
+            <div class="flex items-center justify-between text-muted mb-1">
+              <span>咸鱼 / 黑卡拼车</span>
+              <span class="font-semibold text-red-600 tabular-nums">¥55–¥75/月</span>
+            </div>
+            <p class="text-[11.5px] text-muted leading-relaxed">
+              盗刷黑卡或多人合租，极易掉订阅/封号，翻车后通常拉黑无售后。
+            </p>
+          </div>
+
+          <!-- 列 3: 数卡严选直充 -->
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+            <div class="flex items-center justify-between text-emeraldbrand font-semibold mb-1">
+              <span>数卡严选直充</span>
+              <span class="text-sm font-bold tabular-nums">¥122/月</span>
+            </div>
+            <p class="text-[11.5px] text-ink/80 leading-relaxed">
+              比官网自充省 ¥30 · 充入自己主号不丢记录 · 30 天翻车按规包赔。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. Section 2: 全网 100+ 商家实时比价 (Muse 自动化区) ================= -->
+    <section id="compare" class="mt-14 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-ink tracking-tight">全网 100+ 商家实时比价</h2>
+          <p class="text-xs sm:text-sm text-muted mt-1">
+            默认展示「直充」分类，拒绝拿 60 元低价车混淆视听。每日 11:00 自动抓取，空评分按评分排序时自动沉底。
+          </p>
+        </div>
+        <div class="text-xs text-muted tabular-nums">
+          当前筛选显示 <strong id="compareCount" class="text-ink">0</strong> 条报价
+        </div>
+      </div>
+
+      <!-- 控制栏 -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+        <!-- 分类 Tabs -->
+        <div id="compareTabs" class="flex flex-wrap items-center gap-1.5">
+          <!-- JS 渲染 -->
+        </div>
+
+        <!-- 筛选 + 排序 + 搜索 + 视图切换 -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-line text-ink cursor-pointer select-none">
+            <input id="onlyInStock" type="checkbox" class="accent-emeraldbrand w-3.5 h-3.5" />
+            <span>仅看明确有货</span>
+          </label>
+
+          <select id="sortSelect" aria-label="排序方式" class="px-3 py-2 rounded-xl bg-white border border-line text-ink focus:outline-none focus:border-ink/40">
+            <option value="price_asc">价格：从低到高</option>
+            <option value="price_desc">价格：从高到低</option>
+            <option value="rating_desc">评分：从高到低</option>
+          </select>
+
+          <input
+            id="compareSearch"
+            type="search"
+            placeholder="搜商家或商品..."
+            class="px-3 py-2 rounded-xl bg-white border border-line text-ink placeholder-muted/60 focus:outline-none focus:border-ink/40 w-36 sm:w-44"
+          />
+
+          <!-- 卡片/表格切换 -->
+          <div class="inline-flex rounded-xl bg-white border border-line p-0.5">
+            <button type="button" id="viewTableBtn" onclick="setCompareView('table')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-obsidian text-white transition-colors">表格</button>
+            <button type="button" id="viewCardBtn" onclick="setCompareView('card')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink transition-colors">卡片</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 表格视图容器 -->
+      <div id="compareTableWrap" class="bg-white rounded-2xl border border-line overflow-x-auto soft-card">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-paper border-b border-line text-[11.5px] font-semibold text-muted">
+              <th class="py-3 px-4 whitespace-nowrap">分类</th>
+              <th class="py-3 px-4 whitespace-nowrap">商品名称</th>
+              <th class="py-3 px-4 whitespace-nowrap">商家</th>
+              <th class="py-3 px-4 whitespace-nowrap text-right">报价</th>
+              <th class="py-3 px-4 whitespace-nowrap text-center">库存</th>
+              <th class="py-3 px-4 whitespace-nowrap text-center">评分</th>
+              <th class="py-3 px-4 whitespace-nowrap text-right">直达</th>
+            </tr>
+          </thead>
+          <tbody id="compareTableBody" class="divide-y divide-line">
+            <!-- JS 渲染 -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 卡片视图容器 -->
+      <div id="compareCardWrap" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- JS 渲染 -->
+      </div>
+
+      <!-- 空状态 -->
+      <div id="compareEmpty" class="hidden py-12 text-center bg-white rounded-2xl border border-line text-xs text-muted">
+        当前条件下暂无匹配报价，请切换分类或清空搜索词。
+      </div>
+    </section>
+
+    <!-- ================= 6. Section 3: 出海配套基建严选 (联盟高返佣槽位) ================= -->
+    <section id="infra" class="mt-16 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-ink tracking-tight">出海配套基建严选</h2>
+          <p class="text-xs sm:text-sm text-muted mt-1">
+            自助订阅 Claude / Cursor / Grok 必备的底层环境与支付工具，远离机场脏 IP 与拒付黑洞。
+          </p>
+        </div>
+
+        <!-- 筛选胶囊 -->
+        <div id="infraTabs" class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button type="button" onclick="filterInfra('all')" data-infra="all" class="infra-tab px-3 py-1.5 rounded-full bg-obsidian text-white font-medium transition-colors">全部</button>
+          <button type="button" onclick="filterInfra('card')" data-infra="card" class="infra-tab px-3 py-1.5 rounded-full bg-white border border-line text-muted hover:text-ink font-medium transition-colors">虚拟卡</button>
+          <button type="button" onclick="filterInfra('ip')" data-infra="ip" class="infra-tab px-3 py-1.5 rounded-full bg-white border border-line text-muted hover:text-ink font-medium transition-colors">纯净住宅IP</button>
+          <button type="button" onclick="filterInfra('sms')" data-infra="sms" class="infra-tab px-3 py-1.5 rounded-full bg-white border border-line text-muted hover:text-ink font-medium transition-colors">接码与AppleID</button>
+        </div>
+      </div>
+
+      <div id="infraGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- JS 渲染 6 个严选基建卡片 -->
+      </div>
+    </section>
+
+    <!-- ================= 7. Section 4: 实用排障工具箱 + 高频报错速查 ================= -->
+    <section id="tools" class="mt-16 scroll-mt-20">
+      <div class="mb-5">
+        <h2 class="font-serif text-2xl font-bold text-ink tracking-tight">实用排障工具箱 · 高频报错速查</h2>
+        <p class="text-xs sm:text-sm text-muted mt-1">
+          算清自己充到底花多少钱，一键复制 0% 消费税美区账单地址，快速排查 Stripe 拒付与封号问题。
+        </p>
+      </div>
+
+      <!-- 双栏交互工具 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+        <!-- 左侧工具：AI 订阅真实成本计算器 -->
+        <div class="bg-white rounded-2xl border border-line p-5 sm:p-6 soft-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-emeraldbrand">Cost Calculator</span>
+              <span class="text-[11px] text-muted">实时对比直充</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-ink">AI 订阅真实成本计算器</h3>
+            <p class="text-xs text-muted mt-1">输入官方美元价、汇率与虚拟卡充值/换汇损耗，秒算真实人民币成本。</p>
+
+            <div class="mt-4 grid grid-cols-3 gap-3">
+              <div>
+                <label for="calcUsd" class="block text-[11px] text-muted mb-1">官价 (USD)</label>
+                <input id="calcUsd" type="number" step="0.01" value="20" class="w-full px-3 py-2 rounded-xl bg-paper border border-line text-sm font-semibold text-ink tabular-nums focus:outline-none focus:border-ink/40" />
+              </div>
+              <div>
+                <label for="calcRate" class="block text-[11px] text-muted mb-1">汇率 (CNY)</label>
+                <input id="calcRate" type="number" step="0.01" value="7.25" class="w-full px-3 py-2 rounded-xl bg-paper border border-line text-sm font-semibold text-ink tabular-nums focus:outline-none focus:border-ink/40" />
+              </div>
+              <div>
+                <label for="calcFee" class="block text-[11px] text-muted mb-1">卡损 (%)</label>
+                <input id="calcFee" type="number" step="0.1" value="4.5" class="w-full px-3 py-2 rounded-xl bg-paper border border-line text-sm font-semibold text-ink tabular-nums focus:outline-none focus:border-ink/40" />
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 p-4 rounded-xl bg-paper border border-line space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-muted">自己开卡自充真实成本</span>
+              <span id="calcSelfCost" class="text-lg font-bold text-ink tabular-nums">¥151.53</span>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-2 border-t border-line">
+              <span class="text-muted">对比数卡严选直充 (¥122)</span>
+              <span id="calcDiff" class="font-bold text-emeraldbrand tabular-nums">严选直充省 ¥29.53 / 月</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧工具：美区 5 大免税州账单地址一键生成器 -->
+        <div class="bg-white rounded-2xl border border-line p-5 sm:p-6 soft-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-emeraldbrand">0% Sales Tax</span>
+              <span class="text-[11px] text-muted">Stripe 账单专用</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-ink">美区 5 大免税州账单地址生成器</h3>
+
+            <!-- 5 州切换 -->
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <button type="button" onclick="selectTaxState('OR')" id="tax-OR" class="tax-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-obsidian text-white transition-colors">俄勒冈 OR</button>
+              <button type="button" onclick="selectTaxState('DE')" id="tax-DE" class="tax-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-paper border border-line text-muted hover:text-ink transition-colors">特拉华 DE</button>
+              <button type="button" onclick="selectTaxState('MT')" id="tax-MT" class="tax-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-paper border border-line text-muted hover:text-ink transition-colors">蒙大拿 MT</button>
+              <button type="button" onclick="selectTaxState('NH')" id="tax-NH" class="tax-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-paper border border-line text-muted hover:text-ink transition-colors">新罕布什尔 NH</button>
+              <button type="button" onclick="selectTaxState('AK')" id="tax-AK" class="tax-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-paper border border-line text-muted hover:text-ink transition-colors">阿拉斯加 AK</button>
+            </div>
+
+            <!-- 地址字段 -->
+            <div id="taxFields" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <!-- JS 渲染 -->
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center gap-2">
+            <button type="button" onclick="nextTaxAddress()" class="flex-1 py-2 px-3 rounded-xl bg-paper border border-line text-xs font-medium text-ink hover:border-ink/30 transition-colors">
+              换一组地址
+            </button>
+            <button type="button" onclick="copyFullTaxAddress()" class="py-2 px-4 rounded-xl bg-obsidian text-white text-xs font-medium hover:bg-obsidian/85 transition-colors">
+              一键复制整组
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 下方：3 篇高频排障速查卡片 -->
+      <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <button type="button" onclick="openGuideModal(0)" class="text-left bg-white rounded-2xl border border-line p-5 hover:border-ink/30 soft-card transition-all group">
+          <div class="text-[11px] font-semibold text-emeraldbrand mb-1.5">排障 01 · Stripe 拒付</div>
+          <h4 class="font-serif text-base font-bold text-ink group-hover:text-emeraldbrand transition-colors">Your card has been declined</h4>
+          <p class="text-xs text-muted mt-1.5 leading-relaxed">90% 并非余额不足，而是共享节点 IP 污染或高频重试触发冷却锁。点击看 3 步解法 →</p>
+        </button>
+
+        <button type="button" onclick="openGuideModal(1)" class="text-left bg-white rounded-2xl border border-line p-5 hover:border-ink/30 soft-card transition-all group">
+          <div class="text-[11px] font-semibold text-emeraldbrand mb-1.5">排障 02 · 账单避坑</div>
+          <h4 class="font-serif text-base font-bold text-ink group-hover:text-emeraldbrand transition-colors">美区免税州地址避坑指南</h4>
+          <p class="text-xs text-muted mt-1.5 leading-relaxed">填加州/纽约地址会多扣 8% 州税导致 $20 卡余额不足拒付。点击看 5 州实操 →</p>
+        </button>
+
+        <button type="button" onclick="openGuideModal(2)" class="text-left bg-white rounded-2xl border border-line p-5 hover:border-ink/30 soft-card transition-all group">
+          <div class="text-[11px] font-semibold text-red-600 mb-1.5">排障 03 · 封号预警</div>
+          <h4 class="font-serif text-base font-bold text-ink group-hover:text-emeraldbrand transition-colors">Claude 防封环境自检清单</h4>
+          <p class="text-xs text-muted mt-1.5 leading-relaxed">为什么刚充完 Claude Pro 就被封？排查 IP 纯净度、浏览器指纹与节点漂移 →</p>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 8. 极简透明页脚 ================= -->
+  <footer class="border-t border-line bg-white py-10 px-4 sm:px-6">
+    <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-muted">
+      <div class="space-y-1 max-w-2xl">
+        <div class="font-serif font-bold text-sm text-ink">数卡星球 · AI 订阅严选与出海枢纽</div>
+        <p class="leading-relaxed">
+          透明披露：本站由「数卡星球」维护，每日 11:00 自动抓取公开报价。标注「自营」为本站关联店铺，其余均为独立第三方，保留原始直达入口。价格与库存以商家实际下单页为准。
+        </p>
+      </div>
+      <div class="flex flex-col sm:items-end gap-1.5 shrink-0">
+        <a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer" class="font-medium text-ink hover:text-emeraldbrand transition-colors">
+          Telegram 每日行情与售后频道 @wzrjjl ↗
+        </a>
+        <span class="text-[11px] text-muted/80">© 2026 数卡星球 Shuka Planet. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= 排障阅读弹窗 ================= -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/50 backdrop-blur-xs">
+    <div class="bg-paper rounded-2xl border border-line max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-line">
+        <span id="modalTag" class="text-xs font-semibold text-emeraldbrand"></span>
+        <button type="button" onclick="closeGuideModal()" aria-label="关闭" class="w-7 h-7 rounded-full bg-white border border-line text-muted hover:text-ink flex items-center justify-center text-xs">✕</button>
+      </div>
+      <h3 id="modalTitle" class="font-serif text-xl font-bold text-ink mt-4"></h3>
+      <div id="modalBody" class="mt-4 space-y-3 text-xs sm:text-sm text-ink/85 leading-relaxed"></div>
+      <div class="mt-6 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[11px] text-muted">懒得折腾 IP 与绑卡？</span>
+        <a href="https://16688.com/shop/S833876" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-obsidian text-white text-xs font-medium hover:bg-obsidian/85 transition-colors">
+          直接用站长核验 Plus ¥122 →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 悬浮 Toast 提示 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-obsidian text-white text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    已复制到剪贴板
+  </div>
+
+  <script>
+    // === MUSE_PRICES_DATA_START ===
+    const PRICES_DATA = [
+      { category: "直充", title: "ChatGPT Plus 官网直充自己号（30天质保·24h自动发）", shop: "数卡星球", isOwn: true, price: 122.00, stock: "in", stockText: "有货", rating: 4.9, url: "https://16688.com/shop/S833876" },
+      { category: "直充", title: "ChatGPT Plus 个人主号正价直充", shop: "AI源头参考", isOwn: false, price: 119.00, stock: "in", stockText: "有货", rating: 4.8, url: "#shop-yuantou" },
+      { category: "直充", title: "ChatGPT Plus 渠道二官网直充", shop: "APIHub", isOwn: false, price: 124.99, stock: "in", stockText: "有货", rating: 4.7, url: "#shop-apihub" },
+      { category: "直充", title: "ChatGPT Plus 美区 iOS 官方直充", shop: "小高直充", isOwn: false, price: 126.00, stock: "in", stockText: "余 18", rating: 4.6, url: "#shop-xiaogao" },
+      { category: "直充", title: "ChatGPT Plus 官网代充（实时核验）", shop: "星辰数卡", isOwn: false, price: 129.00, stock: "unknown", stockText: "库存未知", rating: null, url: "#shop-xingchen" },
+      { category: "成品号", title: "ChatGPT Plus 独享成品号（含原始邮箱）", shop: "一梦卡网", isOwn: false, price: 68.00, stock: "in", stockText: "有货", rating: 4.5, url: "#shop-yimeng" },
+      { category: "成品号", title: "ChatGPT Plus 独立成品号 自动发卡", shop: "AI小铺", isOwn: false, price: 78.00, stock: "in", stockText: "有货", rating: 4.4, url: "#shop-aixiaopu" },
+      { category: "成品号", title: "ChatGPT Plus 独享成品月卡", shop: "极光发卡", isOwn: false, price: 86.00, stock: "unknown", stockText: "库存未知", rating: null, url: "#shop-jiguang" },
+      { category: "Cursor/其他", title: "Cursor Pro 独享月卡（程序员直充/成品）", shop: "极客工坊", isOwn: false, price: 128.00, stock: "in", stockText: "有货", rating: 4.8, url: "#shop-cursor1" },
+      { category: "Cursor/其他", title: "Gemini AI Pro 月卡（美区 iOS 官充含 2TB）", shop: "派大星", isOwn: false, price: 139.00, stock: "in", stockText: "余 9", rating: 4.7, url: "#shop-gemini1" },
+      { category: "Cursor/其他", title: "Perplexity Pro 权益激活码", shop: "科研小栈", isOwn: false, price: 98.00, stock: "in", stockText: "有货", rating: 4.6, url: "#shop-pplx1" },
+      { category: "Cursor/其他", title: "Claude Pro 30天独享直充（紧俏）", shop: "克劳德批发", isOwn: false, price: 155.00, stock: "unknown", stockText: "库存未知", rating: null, url: "#shop-claude1" }
+    ];
+    // === MUSE_PRICES_DATA_END ===
+
+    // ================= 1. 全网比价逻辑 =================
+    const COMPARE_TABS = ["直充", "成品号", "Cursor/其他", "全部"];
+    let activeCompareTab = "直充";
+    let compareViewMode = "table";
+
+    function renderCompareTabs() {
+      const container = document.getElementById("compareTabs");
+      container.innerHTML = COMPARE_TABS.map(tab => {
+        const count = tab === "全部" ? PRICES_DATA.length : PRICES_DATA.filter(i => i.category === tab).length;
+        const active = tab === activeCompareTab;
+        const cls = active
+          ? "px-3.5 py-1.5 rounded-full text-xs font-medium bg-obsidian text-white transition-colors"
+          : "px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-line text-muted hover:text-ink transition-colors";
+        return `<button type="button" onclick="setCompareTab('${tab}')" class="${cls}">${tab} <span class="opacity-70 ml-0.5 tabular-nums">${count}</span></button>`;
+      }).join("");
+    }
+
+    function setCompareTab(tab) {
+      activeCompareTab = tab;
+      renderCompareTabs();
+      renderCompareList();
+    }
+
+    function jumpToCompareTab(tab) {
+      setCompareTab(tab);
+      document.getElementById("compare").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function setCompareView(mode) {
+      compareViewMode = mode;
+      const tBtn = document.getElementById("viewTableBtn");
+      const cBtn = document.getElementById("viewCardBtn");
+      if (mode === "table") {
+        tBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-medium bg-obsidian text-white transition-colors";
+        cBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink transition-colors";
+      } else {
+        cBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-medium bg-obsidian text-white transition-colors";
+        tBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink transition-colors";
+      }
+      renderCompareList();
+    }
+
+    function renderCompareList() {
+      const onlyIn = document.getElementById("onlyInStock").checked;
+      const sortMode = document.getElementById("sortSelect").value;
+      const kw = document.getElementById("compareSearch").value.trim().toLowerCase();
+
+      let list = PRICES_DATA.filter(item => {
+        const matchTab = activeCompareTab === "全部" || item.category === activeCompareTab;
+        const matchStock = !onlyIn || item.stock === "in";
+        const matchKw = !kw || item.title.toLowerCase().includes(kw) || item.shop.toLowerCase().includes(kw);
+        return matchTab && matchStock && matchKw;
+      });
+
+      list.sort((a, b) => {
+        if (sortMode === "price_asc") return a.price - b.price;
+        if (sortMode === "price_desc") return b.price - a.price;
+        if (sortMode === "rating_desc") {
+          const ra = a.rating === null || a.rating === undefined ? -1 : a.rating;
+          const rb = b.rating === null || b.rating === undefined ? -1 : b.rating;
+          if (ra < 0 && rb < 0) return a.price - b.price;
+          if (ra < 0) return 1;
+          if (rb < 0) return -1;
+          return rb - ra;
+        }
+        return 0;
+      });
+
+      document.getElementById("compareCount").textContent = list.length;
+
+      const tableWrap = document.getElementById("compareTableWrap");
+      const cardWrap = document.getElementById("compareCardWrap");
+      const emptyEl = document.getElementById("compareEmpty");
+
+      if (list.length === 0) {
+        tableWrap.classList.add("hidden");
+        cardWrap.classList.add("hidden");
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+
+      if (compareViewMode === "table") {
+        tableWrap.classList.remove("hidden");
+        cardWrap.classList.add("hidden");
+        document.getElementById("compareTableBody").innerHTML = list.map(item => {
+          const ownBadge = item.isOwn ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-50 text-emeraldbrand border border-emerald-200 text-[10px] font-semibold">自营</span>` : "";
+          const stockBadge = item.stock === "in"
+            ? `<span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium whitespace-nowrap">${item.stockText}</span>`
+            : `<span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">${item.stockText}</span>`;
+          const ratingStr = item.rating !== null ? `<span class="font-medium text-ink tabular-nums">${item.rating.toFixed(1)}</span>` : `<span class="text-muted/60">—</span>`;
+
+          return `
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">${item.category}</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">${item.title}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">${item.shop}${ownBadge}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥${item.price.toFixed(2)}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center">${stockBadge}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center">${ratingStr}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      } else {
+        tableWrap.classList.add("hidden");
+        cardWrap.classList.remove("hidden");
+        cardWrap.innerHTML = list.map(item => {
+          const ownBadge = item.isOwn ? `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emeraldbrand border border-emerald-200 text-[10px] font-semibold">自营</span>` : "";
+          const stockBadge = item.stock === "in"
+            ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium">${item.stockText}</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium">${item.stockText}</span>`;
+          return `
+            <div class="bg-white rounded-2xl border border-line p-4 soft-card flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">${item.category}</span>
+                  ${stockBadge}
+                </div>
+                <div class="text-sm font-semibold text-ink leading-snug">${item.title}</div>
+                <div class="mt-2 flex items-center gap-1.5 text-xs text-muted">
+                  <span>${item.shop}</span>${ownBadge}
+                  ${item.rating !== null ? `<span class="ml-auto tabular-nums">评分 ${item.rating.toFixed(1)}</span>` : ""}
+                </div>
+              </div>
+              <div class="pt-3 border-t border-line flex items-center justify-between">
+                <span class="text-lg font-bold text-ink tabular-nums">¥${item.price.toFixed(2)}</span>
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer nofollow" class="px-3 py-1.5 rounded-xl bg-paper border border-line text-xs font-medium text-ink hover:bg-obsidian hover:text-white transition-colors">查看商家 ↗</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    document.getElementById("onlyInStock").addEventListener("change", renderCompareList);
+    document.getElementById("sortSelect").addEventListener("change", renderCompareList);
+    document.getElementById("compareSearch").addEventListener("input", renderCompareList);
+
+    // ================= 2. 出海配套基建严选 =================
+    const INFRA_ITEMS = [
+      { type: "card", tag: "虚拟卡", name: "野卡 / 美区虚拟信用卡", useCase: "ChatGPT / Claude / Cursor / Grok 网页端自助绑卡，支持支付宝充值。", url: "#affiliate-card-1" },
+      { type: "card", tag: "虚拟卡", name: "美区 Apple 礼品卡通道", useCase: "绕过 Stripe 风控，通过美区 App Store 订阅 Plus 与 Claude 最稳方案。", url: "#affiliate-card-2" },
+      { type: "ip", tag: "纯净住宅IP", name: "美区静态住宅 ISP 节点", useCase: "专为 Claude Pro 与 OpenAI 支付环境准备，独享家宽 IP 大幅降低封号率。", url: "#affiliate-ip-1" },
+      { type: "ip", tag: "纯净住宅IP", name: "IP 纯净度与欺诈值检测", useCase: "绑卡前必测！一键查看当前节点是否被 Stripe 标记为高风险代理。", url: "https://scamalytics.com/" },
+      { type: "sms", tag: "接码与AppleID", name: "海外一次性 SMS 接码平台", useCase: "注册美区 OpenAI、Claude、Google 账号接收海外手机验证码。", url: "#affiliate-sms-1" },
+      { type: "sms", tag: "接码与AppleID", name: "官方 AI 服务状态实时监控", useCase: "区分是自己网络问题还是 OpenAI / Anthropic 官方服务器宕机。", url: "https://status.openai.com/" }
+    ];
+
+    function filterInfra(type) {
+      document.querySelectorAll(".infra-tab").forEach(btn => {
+        if (btn.dataset.infra === type) {
+          btn.className = "infra-tab px-3 py-1.5 rounded-full bg-obsidian text-white font-medium transition-colors";
+        } else {
+          btn.className = "infra-tab px-3 py-1.5 rounded-full bg-white border border-line text-muted hover:text-ink font-medium transition-colors";
+        }
+      });
+
+      const list = type === "all" ? INFRA_ITEMS : INFRA_ITEMS.filter(i => i.type === type);
+      document.getElementById("infraGrid").innerHTML = list.map(item => `
+        <div class="bg-white rounded-2xl border border-line p-5 soft-card flex flex-col justify-between hover:border-ink/25 transition-colors">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] font-medium text-muted mb-2.5">${item.tag}</span>
+            <h3 class="font-serif text-base font-bold text-ink">${item.name}</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">${item.useCase}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-line flex justify-end">
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-ink hover:text-emeraldbrand transition-colors">
+              前往配置 ↗
+            </a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ================= 3. 成本计算器 =================
+    function updateCalculator() {
+      const usd = parseFloat(document.getElementById("calcUsd").value) || 0;
+      const rate = parseFloat(document.getElementById("calcRate").value) || 7.25;
+      const fee = parseFloat(document.getElementById("calcFee").value) || 0;
+      const selfCost = usd * rate * (1 + fee / 100);
+      const diff = selfCost - 122;
+
+      document.getElementById("calcSelfCost").textContent = "¥" + selfCost.toFixed(2);
+      const diffEl = document.getElementById("calcDiff");
+      if (diff > 0) {
+        diffEl.textContent = `严选直充省 ¥${diff.toFixed(2)} / 月`;
+        diffEl.className = "font-bold text-emeraldbrand tabular-nums";
+      } else {
+        diffEl.textContent = `自充便宜 ¥${Math.abs(diff).toFixed(2)} / 月`;
+        diffEl.className = "font-bold text-ink tabular-nums";
+      }
+    }
+    ["calcUsd", "calcRate", "calcFee"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateCalculator);
+    });
+
+    // ================= 4. 美区 5 大免税州账单地址生成器 =================
+    const TAX_DATA = {
+      OR: [
+        { street: "1245 NW Flanders St", city: "Portland", state: "OR", zip: "97209" },
+        { street: "820 SW 10th Ave", city: "Portland", state: "OR", zip: "97205" }
+      ],
+      DE: [
+        { street: "1007 N Orange St", city: "Wilmington", state: "DE", zip: "19801" },
+        { street: "8 The Green", city: "Dover", state: "DE", zip: "19901" }
+      ],
+      MT: [
+        { street: "1001 S Higgins Ave", city: "Missoula", state: "MT", zip: "59801" },
+        { street: "212 N Last Chance Gulch", city: "Helena", state: "MT", zip: "59601" }
+      ],
+      NH: [
+        { street: "100 Market St", city: "Portsmouth", state: "NH", zip: "03801" },
+        { street: "1000 Elm St", city: "Manchester", state: "NH", zip: "03101" }
+      ],
+      AK: [
+        { street: "550 W 7th Ave", city: "Anchorage", state: "AK", zip: "99501" },
+        { street: "120 4th St", city: "Juneau", state: "AK", zip: "99801" }
+      ]
+    };
+    let currentTaxState = "OR";
+    let currentTaxIndex = 0;
+
+    function selectTaxState(code) {
+      currentTaxState = code;
+      currentTaxIndex = 0;
+      document.querySelectorAll(".tax-btn").forEach(btn => {
+        btn.className = "tax-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-paper border border-line text-muted hover:text-ink transition-colors";
+      });
+      document.getElementById("tax-" + code).className = "tax-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-obsidian text-white transition-colors";
+      renderTaxFields();
+    }
+
+    function nextTaxAddress() {
+      currentTaxIndex = (currentTaxIndex + 1) % TAX_DATA[currentTaxState].length;
+      renderTaxFields();
+    }
+
+    function renderTaxFields() {
+      const a = TAX_DATA[currentTaxState][currentTaxIndex];
+      const rows = [
+        ["Street", a.street],
+        ["City", a.city],
+        ["State", a.state],
+        ["ZIP Code", a.zip]
+      ];
+      document.getElementById("taxFields").innerHTML = rows.map(([k, v]) => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-paper border border-line">
+          <div class="min-w-0 pr-2">
+            <div class="text-[10px] text-muted">${k}</div>
+            <div class="text-xs font-semibold text-ink truncate tabular-nums">${v}</div>
+          </div>
+          <button type="button" onclick="copyText('${v}')" class="shrink-0 text-[11px] text-emeraldbrand font-medium hover:underline">复制</button>
+        </div>
+      `).join("");
+    }
+
+    function copyFullTaxAddress() {
+      const a = TAX_DATA[currentTaxState][currentTaxIndex];
+      copyText(`${a.street}, ${a.city}, ${a.state} ${a.zip}`);
+    }
+
+    // ================= 5. 排障指南弹窗 =================
+    const GUIDES = [
+      {
+        tag: "排障 01 · Stripe 拒付",
+        title: "Your card has been declined 3 步排查解法",
+        body: `
+          <p><strong>1. 检查 IP 纯净度：</strong>普通低价机场节点多人共享，Stripe 会直接拒付。切换冷门或住宅节点，并打开浏览器无痕模式重试。</p>
+          <p><strong>2. 检查免税州账单地址：</strong>填写加州/纽约会额外加收 ~8% 州税，导致 $20 余额不足被拒。请直接使用上方 5 大免税州地址。</p>
+          <p><strong>3. 避免连续点击：</strong>短时间失败超过 3 次会触发账号 24 小时冷却锁，此时换任何卡都付不过去，请静置一天再试。</p>
+        `
+      },
+      {
+        tag: "排障 02 · 账单避坑",
+        title: "美区 5 大免税州账单地址实操指南",
+        body: `
+          <p>美国仅有 <strong>俄勒冈 (OR)、特拉华 (DE)、蒙大拿 (MT)、新罕布什尔 (NH)、阿拉斯加 (AK)</strong> 5 个州免征州级消费税。</p>
+          <p>在 OpenAI、Claude、Cursor 绑卡时填入这 5 个州的任意真实邮编格式地址，可确保 $20.00 账单 0 税费直出，不产生额外扣款。</p>
+        `
+      },
+      {
+        tag: "排障 03 · 防封自检",
+        title: "Claude Pro 防封号环境自检清单",
+        body: `
+          <p><strong>1. 严禁频繁切换国家节点：</strong>今天日本、明天美国、后天新加坡，Claude 风控系统会直接判定异常封号。</p>
+          <p><strong>2. 优先走美区 iOS 内购或独享住宅 IP：</strong>网页端用机场 IP 绑卡是最高危操作，强烈建议配合「出海配套基建」里的纯净住宅 IP 使用。</p>
+        `
+      }
+    ];
+
+    function openGuideModal(idx) {
+      const g = GUIDES[idx];
+      document.getElementById("modalTag").textContent = g.tag;
+      document.getElementById("modalTitle").textContent = g.title;
+      document.getElementById("modalBody").innerHTML = g.body;
+      const modal = document.getElementById("guideModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeGuideModal() {
+      const modal = document.getElementById("guideModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // ================= 6. 剪贴板与 Toast =================
+    function copyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("已复制：" + text);
+      } catch (e) {
+        showToast("复制失败，请手动选中");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("opacity-0"), 1800);
+    }
+
+    // 初始化页面
+    renderCompareTabs();
+    renderCompareList();
+    filterInfra("all");
+    updateCalculator();
+    renderTaxFields();
+  </script>
+</body>
+</html>
