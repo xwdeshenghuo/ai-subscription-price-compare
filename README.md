@@ -38,4 +38,5 @@ git add prices.json && git commit -m "prices 2026-12-07" && git push
 - CardNav 评分口径未公开,评分是综合参考指标,不代表商品可靠性;
   标注“(店)”的是商家评分(台账并入的自家店商品无单品评分,用店评分代替)。
 - 库存减少量不等于实际销量,本站不展示销量。
-- 本站只做比价,不放购买按钮、不代下单。
+- 提供 AI 订阅价格与方案对比、工具参考及部分代充/跳转入口(具体以页面标注与 @wzrjjl 沟通为准)。
+- V4.1 任务一(2026-12-10,Gemini 重新拍板):严选代充直通车只放 2 款月付低客单——ChatGPT Plus ¥122(商品直达页 G25645664,TG 老客续费 ¥119)、YouTube ¥85(无独立商品号,走店铺页 S833876 + TG @wzrjjl);Go ¥37 因成本 ¥35、扣 3% 平台费后净利仅约 ¥0.89 出局,Gemini ¥146、三合一 ¥127 未入选。改 template_v2.html + build_static.py,运行 build_static.py 重建 index.html,绝不只改 index.html;不建 CNAME,维持 GitHub Pages,等用户买域名并决定接入 Cloudflare Pages 后再配置。

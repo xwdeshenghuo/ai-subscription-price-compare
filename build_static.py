@@ -680,6 +680,11 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
             '  <script defer src="https://cloud.umami.is/script.js" '
             'data-website-id="%s"></script>\n</head>' % UMAMI_WEBSITE_ID, "Umami")
 
+    # 4l) V4.1 任务一:直通车与免责栏是模板里的静态段,必须随构建保留,丢了就报错不写出
+    for marker in ("id=\"direct-express\"", "服务说明与售后边界"):
+        if marker not in page:
+            raise SystemExit("构建中止:模板缺少 %s,先修 template_v2.html" % marker)
+
     with open(out_html, "w", encoding="utf-8") as f:
         f.write(page)
 
