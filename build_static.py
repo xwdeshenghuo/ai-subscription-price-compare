@@ -669,7 +669,7 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
         "排障 90%")
 
     # 4j) 出海基建:未接入的联盟槽位(#affiliate-*) -> 即将接入,不放死链
-    for ph in ("#affiliate-card-1", "#affiliate-card-2", "#affiliate-ip-1", "#affiliate-sms-1"):
+    for ph in ("#affiliate-card-2", "#affiliate-ip-1"):  # 野卡(已停卡)与接码槽位已撤,不再占位
         page = must_replace(page, 'url: "%s"' % ph, "url: null", "基建占位链接 %s" % ph)
     old_link = ('          <div class="mt-4 pt-3 border-t border-line flex justify-end">\n'
                 '            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-ink hover:text-emeraldbrand transition-colors">\n'

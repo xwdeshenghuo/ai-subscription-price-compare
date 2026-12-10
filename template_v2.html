@@ -585,7 +585,7 @@
           <button type="button" onclick="filterInfra('all')" data-infra="all" class="infra-tab px-3 py-1.5 rounded-full bg-obsidian text-white font-medium transition-colors">全部</button>
           <button type="button" onclick="filterInfra('card')" data-infra="card" class="infra-tab px-3 py-1.5 rounded-full bg-white border border-line text-muted hover:text-ink font-medium transition-colors">虚拟卡</button>
           <button type="button" onclick="filterInfra('ip')" data-infra="ip" class="infra-tab px-3 py-1.5 rounded-full bg-white border border-line text-muted hover:text-ink font-medium transition-colors">纯净住宅IP</button>
-          <button type="button" onclick="filterInfra('sms')" data-infra="sms" class="infra-tab px-3 py-1.5 rounded-full bg-white border border-line text-muted hover:text-ink font-medium transition-colors">接码与AppleID</button>
+          <button type="button" onclick="filterInfra('sms')" data-infra="sms" class="infra-tab px-3 py-1.5 rounded-full bg-white border border-line text-muted hover:text-ink font-medium transition-colors">AppleID与状态</button>
         </div>
       </div>
 
@@ -910,11 +910,9 @@
 
     // ================= 2. 出海配套基建严选 =================
     const INFRA_ITEMS = [
-      { type: "card", tag: "虚拟卡", name: "野卡 / 美区虚拟信用卡", useCase: "ChatGPT / Claude / Cursor / Grok 网页端自助绑卡，支持支付宝充值。", url: "#affiliate-card-1" },
-      { type: "card", tag: "虚拟卡", name: "美区 Apple 礼品卡通道", useCase: "绕过 Stripe 风控，通过美区 App Store 订阅 Plus 与 Claude 最稳方案。", url: "#affiliate-card-2" },
+      { type: "card", tag: "虚拟卡", name: "美区 Apple 礼品卡通道", useCase: "通过美区 App Store 订阅 Plus 与 Claude 的一种方式，正在核验可用渠道。", url: "#affiliate-card-2" },
       { type: "ip", tag: "纯净住宅IP", name: "美区静态住宅 ISP 节点", useCase: "专为 Claude Pro 与 OpenAI 支付环境准备，独享家宽 IP 大幅降低封号率。", url: "#affiliate-ip-1" },
       { type: "ip", tag: "纯净住宅IP", name: "IP 纯净度与欺诈值检测", useCase: "绑卡前必测！一键查看当前节点是否被 Stripe 标记为高风险代理。", url: "https://scamalytics.com/" },
-      { type: "sms", tag: "接码与AppleID", name: "海外一次性 SMS 接码平台", useCase: "注册美区 OpenAI、Claude、Google 账号接收海外手机验证码。", url: "#affiliate-sms-1" },
       { type: "sms", tag: "接码与AppleID", name: "官方 AI 服务状态实时监控", useCase: "区分是自己网络问题还是 OpenAI / Anthropic 官方服务器宕机。", url: "https://status.openai.com/" }
     ];
 
