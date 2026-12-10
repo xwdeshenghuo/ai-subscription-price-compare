@@ -40,3 +40,4 @@ git add prices.json && git commit -m "prices 2026-12-07" && git push
 - 库存减少量不等于实际销量,本站不展示销量。
 - 提供 AI 订阅价格与方案对比、工具参考及部分代充/跳转入口(具体以页面标注与 @wzrjjl 沟通为准)。
 - V4.1 任务一(2026-12-10,Gemini 重新拍板):严选代充直通车只放 2 款月付低客单——ChatGPT Plus ¥122(商品直达页 G25645664,TG 老客续费 ¥119)、YouTube ¥85(无独立商品号,走店铺页 S833876 + TG @wzrjjl);Go ¥37 因成本 ¥35、扣 3% 平台费后净利仅约 ¥0.89 出局,Gemini ¥146、三合一 ¥127 未入选。改 template_v2.html + build_static.py,运行 build_static.py 重建 index.html,绝不只改 index.html;不建 CNAME,维持 GitHub Pages,等用户买域名并决定接入 Cloudflare Pages 后再配置。
+- Day 1 SEO(2026-12-10,Gemini 第 29 轮完整创业计划阶段一):首页 + 博客页补 canonical 与 OG 标签(无 og:image,无可用分享图不编);build_static.py 加构建守卫:canonical 丢了就报错不写出;stock_history.jsonl 重建又出现 2026-12-10 重复记录,已按任务一做法 revert 到 HEAD 不提交,下次重建前须先检查去重。任务三话术库初版在 ~/workspace/money-system/card-auto-store/shuka-scripts/话术库.md(不在本站仓库内)。

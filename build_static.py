@@ -362,7 +362,7 @@ def parse_post(path):
             "category": fm["category"], "excerpt": fm["excerpt"], "body": m.group(2)}
 
 
-def _blog_shell(title, desc, body, root):
+def _blog_shell(title, desc, body, root, url=""):
     """博客页外壳:v4 视觉(暖白底/宋体标题/墨色/翡翠绿),与 index.html 同款顶栏与页脚。
     root 为到站根的相对路径:文章页 ../../,列表页 ../。"""
     return """<!DOCTYPE html>
@@ -372,6 +372,13 @@ def _blog_shell(title, desc, body, root):
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title} · 数卡星球</title>
   <meta name="description" content="{desc}" />
+  <link rel="canonical" href="{url}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="数卡星球" />
+  <meta property="og:title" content="{title} · 数卡星球" />
+  <meta property="og:description" content="{desc}" />
+  <meta property="og:url" content="{url}" />
+  <meta property="og:locale" content="zh_CN" />
   <link rel="stylesheet" href="{root}assets/tailwind-v4.css" />
   <style>
     body {{ background-color: #FAF9F5; color: #1C1B19; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }}
@@ -427,7 +434,7 @@ def _blog_shell(title, desc, body, root):
     </div>
   </footer>
 </body>
-</html>""".format(title=esc(title), desc=esc(desc), body=body, root=root, tg=TG_CHANNEL_URL)
+</html>""".format(title=esc(title), desc=esc(desc), body=body, root=root, tg=TG_CHANNEL_URL, url=url)
 
 
 def _article_body(post, html_body, root):
@@ -515,13 +522,14 @@ def build_blog():
     for post in posts:
         html_body = md_to_html(post["body"])
         page = _blog_shell(post["title"], post["excerpt"],
-                           _article_body(post, html_body, "../../"), "../../")
+                           _article_body(post, html_body, "../../"), "../../",
+                           url=SITE_URL + "posts/%s/" % post["slug"])
         out = os.path.join(POSTS_DIR, post["slug"], "index.html")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, "w", encoding="utf-8") as f:
             f.write(page)
     list_page = _blog_shell("排障与避坑文章", "海外 AI 订阅绑卡、付款、封号的实操排查文章。",
-                            _list_body(posts), "../")
+                            _list_body(posts), "../", url=SITE_URL + "posts/")
     with open(os.path.join(POSTS_DIR, "index.html"), "w", encoding="utf-8") as f:
         f.write(list_page)
     urls = [{"url": SITE_URL + "posts/", "lastmod": posts[0]["date"] if posts else datetime.now(CST).strftime("%Y-%m-%d")}]
@@ -681,7 +689,7 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
             'data-website-id="%s"></script>\n</head>' % UMAMI_WEBSITE_ID, "Umami")
 
     # 4l) V4.1 任务一:直通车与免责栏是模板里的静态段,必须随构建保留,丢了就报错不写出
-    for marker in ("id=\"direct-express\"", "服务说明与售后边界"):
+    for marker in ("id=\"direct-express\"", "服务说明与售后边界", "rel=\"canonical\""):
         if marker not in page:
             raise SystemExit("构建中止:模板缺少 %s,先修 template_v2.html" % marker)
 
