@@ -689,7 +689,7 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
             'data-website-id="%s"></script>\n</head>' % UMAMI_WEBSITE_ID, "Umami")
 
     # 4l) V4.1 任务一:直通车与免责栏是模板里的静态段,必须随构建保留,丢了就报错不写出
-    for marker in ("id=\"direct-express\"", "服务说明与售后边界", "rel=\"canonical\""):
+    for marker in ("id=\"direct-express\"", "服务说明与售后边界", "rel=\"canonical\"", "先看清分类再比价"):
         if marker not in page:
             raise SystemExit("构建中止:模板缺少 %s,先修 template_v2.html" % marker)
 
