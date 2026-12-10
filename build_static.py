@@ -661,12 +661,9 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     g_slice = must_replace(g_slice, old_btn, new_btn, "Gemini 按钮")
     page = page[:g_start] + g_slice + page[g_end:]
 
-    # 4i) 排障卡片:删无来源的 90%
-    page = must_replace(
-        page,
-        "90% 并非余额不足，而是共享节点 IP 污染或高频重试触发冷却锁。点击看 3 步解法 →",
-        "不一定是余额不足，共享节点 IP 污染或高频重试也常触发拒付。点击看 3 步解法 →",
-        "排障 90%")
+    # 4i) 排障卡片:无来源的 90% 已在模板里删掉,此处只做回归守卫(模板再出现即报错)
+    if "90% 并非余额不足" in page:
+        raise ValueError("模板里出现无来源的排障 90% 表述,请先在模板里删掉再构建")
 
     # 4j) 出海基建:未接入的联盟槽位(#affiliate-*) -> 即将接入,不放死链
     for ph in ("#affiliate-card-2",):  # 野卡(已停卡)/接码/住宅IP槽位已撤,不再占位

@@ -184,7 +184,7 @@
 
             <h2 class="font-serif text-xl font-bold text-ink">Claude Pro</h2>
             <p class="mt-2.5 text-xs text-muted leading-relaxed">
-              <strong class="text-ink font-medium">严选解法：</strong>慎买代充，IP 不纯极易秒封。强烈推荐「纯净住宅 IP + 虚拟卡」自充保号。
+              <strong class="text-ink font-medium">严选解法：</strong>慎买代充，付款环境异常容易触发风控。建议用本人常用网络环境与合规支付方式自充。
             </p>
           </div>
 
@@ -556,7 +556,7 @@
         <div>
           <h2 class="font-serif text-2xl font-bold text-ink tracking-tight">出海配套基建严选</h2>
           <p class="text-xs sm:text-sm text-muted mt-1">
-            自助订阅 Claude / Cursor / Grok 必备的底层环境与支付工具，远离机场脏 IP 与拒付黑洞。
+            自助订阅 Claude / Cursor / Grok 的支付工具与排障参考，避开拒付与封号常见坑。
           </p>
         </div>
 
@@ -564,13 +564,13 @@
         <div id="infraTabs" class="flex flex-wrap items-center gap-1.5 text-xs">
           <button type="button" onclick="filterInfra('all')" data-infra="all" class="infra-tab px-3 py-1.5 rounded-full bg-obsidian text-white font-medium transition-colors">全部</button>
           <button type="button" onclick="filterInfra('card')" data-infra="card" class="infra-tab px-3 py-1.5 rounded-full bg-white border border-line text-muted hover:text-ink font-medium transition-colors">虚拟卡</button>
-          <button type="button" onclick="filterInfra('ip')" data-infra="ip" class="infra-tab px-3 py-1.5 rounded-full bg-white border border-line text-muted hover:text-ink font-medium transition-colors">纯净住宅IP</button>
+          <button type="button" onclick="filterInfra('ip')" data-infra="ip" class="infra-tab px-3 py-1.5 rounded-full bg-white border border-line text-muted hover:text-ink font-medium transition-colors">检测工具</button>
           <button type="button" onclick="filterInfra('sms')" data-infra="sms" class="infra-tab px-3 py-1.5 rounded-full bg-white border border-line text-muted hover:text-ink font-medium transition-colors">AppleID与状态</button>
         </div>
       </div>
 
       <div id="infraGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- JS 渲染 6 个严选基建卡片 -->
+        <!-- JS 渲染严选基建卡片 -->
       </div>
     </section>
 
@@ -665,7 +665,7 @@
         <button type="button" onclick="openGuideModal(0)" class="text-left bg-white rounded-2xl border border-line p-5 hover:border-ink/30 soft-card transition-all group">
           <div class="text-[11px] font-semibold text-emeraldbrand mb-1.5">排障 01 · Stripe 拒付</div>
           <h4 class="font-serif text-base font-bold text-ink group-hover:text-emeraldbrand transition-colors">Your card has been declined</h4>
-          <p class="text-xs text-muted mt-1.5 leading-relaxed">不一定是余额不足，共享节点 IP 污染或高频重试也常触发拒付。点击看 3 步解法 →</p>
+          <p class="text-xs text-muted mt-1.5 leading-relaxed">并非余额不足，多是网络出口被标记或高频重试触发冷却锁。点击看 3 步解法 →</p>
         </button>
 
         <button type="button" onclick="openGuideModal(1)" class="text-left bg-white rounded-2xl border border-line p-5 hover:border-ink/30 soft-card transition-all group">
@@ -677,7 +677,7 @@
         <button type="button" onclick="openGuideModal(2)" class="text-left bg-white rounded-2xl border border-line p-5 hover:border-ink/30 soft-card transition-all group">
           <div class="text-[11px] font-semibold text-red-600 mb-1.5">排障 03 · 封号预警</div>
           <h4 class="font-serif text-base font-bold text-ink group-hover:text-emeraldbrand transition-colors">Claude 防封环境自检清单</h4>
-          <p class="text-xs text-muted mt-1.5 leading-relaxed">为什么刚充完 Claude Pro 就被封？排查 IP 纯净度、浏览器指纹与节点漂移 →</p>
+          <p class="text-xs text-muted mt-1.5 leading-relaxed">为什么刚充完 Claude Pro 就被封？排查网络环境、浏览器指纹与登录地区变动 →</p>
         </button>
       </div>
     </section>
@@ -983,8 +983,7 @@
     // ================= 2. 出海配套基建严选 =================
     const INFRA_ITEMS = [
       { type: "card", tag: "虚拟卡", name: "美区 Apple 礼品卡通道", useCase: "通过美区 App Store 订阅 Plus 与 Claude 的一种方式，正在核验可用渠道。", url: null },
-      { type: "ip", tag: "纯净住宅IP", name: "美区静态住宅 ISP 节点", useCase: "专为 Claude Pro 与 OpenAI 支付环境准备，独享家宽 IP 大幅降低封号率。", url: null },
-      { type: "ip", tag: "纯净住宅IP", name: "IP 纯净度与欺诈值检测", useCase: "绑卡前必测！一键查看当前节点是否被 Stripe 标记为高风险代理。", url: "https://scamalytics.com/" },
+      { type: "ip", tag: "风控检测", name: "IP 纯净度与欺诈值检测", useCase: "绑卡前可自查：查看当前网络出口是否被 Stripe 标记为高风险。", url: "https://scamalytics.com/" },
       { type: "sms", tag: "接码与AppleID", name: "官方 AI 服务状态实时监控", useCase: "区分是自己网络问题还是 OpenAI / Anthropic 官方服务器宕机。", url: "https://status.openai.com/" }
     ];
 
@@ -1105,7 +1104,7 @@
         tag: "排障 01 · Stripe 拒付",
         title: "Your card has been declined 3 步排查解法",
         body: `
-          <p><strong>1. 检查 IP 纯净度：</strong>普通低价机场节点多人共享，Stripe 会直接拒付。切换冷门或住宅节点，并打开浏览器无痕模式重试。</p>
+          <p><strong>1. 检查网络环境：</strong>多人共用的网络出口容易被 Stripe 拒付。换一个干净、稳定的网络环境，并打开浏览器无痕模式重试。</p>
           <p><strong>2. 检查免税州账单地址：</strong>填写加州/纽约会额外加收 ~8% 州税，导致 $20 余额不足被拒。请直接使用上方 5 大免税州地址。</p>
           <p><strong>3. 避免连续点击：</strong>短时间失败超过 3 次会触发账号 24 小时冷却锁，此时换任何卡都付不过去，请静置一天再试。</p>
         `
@@ -1122,8 +1121,8 @@
         tag: "排障 03 · 防封自检",
         title: "Claude Pro 防封号环境自检清单",
         body: `
-          <p><strong>1. 严禁频繁切换国家节点：</strong>今天日本、明天美国、后天新加坡，Claude 风控系统会直接判定异常封号。</p>
-          <p><strong>2. 优先走美区 iOS 内购或独享住宅 IP：</strong>网页端用机场 IP 绑卡是最高危操作，强烈建议配合「出海配套基建」里的纯净住宅 IP 使用。</p>
+          <p><strong>1. 严禁频繁切换登录地区：</strong>今天日本、明天美国、后天新加坡，Claude 风控系统会直接判定异常封号。</p>
+          <p><strong>2. 优先走美区 iOS 内购：</strong>网页端绑卡时保持网络环境稳定，不要在多人共用的网络出口下操作。</p>
         `
       }
     ];
