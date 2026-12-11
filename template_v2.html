@@ -196,7 +196,36 @@
           </div>
         </div>
 
-        <!-- Card 2: Anthropic Claude Pro -->
+        <!-- Card 2: Google Gemini AI Pro -->
+        <div class="bg-card rounded-2xl p-5 border border-line soft-card flex flex-col justify-between hover:border-ink/25 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Google</span>
+                <span class="text-[10.5px] px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand border border-emerald-200/70 font-medium">性价比极高</span>
+              </div>
+              <span class="text-[11px] text-muted tabular-nums">$19.99 ≈ ¥148 (含2TB)</span>
+            </div>
+
+            <h2 class="font-serif text-xl font-bold text-ink">Gemini AI Pro</h2>
+            <p class="mt-2.5 text-xs text-muted leading-relaxed">
+              <strong class="text-ink font-medium">严选解法：</strong>自带 2TB Google 云盘。提供家庭组拼车避坑标准与美区 iOS 官充/自充教程。
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-line flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-ink tabular-nums">直充参考 ¥139起</span>
+            <button
+              type="button"
+              onclick="jumpToCompareTab('Cursor/其他')"
+              class="py-2 px-3.5 rounded-xl bg-paper border border-line text-ink text-xs font-semibold hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors"
+            >
+              查看方案 →
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Anthropic Claude Pro -->
         <div class="bg-card rounded-2xl p-5 border border-line soft-card flex flex-col justify-between hover:border-ink/25 transition-colors">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
@@ -225,7 +254,7 @@
           </div>
         </div>
 
-        <!-- Card 3: Cursor Pro -->
+        <!-- Card 4: Cursor Pro -->
         <div class="bg-card rounded-2xl p-5 border border-line soft-card flex flex-col justify-between hover:border-ink/25 transition-colors">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
@@ -250,35 +279,6 @@
               class="py-2 px-3.5 rounded-xl bg-paper border border-line text-ink text-xs font-semibold hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors"
             >
               查看严选与比价 →
-            </button>
-          </div>
-        </div>
-
-        <!-- Card 4: Google Gemini AI Pro -->
-        <div class="bg-card rounded-2xl p-5 border border-line soft-card flex flex-col justify-between hover:border-ink/25 transition-colors">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-2">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Google</span>
-                <span class="text-[10.5px] px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand border border-emerald-200/70 font-medium">性价比极高</span>
-              </div>
-              <span class="text-[11px] text-muted tabular-nums">$19.99 ≈ ¥148 (含2TB)</span>
-            </div>
-
-            <h2 class="font-serif text-xl font-bold text-ink">Gemini AI Pro</h2>
-            <p class="mt-2.5 text-xs text-muted leading-relaxed">
-              <strong class="text-ink font-medium">严选解法：</strong>自带 2TB Google 云盘。提供家庭组拼车避坑标准与美区 iOS 官充/自充教程。
-            </p>
-          </div>
-
-          <div class="mt-5 pt-4 border-t border-line flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-ink tabular-nums">直充参考 ¥139起</span>
-            <button
-              type="button"
-              onclick="jumpToCompareTab('Cursor/其他')"
-              class="py-2 px-3.5 rounded-xl bg-paper border border-line text-ink text-xs font-semibold hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors"
-            >
-              查看方案 →
             </button>
           </div>
         </div>
@@ -498,7 +498,7 @@
             默认展示「直充」分类，拒绝拿 60 元低价车混淆视听。每日 11:00 自动抓取，空评分按评分排序时自动沉底。
           </p>
           <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
-            先看清分类再比价：直充是商家往你的账号里充值；成品号是卖家直接给你一个现成账号；Codex 与半价是另外的额度与渠道类型。不同分类不是同一件东西比价格，低价不等于同款；点进去以商家下单页写的交付方式和质保为准，本站不承诺任何一家包不封号。
+            先看清分类再比价：直充是商家往你的账号里充值；成品号是卖家直接给你一个现成账号；Codex 与半价是另外的额度与渠道类型。不同分类不是同一件东西比价格，低价不等于同款；点进去以商家下单页写的交付方式和质保为准，本站不承诺任何一家包不封号。模式只分两种：直充带质保（往自己账号充值、商家标题写明质保）与裸低价（成品号、半价或标题未写质保的报价）。带质保只是商家标题的说法，以商家下单页为准，本站不核实第三方质保。
           </p>
         </div>
         <div class="text-xs text-muted tabular-nums">
@@ -811,6 +811,20 @@
       renderCompareList();
     }
 
+    // 模式标注(2026-12-11 终裁):只分两种,依据全部来自报价标题本身,不编造。
+    // 直充带质保 = 分类是直充且商家标题写明质保;裸低价 = 其余全部。
+    // "带质保"只是商家标题的说法,以商家下单页为准,本站不核实第三方质保。
+    // mode 由构建时注入(PRICES_DATA),缺失时按同规则现算。
+    function modeOf(item) {
+      if (item.mode) return item.mode;
+      return (item.category === "直充" && (item.title || "").indexOf("质保") !== -1) ? "直充带质保" : "裸低价";
+    }
+    function modeBadge(mode) {
+      return mode === "直充带质保"
+        ? `<span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span>`
+        : `<span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span>`;
+    }
+
     function renderCompareList() {
       const onlyIn = document.getElementById("onlyInStock").checked;
       const sortMode = document.getElementById("sortSelect").value;
@@ -864,7 +878,7 @@
 
           return `
             <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">${item.category}</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">${item.category}</span>${modeBadge(modeOf(item))}</td>
               <td class="py-3.5 px-4 font-medium text-ink">${item.title}</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">${item.shop}${ownBadge}</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥${item.price.toFixed(2)}</td>
@@ -888,7 +902,7 @@
             <div class="bg-white rounded-2xl border border-line p-4 soft-card flex flex-col justify-between gap-3">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">${item.category}</span>
+                  <span><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">${item.category}</span>${modeBadge(modeOf(item))}</span>
                   ${stockBadge}
                 </div>
                 <div class="text-sm font-semibold text-ink leading-snug">${item.title}</div>

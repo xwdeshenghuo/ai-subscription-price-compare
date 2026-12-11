@@ -23,6 +23,16 @@
 - TG 老客续费 ¥119 沿用用户贴来的设计(¥122 立减 ¥3),金额本身尚未经用户确认,
   改价只改 PINNED_RENEWAL 一处。
 
+2026-12-11 收尾(双审计终裁):
+- 比价行静态化:构建把全部展示行直接写进 index.html 的 <tbody>(价格升序),
+  Tab 按钮与计数同步静态输出;JS 按默认(直充)重渲染。静态行与 JS 行同款式,
+  构建守卫校验行数一致。
+- 模式标注:每行一个 mode(直充带质保/裸低价),只按标题是否写明质保判定,
+  不编造、不核实第三方质保;静态行与 PRICES_DATA 共用同一规则。
+- 六大厂矩阵顺序(模板内重排):Plus(有货有内容)→Gemini(店内在售 ¥146)→
+  Claude(有防封自检内容、无货)→Cursor→Perplexity→SuperGrok(均无货无内容)。
+- 质保口径:只写流程、不编处理时限(2026-12-11 commit 63ce3be 已定),本站不改动。
+
 由 fetch_prices.py 在写完 prices.json 后自动触发: build_static.build(args.out)。
 
 博客模块(Gemini 第 65 轮指令,2026-12-10 上线):
@@ -96,6 +106,69 @@ def template_category(cat):
     if cat == "成品号":
         return "成品号"
     return "Cursor/其他"
+
+
+def mode_of(cat, title):
+    """模式标注(2026-12-11 终裁):只分两种,依据全部来自报价标题本身,不编造。
+    直充带质保 = 分类是直充且商家标题写明质保(自营 Plus 标题含"质保30天",同规则命中);
+    裸低价 = 其余全部(成品号/半价/Codex/其他,以及标题未写质保的直充)。
+    "带质保"只是商家标题的说法,以商家下单页为准,本站不核实第三方质保。"""
+    if cat == "直充" and "质保" in (title or ""):
+        return "直充带质保"
+    return "裸低价"
+
+
+def mode_badge_html(mode):
+    """模式徽章:与模板 JS modeBadge() 同款式,静态行与 JS 渲染共用。"""
+    if mode == "直充带质保":
+        return ('<span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand '
+                'border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span>')
+    return ('<span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line '
+            'text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span>')
+
+
+def row_html_table(r):
+    """一条静态报价行:与模板 JS renderCompareList 表格视图逐字一致(同 class、同徽章、同顺序),
+    保证 JS 接管重渲染时无视觉跳变。标题/商家做 HTML 转义(JS 侧直接插值,DOM 结果一致)。"""
+    own_badge = ('<span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-50 text-emeraldbrand '
+                 'border border-emerald-200 text-[10px] font-semibold">自营</span>') if r["isOwn"] else ""
+    if r["stock"] == "in":
+        stock_badge = ('<span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand '
+                       'text-[11px] font-medium whitespace-nowrap">%s</span>' % esc(r["stockText"]))
+    else:
+        stock_badge = ('<span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted '
+                       'text-[11px] font-medium whitespace-nowrap">%s</span>' % esc(r["stockText"]))
+    rating = r["rating"]
+    rating_str = ('<span class="font-medium text-ink tabular-nums">%.1f</span>' % rating) if rating is not None else '<span class="text-muted/60">—</span>'
+    return (
+        '\n            <tr class="hover:bg-paper/70 transition-colors">\n'
+        '              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">%s</span>%s</td>\n'
+        '              <td class="py-3.5 px-4 font-medium text-ink">%s</td>\n'
+        '              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">%s%s</td>\n'
+        '              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥%.2f</td>\n'
+        '              <td class="py-3.5 px-4 whitespace-nowrap text-center">%s</td>\n'
+        '              <td class="py-3.5 px-4 whitespace-nowrap text-center">%s</td>\n'
+        '              <td class="py-3.5 px-4 whitespace-nowrap text-right">\n'
+        '                <a href="%s" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>\n'
+        '              </td>\n'
+        '            </tr>'
+        % (esc(r["category"]), mode_badge_html(r["mode"]), esc(r["title"]), esc(r["shop"]), own_badge,
+           r["price"], stock_badge, rating_str, esc(r["url"]))
+    )
+
+
+def tabs_html_static(counts):
+    """静态 Tab 按钮:与模板 JS renderCompareTabs 同款式同计数。
+    静态页直接展示全部行,故默认激活"全部";JS 在 body 末尾同步执行、首屏绘制前
+    按默认(直充)重渲染,无可见跳变。"""
+    out = []
+    for tab in TEMPLATE_TABS:
+        cls = ("px-3.5 py-1.5 rounded-full text-xs font-medium bg-obsidian text-white transition-colors"
+               if tab == "全部" else
+               "px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-line text-muted hover:text-ink transition-colors")
+        out.append('<button type="button" onclick="setCompareTab(\'%s\')" class="%s">%s <span class="opacity-70 ml-0.5 tabular-nums">%d</span></button>'
+                   % (tab, cls, tab, counts[tab]))
+    return "\n          ".join(out)
 
 
 def parse_stock(stock):
@@ -587,6 +660,7 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
         score = it.get("score")
         rows.append({
             "category": template_category(cat),
+            "mode": mode_of(cat, it.get("title") or ""),
             "title": it.get("title") or "",
             "shop": it.get("shop") or "",
             "isOwn": bool(own),
@@ -690,6 +764,34 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
         if marker not in page:
             raise SystemExit("构建中止:模板缺少 %s,先修 template_v2.html" % marker)
 
+    # 4m) 比价行静态化(2026-12-11 终裁根治项):报价行原是 JS 渲染,爬虫/无 JS 方看不到价格。
+    # 本构建把全部展示行直接写进 <tbody>(价格升序,与 JS 默认排序一致),Tab 按钮与计数
+    # 也同步静态输出;JS 在 body 末尾同步执行、首屏绘制前按默认(直充)重渲染,无可见跳变。
+    tab_counts = {t: (len(rows) if t == "全部" else sum(1 for r in rows if r["category"] == t))
+                  for t in TEMPLATE_TABS}
+    page = must_replace(
+        page,
+        '        <div id="compareTabs" class="flex flex-wrap items-center gap-1.5">\n          <!-- JS 渲染 -->\n        </div>',
+        '        <div id="compareTabs" class="flex flex-wrap items-center gap-1.5">\n          %s\n        </div>' % tabs_html_static(tab_counts),
+        "静态 Tab 按钮")
+    page = must_replace(
+        page,
+        '          <tbody id="compareTableBody" class="divide-y divide-line">\n            <!-- JS 渲染 -->\n          </tbody>',
+        '          <tbody id="compareTableBody" class="divide-y divide-line">%s\n          </tbody>'
+        % "".join(row_html_table(r) for r in rows),
+        "静态报价行")
+    page = must_replace(page, '<strong id="compareCount" class="text-ink">加载中…</strong>',
+                        '<strong id="compareCount" class="text-ink">%d</strong>' % len(rows), "静态计数")
+    # 静态化回归守卫:只数 <tbody> 里的行(JS 源码里有同款字符串,全页数会多 1 条);
+    # 行数须与展示数一致,两种模式标注须都在
+    tb_start = page.index('<tbody id="compareTableBody"')
+    tb_end = page.index('</tbody>', tb_start)
+    n_static = page[tb_start:tb_end].count('<tr class="hover:bg-paper/70 transition-colors">')
+    if n_static != len(rows):
+        raise SystemExit("构建中止:静态报价行 %d 条,与展示 %d 条不一致" % (n_static, len(rows)))
+    if "直充带质保" not in page or "裸低价" not in page:
+        raise SystemExit("构建中止:静态行缺少模式标注(直充带质保/裸低价)")
+
     with open(out_html, "w", encoding="utf-8") as f:
         f.write(page)
 
@@ -714,6 +816,10 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
              sum(1 for r in rows if r["category"] == "直充"),
              sum(1 for r in rows if r["category"] == "成品号"),
              sum(1 for r in rows if r["category"] == "Cursor/其他")))
+    print("模式: 直充带质保 %d 条 / 裸低价 %d 条(仅按标题判定,本站不核实第三方质保)"
+          % (sum(1 for r in rows if r["mode"] == "直充带质保"),
+             sum(1 for r in rows if r["mode"] == "裸低价")))
+    print("静态行: index.html 内报价 <tr> %d 条(与展示数一致,爬虫可见)" % n_static)
     print("直充中位价(过滤后): %s | 成品号最低有货价: %s"
           % (med_direct_str, ("¥%g" % fin_min) if fin_min is not None else "无"))
     print("自营行: %s" % [("%s ¥%g" % (r["shop"], r["price"])) for r in rows if r["isOwn"]])
