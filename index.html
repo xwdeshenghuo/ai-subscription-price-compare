@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>数卡星球 · AI 订阅严选与出海枢纽</title>
-  <meta name="description" content="美国 6 大 AI 订阅严选与实时比价，帮你绕开绑卡拒付、黑卡封号与信息差。每日 11:00 自动校对全网 100+ 商户报价。" />
+  <meta name="description" content="美国 6 大 AI 订阅严选与实时比价，帮你绕开绑卡拒付、封号风险与信息差。每日 11:00 自动校对全网 100+ 商户报价。" />
   <link rel="canonical" href="https://xwdeshenghuo.github.io/ai-subscription-price-compare/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="数卡星球" />
   <meta property="og:title" content="数卡星球 · AI 订阅严选与出海枢纽" />
-  <meta property="og:description" content="美国 6 大 AI 订阅严选与实时比价，帮你绕开绑卡拒付、黑卡封号与信息差。每日 11:00 自动校对全网 100+ 商户报价。" />
+  <meta property="og:description" content="美国 6 大 AI 订阅严选与实时比价，帮你绕开绑卡拒付、封号风险与信息差。每日 11:00 自动校对全网 100+ 商户报价。" />
   <meta property="og:url" content="https://xwdeshenghuo.github.io/ai-subscription-price-compare/" />
   <meta property="og:locale" content="zh_CN" />
   <link rel="stylesheet" href="assets/tailwind-v4.css" />
@@ -60,6 +60,7 @@
         <a href="#compare" class="hover:text-ink transition-colors">全网比价</a>
         <a href="#infra" class="hover:text-ink transition-colors">出海基建</a>
         <a href="#tools" class="hover:text-ink transition-colors">排障工具</a>
+        <a href="posts/" class="hover:text-ink transition-colors">排障指南</a>
       </nav>
 
       <!-- 右侧更新状态 + TG 入口 -->
@@ -86,7 +87,7 @@
     <section class="pt-4 pb-6">
       <!-- 1 行极简透明披露 -->
       <div class="mb-4 px-3.5 py-2 rounded-xl bg-white border border-line text-[11.5px] text-muted flex flex-wrap items-center justify-between gap-2">
-        <span><strong class="text-ink font-medium">透明披露：</strong>本站由「数卡星球」维护，自营严选与独立第三方比价完全分开标注，公开算账、不卖黑卡。</span>
+        <span><strong class="text-ink font-medium">透明披露：</strong>本站由「数卡星球」维护，自营严选与独立第三方比价完全分开标注，公开算账、不把低价一概说成黑卡。</span>
         <span class="text-[11px] text-emeraldbrand font-medium shrink-0">● 2026-12-10 实时在线</span>
       </div>
 
@@ -97,12 +98,12 @@
             美国 6 大 AI 订阅严选与实时比价
           </h1>
           <p class="text-xs sm:text-sm text-muted">
-            帮你绕开绑卡拒付、黑卡封号与信息差——有稳货直接买，高风险教你怎么自充。
+            帮你绕开绑卡拒付、封号风险与信息差——有稳货直接买，高风险教你怎么自充。
           </p>
           <!-- 3 项信任胶囊 -->
           <div class="flex flex-wrap items-center gap-2 pt-1 text-[11.5px] font-medium text-ink">
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emeraldbrand border border-emerald-200/70">✓ 区分官网直充与拼车</span>
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emeraldbrand border border-emerald-200/70">✓ 30天掉线包赔</span>
+            <a href="#warranty" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emeraldbrand border border-emerald-200/70">✓ 30天掉线包赔 · 看规则</a>
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-ink border border-line">✓ 公开算清美元汇率账</span>
           </div>
         </div>
@@ -148,7 +149,7 @@
             <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] text-white/80">
               <span class="px-2 py-0.5 rounded-md bg-white/10">自己号直充</span>
               <span class="px-2 py-0.5 rounded-md bg-white/10">24h自动发</span>
-              <span class="px-2 py-0.5 rounded-md bg-white/10">30天质保</span>
+              <a href="#warranty" class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20">30天质保 · 看规则</a>
             </div>
           </div>
 
@@ -190,13 +191,13 @@
 
           <div class="mt-5 pt-4 border-t border-line flex items-center justify-between gap-2">
             <span class="text-[11px] text-muted">避坑首选：自充保号</span>
-            <a
-              href="#infra"
-              onclick="filterInfra('ip')"
+            <button
+              type="button"
+              onclick="openGuideModal(2)"
               class="py-2 px-3.5 rounded-xl bg-paper border border-line text-ink text-xs font-semibold hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors"
             >
-              看防封自充方案 →
-            </a>
+              看防封自检清单 →
+            </button>
           </div>
         </div>
 
@@ -307,13 +308,11 @@
 
           <div class="mt-5 pt-4 border-t border-line flex items-center justify-between gap-2">
             <span class="text-[11px] text-muted">推荐：网页端自付</span>
-            <a
-              href="#infra"
-              onclick="filterInfra('card')"
-              class="py-2 px-3.5 rounded-xl bg-paper border border-line text-ink text-xs font-semibold hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors"
+            <span
+              class="py-2 px-3.5 rounded-xl bg-paper border border-line text-muted text-xs font-semibold"
             >
-              看自充攻略 →
-            </a>
+              自充攻略整理中
+            </span>
           </div>
         </div>
 
@@ -350,7 +349,7 @@
             <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] text-white/80">
               <span class="px-2 py-0.5 rounded-md bg-white/10">自己号直充</span>
               <span class="px-2 py-0.5 rounded-md bg-white/10">月付</span>
-              <span class="px-2 py-0.5 rounded-md bg-white/10">30天质保</span>
+              <a href="#warranty" class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20">30天质保 · 看规则</a>
             </div>
           </div>
           <div class="mt-5 pt-4 border-t border-white/10 flex items-center gap-2">
@@ -413,9 +412,9 @@
         </div>
       </div>
 
-      <div class="mt-4 bg-white rounded-2xl border border-line p-4 sm:p-5 soft-card">
+      <div id="warranty" class="mt-4 bg-white rounded-2xl border border-line p-4 sm:p-5 soft-card scroll-mt-20">
         <div class="text-xs font-bold text-ink mb-2">服务说明与售后边界</div>
-        <p class="text-xs text-muted leading-relaxed">本站展示的各平台价格与对比信息仅供选号与订阅参考；代充与订阅服务按当前订单规则处理。在订单标明的质保期内，如因充值未成功、代充操作失误或开通异常导致无法正常使用，可联系 @wzrjjl 协助核查与补发或按对应订单规则处理。因账号自身使用环境、网络或 IP 变动、违规操作，或上游平台风控规则调整、政策变更及封号等非代充环节原因造成的异常或封号，不在质保赔付范围内，下单即视为知晓并同意上述说明。</p>
+        <p class="text-xs text-muted leading-relaxed">本站展示的各平台价格与对比信息仅供选号与订阅参考；代充与订阅服务按当前订单规则处理。在订单标明的质保期内，如因充值未成功、代充操作失误或开通异常导致无法正常使用，可联系 @wzrjjl 协助核查与补发或按对应订单规则处理。因账号自身使用环境、网络或 IP 变动、违规操作，或上游平台风控规则调整、政策变更及封号等非代充环节原因造成的异常或封号，不在质保赔付范围内，下单即视为知晓并同意上述说明。售后流程：保留订单号与掉线或报错截图，联系 @wzrjjl 提交核查；核实属于质保范围的，按订单规则补发或处理。</p>
       </div>
     </section>
 
@@ -425,7 +424,7 @@
         <div class="flex items-center justify-between mb-3">
           <div class="text-xs font-bold text-ink flex items-center gap-2">
             <span class="w-1.5 h-4 rounded-full bg-champagne"></span>
-            <span>公开算账：为什么 ¥122 的官网直充是最划算的稳价选择？</span>
+            <span>公开算账：¥122 的官网直充（站长自营），钱花在哪了？</span>
           </div>
           <a href="#tools" class="text-[11px] text-emeraldbrand font-medium hover:underline">用计算器自己算 →</a>
         </div>
@@ -442,21 +441,21 @@
             </p>
           </div>
 
-          <!-- 列 2: 咸鱼/黑卡拼车 -->
+          <!-- 列 2: 低价成品号 / 拼车 -->
           <div class="p-3.5 rounded-xl bg-paper border border-line">
             <div class="flex items-center justify-between text-muted mb-1">
-              <span>咸鱼 / 黑卡拼车</span>
+              <span>低价成品号 / 拼车</span>
               <span class="font-semibold text-red-600 tabular-nums">¥55–¥75/月</span>
             </div>
             <p class="text-[11.5px] text-muted leading-relaxed">
-              盗刷黑卡或多人合租，极易掉订阅/封号，翻车后通常拉黑无售后。
+              多为成品号或多人合租：账号不是自己的，改密、换绑、续费受限；掉订阅或封号后通常无售后。买前先问清交付方式与质保。
             </p>
           </div>
 
           <!-- 列 3: 数卡严选直充 -->
           <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
             <div class="flex items-center justify-between text-emeraldbrand font-semibold mb-1">
-              <span>数卡严选直充</span>
+              <span>数卡严选直充（站长自营）</span>
               <span class="text-sm font-bold tabular-nums">¥122/月</span>
             </div>
             <p class="text-[11.5px] text-ink/80 leading-relaxed">
@@ -480,7 +479,7 @@
           </p>
         </div>
         <div class="text-xs text-muted tabular-nums">
-          当前筛选显示 <strong id="compareCount" class="text-ink">0</strong> 条报价
+          当前筛选显示 <strong id="compareCount" class="text-ink">加载中…</strong> 条报价
         </div>
       </div>
 
@@ -632,6 +631,7 @@
               <span class="text-[11px] text-muted">Stripe 账单专用</span>
             </div>
             <h3 class="font-serif text-lg font-bold text-ink">美区 5 大免税州账单地址生成器</h3>
+            <p class="mt-2 text-[11.5px] leading-relaxed text-red-600">仅供参考：账单地址请优先填写与银行卡一致的真实地址；使用与本人无关的地址可能触发银行或平台风控，导致拒付。5 个州无州级销售税，但阿拉斯加部分地区仍有地方税，税费以实际扣款为准。</p>
 
             <!-- 5 州切换 -->
             <div class="mt-3 flex flex-wrap gap-1.5">
@@ -693,7 +693,7 @@
           透明披露：本站由「数卡星球」维护，每日 11:00 自动抓取公开报价。标注「自营」为本站关联店铺，其余均为独立第三方，保留原始直达入口。价格与库存以商家实际下单页为准。
         </p>
         <p class="leading-relaxed">
-          服务说明与售后边界：本站展示的各平台价格与对比信息仅供选号与订阅参考；代充与订阅服务按当前订单规则处理。在订单标明的质保期内，如因充值未成功、代充操作失误或开通异常导致无法正常使用，可联系 @wzrjjl 协助核查与补发或按对应订单规则处理。因账号自身使用环境、网络或 IP 变动、违规操作，或上游平台风控规则调整、政策变更及封号等非代充环节原因造成的异常或封号，不在质保赔付范围内，下单即视为知晓并同意上述说明。
+          服务说明与售后边界：本站展示的各平台价格与对比信息仅供选号与订阅参考；代充与订阅服务按当前订单规则处理。在订单标明的质保期内，如因充值未成功、代充操作失误或开通异常导致无法正常使用，可联系 @wzrjjl 协助核查与补发或按对应订单规则处理。因账号自身使用环境、网络或 IP 变动、违规操作，或上游平台风控规则调整、政策变更及封号等非代充环节原因造成的异常或封号，不在质保赔付范围内，下单即视为知晓并同意上述说明。售后流程：保留订单号与掉线或报错截图，联系 @wzrjjl 提交核查；核实属于质保范围的，按订单规则补发或处理。
         </p>
       </div>
       <div class="flex flex-col sm:items-end gap-1.5 shrink-0">
@@ -1104,25 +1104,25 @@
         tag: "排障 01 · Stripe 拒付",
         title: "Your card has been declined 3 步排查解法",
         body: `
-          <p><strong>1. 检查网络环境：</strong>多人共用的网络出口容易被 Stripe 拒付。换一个干净、稳定的网络环境，并打开浏览器无痕模式重试。</p>
-          <p><strong>2. 检查免税州账单地址：</strong>填写加州/纽约会额外加收 ~8% 州税，导致 $20 余额不足被拒。请直接使用上方 5 大免税州地址。</p>
-          <p><strong>3. 避免连续点击：</strong>短时间失败超过 3 次会触发账号 24 小时冷却锁，此时换任何卡都付不过去，请静置一天再试。</p>
+          <p><strong>1. 核对卡片信息与真实账单地址：</strong>确认卡号、有效期、CVV 无误，账单地址与银行登记地址一致（国家、邮编、城市对应）；余额要覆盖 $20 加可能产生的税费与跨境手续费。不要填与银行卡无关的随机地址。</p>
+          <p><strong>2. 问银行拒付原因：</strong>联系发卡行问清这笔被拒的原因，确认是否开了国际支付与 3D Secure 验证；按银行要求完成验证后再试。</p>
+          <p><strong>3. 别反复点重试：</strong>短时间内多次失败可能加重风控标记。先停下来，确认前两步没问题、隔一段时间再试一次；还不行就联系 OpenAI 支持，或换一张卡。</p>
         `
       },
       {
         tag: "排障 02 · 账单避坑",
         title: "美区 5 大免税州账单地址实操指南",
         body: `
-          <p>美国仅有 <strong>俄勒冈 (OR)、特拉华 (DE)、蒙大拿 (MT)、新罕布什尔 (NH)、阿拉斯加 (AK)</strong> 5 个州免征州级消费税。</p>
-          <p>在 OpenAI、Claude、Cursor 绑卡时填入这 5 个州的任意真实邮编格式地址，可确保 $20.00 账单 0 税费直出，不产生额外扣款。</p>
+          <p>美国仅有 <strong>俄勒冈 (OR)、特拉华 (DE)、蒙大拿 (MT)、新罕布什尔 (NH)、阿拉斯加 (AK)</strong> 5 个州免征州级消费税；阿拉斯加部分地区仍有地方税，税费以实际扣款为准。</p>
+          <p>账单地址请优先填与银行卡一致的真实地址；使用与本人无关的地址可能触发银行或平台风控，导致拒付。下方地址仅供参考格式，不能保证 0 税费。</p>
         `
       },
       {
         tag: "排障 03 · 防封自检",
         title: "Claude Pro 防封号环境自检清单",
         body: `
-          <p><strong>1. 严禁频繁切换登录地区：</strong>今天日本、明天美国、后天新加坡，Claude 风控系统会直接判定异常封号。</p>
-          <p><strong>2. 优先走美区 iOS 内购：</strong>网页端绑卡时保持网络环境稳定，不要在多人共用的网络出口下操作。</p>
+          <p><strong>1. 严禁频繁切换登录地区：</strong>今天日本、明天美国、后天新加坡，容易被判定为异常，增加封号风险。</p>
+          <p><strong>2. 优先走美区 iOS 内购：</strong>网页端绑卡时保持网络环境稳定，尽量在稳定、自己常用的网络环境下操作。</p>
         `
       }
     ];
