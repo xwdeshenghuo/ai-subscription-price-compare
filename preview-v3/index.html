@@ -1,0 +1,2197 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fa">
+<meta name="description" content="数卡星球：海外 AI 订阅比价、支付排障与订阅管理。看清价格、交付方式与售后条款，再决定购买。">
+<title>数卡星球 | 海外 AI 订阅比价与排障</title>
+
+<style>
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --ink: #17283c;
+  --text: #303c4b;
+  --muted: #718094;
+  --line: #e4e9ef;
+  --blue: #2855a4;
+  --blue-soft: #edf3fd;
+  --green: #137765;
+  --green-soft: #e9f5f0;
+  --amber: #926b27;
+  --amber-soft: #fbf5e9;
+  --shadow: 0 10px 35px rgba(19, 34, 55, .035);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "PingFang SC", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover { color: var(--blue); }
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid rgba(40,85,164,.35);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(1160px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+section[id] { scroll-margin-top: 104px; }
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.muted { color: var(--muted); }
+.mono { font-variant-numeric: tabular-nums; }
+
+.topline {
+  border-bottom: 1px solid var(--line);
+  background: #f1f4f7;
+  font-size: 11px;
+  color: #657286;
+}
+
+.topline-inner {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topline span:last-child {
+  white-space: nowrap;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255,255,255,.98);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: white;
+  border-radius: 7px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.brand-name {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.6px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.brand-subtitle {
+  display: block;
+  margin-top: 2px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 31px;
+}
+
+.nav a {
+  color: #526174;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav a:hover { color: var(--blue); }
+
+.header-cta {
+  padding: 9px 16px;
+  border: 1px solid #cbd6e2;
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: background .2s;
+}
+
+.header-cta:hover { background: #f1f5f9; }
+
+.hero {
+  padding: 69px 0 48px;
+}
+
+.hero-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 36px;
+  margin-bottom: 42px;
+}
+
+.hero h1 {
+  margin: 13px 0 17px;
+  max-width: 720px;
+  font-size: clamp(33px, 4.4vw, 49px);
+  font-weight: 800;
+  letter-spacing: -1.9px;
+  line-height: 1.24;
+  color: var(--ink);
+}
+
+.hero-desc {
+  margin: 0;
+  max-width: 660px;
+  font-size: 15px;
+  line-height: 1.95;
+  color: #647287;
+}
+
+.hero-annotation {
+  min-width: 195px;
+  border-left: 2px solid var(--ink);
+  padding-left: 17px;
+  margin-bottom: 5px;
+}
+
+.hero-annotation strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.hero-annotation span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.56fr) minmax(310px, 1fr);
+  align-items: stretch;
+  gap: 18px;
+}
+
+.panel {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.diagnostic {
+  padding: 29px 30px 25px;
+}
+
+.panel-heading,
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.panel-heading h2 {
+  margin: 5px 0 5px;
+  font-size: 21px;
+  line-height: 1.4;
+  letter-spacing: -.4px;
+  color: var(--ink);
+}
+
+.panel-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.utility-label {
+  font-size: 10px;
+  font-weight: 750;
+  color: #718096;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+.diagnostic-layout {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 26px;
+  margin-top: 28px;
+  min-height: 290px;
+}
+
+.issue-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-right: 1px solid var(--line);
+  padding-right: 14px;
+}
+
+.issue-btn {
+  border: 0;
+  background: transparent;
+  padding: 13px 12px;
+  text-align: left;
+  border-radius: 5px;
+  font-size: 12px;
+  color: #5e6b7c;
+  font-weight: 650;
+}
+
+.issue-btn:hover { background: #f5f7f9; }
+
+.issue-btn[aria-pressed="true"] {
+  background: var(--blue-soft);
+  color: var(--blue);
+  box-shadow: inset 3px 0 var(--blue);
+}
+
+.issue-result {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.result-caption {
+  font-size: 10px;
+  color: var(--green);
+  font-weight: 750;
+  letter-spacing: .6px;
+}
+
+.issue-result h3 {
+  margin: 9px 0 7px;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.issue-result > p {
+  margin: 0 0 17px;
+  color: #758195;
+  font-size: 12px;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  margin-bottom: 14px;
+  padding-left: 32px;
+  color: #445267;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.steps li::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.diagnostic-note {
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.inline-link {
+  color: var(--blue);
+  font-weight: 750;
+}
+
+.right-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.featured {
+  background: #182d43;
+  border-radius: 8px;
+  color: #fff;
+  padding: 27px 28px 25px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+}
+
+.featured-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: #c4d2e1;
+  font-size: 11px;
+}
+
+.featured-top span:last-child {
+  border: 1px solid #567188;
+  padding: 3px 7px;
+  border-radius: 3px;
+}
+
+.featured h2 {
+  margin: 18px 0 4px;
+  font-size: 22px;
+  letter-spacing: -.5px;
+  font-weight: 750;
+}
+
+.featured-desc {
+  font-size: 12px;
+  color: #bdccdc;
+}
+
+.featured-bottom {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.price-label {
+  color: #a8bacb;
+  font-size: 11px;
+}
+
+.featured-price {
+  font-size: 35px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.featured-price small {
+  font-size: 18px;
+  margin-right: 2px;
+}
+
+.featured-buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 11px 15px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.featured-buy:hover {
+  background: #e8eef4;
+  color: var(--ink);
+}
+
+.featured-foot {
+  border-top: 1px solid rgba(255,255,255,.14);
+  margin-top: 17px;
+  padding-top: 12px;
+  color: #a9bdcf;
+  font-size: 10px;
+}
+
+.countdown {
+  padding: 21px 26px 20px;
+  flex: 1;
+}
+
+.countdown-title {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+
+.countdown-desc {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0 0 15px;
+}
+
+.date-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.date-controls input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dbe2e9;
+  padding: 10px 11px;
+  border-radius: 5px;
+  color: var(--ink);
+  background: #fff;
+  color-scheme: light;
+}
+
+.btn-dark {
+  border: 0;
+  border-radius: 5px;
+  background: var(--ink);
+  color: white;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.btn-dark:hover { background: #2d4662; }
+
+.countdown-output {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.countdown-value {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.5px;
+  min-height: 34px;
+}
+
+.countdown-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.text-button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.trust-strip {
+  margin-top: 19px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 17px 0;
+}
+
+.trust-item {
+  padding: 3px 22px;
+  border-right: 1px solid var(--line);
+}
+
+.trust-item:first-child { padding-left: 0; }
+.trust-item:last-child { border-right: 0; }
+
+.trust-item strong {
+  display: block;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.trust-item span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.content-section {
+  padding-top: 67px;
+}
+
+.section-heading {
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+
+.section-heading h2 {
+  color: var(--ink);
+  margin: 8px 0 6px;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+
+.section-heading p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.section-aside {
+  max-width: 260px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+  text-align: right;
+}
+
+.table-shell {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table-toolbar {
+  padding: 17px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.filter-btn {
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #657387;
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.filter-btn:hover { background: #f3f6f9; }
+
+.filter-btn[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-color: #dce6f7;
+}
+
+.table-count {
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.table-scroll { overflow-x: auto; }
+
+.quote-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 780px;
+}
+
+.quote-table th {
+  background: #fafbfd;
+  color: #758196;
+  font-size: 10px;
+  font-weight: 750;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.quote-table td {
+  padding: 19px 22px;
+  border-bottom: 1px solid #edf0f4;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.quote-table tbody tr:last-child td { border-bottom: 0; }
+.quote-table tbody tr:hover { background: #fbfcfe; }
+
+.quote-table .self-row { background: #f6f9fe; }
+.quote-table .self-row:hover { background: #f1f6ff; }
+
+.merchant {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.merchant-sub {
+  color: #909bad;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.pill-blue {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.pill-green {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.pill-gray {
+  background: #f0f2f5;
+  color: #707c8a;
+}
+
+.pill-amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.quote-price {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.quote-price small {
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.purchase-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  min-height: 34px;
+  padding: 7px 11px;
+  color: var(--blue);
+  border: 1px solid #cdd9eb;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.purchase-link:hover {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.purchase-link.disabled {
+  border-color: #e2e6eb;
+  color: #a0aab7;
+  background: #fafbfc;
+  cursor: not-allowed;
+}
+
+.table-disclaimer {
+  padding: 15px 22px;
+  border-top: 1px solid var(--line);
+  background: #fcfcfd;
+  color: #788598;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.matrix-item {
+  padding: 26px 25px 22px;
+  min-height: 190px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: background .2s;
+}
+
+.matrix-item:hover { background: #fbfcfe; }
+
+.matrix-item:nth-child(3n) { border-right: 0; }
+.matrix-item:nth-last-child(-n+3) { border-bottom: 0; }
+
+.matrix-number {
+  font-size: 10px;
+  color: #9aa6b4;
+  letter-spacing: .6px;
+  font-weight: 750;
+}
+
+.matrix-item h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--ink);
+  letter-spacing: -.3px;
+}
+
+.matrix-item p {
+  margin: 0;
+  font-size: 11px;
+  color: #788598;
+  line-height: 1.8;
+}
+
+.matrix-bottom {
+  margin-top: auto;
+  font-size: 11px;
+  font-weight: 750;
+  color: var(--blue);
+}
+
+.editorial-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.editorial-panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 27px 29px;
+}
+
+.editorial-panel h3 {
+  color: var(--ink);
+  margin: 0 0 17px;
+  font-size: 16px;
+}
+
+.guide-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-list details {
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+}
+
+.guide-list details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-list summary {
+  list-style: none;
+  cursor: pointer;
+  color: #354559;
+  font-size: 12px;
+  font-weight: 750;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.guide-list summary::-webkit-details-marker { display: none; }
+
+.guide-list summary::after {
+  content: "+";
+  font-size: 17px;
+  line-height: 1;
+  color: #8a98aa;
+}
+
+.guide-list details[open] summary::after { content: "−"; }
+
+.guide-list details p {
+  color: #718096;
+  font-size: 11px;
+  margin: 12px 0 0;
+  line-height: 1.95;
+}
+
+.blog-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.blog-item:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+
+.blog-item h4 {
+  margin: 0 0 5px;
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.blog-item p {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.blog-item .arrow {
+  color: var(--blue);
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.blog-item.planned h4 { color: #7f8b9b; }
+
+.blog-footer {
+  padding-top: 19px;
+  font-size: 11px;
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.bottom-notice {
+  margin-top: 70px;
+  padding: 21px 25px;
+  border: 1px solid #dce5ee;
+  border-left: 3px solid #496c96;
+  background: #eff3f7;
+  border-radius: 3px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+}
+
+.bottom-notice strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.bottom-notice p {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: #718096;
+}
+
+.bottom-notice a {
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+footer {
+  margin-top: 75px;
+  padding: 39px 0 30px;
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-about {
+  max-width: 490px;
+}
+
+.footer-about strong {
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.footer-about p {
+  margin: 10px 0;
+  color: #7a8797;
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.footer-links {
+  display: flex;
+  gap: 45px;
+  flex-wrap: wrap;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-col strong {
+  font-size: 12px;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.footer-col a {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.footer-col a:hover { color: var(--blue); }
+
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 33px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  font-size: 10px;
+  color: #9aa5b3;
+}
+
+@media (max-width: 960px) {
+  .header-inner { gap: 15px; }
+  .nav { gap: 16px; }
+  .workspace { grid-template-columns: 1fr; }
+  .right-rail { display: grid; grid-template-columns: 1fr 1fr; }
+  .featured { min-height: 285px; }
+  .hero-annotation { display: none; }
+}
+
+@media (max-width: 680px) {
+  .container {
+    width: min(100% - 30px, 1160px);
+  }
+
+  .topline-inner {
+    min-height: 31px;
+    font-size: 10px;
+  }
+
+  .topline span:last-child { display: none; }
+
+  .header-inner {
+    min-height: 65px;
+    flex-wrap: wrap;
+    padding: 12px 0 0;
+  }
+
+  .brand-mark { width: 32px; height: 32px; }
+  .brand-name { font-size: 17px; }
+  .header-cta { padding: 7px 10px; font-size: 11px; }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    gap: 24px;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav a { font-size: 12px; }
+
+  .hero { padding: 43px 0 28px; }
+
+  .hero-head { margin-bottom: 27px; }
+
+  .hero h1 {
+    font-size: 34px;
+    letter-spacing: -1.2px;
+  }
+
+  .hero-desc { font-size: 13px; }
+
+  .diagnostic { padding: 22px 19px; }
+
+  .diagnostic-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 20px;
+    min-height: 0;
+  }
+
+  .issue-menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-right: 0;
+    padding-right: 0;
+    gap: 8px;
+  }
+
+  .issue-btn {
+    border: 1px solid var(--line);
+    padding: 12px 10px;
+    text-align: center;
+  }
+
+  .issue-btn[aria-pressed="true"] {
+    border-color: #cbdaf3;
+    box-shadow: none;
+  }
+
+  .issue-result { padding-top: 5px; }
+
+  .right-rail { grid-template-columns: 1fr; }
+
+  .featured { min-height: 254px; }
+  .countdown { padding: 21px; }
+
+  .trust-strip { grid-template-columns: 1fr; }
+
+  .trust-item {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+  }
+
+  .trust-item:last-child { border-bottom: 0; }
+
+  .content-section { padding-top: 54px; }
+
+  .section-heading h2 { font-size: 24px; }
+  .section-aside { display: none; }
+
+  .table-toolbar { padding: 13px 14px; }
+  .quote-table td { padding: 16px 14px; }
+  .quote-table th { padding: 12px 14px; }
+  .table-disclaimer { padding: 14px; }
+
+  .matrix { grid-template-columns: 1fr 1fr; }
+  .matrix-item { padding: 20px 16px; min-height: 185px; }
+
+  .matrix-item:nth-child(3n) { border-right: 1px solid var(--line); }
+  .matrix-item:nth-last-child(-n+3) { border-bottom: 1px solid var(--line); }
+  .matrix-item:nth-child(2n) { border-right: 0; }
+  .matrix-item:nth-last-child(-n+2) { border-bottom: 0; }
+
+  .matrix-item h3 { font-size: 14px; }
+
+  .editorial-layout { grid-template-columns: 1fr; }
+  .editorial-panel { padding: 23px 20px; }
+
+  .bottom-notice {
+    margin-top: 50px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  footer { margin-top: 55px; }
+  .footer-links { gap: 40px; }
+}
+
+@media (max-width: 360px) {
+  .featured-bottom { align-items: flex-start; flex-direction: column; }
+  .featured { min-height: 310px; }
+  .featured-buy { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topline">
+  <div class="container topline-inner">
+    <span>海外 AI 订阅独立观察站 · 报价 / 排障 / 订阅管理</span>
+    <span>第三方信息服务 · 不代表任何 AI 厂商</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#" class="brand" aria-label="数卡星球首页">
+      <span class="brand-mark">S.</span>
+      <span>
+        <span class="brand-name">数卡星球</span>
+        <span class="brand-subtitle">SUBSCRIPTION INTELLIGENCE</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="#quotes">严选报价</a>
+      <a href="#matrix">六大厂矩阵</a>
+      <a href="#guide">排障指南</a>
+      <a href="#blog">知识文章</a>
+    </nav>
+
+    <a class="header-cta" href="https://t.me/wzrjjl"
+       target="_blank" rel="noopener noreferrer">
+      TG频道 @wzrjjl ↗
+    </a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-head">
+      <div>
+        <div class="eyebrow">AI SUBSCRIPTION INTELLIGENCE</div>
+        <h1>订阅之前，<br>先把风险看清楚。</h1>
+        <p class="hero-desc">
+          看价格，更要看交付方式、质保和支付限制。
+          数卡星球整理海外 AI 订阅报价与常见排障方法，
+          让每一次订阅决策都有清晰依据。
+        </p>
+      </div>
+      <div class="hero-annotation">
+        <strong>信息透明优先</strong>
+        <span>先诊断问题，再比较渠道</span>
+        <span>商家报价与官方订阅分开标识</span>
+      </div>
+    </div>
+
+    <div class="workspace">
+
+      <section class="panel diagnostic" id="diagnostic"
+               aria-labelledby="diagnostic-title">
+        <div class="panel-heading">
+          <div>
+            <div class="eyebrow">01 / TROUBLESHOOTING</div>
+            <h2 id="diagnostic-title">支付报错速查</h2>
+            <p>选择遇到的问题，查看优先排查步骤。</p>
+          </div>
+          <span class="utility-label">交互式诊断</span>
+        </div>
+
+        <div class="diagnostic-layout">
+          <div class="issue-menu" aria-label="选择支付问题">
+            <button class="issue-btn" type="button"
+                    data-issue="card" aria-pressed="true">
+              绑卡被拒
+            </button>
+            <button class="issue-btn" type="button"
+                    data-issue="region" aria-pressed="false">
+              地区不支持
+            </button>
+            <button class="issue-btn" type="button"
+                    data-issue="risk" aria-pressed="false">
+              账号风控
+            </button>
+            <button class="issue-btn" type="button"
+                    data-issue="renew" aria-pressed="false">
+              续费失败
+            </button>
+          </div>
+
+          <div class="issue-result" aria-live="polite">
+            <div class="result-caption">建议排查顺序</div>
+            <h3 id="issue-title">支付卡被拒绝</h3>
+            <p id="issue-desc">先确认支付条件，不建议反复尝试扣款。</p>
+            <ol id="issue-steps" class="steps"></ol>
+          </div>
+        </div>
+
+        <div class="diagnostic-note">
+          <span id="issue-note">
+            本工具提供通用排查思路，不保证解决全部支付限制。
+          </span>
+          <a href="#guide" class="inline-link">查看完整指南 →</a>
+        </div>
+      </section>
+
+      <div class="right-rail">
+
+        <section class="featured" aria-labelledby="featured-title">
+          <div class="featured-top">
+            <span>站长自营 / FEATURED</span>
+            <span>30天质保</span>
+          </div>
+
+          <h2 id="featured-title">ChatGPT Plus</h2>
+          <div class="featured-desc">
+            数卡星球自营渠道 · 下单前确认交付方式
+          </div>
+
+          <div class="featured-bottom">
+            <div>
+              <div class="price-label">公开标价 / 人民币</div>
+              <div class="featured-price">
+                <small>¥</small>122
+              </div>
+            </div>
+            <a class="featured-buy"
+               href="https://t.me/wzrjjl"
+               target="_blank"
+               rel="noopener noreferrer">
+              前往自营入口 ↗
+            </a>
+          </div>
+
+          <div class="featured-foot">
+            30天质保为商家承诺；具体交付、售后范围和退款条件，
+            请在付款前确认。入口当前指向 TG 频道。
+          </div>
+        </section>
+
+        <section class="panel countdown" aria-labelledby="countdown-title">
+          <h2 class="countdown-title" id="countdown-title">
+            订阅到期倒计时
+          </h2>
+          <p class="countdown-desc">
+            输入到期日期，仅保存在当前浏览器。
+          </p>
+
+          <form id="expiry-form" class="date-controls">
+            <input type="date" id="expiry-date"
+                   aria-label="订阅到期日期" required>
+            <button type="submit" class="btn-dark">保存</button>
+          </form>
+
+          <div class="countdown-output" aria-live="polite">
+            <div class="countdown-value" id="countdown-value">
+              尚未设置
+            </div>
+            <div class="countdown-meta">
+              <span id="countdown-status">到期日当天结束时截止</span>
+              <button type="button" id="clear-expiry"
+                      class="text-button">
+                清除日期
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <div class="trust-strip">
+      <div class="trust-item">
+        <strong>价格与交付分开比较</strong>
+        <span>区分自营、直充质保与裸低价渠道</span>
+      </div>
+      <div class="trust-item">
+        <strong>排障优先于购买</strong>
+        <span>先核对官方限制、支付条件及账号状态</span>
+      </div>
+      <div class="trust-item">
+        <strong>示例数据明确标识</strong>
+        <span>演示报价不冒充实时价格或真实商家</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="quotes">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">02 / PRICE COMPARISON</div>
+        <h2>严选报价</h2>
+        <p>不只比较最低价，同时核对质保和交付条件。</p>
+      </div>
+      <div class="section-aside">
+        本版为数据结构演示，尚未接入每日实时抓取。
+        非自营报价均为虚构样例。
+      </div>
+    </div>
+
+    <div class="table-shell">
+      <div class="table-toolbar">
+        <div class="filters" aria-label="报价类型筛选">
+          <button class="filter-btn" type="button"
+                  data-filter="all" aria-pressed="true">
+            全部报价
+          </button>
+          <button class="filter-btn" type="button"
+                  data-filter="self" aria-pressed="false">
+            站长自营
+          </button>
+          <button class="filter-btn" type="button"
+                  data-filter="guaranteed" aria-pressed="false">
+            直充带质保
+          </button>
+          <button class="filter-btn" type="button"
+                  data-filter="budget" aria-pressed="false">
+            裸低价
+          </button>
+        </div>
+        <span class="table-count" id="quote-count">
+          正在读取报价
+        </span>
+      </div>
+
+      <div class="table-scroll" role="region"
+           aria-label="报价对比表，可横向滚动" tabindex="0">
+        <table class="quote-table">
+          <thead>
+            <tr>
+              <th scope="col">商家 / 渠道</th>
+              <th scope="col">订阅产品</th>
+              <th scope="col">交付类型</th>
+              <th scope="col">报价</th>
+              <th scope="col">质保</th>
+              <th scope="col">购买入口</th>
+            </tr>
+          </thead>
+          <tbody id="quote-body"></tbody>
+        </table>
+      </div>
+
+      <div class="table-disclaimer">
+        <strong>数据说明：</strong>
+        数卡星球自营 ChatGPT Plus ¥122、30天质保为页面配置的公开标价与承诺，
+        未验证实时库存。其余商家名称、报价和质保期限均为示例数据，
+        不代表真实在售、已核验或本站推荐。
+        上线后应接入真实数据源，并展示采集时间、来源和核验状态。
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="matrix">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">03 / PRODUCT COVERAGE</div>
+        <h2>六大厂订阅矩阵</h2>
+        <p>统一查看产品定位、订阅信息及官方入口。</p>
+      </div>
+      <div class="section-aside">
+        具体价格、可用地区、套餐权益以各厂商官方页面为准。
+      </div>
+    </div>
+
+    <div class="matrix">
+      <a class="matrix-item" href="https://chatgpt.com/"
+         target="_blank" rel="noopener noreferrer">
+        <span class="matrix-number">PRODUCT / 01</span>
+        <h3>ChatGPT Plus</h3>
+        <p>OpenAI · 通用 AI 助手<br>
+           对话、写作、分析与生产力工具。</p>
+        <span class="matrix-bottom">查看官方页面 ↗</span>
+      </a>
+
+      <a class="matrix-item" href="https://gemini.google.com/"
+         target="_blank" rel="noopener noreferrer">
+        <span class="matrix-number">PRODUCT / 02</span>
+        <h3>Gemini</h3>
+        <p>Google · AI 与生态工具<br>
+           了解模型能力及 Google 订阅权益。</p>
+        <span class="matrix-bottom">查看官方页面 ↗</span>
+      </a>
+
+      <a class="matrix-item" href="https://claude.ai/"
+         target="_blank" rel="noopener noreferrer">
+        <span class="matrix-number">PRODUCT / 03</span>
+        <h3>Claude</h3>
+        <p>Anthropic · AI 助手<br>
+           写作、代码及长文档工作流。</p>
+        <span class="matrix-bottom">查看官方页面 ↗</span>
+      </a>
+
+      <a class="matrix-item" href="https://cursor.com/"
+         target="_blank" rel="noopener noreferrer">
+        <span class="matrix-number">PRODUCT / 04</span>
+        <h3>Cursor</h3>
+        <p>AI 代码编辑器<br>
+           面向软件开发与编程工作流。</p>
+        <span class="matrix-bottom">查看官方页面 ↗</span>
+      </a>
+
+      <a class="matrix-item" href="https://www.perplexity.ai/"
+         target="_blank" rel="noopener noreferrer">
+        <span class="matrix-number">PRODUCT / 05</span>
+        <h3>Perplexity</h3>
+        <p>AI 搜索与研究工具<br>
+           联网检索、资料整理与信息引用。</p>
+        <span class="matrix-bottom">查看官方页面 ↗</span>
+      </a>
+
+      <a class="matrix-item" href="https://grok.com/"
+         target="_blank" rel="noopener noreferrer">
+        <span class="matrix-number">PRODUCT / 06</span>
+        <h3>SuperGrok</h3>
+        <p>xAI · Grok 付费订阅<br>
+           对话、研究及相关模型功能。</p>
+        <span class="matrix-bottom">查看官方页面 ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="guide">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">04 / KNOWLEDGE BASE</div>
+        <h2>排障指南与知识库</h2>
+        <p>将支付报错、账号问题和购买风险拆成可执行的核对步骤。</p>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <div class="editorial-panel">
+        <h3>常见问题排查</h3>
+        <div class="guide-list">
+          <details>
+            <summary>为什么银行卡有余额，仍然支付失败？</summary>
+            <p>
+              余额只是支付条件之一。还应检查发卡机构是否允许
+              国际线上交易、外币扣款和周期性订阅，是否触发验证，
+              以及商户是否接受该卡种。不要持续高频重试。
+            </p>
+          </details>
+          <details>
+            <summary>出现地区不支持提示，应该怎么办？</summary>
+            <p>
+              查看官方支持地区和支付要求，确认账号实际使用地区
+              是否符合服务条款。若地区确实不受支持，应停止使用
+              不符合条件的支付方案，不建议通过虚假资料规避限制。
+            </p>
+          </details>
+          <details>
+            <summary>购买低价账号或代充有哪些风险？</summary>
+            <p>
+              应重点核对交付的是个人订阅、账号还是其他共享权益；
+              检查账号所有权、密码和恢复权限、是否违反平台规则、
+              质保覆盖范围及退款约定。低价本身不代表风险更低。
+            </p>
+          </details>
+          <details>
+            <summary>如何判断商家的30天质保是否有意义？</summary>
+            <p>
+              核实质保起止时间、封号或订阅失效是否覆盖、
+              售后响应期限、补发与退款条件，并保留商家的
+              文字承诺和支付记录。仅有“30天质保”四个字并不充分。
+            </p>
+          </details>
+        </div>
+      </div>
+
+      <div class="editorial-panel" id="blog">
+        <h3>文章与专题</h3>
+
+        <a class="blog-item"
+           href="https://shukaplanet.com/posts/2026-12-10-chatgpt-card-declined/"
+           target="_blank" rel="noopener noreferrer">
+          <div>
+            <h4>ChatGPT 支付卡被拒：从哪里开始排查？</h4>
+            <p>2026.12.10 · 支付排障 · 原站文章</p>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="blog-item planned">
+          <div>
+            <h4>低价 Plus 的交付方式与风险差异</h4>
+            <p>选题筹备中 · 订阅避坑</p>
+          </div>
+          <span class="pill pill-gray">待发布</span>
+        </div>
+
+        <div class="blog-item planned">
+          <div>
+            <h4>直充、成品号与共享权益如何区分？</h4>
+            <p>选题筹备中 · 购买指南</p>
+          </div>
+          <span class="pill pill-gray">待发布</span>
+        </div>
+
+        <div class="blog-footer">
+          <a href="https://shukaplanet.com/posts/"
+             target="_blank" rel="noopener noreferrer">
+            查看博客文章目录 ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="bottom-notice">
+    <div>
+      <strong>遇到没有收录的支付或订阅问题？</strong>
+      <p>
+        可以通过 TG 频道获取更新信息。咨询前请遮盖卡号、
+        验证码、订单敏感信息及其他个人资料。
+      </p>
+    </div>
+    <a href="https://t.me/wzrjjl"
+       target="_blank" rel="noopener noreferrer">
+      访问 @wzrjjl ↗
+    </a>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <strong>数卡星球</strong>
+        <p>
+          海外 AI 订阅比价与排障信息站。我们关注报价透明度、
+          交付方式、售后约定及官方支付限制。
+        </p>
+        <p>
+          本站为独立第三方项目，与 OpenAI、Google、Anthropic、
+          Cursor、Perplexity、xAI 无官方隶属关系。
+          品牌与产品名称归各自权利人所有。
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <strong>站点导航</strong>
+          <a href="#quotes">报价对比</a>
+          <a href="#matrix">六大厂矩阵</a>
+          <a href="#diagnostic">支付诊断</a>
+        </div>
+        <div class="footer-col">
+          <strong>帮助与内容</strong>
+          <a href="#guide">排障指南</a>
+          <a href="#blog">博客文章</a>
+          <a href="#quotes">数据说明</a>
+        </div>
+        <div class="footer-col">
+          <strong>联系与更新</strong>
+          <a href="https://t.me/wzrjjl"
+             target="_blank" rel="noopener noreferrer">
+            Telegram 频道
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="copyright-year"></span> 数卡星球</span>
+      <span>
+        独立信息服务 · 示例报价不构成购买建议 ·
+        订阅信息以官方及实际卖家条款为准
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/*
+  数卡星球 · 单文件页面配置
+
+  正式部署前：
+  1. 配置真实自营购买地址。
+  2. 替换报价数组中的演示数据。
+  3. 使用真实数据源维护价格、质保、来源及更新时间。
+  4. 根据实际售后政策补充完整质保条款。
+*/
+
+const CONFIG = {
+  tgUrl: "https://t.me/wzrjjl",
+  selfPurchaseUrl: "https://t.me/wzrjjl",
+  expiryKey: "skplanet_subscription_expiry_v1"
+};
+
+/* =========================================
+   1. 支付问题诊断
+========================================= */
+
+const DIAGNOSTICS = {
+  card: {
+    title: "支付卡被拒绝",
+    desc: "先检查支付资格和发卡行限制，避免无意义重复扣款。",
+    steps: [
+      "确认银行卡支持国际线上支付、外币交易及自动续费。",
+      "检查余额、单笔限额、账单资料和银行验证是否正常。",
+      "确认使用地区、卡片及支付方式符合平台官方要求。",
+      "联系发卡行核对拒绝原因；若仍失败，再联系平台官方支持。"
+    ],
+    note: "重复发起失败交易可能引发额外限制；不要向第三方提供完整卡号或验证码。"
+  },
+  region: {
+    title: "当前地区不受支持",
+    desc: "先区分服务地区限制和付款资料不匹配。",
+    steps: [
+      "查询目标 AI 服务官方公布的支持国家和地区。",
+      "核对账户实际使用地区与官方服务条款是否一致。",
+      "检查账单国家、付款资料及支持的付款方式。",
+      "如果实际所在地区不受支持，选择官方允许的服务渠道。"
+    ],
+    note: "不建议使用虚假身份、虚构账单地址或其他不合规方式绕过地区限制。"
+  },
+  risk: {
+    title: "账号受到风险限制",
+    desc: "处理重点是确认限制类型，而不是反复尝试登录或付款。",
+    steps: [
+      "查看官方通知或错误提示，确定是登录、安全还是付款限制。",
+      "检查近期账号安全记录，必要时修改密码并启用双重验证。",
+      "避免共享登录凭据，不向他人提供一次性验证码。",
+      "通过官方支持渠道提交申诉，并按要求完成身份或交易核验。"
+    ],
+    note: "第三方所谓“解除风控”服务应谨慎识别，不要交出账号恢复权限。"
+  },
+  renew: {
+    title: "订阅自动续费失败",
+    desc: "先核对订阅渠道，再确定应在哪里更新付款方式。",
+    steps: [
+      "查看订阅到期时间和最近一次付款失败通知。",
+      "确认订阅是通过官网、App Store 还是 Google Play 开通。",
+      "在对应官方渠道核对付款方式、限额和续费状态。",
+      "检查是否存在重复订阅；问题未解决时联系原购买渠道支持。"
+    ],
+    note: "避免因着急续费而重复下单；先核对原订阅是否仍然有效。"
+  }
+};
+
+const issueButtons =
+  document.querySelectorAll("[data-issue]");
+
+const issueTitle = document.getElementById("issue-title");
+const issueDesc = document.getElementById("issue-desc");
+const issueSteps = document.getElementById("issue-steps");
+const issueNote = document.getElementById("issue-note");
+
+function showDiagnostic(key) {
+  const data = DIAGNOSTICS[key];
+  if (!data) return;
+
+  issueButtons.forEach(button => {
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.issue === key)
+    );
+  });
+
+  issueTitle.textContent = data.title;
+  issueDesc.textContent = data.desc;
+  issueNote.textContent = data.note + " ";
+
+  issueSteps.replaceChildren();
+
+  data.steps.forEach(step => {
+    const li = document.createElement("li");
+    li.textContent = step;
+    issueSteps.appendChild(li);
+  });
+}
+
+issueButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    showDiagnostic(button.dataset.issue);
+  });
+});
+
+showDiagnostic("card");
+
+/* =========================================
+   2. 报价数据结构
+   isDemo=true 表示虚构演示数据。
+
+   真实接入时可改为：
+   - 自有 JSON 数据
+   - 自动更新的静态数据文件
+   - 后端 API 接口
+
+   URL 必须是已核对的购买地址。
+========================================= */
+
+const OFFERS = [
+  {
+    id: "self-001",
+    merchant: "数卡星球",
+    product: "ChatGPT Plus",
+    type: "self",
+    typeLabel: "站长自营",
+    price: 122,
+    warranty: "30天",
+    url: CONFIG.selfPurchaseUrl,
+    isSelf: true,
+    isDemo: false,
+    subtitle: "自营标价 · 交付方式待确认"
+  },
+  {
+    id: "demo-001",
+    merchant: "示例商家 A",
+    product: "ChatGPT Plus",
+    type: "guaranteed",
+    typeLabel: "直充带质保",
+    price: 110,
+    warranty: "7天",
+    url: "",
+    isSelf: false,
+    isDemo: true,
+    subtitle: "虚构演示 · 未核验"
+  },
+  {
+    id: "demo-002",
+    merchant: "示例商家 B",
+    product: "ChatGPT Plus",
+    type: "guaranteed",
+    typeLabel: "直充带质保",
+    price: 82,
+    warranty: "3天",
+    url: "",
+    isSelf: false,
+    isDemo: true,
+    subtitle: "虚构演示 · 未核验"
+  },
+  {
+    id: "demo-003",
+    merchant: "示例商家 C",
+    product: "ChatGPT Plus",
+    type: "budget",
+    typeLabel: "裸低价",
+    price: 69,
+    warranty: "无",
+    url: "",
+    isSelf: false,
+    isDemo: true,
+    subtitle: "虚构演示 · 未核验"
+  },
+  {
+    id: "demo-004",
+    merchant: "示例商家 D",
+    product: "ChatGPT Plus",
+    type: "budget",
+    typeLabel: "裸低价",
+    price: 65,
+    warranty: "无",
+    url: "",
+    isSelf: false,
+    isDemo: true,
+    subtitle: "虚构演示 · 未核验"
+  }
+];
+
+const quoteBody = document.getElementById("quote-body");
+const quoteCount = document.getElementById("quote-count");
+const filterButtons =
+  document.querySelectorAll("[data-filter]");
+
+let activeFilter = "all";
+
+function element(tag, className, content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content !== undefined) {
+    node.textContent = String(content);
+  }
+  return node;
+}
+
+function makeOfferRow(offer) {
+  const tr = document.createElement("tr");
+
+  if (offer.isSelf) {
+    tr.classList.add("self-row");
+  }
+
+  const merchantCell = element("td");
+  merchantCell.appendChild(
+    element("div", "merchant", offer.merchant)
+  );
+  merchantCell.appendChild(
+    element("div", "merchant-sub", offer.subtitle)
+  );
+
+  const productCell = element("td", "", offer.product);
+
+  const typeCell = element("td");
+  const pillClass =
+    offer.type === "self" ? "pill-blue" :
+    offer.type === "guaranteed" ? "pill-green" :
+    "pill-gray";
+
+  typeCell.appendChild(
+    element("span", "pill " + pillClass, offer.typeLabel)
+  );
+
+  const priceCell = element("td");
+  const price = element("span", "quote-price");
+  price.appendChild(element("small", "", "¥"));
+  price.appendChild(
+    document.createTextNode(
+      Number(offer.price).toLocaleString("zh-CN")
+    )
+  );
+  priceCell.appendChild(price);
+
+  const warrantyCell = element("td", "", offer.warranty);
+
+  const actionCell = element("td");
+
+  if (offer.url && /^https:\/\//i.test(offer.url)) {
+    const link = element("a", "purchase-link", "去购买 ↗");
+    link.href = offer.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute(
+      "aria-label",
+      "打开" + offer.merchant + "的购买入口"
+    );
+    actionCell.appendChild(link);
+  } else {
+    const disabled = element(
+      "span",
+      "purchase-link disabled",
+      "去购买"
+    );
+    disabled.title = "演示数据，尚未接入购买地址";
+    disabled.setAttribute("aria-disabled", "true");
+    actionCell.appendChild(disabled);
+  }
+
+  [
+    merchantCell,
+    productCell,
+    typeCell,
+    priceCell,
+    warrantyCell,
+    actionCell
+  ].forEach(td => tr.appendChild(td));
+
+  return tr;
+}
+
+function renderOffers() {
+  let filtered = OFFERS.filter(offer =>
+    activeFilter === "all" || offer.type === activeFilter
+  );
+
+  // 任何包含自营报价的列表，自营永远排在首位。
+  filtered = [...filtered].sort((a, b) => {
+    if (a.isSelf !== b.isSelf) return a.isSelf ? -1 : 1;
+    return a.price - b.price;
+  });
+
+  const fragment = document.createDocumentFragment();
+
+  filtered.forEach(offer => {
+    fragment.appendChild(makeOfferRow(offer));
+  });
+
+  if (filtered.length === 0) {
+    const tr = document.createElement("tr");
+    const td = element(
+      "td",
+      "muted",
+      "当前分类暂无报价数据"
+    );
+    td.colSpan = 6;
+    td.style.textAlign = "center";
+    td.style.padding = "30px";
+    tr.appendChild(td);
+    fragment.appendChild(tr);
+  }
+
+  quoteBody.replaceChildren(fragment);
+
+  const demoCount = filtered.filter(o => o.isDemo).length;
+
+  quoteCount.textContent =
+    `显示 ${filtered.length} 条 · ${demoCount} 条演示数据`;
+
+  filterButtons.forEach(button => {
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.filter === activeFilter)
+    );
+  });
+}
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    activeFilter = button.dataset.filter;
+    renderOffers();
+  });
+});
+
+renderOffers();
+
+/* =========================================
+   3. 订阅到期倒计时
+
+   规则：到期日期当天 23:59:59 结束。
+   数据仅保存于当前浏览器 localStorage。
+   不请求服务器，不上传日期。
+
+   对于不同产品可能存在的具体到期时刻，
+   此处仅按自然日估算。
+========================================= */
+
+const expiryForm = document.getElementById("expiry-form");
+const expiryInput = document.getElementById("expiry-date");
+const expiryValue = document.getElementById("countdown-value");
+const expiryStatus = document.getElementById("countdown-status");
+const clearExpiry = document.getElementById("clear-expiry");
+
+let savedExpiry = "";
+
+function parseDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+
+  const [y, m, d] = value.split("-").map(Number);
+
+  const date = new Date(y, m - 1, d);
+
+  if (
+    date.getFullYear() !== y ||
+    date.getMonth() !== m - 1 ||
+    date.getDate() !== d
+  ) return null;
+
+  return date;
+}
+
+function dateEndTimestamp(value) {
+  const date = parseDate(value);
+  if (!date) return null;
+
+  return new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate() + 1
+  ).getTime();
+}
+
+function durationText(milliseconds) {
+  const seconds = Math.max(0, Math.ceil(milliseconds / 1000));
+
+  const days = Math.floor(seconds / 86400);
+  const hours = Math.floor((seconds % 86400) / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const secs = seconds % 60;
+
+  const pad = n => String(n).padStart(2, "0");
+
+  return `${days}天 ${pad(hours)}时 ${pad(minutes)}分 ${pad(secs)}秒`;
+}
+
+function updateCountdown() {
+  if (!savedExpiry) {
+    expiryValue.textContent = "尚未设置";
+    expiryStatus.textContent = "到期日当天结束时截止";
+    return;
+  }
+
+  const deadline = dateEndTimestamp(savedExpiry);
+
+  if (deadline === null) {
+    expiryValue.textContent = "日期无效";
+    expiryStatus.textContent = "请重新选择";
+    return;
+  }
+
+  const remaining = deadline - Date.now();
+
+  if (remaining <= 0) {
+    const date = parseDate(savedExpiry);
+    const today = new Date();
+
+    const startToday = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate()
+    );
+
+    const pastDays = Math.round(
+      (startToday.getTime() - date.getTime()) / 86400000
+    );
+
+    expiryValue.textContent = "已到期";
+    expiryStatus.textContent =
+      `${savedExpiry} · 已过期约 ${Math.max(0, pastDays)} 天`;
+
+    expiryValue.style.color = "#926b27";
+    return;
+  }
+
+  expiryValue.style.color = "";
+
+  const now = new Date();
+  const expiryDate = parseDate(savedExpiry);
+
+  const isToday =
+    now.getFullYear() === expiryDate.getFullYear() &&
+    now.getMonth() === expiryDate.getMonth() &&
+    now.getDate() === expiryDate.getDate();
+
+  expiryValue.textContent = durationText(remaining);
+
+  expiryStatus.textContent = isToday
+    ? "今天到期 · 按当日 23:59:59 估算"
+    : `${savedExpiry} 到期 · 本地时间`;
+}
+
+function readSavedExpiry() {
+  try {
+    return localStorage.getItem(CONFIG.expiryKey) || "";
+  } catch (error) {
+    return "";
+  }
+}
+
+function storeExpiry(value) {
+  try {
+    localStorage.setItem(CONFIG.expiryKey, value);
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+expiryForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const value = expiryInput.value;
+
+  if (!parseDate(value)) {
+    expiryStatus.textContent = "请选择有效日期";
+    return;
+  }
+
+  savedExpiry = value;
+
+  const stored = storeExpiry(value);
+
+  updateCountdown();
+
+  if (!stored) {
+    expiryStatus.textContent =
+      "已在当前页面设置，但浏览器禁止持久保存";
+  }
+});
+
+clearExpiry.addEventListener("click", () => {
+  savedExpiry = "";
+  expiryInput.value = "";
+  expiryValue.style.color = "";
+
+  try {
+    localStorage.removeItem(CONFIG.expiryKey);
+  } catch (error) {
+    // 禁用本地存储时，仍允许清除页面中的日期。
+  }
+
+  updateCountdown();
+});
+
+const initialExpiry = readSavedExpiry();
+
+if (parseDate(initialExpiry)) {
+  savedExpiry = initialExpiry;
+  expiryInput.value = initialExpiry;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* =========================================
+   4. 基础信息
+========================================= */
+
+document.getElementById("copyright-year").textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
