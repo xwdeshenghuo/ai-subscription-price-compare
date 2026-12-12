@@ -337,9 +337,9 @@ def _md_inline(text):
     """行内格式:先转义,再套加粗/行内代码/链接。"""
     text = html.escape(text, quote=False)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
-    text = re.sub(r"`([^`]+?)`", r'<code class="px-1 py-0.5 rounded bg-paper border border-line text-[13px]">\1</code>', text)
+    text = re.sub(r"`([^`]+?)`", r"<code>\1</code>", text)
     text = re.sub(r"\[([^\]]+?)\]\((https?://[^)\s]+?)\)",
-                  r'<a href="\2" target="_blank" rel="noopener noreferrer" class="text-emeraldbrand font-medium hover:underline">\1</a>', text)
+                  r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>', text)
     return text
 
 
@@ -354,7 +354,7 @@ def md_to_html(md):
 
     def flush_para():
         if buf:
-            out.append('<p class="text-sm leading-relaxed text-ink/85 mt-3">%s</p>' % _md_inline(" ".join(buf)))
+            out.append("<p>%s</p>" % _md_inline(" ".join(buf)))
             buf.clear()
 
     def close_list():
@@ -367,7 +367,7 @@ def md_to_html(md):
         line = raw.rstrip()
         if line.strip().startswith("```"):
             if in_code:
-                out.append('<pre class="mt-4 p-4 rounded-xl bg-obsidian text-white text-xs overflow-x-auto"><code>%s</code></pre>'
+                out.append("<pre><code>%s</code></pre>"
                            % html.escape("\n".join(code_buf), quote=False))
                 code_buf = []
                 in_code = False
@@ -388,22 +388,19 @@ def md_to_html(md):
             flush_para()
             close_list()
             lv = len(m.group(1))
-            cls = {1: "font-serif text-2xl font-bold text-ink mt-8 mb-2",
-                   2: "font-serif text-xl font-bold text-ink mt-8 mb-2",
-                   3: "font-serif text-lg font-bold text-ink mt-6 mb-2"}[lv]
-            out.append('<h%d class="%s">%s</h%d>' % (lv, cls, _md_inline(m.group(2)), lv))
+            out.append("<h%d>%s</h%d>" % (lv, _md_inline(m.group(2)), lv))
             continue
         if line.strip() == "---":
             flush_para()
             close_list()
-            out.append('<hr class="my-6 border-line" />')
+            out.append("<hr />")
             continue
         m = re.match(r"^\s*[-*]\s+(.*)$", line)
         if m:
             flush_para()
             if list_tag != "ul":
                 close_list()
-                out.append('<ul class="list-disc pl-5 mt-3 space-y-1.5 text-sm leading-relaxed text-ink/85">')
+                out.append("<ul>")
                 list_tag = "ul"
             out.append("<li>%s</li>" % _md_inline(m.group(1)))
             continue
@@ -412,14 +409,14 @@ def md_to_html(md):
             flush_para()
             if list_tag != "ol":
                 close_list()
-                out.append('<ol class="list-decimal pl-5 mt-3 space-y-1.5 text-sm leading-relaxed text-ink/85">')
+                out.append("<ol>")
                 list_tag = "ol"
             out.append("<li>%s</li>" % _md_inline(m.group(1)))
             continue
         close_list()
         buf.append(line.strip())
     if in_code:  # 未闭合的代码块,照原样输出
-        out.append('<pre class="mt-4 p-4 rounded-xl bg-obsidian text-white text-xs overflow-x-auto"><code>%s</code></pre>'
+        out.append("<pre><code>%s</code></pre>"
                    % html.escape("\n".join(code_buf), quote=False))
     flush_para()
     close_list()
@@ -449,153 +446,123 @@ def parse_post(path):
 
 
 def _blog_shell(title, desc, body, root, url=""):
-    """博客页外壳:v4 视觉(暖白底/宋体标题/墨色/翡翠绿),与 index.html 同款顶栏与页脚。
+    """博客页外壳:与 v5 首页同款视觉、顶栏与页脚(assets/site-v5.css,零外部依赖)。
     root 为到站根的相对路径:文章页 ../../,列表页 ../。"""
+    umami = (
+        '\n  <script defer src="https://cloud.umami.is/script.js" data-website-id="%s"></script>'
+        % UMAMI_WEBSITE_ID
+    ) if UMAMI_WEBSITE_ID else ""
     return """<!DOCTYPE html>
-<html lang="zh-CN" class="scroll-smooth">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title} · 数卡星球</title>
   <meta name="description" content="{desc}" />
   <link rel="canonical" href="{url}" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="article" />
   <meta property="og:site_name" content="数卡星球" />
   <meta property="og:title" content="{title} · 数卡星球" />
   <meta property="og:description" content="{desc}" />
   <meta property="og:url" content="{url}" />
   <meta property="og:locale" content="zh_CN" />
-  <link rel="stylesheet" href="{root}assets/tailwind-v4.css" />
-  <style>
-    body {{ background-color: #FAF9F5; color: #1C1B19; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }}
-    .tabular-nums {{ font-variant-numeric: tabular-nums; }}
-    .soft-card {{ box-shadow: 0 6px 20px -10px rgba(28, 27, 25, 0.06); }}
-  </style>
+  <meta name="theme-color" content="#f6f6f4" />
+  <link rel="stylesheet" href="{root}assets/site-v5.css" />{umami}
 </head>
-<body class="font-sans selection:bg-champagne/25 selection:text-ink">
-  <header class="sticky top-0 z-40 h-14 bg-paper/90 backdrop-blur-md border-b border-line">
-    <div class="max-w-[1200px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
-      <a href="{root}" class="flex items-center gap-2.5 shrink-0">
-        <span class="relative flex h-2.5 w-2.5">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldbrand opacity-50"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldbrand"></span>
-        </span>
-        <span class="font-serif font-bold text-base tracking-tight text-ink">数卡星球</span>
-        <span class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-md bg-white border border-line text-muted font-medium">AI 严选枢纽</span>
-      </a>
-      <nav class="hidden md:flex items-center gap-6 text-[13px] font-medium text-muted">
-        <a href="{root}#flagship" class="hover:text-ink transition-colors">6大厂严选</a>
-        <a href="{root}#compare" class="hover:text-ink transition-colors">全网比价</a>
-        <a href="{root}#infra" class="hover:text-ink transition-colors">出海基建</a>
-        <a href="{root}#tools" class="hover:text-ink transition-colors">排障工具</a>
-      </nav>
-      <div class="flex items-center gap-2.5 shrink-0">
-        <a href="{tg}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obsidian text-white text-xs font-medium hover:bg-obsidian/85 transition-colors">
-          <span>TG 日报</span>
-          <span class="text-champagne">@wzrjjl</span>
-        </a>
-      </div>
-    </div>
-  </header>
-  <main class="max-w-[1200px] mx-auto px-4 sm:px-6 pb-20">
-    <div class="mt-4 mb-4 px-3.5 py-2 rounded-xl bg-white border border-line text-[11.5px] text-muted flex flex-wrap items-center justify-between gap-2">
-      <span><strong class="text-ink font-medium">透明披露：</strong>本站由「数卡星球」维护，自营严选与独立第三方比价完全分开标注，公开算账、不卖黑卡。</span>
-    </div>
+<body>
+{header}
+<main class="wrap">
 {body}
-  </main>
-  <footer class="border-t border-line bg-white py-10 px-4 sm:px-6">
-    <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-muted">
-      <div class="space-y-1 max-w-2xl">
-        <div class="font-serif font-bold text-sm text-ink">数卡星球 · AI 订阅严选与出海枢纽</div>
-        <p class="leading-relaxed">
-          透明披露：本站由「数卡星球」维护，每日 11:00 自动抓取公开报价。标注「自营」为本站关联店铺，其余均为独立第三方，保留原始直达入口。价格与库存以商家实际下单页为准。
-        </p>
-      </div>
-      <div class="flex flex-col sm:items-end gap-1.5 shrink-0">
-        <a href="{tg}" target="_blank" rel="noopener noreferrer" class="font-medium text-ink hover:text-emeraldbrand transition-colors">
-          Telegram 每日行情与售后频道 @wzrjjl ↗
-        </a>
-        <span class="text-[11px] text-muted/80">© 2026 数卡星球 Shuka Planet. All rights reserved.</span>
-      </div>
-    </div>
-  </footer>
+</main>
+{footer}
 </body>
-</html>""".format(title=esc(title), desc=esc(desc), body=body, root=root, tg=TG_CHANNEL_URL, url=url)
+</html>""".format(title=esc(title), desc=esc(desc), body=body, root=root, url=esc(url),
+                  umami=umami, header=_v5_header(root, is_home=False), footer=_v5_footer(root))
 
 
 def _article_body(post, html_body, root):
-    return """
-    <article class="max-w-[720px] mx-auto pt-6">
-      <div class="flex flex-wrap items-center gap-2 text-[11px] font-medium">
-        <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70">{cat}</span>
-        <span class="text-muted tabular-nums">{date}</span>
-        <a href="{root}posts/" class="text-muted hover:text-ink">← 全部文章</a>
+    return """  <article class="article">
+    <div class="article-meta">
+      <span class="tag tag-warr">{cat}</span>
+      <span class="num">{date}</span>
+      <a class="link-arrow" href="{root}posts/">← 全部排障文章</a>
+    </div>
+    <h1>{title}</h1>
+    <p class="excerpt">{excerpt}</p>
+    <div class="prose">
+{body}
+    </div>
+    <div class="panel related">
+      <div>
+        <div style="font-weight:600;font-size:14.5px">继续查看今日报价或联系核查</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">报价每日自动更新，价格与库存以商家下单页为准。</div>
       </div>
-      <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink tracking-tight leading-snug mt-4">{title}</h1>
-      <p class="text-sm text-muted mt-3 leading-relaxed">{excerpt}</p>
-      <div class="mt-6 pt-2 border-t border-line">{body}</div>
-      <div class="mt-10 p-4 sm:p-5 rounded-2xl bg-white border border-line soft-card">
-        <div class="text-xs font-bold text-ink">相关入口</div>
-        <div class="mt-3 flex flex-wrap items-center gap-2">
-          <a href="{site}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-obsidian text-white text-xs font-medium hover:bg-obsidian/85 transition-colors">查看实时比价 →</a>
-          <a href="{tg}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white border border-line text-ink text-xs font-medium hover:border-ink/30 transition-colors">TG 每日行情 @wzrjjl ↗</a>
-        </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="{root}#quotes">查看实时报价</a>
+        <a class="btn btn-ghost" href="{tg}" target="_blank" rel="noopener noreferrer">TG 频道 @wzrjjl ↗</a>
       </div>
-    </article>""".format(cat=esc(post["category"]), date=esc(post["date"]), root=root,
-                         title=esc(post["title"]), excerpt=esc(post["excerpt"]),
-                         body=html_body, site=SITE_URL, tg=TG_CHANNEL_URL)
+    </div>
+  </article>""".format(cat=esc(post["category"]), date=esc(post["date"]), root=root,
+                       title=esc(post["title"]), excerpt=esc(post["excerpt"]),
+                       body=html_body, tg=TG_CHANNEL_URL)
 
 
 def _list_body(posts):
     cats = sorted({p["category"] for p in posts})
-    chips = ['<button type="button" data-cat="全部" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-obsidian text-white transition-colors">全部 <span class="opacity-70 ml-0.5 tabular-nums">%d</span></button>' % len(posts)]
+    chips = ['<button type="button" data-cat="全部" aria-pressed="true">全部<span class="c">%d</span></button>' % len(posts)]
     for c in cats:
         n = sum(1 for p in posts if p["category"] == c)
-        chips.append('<button type="button" data-cat="%s" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-line text-muted hover:text-ink transition-colors">%s <span class="opacity-70 ml-0.5 tabular-nums">%d</span></button>'
+        chips.append('<button type="button" data-cat="%s" aria-pressed="false">%s<span class="c">%d</span></button>'
                      % (esc(c), esc(c), n))
     items = []
     for p in posts:
-        items.append("""
-      <a href="./{slug}/" data-cat="{cat}" class="post-item block bg-white rounded-2xl border border-line p-5 soft-card hover:border-ink/25 transition-colors">
-        <div class="flex flex-wrap items-center gap-2 text-[11px] font-medium">
-          <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70">{cat}</span>
-          <span class="text-muted tabular-nums">{date}</span>
+        items.append("""      <a href="./{slug}/" data-cat="{cat}" class="panel post-item">
+        <div class="article-meta">
+          <span class="tag tag-warr">{cat}</span>
+          <span class="num">{date}</span>
         </div>
-        <h2 class="font-serif text-lg font-bold text-ink mt-2.5 leading-snug">{title}</h2>
-        <p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed">{excerpt}</p>
+        <h2>{title}</h2>
+        <p>{excerpt}</p>
       </a>""".format(slug=esc(p["slug"]), cat=esc(p["category"]), date=esc(p["date"]),
                      title=esc(p["title"]), excerpt=esc(p["excerpt"])))
-    return """
-    <section class="pt-6">
-      <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink tracking-tight">排障与避坑文章</h1>
-      <p class="text-xs sm:text-sm text-muted mt-2">海外 AI 订阅绑卡、付款、封号的实操排查，只写核实过的做法，不卖课、不喊口号。</p>
-      <div id="catChips" class="flex flex-wrap items-center gap-1.5 mt-5">
+    return """  <section class="section" style="padding-top:40px">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Troubleshooting</div>
+        <h1 class="section-title">排障文章</h1>
+        <p class="section-desc">海外 AI 订阅绑卡被拒、续费失败与账号异常的实操排查记录，只写核实过的步骤。</p>
+      </div>
+    </div>
+    <div class="controls" style="margin-bottom:16px">
+      <div id="catChips" class="seg" role="group" aria-label="按分类筛选">
         {chips}
       </div>
-      <div id="postList" class="mt-5 grid grid-cols-1 gap-4">
-        {items}
-      </div>
-      <div id="postEmpty" class="hidden py-12 text-center bg-white rounded-2xl border border-line text-xs text-muted">这个分类下暂无文章。</div>
-    </section>
-    <script>
-      document.querySelectorAll("#catChips .cat-chip").forEach(function (btn) {{
-        btn.addEventListener("click", function () {{
-          var cat = btn.dataset.cat;
-          document.querySelectorAll("#catChips .cat-chip").forEach(function (b) {{
-            b.className = b === btn
-              ? "cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-obsidian text-white transition-colors"
-              : "cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-line text-muted hover:text-ink transition-colors";
-          }});
-          var shown = 0;
-          document.querySelectorAll("#postList .post-item").forEach(function (el) {{
-            var ok = cat === "全部" || el.dataset.cat === cat;
-            el.classList.toggle("hidden", !ok);
-            if (ok) shown++;
-          }});
-          document.getElementById("postEmpty").classList.toggle("hidden", shown > 0);
+    </div>
+    <div id="postList" class="post-list">
+{items}
+    </div>
+    <div id="postEmpty" class="panel empty">这个分类下暂无文章。</div>
+  </section>
+  <script>
+  (function () {{
+    var btns = document.querySelectorAll("#catChips button");
+    var cards = document.querySelectorAll("#postList .post-item");
+    var empty = document.getElementById("postEmpty");
+    btns.forEach(function (btn) {{
+      btn.addEventListener("click", function () {{
+        var cat = btn.getAttribute("data-cat");
+        btns.forEach(function (b) {{ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); }});
+        var shown = 0;
+        cards.forEach(function (el) {{
+          var ok = cat === "全部" || el.getAttribute("data-cat") === cat;
+          el.style.display = ok ? "" : "none";
+          if (ok) shown++;
         }});
+        empty.style.display = shown ? "none" : "block";
       }});
-    </script>""".format(chips="\n        ".join(chips), items="\n".join(items))
+    }});
+  }})();
+  </script>""".format(chips="\n        ".join(chips), items="\n".join(items))
 
 
 def build_blog():
@@ -626,10 +593,11 @@ def build_blog():
 
 
 def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap.xml"):
+    """主构建入口(由 fetch_prices.py 每日自动触发):用 v5 模板构建正式首页 + /posts/ + sitemap.xml。"""
     prices_path = os.path.join(BASE, prices_path) if not os.path.isabs(prices_path) else prices_path
     out_html = os.path.join(BASE, out_html) if not os.path.isabs(out_html) else out_html
     out_sitemap = os.path.join(BASE, out_sitemap) if not os.path.isabs(out_sitemap) else out_sitemap
-    tpl_path = os.path.join(BASE, "template_v2.html")
+
     with open(prices_path, encoding="utf-8") as f:
         data = json.load(f)
     items = data["items"]
@@ -642,173 +610,19 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     crawled = meta.get("crawled")
     scanned_shops = len({it.get("shop") for it in items})
 
-    # 1) 先记今日库存历史,再过滤(红线 2 用的是今天之前的历史 + 今天刚记的)
+    # 1) 幂等记录今日库存历史,再套用严选过滤
     record_stock_history(items, date_str)
     kept, flog, fstats = whitelist_filter(items, date_str, return_stats=True)
 
-    # 2) 分类统计(过滤后)与中位价
-    def median_of(cat):
-        ps = [float(it["price"]) for it in kept
-              if normalize_category(it.get("variant")) == cat and it.get("price") is not None]
-        return statistics.median(ps) if ps else None
+    print("抓取: %s 条 / %d 家店(fetched_at %s)" % (crawled if crawled else len(items), scanned_shops, fetched_at))
+    for line in flog:
+        print(line)
 
-    med_direct = median_of("直充")
-    med_direct_str = "¥%.2f" % med_direct if med_direct is not None else "—"
-    # 成品号最低有货价(旗舰卡"¥68 独立成品号"按钮动态价)
-    fin_in = [float(it["price"]) for it in kept
-              if normalize_category(it.get("variant")) == "成品号"
-              and it.get("price") is not None
-              and (own_stock(it) if is_own(it) else parse_stock(it.get("stock")))[0] == "in"]
-    fin_min = min(fin_in) if fin_in else None
+    # 2) 构建 v5 正式首页
+    res = build_v5(prices_path=prices_path, out_html=out_html, is_preview=False,
+                   _ctx={"data": data, "kept": kept, "fstats": fstats, "date_str": date_str})
 
-    # 3) 生成 PRICES_DATA(模板分类:直充/成品号/Cursor-其他)
-    rows = []
-    for it in sorted(kept, key=lambda x: (x.get("price") is None, x.get("price") or 0)):
-        cat = it.get("_reclass") or normalize_category(it.get("variant"))
-        own = is_own(it)
-        sk, sk_txt = own_stock(it) if own else parse_stock(it.get("stock"))
-        url = it.get("url") or ""
-        if own and "16688" in (it.get("shop") or "") and "Plus" in (it.get("title") or ""):
-            url = OWN_PLUS_URL
-        score = it.get("score")
-        rows.append({
-            "category": template_category(cat),
-            "mode": mode_of(cat, it.get("title") or ""),
-            "title": it.get("title") or "",
-            "shop": it.get("shop") or "",
-            "isOwn": bool(own),
-            "price": float(it["price"]),
-            "stock": sk,
-            "stockText": sk_txt,
-            "rating": (float(score) if score is not None else None),
-            "url": url,
-        })
-    js_lines = []
-    for r in rows:
-        js_lines.append("      " + json.dumps(r, ensure_ascii=False).replace("</", "<\\/"))
-    prices_js = "[\n" + ",\n".join(js_lines) + "\n    ]"
-
-    # 4) 读模板,做替换(只接数据,不动样式)
-    with open(tpl_path, encoding="utf-8") as f:
-        page = f.read()
-
-    # 4a) Tailwind CDN + Google 字体 -> 本地编译 CSS(保留 <style> 原样)
-    cdn_start = page.index('<script src="https://cdn.tailwindcss.com"></script>')
-    style_idx = page.index("  <style>", cdn_start)
-    page = page[:cdn_start] + '<link rel="stylesheet" href="assets/tailwind-v4.css" />\n' + page[style_idx:]
-    # backdrop-blur-xs 不是 Tailwind v3.4 的类,补 3 行进 <style>,效果与原设计一致
-    page = must_replace(
-        page,
-        "    .tabular-nums {\n      font-variant-numeric: tabular-nums;\n    }",
-        "    .tabular-nums {\n      font-variant-numeric: tabular-nums;\n    }\n"
-        "    .backdrop-blur-xs { backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }",
-        "补 backdrop-blur-xs")
-
-    # 4b) PRICES_DATA(按标记切片替换,不用正则,避免标题里的 ] 干扰)
-    ds = page.index("const PRICES_DATA = [")
-    arr_start = page.index("[", ds)
-    de = page.index("// === MUSE_PRICES_DATA_END ===", arr_start)
-    arr_end = page.rindex("];", ds, de) + 1  # 数组结尾的 ]
-    page = page[:arr_start] + prices_js + page[arr_end:]
-
-    # 4c) 自营 Plus 链接:店铺页 -> 商品直达页(先做,后做的 Gemini 卡片会重新引入店铺页链接)
-    page = page.replace("https://16688.com/shop/S833876", OWN_PLUS_URL)
-
-    # 4d) 最后更新日期
-    page = must_replace(page, "2026-12-09 实时在线", "%s 实时在线" % date_str, "更新日期")
-
-    # 4e) 比价区副标题:君子风文案 + 真实扫描/展示数 + 直充中位价
-    old_sub = "默认展示「直充」分类，拒绝拿 60 元低价车混淆视听。每日 11:00 自动抓取，空评分按评分排序时自动沉底。"
-    new_sub = ("%s。今日扫描全网 %s 条公开报价，严选展示 %d 条（直充中位价 %s）· 每日 11:00 自动校对。"
-               % (GENTLEMAN_LINE, crawled if crawled else len(items), len(rows), med_direct_str))
-    page = must_replace(page, old_sub, new_sub, "比价副标题")
-
-    # 4f) 旗舰卡成品号按钮:动态最低有货价
-    if fin_min is not None:
-        page = must_replace(page, "¥68 独立成品号", "¥%g 独立成品号" % fin_min, "成品号按钮价")
-    else:
-        page = must_replace(page, "¥68 独立成品号", "看成品号 →", "成品号按钮价(无有货)")
-
-    # 4g) Cursor 卡:未核实的"比价参考 ¥128起" -> 暂无自营现货
-    page = must_replace(page, "比价参考 ¥128起", "暂无自营现货", "Cursor 参考价")
-
-    # 4h) Gemini 卡:未核实的"直充参考 ¥139起" -> 店内在售 ¥146(12-09 晚后台实查),按钮改去店内查看
-    g_start = page.index("Gemini AI Pro")
-    g_end = page.index("Perplexity Pro", g_start)
-    g_slice = page[g_start:g_end]
-    g_slice = must_replace(g_slice, "直充参考 ¥139起", "店内在售 ¥146", "Gemini 参考价")
-    old_btn = ('            <button\n              type="button"\n'
-               '              onclick="jumpToCompareTab(\'Cursor/其他\')"\n'
-               '              class="py-2 px-3.5 rounded-xl bg-paper border border-line text-ink text-xs font-semibold hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors"\n'
-               '            >\n              查看方案 →\n            </button>')
-    new_btn = ('            <a\n              href="%s"\n'
-               '              target="_blank"\n              rel="noopener noreferrer"\n'
-               '              class="py-2 px-3.5 rounded-xl bg-paper border border-line text-ink text-xs font-semibold hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors"\n'
-               '            >\n              去店内查看 →\n            </a>' % OWN_SHOP_URL)
-    g_slice = must_replace(g_slice, old_btn, new_btn, "Gemini 按钮")
-    page = page[:g_start] + g_slice + page[g_end:]
-
-    # 4i) 排障卡片:无来源的 90% 已在模板里删掉,此处只做回归守卫(模板再出现即报错)
-    if "90% 并非余额不足" in page:
-        raise ValueError("模板里出现无来源的排障 90% 表述,请先在模板里删掉再构建")
-
-    # 4j) 出海基建:未接入的联盟槽位(#affiliate-*) -> 即将接入,不放死链
-    for ph in ("#affiliate-card-2",):  # 野卡(已停卡)/接码/住宅IP槽位已撤,不再占位
-        page = must_replace(page, 'url: "%s"' % ph, "url: null", "基建占位链接 %s" % ph)
-    old_link = ('          <div class="mt-4 pt-3 border-t border-line flex justify-end">\n'
-                '            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-ink hover:text-emeraldbrand transition-colors">\n'
-                '              前往配置 ↗\n'
-                '            </a>\n'
-                '          </div>')
-    new_link = ('          <div class="mt-4 pt-3 border-t border-line flex justify-end">\n'
-                '            ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-ink hover:text-emeraldbrand transition-colors">前往配置 ↗</a>` : `<span class="text-xs font-medium text-muted">即将接入</span>`}\n'
-                '          </div>')
-    page = must_replace(page, old_link, new_link, "基建渲染")
-
-    # 4k) Umami(有 ID 才注入)
-    if UMAMI_WEBSITE_ID:
-        page = must_replace(
-            page, "</head>",
-            '  <script defer src="https://cloud.umami.is/script.js" '
-            'data-website-id="%s"></script>\n</head>' % UMAMI_WEBSITE_ID, "Umami")
-
-    # 4l) V4.1 任务一:直通车与免责栏是模板里的静态段,必须随构建保留,丢了就报错不写出
-    for marker in ("id=\"direct-express\"", "服务说明与售后边界", "rel=\"canonical\"", "先看清分类再比价"):
-        if marker not in page:
-            raise SystemExit("构建中止:模板缺少 %s,先修 template_v2.html" % marker)
-
-    # 4m) 比价行静态化(2026-12-11 终裁根治项):报价行原是 JS 渲染,爬虫/无 JS 方看不到价格。
-    # 本构建把全部展示行直接写进 <tbody>(价格升序,与 JS 默认排序一致),Tab 按钮与计数
-    # 也同步静态输出;JS 在 body 末尾同步执行、首屏绘制前按默认(直充)重渲染,无可见跳变。
-    tab_counts = {t: (len(rows) if t == "全部" else sum(1 for r in rows if r["category"] == t))
-                  for t in TEMPLATE_TABS}
-    page = must_replace(
-        page,
-        '        <div id="compareTabs" class="flex flex-wrap items-center gap-1.5">\n          <!-- JS 渲染 -->\n        </div>',
-        '        <div id="compareTabs" class="flex flex-wrap items-center gap-1.5">\n          %s\n        </div>' % tabs_html_static(tab_counts),
-        "静态 Tab 按钮")
-    page = must_replace(
-        page,
-        '          <tbody id="compareTableBody" class="divide-y divide-line">\n            <!-- JS 渲染 -->\n          </tbody>',
-        '          <tbody id="compareTableBody" class="divide-y divide-line">%s\n          </tbody>'
-        % "".join(row_html_table(r) for r in rows),
-        "静态报价行")
-    page = must_replace(page, '<strong id="compareCount" class="text-ink">加载中…</strong>',
-                        '<strong id="compareCount" class="text-ink">%d</strong>' % len(rows), "静态计数")
-    # 静态化回归守卫:只数 <tbody> 里的行(JS 源码里有同款字符串,全页数会多 1 条);
-    # 行数须与展示数一致,两种模式标注须都在
-    tb_start = page.index('<tbody id="compareTableBody"')
-    tb_end = page.index('</tbody>', tb_start)
-    n_static = page[tb_start:tb_end].count('<tr class="hover:bg-paper/70 transition-colors">')
-    if n_static != len(rows):
-        raise SystemExit("构建中止:静态报价行 %d 条,与展示 %d 条不一致" % (n_static, len(rows)))
-    if "直充带质保" not in page or "裸低价" not in page:
-        raise SystemExit("构建中止:静态行缺少模式标注(直充带质保/裸低价)")
-
-    with open(out_html, "w", encoding="utf-8") as f:
-        f.write(page)
-
-    # 5) 博客(独立构建,每日重建不丢页) + sitemap(含博客 URL)
+    # 3) 同步构建 v5 外观博客页 + sitemap.xml
     blog_urls = build_blog()
     all_urls = [(SITE_URL, date_str, "daily", "1.0")]
     all_urls += [(u["url"], u["lastmod"], "weekly", "0.8") for u in blog_urls]
@@ -817,31 +631,10 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
                + "".join('  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq>'
                          '<priority>%s</priority></url>\n' % u for u in all_urls)
                + '</urlset>\n')
-    with open(out_sitemap, "w", encoding="utf-8") as f:
+    with open(out_sitemap, "w", encoding="utf-8", newline="\n") as f:
         f.write(sitemap)
-
-    print("=== v4 build 完成 ===")
-    print("抓取: %s 条 / %d 家店(fetched_at %s)" % (crawled if crawled else len(items), scanned_shops, fetched_at))
-    for line in flog:
-        print(line)
-    print("展示: %d 条(直充 %d / 成品号 %d / Cursor-其他 %d)"
-          % (len(rows),
-             sum(1 for r in rows if r["category"] == "直充"),
-             sum(1 for r in rows if r["category"] == "成品号"),
-             sum(1 for r in rows if r["category"] == "Cursor/其他")))
-    print("模式: 直充带质保 %d 条 / 裸低价 %d 条(仅按标题判定,本站不核实第三方质保)"
-          % (sum(1 for r in rows if r["mode"] == "直充带质保"),
-             sum(1 for r in rows if r["mode"] == "裸低价")))
-    print("静态行: index.html 内报价 <tr> %d 条(与展示数一致,爬虫可见)" % n_static)
-    print("直充中位价(过滤后): %s | 成品号最低有货价: %s"
-          % (med_direct_str, ("¥%g" % fin_min) if fin_min is not None else "无"))
-    print("自营行: %s" % [("%s ¥%g" % (r["shop"], r["price"])) for r in rows if r["isOwn"]])
-    print("写出: %s (%d 字节) / %s" % (out_html, os.path.getsize(out_html), out_sitemap))
-
-    # 6) 同步构建 v5 预览页(使用同一份真实数据与过滤结果)
-    build_v5(prices_path=prices_path, out_html="preview-v5/index.html", is_preview=True,
-             _ctx={"data": data, "kept": kept, "fstats": fstats, "date_str": date_str})
-    return {"displayed": len(rows), "median_direct": med_direct, "fin_min": fin_min}
+    print("写出: %s" % out_sitemap)
+    return res
 
 
 # ================= v5 改版构建(数据研究站风) =================
@@ -883,26 +676,30 @@ def extract_warranty(title):
     return "有写质保"
 
 
-def _v5_header(root):
+def _v5_header(root, is_home=True):
+    home_href = "#top" if is_home else root
+    anchor_prefix = "" if is_home else root
+    posts_attr = ' style="color:var(--ink);font-weight:600"' if not is_home else ""
     return (
         '<header class="site-head">\n'
         '  <div class="wrap">\n'
-        '    <a class="brand" href="#top">\n'
+        '    <a class="brand" href="%s">\n'
         '      <span class="brand-name">数卡星球</span>\n'
         '      <span class="brand-sub">海外 AI 订阅严选与排障</span>\n'
         '    </a>\n'
         '    <nav class="nav" aria-label="主导航">\n'
-        '      <a href="#quotes">严选报价</a>\n'
-        '      <a href="#diag">报错速查</a>\n'
-        '      <a href="#vendors">六大厂</a>\n'
-        '      <a href="#method">数据与方法</a>\n'
-        '      <a href="%sposts/">排障文章</a>\n'
+        '      <a href="%s#quotes">严选报价</a>\n'
+        '      <a href="%s#diag">报错速查</a>\n'
+        '      <a href="%s#vendors">六大厂</a>\n'
+        '      <a href="%s#method">数据与方法</a>\n'
+        '      <a href="%sposts/"%s>排障文章</a>\n'
         '    </nav>\n'
         '    <a class="head-tg" href="%s" target="_blank" rel="noopener noreferrer">\n'
         '      %s<span>TG 日报</span><span class="handle">@wzrjjl</span>\n'
         '    </a>\n'
         '  </div>\n'
-        '</header>' % (root, TG_CHANNEL_URL, TG_SVG)
+        '</header>' % (home_href, anchor_prefix, anchor_prefix, anchor_prefix, anchor_prefix,
+                       root, posts_attr, TG_CHANNEL_URL, TG_SVG)
     )
 
 
@@ -917,11 +714,11 @@ def _v5_footer(root):
         '        <p>透明披露：标注「站长自营」的商品由本站维护者经营，其余均为独立第三方公开报价，保留商家原始链接。报价每日自动抓取，价格、库存与第三方质保均以商家实际下单页为准。</p>\n'
         '      </div>\n'
         '      <div class="foot-links">\n'
-        '        <a href="#quotes">ChatGPT Plus 严选报价</a>\n'
-        '        <a href="#diag">常见付款与账号报错速查</a>\n'
+        '        <a href="%s#quotes">ChatGPT Plus 严选报价</a>\n'
+        '        <a href="%s#diag">常见付款与账号报错速查</a>\n'
         '        <a href="%sposts/">排障文章归档</a>\n'
-        '        <a href="#method">数据来源与过滤方法</a>\n'
-        '        <a href="#warranty">服务说明与售后边界</a>\n'
+        '        <a href="%s#method">数据来源与过滤方法</a>\n'
+        '        <a href="%s#warranty">服务说明与售后边界</a>\n'
         '        <a href="%s" target="_blank" rel="noopener noreferrer">Telegram 每日行情与售后 @wzrjjl ↗</a>\n'
         '      </div>\n'
         '    </div>\n'
@@ -930,7 +727,7 @@ def _v5_footer(root):
         '      <span>静态构建 · 数据公开可核验</span>\n'
         '    </div>\n'
         '  </div>\n'
-        '</footer>' % (root, TG_CHANNEL_URL)
+        '</footer>' % (root, root, root, root, root, TG_CHANNEL_URL)
     )
 
 
@@ -1223,11 +1020,20 @@ def build_v5(prices_path="prices.json", out_html="preview-v5/index.html", is_pre
             raise ValueError("v5 模板缺少占位符: %s" % k)
         page = page.replace(k, v)
 
+    if UMAMI_WEBSITE_ID:
+        page = must_replace(
+            page, "</head>",
+            '  <script defer src="https://cloud.umami.is/script.js" '
+            'data-website-id="%s"></script>\n</head>' % UMAMI_WEBSITE_ID, "Umami")
+
     leftover = re.findall(r"\{\{[A-Z0-9_]+\}\}", page)
     if leftover:
         raise SystemExit("构建中止:v5 页面存在未替换占位符 %r" % leftover)
-    if ('<link rel="canonical" href="%s" />' % canonical) not in page:
-        raise SystemExit("构建中止:v5 页面 canonical 校验失败")
+    for marker in ('id="direct-express"', "服务说明与售后边界", '<link rel="canonical" href="%s" />' % canonical):
+        if marker not in page:
+            raise SystemExit("构建中止:v5 页面缺少关键标记 %s" % marker)
+    if not is_preview and "noindex" in page:
+        raise SystemExit("构建中止:正式首页不应含 noindex")
     tb_s = page.index('<tbody id="qBody">')
     tb_e = page.index('</tbody>', tb_s)
     n_tr = page[tb_s:tb_e].count("<tr")
