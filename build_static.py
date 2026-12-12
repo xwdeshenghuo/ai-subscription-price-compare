@@ -215,14 +215,18 @@ def load_blacklist():
 
 
 def record_stock_history(items, date_str):
-    """把今日库存快照追加进 stock_history.jsonl,供红线 2(连续 3 天库存未知)以后执行。"""
+    """把今日库存快照追加进 stock_history.jsonl,供红线 2(连续 3 天库存未知)以后执行。
+    按 date_str 幂等:同一天已有记录则不再重复追加。"""
     p = os.path.join(BASE, "stock_history.jsonl")
+    existing = load_stock_history()
+    if any(date_str in m for m in existing.values()):
+        return 0
     lines = []
     for it in items:
         key = "%s|%s" % (it.get("shop") or "", it.get("title") or "")
         sk, _ = own_stock(it) if is_own(it) else parse_stock(it.get("stock"))
         lines.append(json.dumps({"date": date_str, "key": key, "stock": sk}, ensure_ascii=False))
-    with open(p, "a", encoding="utf-8") as f:
+    with open(p, "a", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
     return len(lines)
 
@@ -247,15 +251,15 @@ def load_stock_history():
     return hist
 
 
-def whitelist_filter(items, date_str):
-    """严选过滤(5 条红线)。返回 (kept, log_lines)。
+def whitelist_filter(items, date_str, return_stats=False):
+    """严选过滤(5 条红线)。返回 (kept, log_lines); return_stats=True 时返回 (kept, log_lines, stats)。
     红线 2、3 因数据不足本版暂不执行,见文件头数据铁律,日志里如实写明。"""
     log = []
     bl_shops, bl_titles = load_blacklist()
     hist = load_stock_history()
     hist_dates = sorted({d for m in hist.values() for d in m})
     kept = []
-    n_rule1 = n_rule4 = n_rule5 = n_out = n_noprice = 0
+    n_rule1 = n_rule2 = n_rule4 = n_rule5 = n_out = n_noprice = 0
     for it in items:
         shop = (it.get("shop") or "").lower()
         title = (it.get("title") or "")
@@ -299,7 +303,8 @@ def whitelist_filter(items, date_str):
                 continue
             kept2.append(it)
         kept = kept2
-        log.append("红线2:已执行,3 天(%s)库存未知踢出 %d 条" % ("~".join([last3[0], last3[-1]]), before - len(kept)))
+        n_rule2 = before - len(kept)
+        log.append("红线2:已执行,3 天(%s)库存未知踢出 %d 条" % ("~".join([last3[0], last3[-1]]), n_rule2))
     else:
         log.append("红线2:未执行——库存历史仅 %d 天(%s),满 3 天后自动执行" % (len(hist_dates), hist_dates[-1] if hist_dates else "无"))
     # 红线 3:全站 score 全空,执行即清空,暂不执行
@@ -307,6 +312,14 @@ def whitelist_filter(items, date_str):
     log.append("红线3:未执行——%d 条里有评分的仅 %d 条,执行会清空全站;待抓到评分数再启用" % (len(items), n_scored))
     log.append("过滤汇总:原始 %d 条 → 展示 %d 条(红线1踢 %d,红线4改类 %d,红线5踢 %d,缺货踢 %d,无价踢 %d)"
                % (len(items), len(kept), n_rule1, n_rule4, n_rule5, n_out, n_noprice))
+    if return_stats:
+        stats = {
+            "raw": len(items), "displayed": len(kept),
+            "rule1": n_rule1, "rule2": n_rule2, "rule4": n_rule4,
+            "rule5": n_rule5, "out": n_out, "noprice": n_noprice,
+            "hist_days": len(hist_dates),
+        }
+        return kept, log, stats
     return kept, log
 
 
@@ -631,7 +644,7 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
 
     # 1) 先记今日库存历史,再过滤(红线 2 用的是今天之前的历史 + 今天刚记的)
     record_stock_history(items, date_str)
-    kept, flog = whitelist_filter(items, date_str)
+    kept, flog, fstats = whitelist_filter(items, date_str, return_stats=True)
 
     # 2) 分类统计(过滤后)与中位价
     def median_of(cat):
@@ -824,7 +837,415 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
           % (med_direct_str, ("¥%g" % fin_min) if fin_min is not None else "无"))
     print("自营行: %s" % [("%s ¥%g" % (r["shop"], r["price"])) for r in rows if r["isOwn"]])
     print("写出: %s (%d 字节) / %s" % (out_html, os.path.getsize(out_html), out_sitemap))
+
+    # 6) 同步构建 v5 预览页(使用同一份真实数据与过滤结果)
+    build_v5(prices_path=prices_path, out_html="preview-v5/index.html", is_preview=True,
+             _ctx={"data": data, "kept": kept, "fstats": fstats, "date_str": date_str})
     return {"displayed": len(rows), "median_direct": med_direct, "fin_min": fin_min}
+
+
+# ================= v5 改版构建(数据研究站风) =================
+TG_SVG = (
+    '<svg class="tg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M21 5 2 12.5l7 2.2M21 5l-2.5 14-5.5-4.3M21 5 9 14.7v4.8l3.5-3.3"/></svg>'
+)
+
+
+def _fmt_price_short(v):
+    if abs(v - round(v)) < 1e-6:
+        return "%d" % int(round(v))
+    s = "%.2f" % v
+    return s.rstrip("0").rstrip(".")
+
+
+def extract_warranty(title):
+    """只摘录商家标题原文里写明的质保时长;未写明则返回 None。本站不核实第三方质保。"""
+    t = title or ""
+    if "质保" not in t:
+        return None
+    m = re.search(r"质保(?:订阅|封号|订阅和封号|订阅\+封号)?[\s：:]*(\d+)\s*天", t)
+    if m:
+        return "%s天" % m.group(1)
+    m = re.search(r"(\d+)\s*天[\s·|｜]*(?:官方|全程)?质保", t)
+    if m:
+        return "%s天" % m.group(1)
+    m = re.search(r"质保(?:订阅)?[\s：:]*(?:一|1)\s*个月", t)
+    if m:
+        return "1个月"
+    m = re.search(r"(?:一|1)\s*个月[\s·|｜]*质保", t)
+    if m:
+        return "1个月"
+    if "全程质保" in t or "质保全程" in t:
+        return "全程(标题写)"
+    if "长期质保" in t or "长质保" in t:
+        return "长期(标题写)"
+    return "有写质保"
+
+
+def _v5_header(root):
+    return (
+        '<header class="site-head">\n'
+        '  <div class="wrap">\n'
+        '    <a class="brand" href="#top">\n'
+        '      <span class="brand-name">数卡星球</span>\n'
+        '      <span class="brand-sub">海外 AI 订阅严选与排障</span>\n'
+        '    </a>\n'
+        '    <nav class="nav" aria-label="主导航">\n'
+        '      <a href="#quotes">严选报价</a>\n'
+        '      <a href="#diag">报错速查</a>\n'
+        '      <a href="#vendors">六大厂</a>\n'
+        '      <a href="#method">数据与方法</a>\n'
+        '      <a href="%sposts/">排障文章</a>\n'
+        '    </nav>\n'
+        '    <a class="head-tg" href="%s" target="_blank" rel="noopener noreferrer">\n'
+        '      %s<span>TG 日报</span><span class="handle">@wzrjjl</span>\n'
+        '    </a>\n'
+        '  </div>\n'
+        '</header>' % (root, TG_CHANNEL_URL, TG_SVG)
+    )
+
+
+def _v5_footer(root):
+    return (
+        '<footer class="site-foot">\n'
+        '  <div class="wrap">\n'
+        '    <div class="foot-grid">\n'
+        '      <div>\n'
+        '        <div class="foot-brand">数卡星球 · 海外 AI 订阅严选与排障</div>\n'
+        '        <p>独立第三方比价与排障站点，与 OpenAI、Google、Anthropic、Anysphere、Perplexity、xAI 等厂商无隶属关系。</p>\n'
+        '        <p>透明披露：标注「站长自营」的商品由本站维护者经营，其余均为独立第三方公开报价，保留商家原始链接。报价每日自动抓取，价格、库存与第三方质保均以商家实际下单页为准。</p>\n'
+        '      </div>\n'
+        '      <div class="foot-links">\n'
+        '        <a href="#quotes">ChatGPT Plus 严选报价</a>\n'
+        '        <a href="#diag">常见付款与账号报错速查</a>\n'
+        '        <a href="%sposts/">排障文章归档</a>\n'
+        '        <a href="#method">数据来源与过滤方法</a>\n'
+        '        <a href="#warranty">服务说明与售后边界</a>\n'
+        '        <a href="%s" target="_blank" rel="noopener noreferrer">Telegram 每日行情与售后 @wzrjjl ↗</a>\n'
+        '      </div>\n'
+        '    </div>\n'
+        '    <div class="copy">\n'
+        '      <span>© 2026 数卡星球 Shuka Planet</span>\n'
+        '      <span>静态构建 · 数据公开可核验</span>\n'
+        '    </div>\n'
+        '  </div>\n'
+        '</footer>' % (root, TG_CHANNEL_URL)
+    )
+
+
+def _render_chart_v5(warr_rows, med_warr):
+    """用直充带质保的真实报价生成纯 HTML/CSS 分布点图,零外部图表库依赖。"""
+    if not warr_rows:
+        return '          <p class="chart-foot">今日暂无直充带质保样本。</p>'
+    prices = [r["price"] for r in warr_rows]
+    lo, hi = min(prices), max(prices)
+    span = hi - lo
+
+    def x_pct(p):
+        if span <= 0:
+            return 50.0
+        return 4.0 + 92.0 * (p - lo) / span
+
+    # 按价格升序排列,同价位时把自营放在最上层,避免被遮挡
+    ordered = sorted(warr_rows, key=lambda r: (r["price"], r["isOwn"]))
+    stacks = []  # [(last_x, count)]
+    placed = []
+    max_level = 0
+    for r in ordered:
+        x = x_pct(r["price"])
+        lvl = 0
+        matched = False
+        for i, (sx, cnt) in enumerate(stacks):
+            if abs(x - sx) < 2.2:
+                lvl = cnt
+                stacks[i] = (sx, cnt + 1)
+                matched = True
+                break
+        if not matched:
+            stacks.append((x, 1))
+        if lvl > max_level:
+            max_level = lvl
+        placed.append((r, x, lvl))
+
+    plot_h = max(124, 62 + (max_level + 1) * 14)
+    med_x = x_pct(med_warr)
+    med_cls = "plot-median flip" if med_x > 72 else "plot-median"
+
+    parts = ['          <div class="plot" style="height:%dpx" role="img" aria-label="直充带质保价格分布图，区间 ¥%s 至 ¥%s，中位价 ¥%s">'
+             % (plot_h, _fmt_price_short(lo), _fmt_price_short(hi), _fmt_price_short(med_warr))]
+    parts.append('            <div class="plot-base"></div>')
+    parts.append('            <div class="%s" style="left:%.2f%%"><span class="num">中位 ¥%s</span></div>'
+                 % (med_cls, med_x, _fmt_price_short(med_warr)))
+
+    own_info = None
+    for r, x, lvl in placed:
+        bottom = 32 + lvl * 14
+        cls = "plot-dot own" if r["isOwn"] else "plot-dot"
+        tip = "%s · ¥%s%s" % (r["shop"], _fmt_price_short(r["price"]), "（站长自营）" if r["isOwn"] else "")
+        parts.append('            <span class="%s" style="left:%.2f%%;bottom:%dpx" title="%s"></span>'
+                     % (cls, x, bottom, esc(tip)))
+        if r["isOwn"]:
+            own_info = (x, bottom, r["price"])
+
+    if own_info:
+        ox, obot, oprice = own_info
+        lbl_bottom = obot + 18
+        if abs(ox - med_x) < 15:
+            # 靠近中位线时错开到另一侧,防止文字碰撞
+            if med_x > 72:
+                ox_lbl = ox + 1.5
+                align_cls = "plot-own-label align-l num"
+            else:
+                ox_lbl = ox - 1.5
+                align_cls = "plot-own-label align-r num"
+        elif ox < 14:
+            ox_lbl = ox
+            align_cls = "plot-own-label align-l num"
+        elif ox > 86:
+            ox_lbl = ox
+            align_cls = "plot-own-label align-r num"
+        else:
+            ox_lbl = ox
+            align_cls = "plot-own-label num"
+        parts.append('            <span class="%s" style="left:%.2f%%;bottom:%dpx">自营 ¥%s</span>'
+                     % (align_cls, ox_lbl, lbl_bottom, _fmt_price_short(oprice)))
+
+    # 底部刻度
+    parts.append('            <span class="plot-tick l num" style="left:4%%">¥%s</span>' % _fmt_price_short(lo))
+    if span > 0 and 20 < med_x < 80:
+        parts.append('            <span class="plot-tick num" style="left:%.2f%%">¥%s</span>' % (med_x, _fmt_price_short(med_warr)))
+    if span > 0:
+        parts.append('            <span class="plot-tick r num" style="left:96%%">¥%s</span>' % _fmt_price_short(hi))
+    parts.append('          </div>')
+    return "\n".join(parts)
+
+
+def _render_row_v5(r):
+    cls = ' class="own"' if r["isOwn"] else ""
+    pin = '<span class="pin">站长自营</span>' if r["isOwn"] else ""
+    if r["mode"] == "直充带质保":
+        mode_html = '<span class="tag tag-warr">直充带质保</span>'
+    else:
+        cat_txt = r["rawCategory"] if r["rawCategory"] not in ("未分类", "其他") else "其他"
+        mode_html = '<span class="tag tag-bare">裸低价</span> <span class="tag-cat">%s</span>' % esc(cat_txt)
+    if r["warranty"]:
+        warr_html = '<span class="warr">%s</span>' % esc(r["warranty"])
+    else:
+        warr_html = '<span class="warr none">未写明</span>'
+    stock_cls = "stock in" if r["stock"] == "in" else "stock"
+    meta_parts = [p for p in (r["platform"], r["refreshedShort"]) if p]
+    meta_html = '<div class="item-meta">%s</div>' % esc(" · ".join(meta_parts)) if meta_parts else ""
+    q_key = (r["shop"] + " " + r["title"] + " " + r["platform"] + " " + r["rawCategory"]).lower()
+    cta = "下单" if r["isOwn"] else "前往"
+    rel = "noopener noreferrer" if r["isOwn"] else "noopener noreferrer nofollow"
+    return (
+        '\n            <tr%s data-mode="%s" data-stock="%s" data-price="%.2f" data-q="%s">\n'
+        '              <td class="c-shop">\n'
+        '                <div class="shop-name"><span class="n" title="%s">%s</span>%s</div>\n'
+        '                <div class="item-title" title="%s">%s</div>\n'
+        '                %s\n'
+        '              </td>\n'
+        '              <td class="c-mode">%s</td>\n'
+        '              <td class="c-warr">%s</td>\n'
+        '              <td class="c-stock"><span class="%s">%s</span></td>\n'
+        '              <td class="c-price r"><span class="price num">¥%.2f</span></td>\n'
+        '              <td class="c-go r"><a class="go" href="%s" target="_blank" rel="%s">%s ↗</a></td>\n'
+        '            </tr>'
+        % (cls, esc(r["mode"]), esc(r["stock"]), r["price"], esc(q_key),
+           esc(r["shop"]), esc(r["shop"]), pin,
+           esc(r["title"]), esc(r["title"]),
+           meta_html,
+           mode_html, warr_html,
+           stock_cls, esc(r["stockText"]),
+           r["price"], esc(r["url"]), rel, cta)
+    )
+
+
+def _render_funnel_v5(meta, fstats):
+    crawled = meta.get("crawled") or fstats["raw"]
+    dropped = meta.get("dropped") or {}
+    rows = [("CardNav 公开榜单抓取", "%d 条" % crawled)]
+    if dropped.get("first_login_only"):
+        rows.append(("抓数过滤：标题含「首登」", "− %d 条" % dropped["first_login_only"]))
+    if dropped.get("price_below_60"):
+        rows.append(("抓数过滤：标价低于 ¥60", "− %d 条" % dropped["price_below_60"]))
+    if dropped.get("out_of_stock"):
+        rows.append(("抓数过滤：缺货", "− %d 条" % dropped["out_of_stock"]))
+    if meta.get("own_shops_merged"):
+        rows.append(("并入站长自营台账", "+ %d 条" % meta["own_shops_merged"]))
+    if fstats["rule1"]:
+        rows.append(("构建过滤：标称直充低于 ¥100", "− %d 条" % fstats["rule1"]))
+    if fstats["rule2"]:
+        rows.append(("构建过滤：连续 3 天库存未知", "− %d 条" % fstats["rule2"]))
+    if fstats["rule5"]:
+        rows.append(("构建过滤：人工黑名单", "− %d 条" % fstats["rule5"]))
+    if fstats["out"]:
+        rows.append(("构建过滤：缺货", "− %d 条" % fstats["out"]))
+    out = ['              <tr><td>%s</td><td class="n">%s</td></tr>' % (esc(k), esc(v)) for k, v in rows]
+    out.append('              <tr class="total"><td>最终页面展示</td><td class="n">%d 条</td></tr>' % fstats["displayed"])
+    return "\n".join(out)
+
+
+def build_v5(prices_path="prices.json", out_html="preview-v5/index.html", is_preview=True, _ctx=None):
+    """构建 v5 首页/预览页:完全复用 build_static 的真实数据与过滤口径。"""
+    prices_path = os.path.join(BASE, prices_path) if not os.path.isabs(prices_path) else prices_path
+    out_html = os.path.join(BASE, out_html) if not os.path.isabs(out_html) else out_html
+    tpl_path = os.path.join(BASE, "template_v5.html")
+
+    if _ctx is not None:
+        data = _ctx["data"]
+        kept = _ctx["kept"]
+        fstats = _ctx["fstats"]
+        date_str = _ctx["date_str"]
+    else:
+        with open(prices_path, encoding="utf-8") as f:
+            data = json.load(f)
+        meta0 = data.get("meta", {})
+        fetched0 = meta0.get("fetched_at") or ""
+        try:
+            date_str = datetime.fromisoformat(fetched0).strftime("%Y-%m-%d")
+        except ValueError:
+            date_str = datetime.now(CST).strftime("%Y-%m-%d")
+        record_stock_history(data["items"], date_str)
+        kept, _, fstats = whitelist_filter(data["items"], date_str, return_stats=True)
+
+    meta = data.get("meta", {})
+    fetched_at = meta.get("fetched_at") or ""
+    asof = fetched_at[:16].replace("T", " ") if len(fetched_at) >= 16 else date_str
+    crawled = meta.get("crawled") or len(data["items"])
+    tracker_date = meta.get("tracker_date") or date_str
+
+    rows = []
+    for it in kept:
+        cat = it.get("_reclass") or normalize_category(it.get("variant"))
+        own = is_own(it)
+        sk, sk_txt = own_stock(it) if own else parse_stock(it.get("stock"))
+        url = it.get("url") or ""
+        if own and "16688" in (it.get("shop") or "") and "Plus" in (it.get("title") or ""):
+            url = OWN_PLUS_URL
+        ref = (it.get("refreshed") or "")
+        ref_short = ref[5:16].replace("T", " ") if len(ref) >= 16 else ref
+        title = it.get("title") or ""
+        rows.append({
+            "rawCategory": cat,
+            "category": template_category(cat),
+            "mode": mode_of(cat, title),
+            "warranty": extract_warranty(title),
+            "title": title,
+            "shop": it.get("shop") or "",
+            "platform": it.get("platform") or "",
+            "refreshedShort": ref_short,
+            "isOwn": bool(own),
+            "price": float(it["price"]),
+            "stock": sk,
+            "stockText": sk_txt,
+            "url": url,
+        })
+    # 自营置顶,其余价格升序
+    rows.sort(key=lambda r: (not r["isOwn"], r["price"]))
+
+    warr_rows = [r for r in rows if r["mode"] == "直充带质保"]
+    bare_rows = [r for r in rows if r["mode"] != "直充带质保"]
+    warr_prices = [r["price"] for r in warr_rows]
+    med_warr = statistics.median(warr_prices) if warr_prices else None
+    lo_warr = min(warr_prices) if warr_prices else None
+    hi_warr = max(warr_prices) if warr_prices else None
+    warr_shops = len({r["shop"] for r in warr_rows})
+
+    own_row = next((r for r in rows if r["isOwn"]), None)
+    own_price = own_row["price"] if own_row else 122.0
+    own_warr = (own_row["warranty"] if own_row and own_row["warranty"] else "30天")
+
+    if med_warr is not None and warr_prices:
+        cheaper = sum(1 for p in warr_prices if p < own_price)
+        rank_txt = "按价格排第 %d / %d 位" % (cheaper + 1, len(warr_prices))
+        diff = own_price - med_warr
+        if abs(diff) < 0.01:
+            pos_txt = "与今日 %d 条直充带质保中位价（¥%s）持平" % (len(warr_prices), _fmt_price_short(med_warr))
+        elif diff < 0:
+            pos_txt = "低于今日 %d 条直充带质保中位价（¥%s）¥%s" % (len(warr_prices), _fmt_price_short(med_warr), _fmt_price_short(-diff))
+        else:
+            pos_txt = "高于今日 %d 条直充带质保中位价（¥%s）¥%s" % (len(warr_prices), _fmt_price_short(med_warr), _fmt_price_short(diff))
+        own_context = "%s（%s）。" % (pos_txt, rank_txt)
+    else:
+        own_context = "今日直充带质保样本较少，价格与库存以 16688 店铺下单页为准。"
+
+    root = "../" if is_preview else ""
+    canonical = (SITE_URL + "preview-v5/") if is_preview else SITE_URL
+    robots_meta = '  <meta name="robots" content="noindex, nofollow" />' if is_preview else ""
+    preview_bar = (
+        '<div class="preview-bar">当前为首页改版预览（<strong>preview-v5</strong>）· 接入真实每日抓价数据 · '
+        '<a href="../" style="color:#fff;text-decoration:underline;margin-left:6px">查看现版首页</a></div>'
+    ) if is_preview else ""
+
+    with open(tpl_path, encoding="utf-8") as f:
+        tpl = f.read()
+
+    # 文案红线守卫:检查模板本身不含低端营销词与未确认价格
+    for bad in ("黑卡", "杂牌", "发卡", "秒到账", "全网最低", "掉线包赔", "立省 30%", "24h自动发", "老客续费"):
+        if bad in tpl:
+            raise SystemExit("构建中止:template_v5.html 出现禁词 %r" % bad)
+
+    replacements = {
+        "{{ROBOTS_META}}": robots_meta,
+        "{{CANONICAL}}": canonical,
+        "{{ROOT}}": root,
+        "{{PREVIEW_BAR}}": preview_bar,
+        "{{HEADER}}": _v5_header(root),
+        "{{FOOTER}}": _v5_footer(root),
+        "{{ASOF}}": esc(asof),
+        "{{STAT_MEDIAN}}": ("¥%s" % _fmt_price_short(med_warr)) if med_warr is not None else "—",
+        "{{STAT_RANGE}}": ("¥%s–%s" % (_fmt_price_short(lo_warr), _fmt_price_short(hi_warr))) if lo_warr is not None else "—",
+        "{{STAT_WARR_COUNT}}": str(len(warr_rows)),
+        "{{STAT_WARR_SHOPS}}": str(warr_shops),
+        "{{STAT_SAMPLE}}": "%d → %d" % (crawled, len(rows)),
+        "{{OWN_PRICE}}": _fmt_price_short(own_price),
+        "{{OWN_WARR}}": esc(own_warr),
+        "{{OWN_URL}}": OWN_PLUS_URL,
+        "{{OWN_CONTEXT}}": esc(own_context),
+        "{{YT_PRICE}}": "85",
+        "{{SHOP_URL}}": OWN_SHOP_URL,
+        "{{CHART}}": _render_chart_v5(warr_rows, med_warr),
+        "{{SEG_WARR}}": str(len(warr_rows)),
+        "{{SEG_ALL}}": str(len(rows)),
+        "{{SEG_BARE}}": str(len(bare_rows)),
+        "{{QUOTE_ROWS}}": "".join(_render_row_v5(r) for r in rows),
+        "{{TG_URL}}": TG_CHANNEL_URL,
+        "{{GEMINI_PRICE}}": "146",
+        "{{GEMINI_DATE}}": "2026-12-09",
+        "{{TRACKER_DATE}}": esc(tracker_date),
+        "{{FUNNEL}}": _render_funnel_v5(meta, fstats),
+    }
+    page = tpl
+    for k, v in replacements.items():
+        if k not in page:
+            raise ValueError("v5 模板缺少占位符: %s" % k)
+        page = page.replace(k, v)
+
+    leftover = re.findall(r"\{\{[A-Z0-9_]+\}\}", page)
+    if leftover:
+        raise SystemExit("构建中止:v5 页面存在未替换占位符 %r" % leftover)
+    if ('<link rel="canonical" href="%s" />' % canonical) not in page:
+        raise SystemExit("构建中止:v5 页面 canonical 校验失败")
+    tb_s = page.index('<tbody id="qBody">')
+    tb_e = page.index('</tbody>', tb_s)
+    n_tr = page[tb_s:tb_e].count("<tr")
+    if n_tr != len(rows):
+        raise SystemExit("构建中止:v5 静态报价行 %d 条,与展示 %d 条不一致" % (n_tr, len(rows)))
+    if "直充带质保" not in page or "裸低价" not in page:
+        raise SystemExit("构建中止:v5 缺少模式标注")
+
+    os.makedirs(os.path.dirname(out_html) or BASE, exist_ok=True)
+    with open(out_html, "w", encoding="utf-8", newline="\n") as f:
+        f.write(page)
+    print("=== v5 build 完成 ===")
+    print("输出: %s (%d 字节) | 静态行 %d 条(直充带质保 %d / 裸低价 %d) | 中位 ¥%s | 区间 ¥%s–%s"
+          % (out_html, os.path.getsize(out_html), n_tr, len(warr_rows), len(bare_rows),
+             _fmt_price_short(med_warr) if med_warr is not None else "—",
+             _fmt_price_short(lo_warr) if lo_warr is not None else "—",
+             _fmt_price_short(hi_warr) if hi_warr is not None else "—"))
+    return {"displayed": len(rows), "warr": len(warr_rows), "bare": len(bare_rows), "median_warr": med_warr}
 
 
 if __name__ == "__main__":

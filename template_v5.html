@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数卡星球 · 海外 AI 订阅严选与排障</title>
+  <meta name="description" content="ChatGPT Plus 等海外 AI 订阅的每日公开报价对照：按充值渠道与商家标注的质保分开比较，附绑卡被拒、续费失败、账号风控等问题的排查步骤。" />
+{{ROBOTS_META}}
+  <link rel="canonical" href="{{CANONICAL}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="数卡星球" />
+  <meta property="og:title" content="数卡星球 · 海外 AI 订阅严选与排障" />
+  <meta property="og:description" content="每日公开报价对照，按渠道与质保分开比较，附常见付款与账号问题排查。" />
+  <meta property="og:url" content="{{CANONICAL}}" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="theme-color" content="#f6f6f4" />
+  <link rel="stylesheet" href="{{ROOT}}assets/site-v5.css" />
+</head>
+<body>
+{{PREVIEW_BAR}}
+{{HEADER}}
+
+<main id="top">
+  <!-- ================= 首屏：今日行情 + 站长自营 ================= -->
+  <section class="hero" id="market">
+    <div class="wrap hero-grid">
+      <div class="hero-intro">
+        <div class="asof"><span class="dot"></span><span>ChatGPT Plus 行情 · 数据截至 <span class="num">{{ASOF}}</span>（北京时间）</span></div>
+        <h1>海外 AI 订阅严选与排障</h1>
+        <p class="lede">每天抓取公开报价，把「充值到你自己的账号、且商家写明质保」的直充，与成品号、半价等其他渠道分开比较；另整理绑卡、续费、账号风控的排查步骤。价格与库存以商家下单页为准。</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">直充带质保 · 中位价</div>
+            <div class="stat-value num">{{STAT_MEDIAN}}</div>
+            <div class="stat-note">今日在列报价的中位数</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">直充带质保 · 价格区间</div>
+            <div class="stat-value num">{{STAT_RANGE}}</div>
+            <div class="stat-note">最低 — 最高</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">直充带质保 · 在列</div>
+            <div class="stat-value num">{{STAT_WARR_COUNT}}<small>条</small></div>
+            <div class="stat-note">来自 {{STAT_WARR_SHOPS}} 家店</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">今日样本 → 展示</div>
+            <div class="stat-value num">{{STAT_SAMPLE}}</div>
+            <div class="stat-note"><a href="#method" class="link-arrow">过滤规则见「数据与方法」</a></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="panel own-card" id="direct-express">
+          <div class="own-top">
+            <span class="badge-own">站长自营</span>
+            <span class="disclose">由本站维护者经营 · 已单独标注</span>
+          </div>
+          <div class="own-body">
+            <h2 class="own-title">ChatGPT Plus 月付</h2>
+            <p class="own-sub">直充 · 充值到你本人的 ChatGPT 账号</p>
+            <div class="own-price">
+              <span class="p num">¥{{OWN_PRICE}}</span><span class="u">/ 月</span>
+              <span class="chip chip-good">质保 {{OWN_WARR}}</span>
+            </div>
+            <dl class="spec">
+              <dt>下单平台</dt><dd>16688 · 数卡星球店</dd>
+              <dt>质保</dt><dd>{{OWN_WARR}}，范围见 <a href="#warranty" class="link-arrow">售后规则</a></dd>
+              <dt>售后</dt><dd>订单号 + 报错截图，发至 Telegram <span class="mono">@wzrjjl</span></dd>
+            </dl>
+            <p class="own-context">{{OWN_CONTEXT}}</p>
+            <div class="own-actions">
+              <a class="btn btn-primary" href="{{OWN_URL}}" target="_blank" rel="noopener noreferrer">前往 16688 下单</a>
+              <a class="btn btn-ghost" href="#warranty">售后规则</a>
+            </div>
+          </div>
+          <div class="own-more">
+            店内另有 YouTube 月付 ¥{{YT_PRICE}}（无独立商品页，以店内价为准）· <a href="{{SHOP_URL}}" target="_blank" rel="noopener noreferrer">前往店铺页 →</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="hero-chart">
+        <div class="panel chart">
+          <div class="chart-head">
+            <div class="chart-title">直充带质保报价分布 · 每个点是一条在列报价</div>
+            <div class="legend"><span><i></i>第三方商家</span><span><i class="own"></i>站长自营</span></div>
+          </div>
+{{CHART}}
+          <p class="chart-foot">只统计「直充带质保」一类（判定口径见下方报价表说明）。悬停圆点可看商家与价格。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 严选报价 ================= -->
+  <section class="section" id="quotes">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Quotes</div>
+          <h2 class="section-title">ChatGPT Plus 严选报价</h2>
+          <p class="section-desc">自营一行固定置顶并标注，其余按价格从低到高排列。点「前往」打开商家原始商品页。</p>
+        </div>
+        <div class="meta-line">数据截至 <span class="num">{{ASOF}}</span> · 来源 CardNav 公开榜单与本站台账</div>
+      </div>
+
+      <div class="legend-defs">
+        <div class="def"><span class="tag tag-warr">直充带质保</span><span>充值到你自己的账号，且商家在商品标题里写明质保。</span></div>
+        <div class="def"><span class="tag tag-bare">裸低价</span><span>成品号、半价、Codex 等其他渠道，或标题未写质保的直充。价格低不等于同一件商品。</span></div>
+      </div>
+
+      <div class="controls">
+        <div class="seg" role="group" aria-label="按类型筛选">
+          <button type="button" data-filter="直充带质保" aria-pressed="true">直充带质保<span class="c">{{SEG_WARR}}</span></button>
+          <button type="button" data-filter="全部" aria-pressed="false">全部<span class="c">{{SEG_ALL}}</span></button>
+          <button type="button" data-filter="裸低价" aria-pressed="false">裸低价<span class="c">{{SEG_BARE}}</span></button>
+        </div>
+        <div class="tools">
+          <label class="chk"><input type="checkbox" id="qInStock" /> 仅看明确有货</label>
+          <select id="qSort" aria-label="排序">
+            <option value="asc">价格从低到高</option>
+            <option value="desc">价格从高到低</option>
+          </select>
+          <input type="search" id="qSearch" placeholder="搜索商家或标题" aria-label="搜索商家或标题" />
+        </div>
+      </div>
+
+      <div class="panel qtable-wrap" id="qWrap" data-filter="直充带质保" data-stock="all">
+        <table class="qtable">
+          <thead>
+            <tr>
+              <th>商家 / 商品标题</th>
+              <th>类型</th>
+              <th>标题所写质保</th>
+              <th>库存</th>
+              <th class="r">价格</th>
+              <th class="r"><span class="sr-only">操作</span></th>
+            </tr>
+          </thead>
+          <tbody id="qBody">{{QUOTE_ROWS}}
+          </tbody>
+        </table>
+        <div class="empty" id="qEmpty">当前条件下没有匹配的报价，换个筛选或清空搜索词试试。</div>
+      </div>
+      <div class="table-foot">
+        <span>当前显示 <strong id="qCount" class="num">{{SEG_WARR}}</strong> 条 · 今日共展示 <span class="num">{{SEG_ALL}}</span> 条</span>
+        <span>「标题所写质保」只摘录商家标题原文，本站未逐家核实第三方质保；价格与库存以商家下单页为准。</span>
+      </div>
+
+      <div class="panel tg-strip">
+        <div>
+          <h3>每日行情与售后：Telegram 频道 <span class="mono">@wzrjjl</span></h3>
+          <p>每天的价格变化摘要同步发在频道里；自营订单的售后也在这里处理。</p>
+        </div>
+        <a class="btn btn-ghost" href="{{TG_URL}}" target="_blank" rel="noopener noreferrer">打开 Telegram 频道</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 报错速查 + 到期提醒 ================= -->
+  <section class="section" id="diag">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Troubleshooting</div>
+          <h2 class="section-title">报错速查</h2>
+          <p class="section-desc">按现象选一项，照顺序排查，查到哪一步解决就停。遇到大面积故障，先看 <a class="link-arrow" href="https://status.openai.com/" target="_blank" rel="noopener noreferrer">OpenAI 官方状态页</a>。</p>
+        </div>
+      </div>
+      <div class="diag-grid">
+        <div class="panel diag">
+          <div class="diag-tabs" role="tablist" aria-label="常见问题">
+            <button type="button" role="tab" id="t-card" aria-controls="p-card" aria-selected="true">绑卡被拒</button>
+            <button type="button" role="tab" id="t-region" aria-controls="p-region" aria-selected="false">地区不支持</button>
+            <button type="button" role="tab" id="t-risk" aria-controls="p-risk" aria-selected="false">账号风控</button>
+            <button type="button" role="tab" id="t-renew" aria-controls="p-renew" aria-selected="false">续费失败</button>
+          </div>
+          <div class="diag-panel" role="tabpanel" id="p-card" aria-labelledby="t-card">
+            <p class="sym">常见提示：<code>Your card has been declined</code>。不一定是余额不足，多数是银行风控或支付网关拦截。</p>
+            <ol class="steps">
+              <li><strong>核对卡片与账单地址。</strong>卡号、有效期、CVV 无误；账单地址与银行登记一致（国家、城市、邮编对应）；余额覆盖月费及可能的税费、跨境手续费。</li>
+              <li><strong>向银行确认拒付原因。</strong>确认已开通境外线上支付和 3D Secure 验证，按银行要求完成验证后再付一次。</li>
+              <li><strong>不要短时间反复重试。</strong>连续失败可能加重风控标记。隔一段时间再试；仍失败就联系 OpenAI 支持，或换一张卡。</li>
+            </ol>
+            <div class="diag-more">
+              <a class="link-arrow" href="{{ROOT}}posts/2026-12-10-chatgpt-card-declined/">阅读全文：绑卡被拒 3 步排查 →</a>
+            </div>
+          </div>
+          <div class="diag-panel" role="tabpanel" id="p-region" aria-labelledby="t-region" hidden>
+            <p class="sym">常见表现：注册、登录或付款时提示所在国家或地区暂不支持。</p>
+            <ol class="steps">
+              <li><strong>先查官方支持范围。</strong>到 <a class="link-arrow" href="https://help.openai.com/" target="_blank" rel="noopener noreferrer">OpenAI 帮助中心</a> 核对当前支持的国家和地区，以官方说明为准。</li>
+              <li><strong>核对资料是否一致。</strong>账号资料所在地区、银行卡归属国家与账单国家应当对应，信息互相矛盾时更容易被拒。</li>
+              <li><strong>不要用虚假资料硬绕。</strong>伪造地址或身份信息可能导致付款失败或账号受限；确实不在支持范围内，可考虑由服务商充值到你本人账号。</li>
+            </ol>
+          </div>
+          <div class="diag-panel" role="tabpanel" id="p-risk" aria-labelledby="t-risk" hidden>
+            <p class="sym">常见表现：登录需要额外验证、功能受限，或收到账号异常的邮件通知。</p>
+            <ol class="steps">
+              <li><strong>先分清是哪类限制。</strong>看官方邮件和页面提示，区分是登录受限、付款受限还是使用受限，再对应处理。</li>
+              <li><strong>先保住账号安全。</strong>修改密码、开启双重验证，检查近期登录记录；避免频繁切换登录地区与网络环境。</li>
+              <li><strong>走官方申诉渠道。</strong>通过帮助中心提交申诉，不要把账号密码交给声称能“解除限制”的第三方。</li>
+            </ol>
+          </div>
+          <div class="diag-panel" role="tabpanel" id="p-renew" aria-labelledby="t-renew" hidden>
+            <p class="sym">常见表现：到期自动续费扣款失败、订阅降级，或付款方式被移除。</p>
+            <ol class="steps">
+              <li><strong>确认当初在哪开通。</strong>网页端（Stripe 账单）、App Store、Google Play 的续费互相独立，要回原渠道处理。</li>
+              <li><strong>检查卡片状态。</strong>余额、有效期、冻结状态和境外交易限额；在原渠道更新付款方式后再观察扣款结果。</li>
+              <li><strong>先排除重复订阅再下单。</strong>确认当前订阅状态，避免网页和应用商店同时扣费；连续两次失败就暂停，隔段时间再试。</li>
+            </ol>
+            <div class="diag-more">
+              <a class="link-arrow" href="{{ROOT}}posts/2026-12-10-chatgpt-plus-renewal-failed/">阅读全文：续费失败 3 步排查 →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel timer">
+          <h3>订阅到期提醒</h3>
+          <p class="d">记下你的到期日，回来时直接看还剩几天。只保存在本机浏览器，不上传。</p>
+          <div class="timer-row">
+            <label for="expDate" class="sr-only">到期日</label>
+            <input type="date" id="expDate" />
+            <button type="button" class="btn btn-ghost" id="expSave">保存</button>
+          </div>
+          <div class="timer-out" id="expOut"><div class="small">尚未设置到期日。</div></div>
+          <button type="button" class="timer-clear" id="expClear">清除记录</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 六大厂对照 ================= -->
+  <section class="section" id="vendors">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Coverage</div>
+          <h2 class="section-title">六大 AI 订阅 · 本站收录现状</h2>
+          <p class="section-desc">官方套餐和价格变动频繁，各地区税费也不同，这里不转述价格，请以官网定价页为准。</p>
+        </div>
+      </div>
+      <div class="panel" style="overflow:hidden">
+        <table class="vtable">
+          <thead><tr><th>服务</th><th>本站收录</th><th>建议</th><th>官方定价</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="v-name">ChatGPT Plus<span class="v-co">OpenAI</span></td>
+              <td class="v-status" data-l="本站收录"><span class="dotm on"></span>每日比价 {{SEG_ALL}} 条 · 站长自营 ¥{{OWN_PRICE}}</td>
+              <td data-l="建议">优先选直充带质保，充值到自己的账号。<a class="link-arrow" href="#quotes">看报价 →</a></td>
+              <td data-l="官方定价"><a class="link-arrow" href="https://chatgpt.com/pricing/" target="_blank" rel="noopener noreferrer">chatgpt.com ↗</a></td>
+            </tr>
+            <tr>
+              <td class="v-name">Gemini<span class="v-co">Google</span></td>
+              <td class="v-status" data-l="本站收录"><span class="dotm mid"></span>自营店内价 ¥{{GEMINI_PRICE}}（{{GEMINI_DATE}} 核对）</td>
+              <td data-l="建议">暂无第三方比价；下单前到店铺页核实价格与库存。<a class="link-arrow" href="{{SHOP_URL}}" target="_blank" rel="noopener noreferrer">店铺页 ↗</a></td>
+              <td data-l="官方定价"><a class="link-arrow" href="https://gemini.google/subscriptions/" target="_blank" rel="noopener noreferrer">gemini.google ↗</a></td>
+            </tr>
+            <tr>
+              <td class="v-name">Claude Pro<span class="v-co">Anthropic</span></td>
+              <td class="v-status" data-l="本站收录"><span class="dotm"></span>未收录报价</td>
+              <td data-l="建议">风控相对严格，建议在本人常用的网络环境下，用合规支付方式自行订阅。</td>
+              <td data-l="官方定价"><a class="link-arrow" href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">claude.com ↗</a></td>
+            </tr>
+            <tr>
+              <td class="v-name">Cursor<span class="v-co">Anysphere</span></td>
+              <td class="v-status" data-l="本站收录"><span class="dotm"></span>未收录报价</td>
+              <td data-l="建议">暂无可核实的渠道，建议官网自行订阅。</td>
+              <td data-l="官方定价"><a class="link-arrow" href="https://cursor.com/" target="_blank" rel="noopener noreferrer">cursor.com ↗</a></td>
+            </tr>
+            <tr>
+              <td class="v-name">Perplexity<span class="v-co">Perplexity AI</span></td>
+              <td class="v-status" data-l="本站收录"><span class="dotm"></span>未收录报价</td>
+              <td data-l="建议">暂无可核实的渠道，建议官网自行订阅。</td>
+              <td data-l="官方定价"><a class="link-arrow" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">perplexity.ai ↗</a></td>
+            </tr>
+            <tr>
+              <td class="v-name">Grok<span class="v-co">xAI</span></td>
+              <td class="v-status" data-l="本站收录"><span class="dotm"></span>未收录报价</td>
+              <td data-l="建议">网页端与应用内购价格可能不同，订阅前对比两处标价。</td>
+              <td data-l="官方定价"><a class="link-arrow" href="https://grok.com/pricing" target="_blank" rel="noopener noreferrer">grok.com ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 数据与方法 ================= -->
+  <section class="section" id="method">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Methodology</div>
+          <h2 class="section-title">数据与方法</h2>
+          <p class="section-desc">报价从哪来、按什么规则筛、怎么标注，全部公开。下方数字随每日抓取自动更新。</p>
+        </div>
+      </div>
+      <div class="method-grid">
+        <div class="panel">
+          <h3>数据来源</h3>
+          <ul>
+            <li>CardNav「GPT Plus」品类公开页面，默认排序前 200 条，每天上午约 11 点抓取一次。</li>
+            <li>本站台账：站长自营店的价格，人工核对后并入（最近核对 <span class="num">{{TRACKER_DATE}}</span>）。</li>
+            <li>本站只读取公开页面，不登录、不下单，也不展示销量。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>今日筛选过程</h3>
+          <table class="funnel">
+            <tbody>
+{{FUNNEL}}
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h3>标注口径</h3>
+          <ul>
+            <li><strong>直充带质保</strong>：渠道为直充，且商家标题写明质保；其余均标为「裸低价」。</li>
+            <li><strong>标题所写质保</strong>：从商家标题原文摘录时长，未写则显示「未写明」。本站不核实第三方质保。</li>
+            <li><strong>评分</strong>：CardNav 评分口径未公开，当前抓取中也没有评分数据，因此不展示。</li>
+            <li><strong>自营</strong>：标注「站长自营」的商品由本站维护者经营，固定置顶；其余为独立第三方，按价格排序。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 常见问题 + 售后规则 ================= -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">FAQ</div>
+          <h2 class="section-title">常见问题与售后规则</h2>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="panel faq">
+          <details>
+            <summary>直充和成品号有什么区别？</summary>
+            <p>直充是商家往你自己的账号里充值，聊天记录和账号归属都在你手里；成品号是卖家交给你一个已开通的现成账号，改密、换绑、续费通常受限。两者不是同一件商品，价格不宜直接比较。</p>
+          </details>
+          <details>
+            <summary>「带质保」由谁保证？</summary>
+            <p>第三方商品的质保由各商家按自己的规则执行，本站只摘录标题里的说法，没有逐家核实。站长自营商品的质保按下方售后规则处理。</p>
+          </details>
+          <details>
+            <summary>为什么看不到更便宜的报价？</summary>
+            <p>标价低于 ¥60、只保首次登录的商品，以及标称直充却低于 ¥100 的报价会被过滤；连续 3 天库存不明的商品也会暂时移出。具体数字见「数据与方法」。</p>
+          </details>
+          <details>
+            <summary>价格多久更新一次？以哪里为准？</summary>
+            <p>每天抓取一次，页面顶部写明数据截至时间。商家随时可能改价或缺货，一律以商家下单页显示为准。</p>
+          </details>
+          <details>
+            <summary>自营订单出了问题怎么处理？</summary>
+            <p>保留订单号和报错截图，发到 Telegram <span class="mono">@wzrjjl</span> 提交核查；属于质保范围的，按订单规则补充值或处理。</p>
+          </details>
+        </div>
+        <div class="panel terms" id="warranty">
+          <h3>服务说明与售后边界</h3>
+          <p>本站展示的各平台价格与对比信息仅供选购与订阅参考；代充与订阅服务按当前订单规则处理。</p>
+          <p>在订单标明的质保期内，如因充值未成功、代充操作失误或开通异常导致无法正常使用，可联系 @wzrjjl 协助核查，并按对应订单规则补发或处理。</p>
+          <p>因账号自身使用环境、网络或 IP 变动、违规操作，或上游平台风控规则调整、政策变更及封号等非代充环节原因造成的异常，不在质保赔付范围内，下单即视为知晓并同意上述说明。</p>
+          <p>售后流程：保留订单号与掉线或报错截图，联系 @wzrjjl 提交核查；核实属于质保范围的，按订单规则补发或处理。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}
+
+<script>
+(function () {
+  // ---- 报价表：筛选 / 有货 / 排序 / 搜索（静态行已在 HTML 中，JS 只做显示控制）----
+  var wrap = document.getElementById("qWrap");
+  var body = document.getElementById("qBody");
+  var countEl = document.getElementById("qCount");
+  var emptyEl = document.getElementById("qEmpty");
+  var segBtns = document.querySelectorAll(".seg button");
+  var inStock = document.getElementById("qInStock");
+  var sortSel = document.getElementById("qSort");
+  var search = document.getElementById("qSearch");
+  var rows = Array.prototype.slice.call(body.querySelectorAll("tr"));
+
+  function refresh() {
+    var mode = wrap.getAttribute("data-filter");
+    var stockOnly = wrap.getAttribute("data-stock") === "in";
+    var kw = search.value.trim().toLowerCase();
+    var n = 0;
+    rows.forEach(function (tr) {
+      var hideKw = !!kw && tr.getAttribute("data-q").indexOf(kw) === -1;
+      tr.classList.toggle("kw-hide", hideKw);
+      var okMode = mode === "全部" || tr.getAttribute("data-mode") === mode;
+      var okStock = !stockOnly || tr.getAttribute("data-stock") === "in";
+      if (!hideKw && okMode && okStock) n++;
+    });
+    countEl.textContent = n;
+    emptyEl.style.display = n ? "none" : "block";
+  }
+  segBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      segBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      wrap.setAttribute("data-filter", b.getAttribute("data-filter"));
+      refresh();
+    });
+  });
+  inStock.addEventListener("change", function () {
+    wrap.setAttribute("data-stock", inStock.checked ? "in" : "all");
+    refresh();
+  });
+  sortSel.addEventListener("change", function () {
+    var dir = sortSel.value === "desc" ? -1 : 1;
+    rows.sort(function (a, b) {
+      var oa = a.classList.contains("own"), ob = b.classList.contains("own");
+      if (oa !== ob) return oa ? -1 : 1;
+      return dir * (parseFloat(a.getAttribute("data-price")) - parseFloat(b.getAttribute("data-price")));
+    });
+    rows.forEach(function (tr) { body.appendChild(tr); });
+  });
+  search.addEventListener("input", refresh);
+
+  // ---- 报错速查 tabs ----
+  var tabs = document.querySelectorAll(".diag-tabs [role=tab]");
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute("aria-selected", on ? "true" : "false");
+        document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+      });
+    });
+  });
+
+  // ---- 到期提醒（localStorage）----
+  var KEY = "shuka_sub_expiry";
+  var inp = document.getElementById("expDate");
+  var out = document.getElementById("expOut");
+  function show() {
+    var v = null;
+    try { v = localStorage.getItem(KEY); } catch (e) {}
+    if (!v) { out.innerHTML = '<div class="small">尚未设置到期日。</div>'; return; }
+    inp.value = v;
+    var end = new Date(v + "T23:59:59");
+    var days = Math.ceil((end - Date.now()) / 86400000);
+    if (days > 3) {
+      out.innerHTML = '<div class="small">距离到期还有</div><div class="big">' + days + ' 天</div>';
+    } else if (days >= 0) {
+      out.innerHTML = '<div class="small">即将到期，还剩</div><div class="big">' + days + ' 天</div><div class="small"><a class="link-arrow" href="#quotes">续费前先看今日报价 →</a></div>';
+    } else {
+      out.innerHTML = '<div class="small">已过期</div><div class="big">' + (-days) + ' 天</div><div class="small"><a class="link-arrow" href="#quotes">查看今日报价 →</a></div>';
+    }
+  }
+  document.getElementById("expSave").addEventListener("click", function () {
+    if (!inp.value) return;
+    try { localStorage.setItem(KEY, inp.value); } catch (e) {}
+    show();
+  });
+  document.getElementById("expClear").addEventListener("click", function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    inp.value = "";
+    show();
+  });
+  show();
+})();
+</script>
+</body>
+</html>
