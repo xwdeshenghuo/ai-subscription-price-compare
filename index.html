@@ -88,7 +88,7 @@
       <!-- 1 行极简透明披露 -->
       <div class="mb-4 px-3.5 py-2 rounded-xl bg-white border border-line text-[11.5px] text-muted flex flex-wrap items-center justify-between gap-2">
         <span><strong class="text-ink font-medium">透明披露：</strong>本站由「数卡星球」维护，自营严选与独立第三方比价完全分开标注，公开算账、不把低价一概说成黑卡。</span>
-        <span class="text-[11px] text-emeraldbrand font-medium shrink-0">● 2026-12-11 实时在线</span>
+        <span class="text-[11px] text-emeraldbrand font-medium shrink-0">● 2026-12-12 实时在线</span>
       </div>
 
       <!-- 紧凑 2 行主标题 + 信任条 + 3 大意图分流 -->
@@ -167,7 +167,7 @@
               onclick="jumpToCompareTab('成品号')"
               class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-medium transition-colors whitespace-nowrap"
             >
-              ¥83 独立成品号
+              ¥79 独立成品号
             </button>
           </div>
         </div>
@@ -472,14 +472,14 @@
         <div>
           <h2 class="font-serif text-2xl font-bold text-ink tracking-tight">全网 100+ 商家实时比价</h2>
           <p class="text-xs sm:text-sm text-muted mt-1">
-            精选优质渠道与实时行情对照 · 以稳定可用与清晰透明为基准，助你少走弯路、稳妥决策。今日扫描全网 200 条公开报价，严选展示 71 条（直充中位价 ¥121.50）· 每日 11:00 自动校对。
+            精选优质渠道与实时行情对照 · 以稳定可用与清晰透明为基准，助你少走弯路、稳妥决策。今日扫描全网 200 条公开报价，严选展示 80 条（直充中位价 ¥123.00）· 每日 11:00 自动校对。
           </p>
           <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
             先看清分类再比价：直充是商家往你的账号里充值；成品号是卖家直接给你一个现成账号；Codex 与半价是另外的额度与渠道类型。不同分类不是同一件东西比价格，低价不等于同款；点进去以商家下单页写的交付方式和质保为准，本站不承诺任何一家包不封号。模式只分两种：直充带质保（往自己账号充值、商家标题写明质保）与裸低价（成品号、半价或标题未写质保的报价）。带质保只是商家标题的说法，以商家下单页为准，本站不核实第三方质保。
           </p>
         </div>
         <div class="text-xs text-muted tabular-nums">
-          当前筛选显示 <strong id="compareCount" class="text-ink">71</strong> 条报价
+          当前筛选显示 <strong id="compareCount" class="text-ink">80</strong> 条报价
         </div>
       </div>
 
@@ -487,10 +487,10 @@
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
         <!-- 分类 Tabs -->
         <div id="compareTabs" class="flex flex-wrap items-center gap-1.5">
-          <button type="button" onclick="setCompareTab('直充')" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-line text-muted hover:text-ink transition-colors">直充 <span class="opacity-70 ml-0.5 tabular-nums">12</span></button>
-          <button type="button" onclick="setCompareTab('成品号')" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-line text-muted hover:text-ink transition-colors">成品号 <span class="opacity-70 ml-0.5 tabular-nums">13</span></button>
-          <button type="button" onclick="setCompareTab('Cursor/其他')" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-line text-muted hover:text-ink transition-colors">Cursor/其他 <span class="opacity-70 ml-0.5 tabular-nums">46</span></button>
-          <button type="button" onclick="setCompareTab('全部')" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-obsidian text-white transition-colors">全部 <span class="opacity-70 ml-0.5 tabular-nums">71</span></button>
+          <button type="button" onclick="setCompareTab('直充')" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-line text-muted hover:text-ink transition-colors">直充 <span class="opacity-70 ml-0.5 tabular-nums">20</span></button>
+          <button type="button" onclick="setCompareTab('成品号')" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-line text-muted hover:text-ink transition-colors">成品号 <span class="opacity-70 ml-0.5 tabular-nums">11</span></button>
+          <button type="button" onclick="setCompareTab('Cursor/其他')" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-line text-muted hover:text-ink transition-colors">Cursor/其他 <span class="opacity-70 ml-0.5 tabular-nums">49</span></button>
+          <button type="button" onclick="setCompareTab('全部')" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-obsidian text-white transition-colors">全部 <span class="opacity-70 ml-0.5 tabular-nums">80</span></button>
         </div>
 
         <!-- 筛选 + 排序 + 搜索 + 视图切换 -->
@@ -537,47 +537,80 @@
           </thead>
           <tbody id="compareTableBody" class="divide-y divide-line">
             <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">🔥 超级低价--GPT Plus 一个月成品账号【质保全程订阅和封号】 · plus（质保全程）</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">Token6 AI 账号批发</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥63.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium whitespace-nowrap">有货</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">成品号</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">【🎉质保订阅28天】🐔PT plus独享成品号，超稳定，搭配codex巨好用（随机接马）</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">AI智联</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥60.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://token6.us/item/84" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://wzyp.cn/item/ltguen" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">🔥 超级低价--GPT Plus 一个月成品账号【质保全程订阅和封号】</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">AI猪的店铺</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥64.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium whitespace-nowrap">有货</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">【质保30天订阅】OpenAI Plus半价代充独享成品【支持续费，升级，换绑】【半成品，看说明】</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">HZ-AI</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥64.90</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://aizzx.me/item/84" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://wzyp.cn/item/qho7iz" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">「先买号 再来充半价」Plus月卡 菲区卡充 质保30天</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">海星AI</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥64.90</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://wzyp.cn/item/5c6otn" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">自营 Plus 越南实卡成品号 独享 全程质保订阅和封号</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">AI之家</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥66.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://wzyp.cn/item/e5ugqb" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">成品号</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">【质保30天订阅】OpenAI Plus半价代充独享成品【支持续费，升级，换绑】【半成品，看说明】</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">直连AI</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥68.44</td>
+              <td class="py-3.5 px-4 font-medium text-ink">直登Codex已接马Plus月卡质保30天gmail越南实卡（超稳成品号）</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">橘子Ai源头🍊越南成品号批发对接马：98qg3007</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥66.00</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/ns4e01" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://wzyp.cn/item/5srcr5" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">G Plus 一个月 日本实卡渠道 质保订阅和封号  可直接用codex</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">Ai之家</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥66.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://www.16688.com.cn/goods/G91795938" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">成品号</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">【质保30天订阅】OpenAI Plus半价代充独享成品【支持续费，升级，换绑】【半成品，看说明】</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">ton</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥69.00</td>
+              <td class="py-3.5 px-4 font-medium text-ink">【质保25天】iCloud邮箱plus月卡成品号质保25天实卡渠道带邮箱链接（不可反代）</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">超级棒棒糖小铺</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥68.36</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/77uyrs" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://wzyp.cn/item/r8ksrk" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
@@ -592,58 +625,47 @@
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">Codex PLUS 热销品稳定 独享月卡成品号（质保7内封号补发 日区 购买28天内非禁止网络账号问题可免费更换）</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">one-ai</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥70.71</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/hpkynm" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">ChatGPT 半价Plus 菲区成品号 CDK 一个月（质保订阅） · DEFAULT</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">ZeroAi</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥71.30</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium whitespace-nowrap">有货</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://zeroai.si/products/12" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">稳定好货|满额度|PLUS成品|已活3天左右</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">梦泽AI</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥72.60</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/8m6fne" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">成品号</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">【🎉双质保28天】🐔PT plus独享成品号，超稳定，搭配codex巨好用（已接马）</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">AI智联</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥73.00</td>
+              <td class="py-3.5 px-4 font-medium text-ink">直登codex（双质保）Plus质保30天越南实卡新渠道gmail邮箱个人独享成品号</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">RanSpeed</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥70.00</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/ovj25t" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://www.16688.com.cn/goods/G81409802" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">【官方充值】GP。T 半价Plus 菲区成品号 CDK 一个月（质保订阅）</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">JW精选超市</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥73.00</td>
+              <td class="py-3.5 px-4 font-medium text-ink">Plus | 独享成品 稳定一个月 | 双保28天 | 日本实卡</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">小猫AI低价源头分销码:umtwimzw 频道https://t.me/xiaomao22222</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥70.00</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://www.16688.com.cn/goods/G94419187" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://wzyp.cn/item/lu78vk" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">【独享成品号】ChatGPT Plus 1个月 全程质保 可续费</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">代理猫</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥70.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://catfk.com/item/99h3sb" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">直登Codex已接马Plus月卡质保30天gmail越南实卡（超稳成品号）</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">LeoLab</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥71.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://wzyp.cn/item/lgx0bq" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
@@ -658,102 +680,58 @@
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">成品号</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">【质保30天封号和订阅】OpenAI Plus半价代充独享成品【带邮箱，支持续费，升级，换绑】【半成品 看说明】</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">ton</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥76.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://wzyp.cn/item/333c9g" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">ChatGPT Plus 成品号｜日区｜质保 28 天 · 默认规格</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">Nycto的AI小铺</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥75.00</td>
+              <td class="py-3.5 px-4 font-medium text-ink">PLUS 稳定特殊渠道独享月卡成品号8（已接马，新东南亚区，支持反代，购买24小时内非禁止网络账号问题可免费更换一次）</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">豆包渠道低价plus</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥76.88</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://wzyp.cn/item/4q3l04" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">🐔pt 日区手搓 plus 成品号 质保28天</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">蟹老板</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥77.90</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://wzyp.cn/item/67o0ks" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">ChatGPT 半价Plus 菲区成品号 CDK 一个月（质保订阅） · DEFAULT</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">ZeroAi</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥78.00</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium whitespace-nowrap">有货</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://nycto.store/products/chatgpt-plus-jp-2fa-account" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">1个月 Chatgpt Plus成品号（双质保）</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">路西法小铺</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥75.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://luxifa.cc/item/131" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://zeroai.si/products/12" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">成品号</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">【质保30天封号和订阅】OpenAI Plus半价代充独享成品【带邮箱，支持续费，升级，换绑】【半成品 看说明】</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">星月</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥75.40</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">【质保30天封号和订阅】OpenAI Plus半价代充独享成品【带邮箱，支持续费，升级，换绑】【半成品 看说明】 · 默认规格</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">君羊卡网</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥79.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium whitespace-nowrap">有货</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/s9qw6m" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">【质保30天订阅和封号】Plus正规半价直充成品【带官方账单，非0元试用号】【支持续费，升级，换绑】【半成品 看说明】</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">主流Ai铺</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥77.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/cefj16" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">直登Codex已接马Plus月卡质保30天gmail越南实卡（超稳成品号）</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">LeoLab</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥77.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/lgx0bq" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">已活1天|PLUS成品已接|iCloud邮箱满额度</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">梦泽AI</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥78.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/7dyxkp" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">成品号</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">Plus 1个月 双质保实卡半成品号（有账单/支持续费换绑）</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">云捷AI数字铺</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥78.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/g5j0q5" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">成品号</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">直登Codex已接马Plus月卡质保25天gmail越南实卡（超稳成品号）</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">君羊AI杂货店</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥78.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/15zzwd" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">成品号</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">PLUS 稳定特殊渠道独享月卡成品号10（已接马，新日区，支持反代，购买24小时内非禁止网络账号问题可免费更换一次）</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">FT7</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥78.62</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/c3nroo" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://store.junyang.cc/products/ld-zu6sam" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
@@ -768,14 +746,25 @@
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">成品号</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">直登Codex已接马Plus月卡质保25天gmail越南实卡（超稳成品号） · 默认规格</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">君羊卡网</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥83.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium whitespace-nowrap">有货</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">🔥【质保28天 G PLUS 独享成品号 未接手机验证码】#稳定实卡渠道 28至31天会员#</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">鲨鱼辣椒</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥81.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://store.junyang.cc/products/ld-15zzwd" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://wzyp.cn/item/djprsm" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">【双质保Plus*1个月】正规代充半成品【正规官充月卡丨下单现开丨有账单】【支持续费，换绑】</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">汇聚AI</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥85.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://catfk.com/item/6rfiu3" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
@@ -802,7 +791,7 @@
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">成品号</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">【可开票】美区半价plus成品号 / 一卡一付有账单 / 质保订阅30天 / 未接马</td>
+              <td class="py-3.5 px-4 font-medium text-ink">【可开票】美区半价plus成品号 / 一卡一付有账单 / 质保订阅30天 / 未接手机号</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">专业订阅</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥90.20</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium whitespace-nowrap">有货</span></td>
@@ -823,17 +812,6 @@
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">成品号</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">ChatGPT Plus 成品号｜双保30天｜质保订阅和封号！！ · 默认规格</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">SHITAI</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥99.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium whitespace-nowrap">有货</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://shitaistore.com/products/wzyp-szmc18" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
               <td class="py-3.5 px-4 font-medium text-ink">GPT Plus 成品号（无5小时限制，周额度）保订阅保封号30天 （可开发票）</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">店主80GBQWK</td>
@@ -845,36 +823,14 @@
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">G PLUS 月卡 成品账号 30天质保 封号包赔 独享</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">无限星河AI</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥104.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/1w8gc3" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">【特价菲区】Codex Plus 成品号现开｜质保30天｜新开｜自动发货</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">跳跳的AI店铺</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥105.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium whitespace-nowrap">有货</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://www.16688.com.cn/goods/G36198947" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">🔥【官网直充秒充】G|P|T Plus 1个月会员充自己号 质保30天订阅 24小时全自动充值</td>
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">PLUS谷歌自助充值卡密 可覆盖 （保订阅，不保封号）先看商品介绍，购买即默认同意</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">逐梦AI</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥106.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥105.00</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://www.16688.com.cn/goods/G42061363" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://www.16688.com.cn/goods/G40588928" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
@@ -901,6 +857,17 @@
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">【自助菲充】Codex Plus [菲区] CDK 【质保30天】</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">阳羊 AI（源头直冲）对接YANGYANG</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥107.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://www.16688.com.cn/goods/G83411264" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
               <td class="py-3.5 px-4 font-medium text-ink">【自助菲充】Codex Plus ⚡菲区⚡CDK 【质保30天】</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">阳羊 AI（源头直冲）对接yangyang</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥107.00</td>
@@ -908,6 +875,28 @@
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
                 <a href="https://wzyp.cn/item/i9a2qn" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">🔥【官网正价直充】Plus会员【官方直充】✅【质保订阅30天】✅【售后同步官方】【带官方账单】【正规卡充值】🟢【可开票】支持未用卡密退款Codex</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">AI源头特惠（可开票）</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥107.49</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://www.16688.com.cn/goods/G18154143" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">30秒到账plus官方充值月卡（质保30天）----直冲个人账号---自动发货-(24h全自动充值)----限时优惠</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">AI代充源头  质保30天 可开发票</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥107.50</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://www.16688.com.cn/goods/G77635653" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
@@ -933,25 +922,25 @@
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">【官方充值】Codex Plus [菲区] CDK 质保订阅30天</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">自我放飞</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥112.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">GPT PLUS【官方直充｜月卡｜质保30天订阅】</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">Token6 AI 账号批发</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥111.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium whitespace-nowrap">有货</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/o6ftfl" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://token6.us/item/51" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">【官方充值】Codex Plus [菲区] CDK 质保订阅30天</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">布布AI（售后群：2152071598）</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥112.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">GPT PLUS【官方直充｜月卡｜质保30天订阅】</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">面包树AI小店</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥112.50</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium whitespace-nowrap">有货</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/731jg3" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://ai.mianbaoshuai.com/item/51" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
@@ -963,6 +952,17 @@
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
                 <a href="https://wzyp.cn/item/b1bk5y" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">成品号</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">OpenAI Plus正价代充【菲律宾渠道】【带官方账单】【质保一个月】【可开票】</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">RenWin AI资源低价频道</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥114.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://wzyp.cn/item/3sahfp" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
@@ -979,7 +979,7 @@
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
               <td class="py-3.5 px-4 font-medium text-ink">【官方充值】Codex Plus [菲区] CDK 质保订阅30天</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">蟹老板</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">Z先生</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥115.00</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
@@ -1000,28 +1000,6 @@
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">Codex plus 1个月丨菲区代充丨卡充带账单丨质保丨无法覆盖</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">带鱼Ai充值源头  对接马：chongpro</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥115.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/dokqoa" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">[官方充值]Codex Plus [菲区] CDK 质保30天</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">自我放飞</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥115.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://catfk.com/item/89rop2" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
               <td class="py-3.5 px-4 font-medium text-ink">GP Plus 【正价代充】🔥24小时自助充值🔥【质保订阅30天带账单】</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">曼波ai</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥116.60</td>
@@ -1029,6 +1007,17 @@
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
                 <a href="https://www.16688.com.cn/goods/G34397404" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">【官方充值】GP。T Plus 菲区 卡充CDK 一个月（质保订阅）</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">ZeroAi.Si</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥116.60</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://www.16688.com.cn/goods/G20320687" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
@@ -1088,6 +1077,28 @@
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">【质保30天】Plus官方直充月卡【极速到账，官方发票】</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">AI gogo渠道 （招代理对接马：gogo）</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥118.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://wzyp.cn/item/1ooprc" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">[无限制]GPT PLUS官方卡充 [质保订阅][有条件的质保封号]</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">Antipro（请看店铺公告）</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥118.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://catfk.com/item/9eigkr" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
               <td class="py-3.5 px-4 font-medium text-ink">OpenAI Plus正价代充【菲律宾渠道】【带官方账单】【质保一个月】【可开票】</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">nnnfff</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥119.00</td>
@@ -1098,14 +1109,25 @@
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">【官方充值】菲区Gt。p plus cdk24小时（质保30天）正规充值</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">Ai之家</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥119.89</td>
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">J*PT Codex Plus【IOS美区】官方充值 质保30天 有账单#009</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">AI奥特曼【源头批发商】欢迎企业和代理对接 店铺保证金：8888元 对接ma：88888 放心对接 放心下单！！！QQ售后群1082851378</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥119.00</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://www.16688.com.cn/goods/G67512876" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://www.16688.com.cn/goods/G65566842" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">GT.P Codex Plus【IOS美区】正规代充秒到账 【IOS渠道质保订阅】官冲质保</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">AI咕咕嘎嘎【直充源头】【对公 合同 开票 质保一条龙服务】 售后群：1136189788 【万人群售后群】</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥119.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://www.16688.com.cn/goods/G70208067" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
@@ -1120,21 +1142,10 @@
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">【菲区官方充值】OpenAI  Plus 正价代充【质保一个月】【带官方账单】</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">娅姿AI</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥119.90</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/7dhdp1" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
               <td class="py-3.5 px-4 font-medium text-ink">ChatGPT Plus 代充</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">AI9 商城</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥119.92</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥119.97</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium whitespace-nowrap">有货</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
@@ -1142,47 +1153,36 @@
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">【官方充值】菲区G plus cdk24小时（质保30天）正规充值</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">奶龙AI</td>
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">OpenAI Plus正价代充【菲律宾渠道】【带官方账单】【质保一个月】【可开票】</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">牛牛AI</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥120.00</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/2p2fbb" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">【官方充值】菲区G plus cdk24小时（质保30天）正规充值</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">AI资源铺子</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥120.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/8pvxth" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
-              </td>
-            </tr>
-            <tr class="hover:bg-paper/70 transition-colors">
-              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">G*PT Codex Plus【IOS美区】官方充值 质保30天 有账单</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">AI源头代充###【夯先生】</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥120.01</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://www.kmdian.com/item/KM58732121" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://wzyp.cn/item/21ntt3" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">GT.P Codex Plus【IOS美区】正规代充秒到账 【IOS渠道质保订阅】官冲质保</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">AI咕咕嘎嘎【直充源头】【对公 合同 开票 质保一条龙服务】 售后群：1136189788</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥120.99</td>
+              <td class="py-3.5 px-4 font-medium text-ink">OpenAI Plus正价代充【菲律宾渠道】【带官方账单】【质保一个月】【可开票】</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">星月</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥121.00</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://www.16688.com.cn/goods/G70208067" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://wzyp.cn/item/s9r7mx" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">OpenAI Plus正价代充【菲律宾渠道】【带官方账单】【质保一个月】【可开票】</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">美丽team</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥121.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://wzyp.cn/item/aqyq80" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
@@ -1197,6 +1197,39 @@
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">【官方充值】菲区G plus cdk24小时（质保30天）正规充值</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">商家4512</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥123.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://wzyp.cn/item/vtfxfp" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">【官方充值】Codex Plus [菲区] CDK 质保订阅30天</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">AI供应</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥124.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://wzyp.cn/item/jr9ddk" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">【自营正价代充，自助绑定】 Plus 质保订阅 30天 ，1w➕单未有封号(超稳定，非低价渠道）</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">AAA批发商</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥124.26</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://wzyp.cn/item/4b4iso" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span></td>
               <td class="py-3.5 px-4 font-medium text-ink">ChatGPT Plus 20 美元套餐｜官方代充自己账号｜批发价格109｜全自动充值｜质保 30 天 · 订阅菲律宾地区</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">SHITAI</td>
@@ -1205,6 +1238,39 @@
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
                 <a href="https://shitaistore.com/products/ChatGPT%20Plus" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">【美区IOS官充】GPT Plus月卡｜源头代充 官方充值 质保30天</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">自我放飞</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥125.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://catfk.com/item/qu9knw" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">【代充】G Plus 月卡 20刀｜到期后充值｜质保30天</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">咔咔</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥125.40</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://wzyp.cn/item/zm0jfn" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">GPT PLUS【官方直充｜月卡｜质保30天订阅】</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">AI猪的店铺</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥127.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium whitespace-nowrap">有货</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://aizzx.me/item/51" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
@@ -1231,46 +1297,57 @@
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">ChatGPT Plus｜1个月成品号 · 订阅质保</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">G神数字商品商城</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥130.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium whitespace-nowrap">有货</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">G Plus 1个月充值【IOS官方｜美区｜质保掉订阅｜可覆盖】</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">痞老板-AI供货平台</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥129.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://ultralinktls.cn/GGOD/shop/product/SKU2FCB3C69CD284227A825CABFD641E118" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://wzyp.cn/item/cwlv3o" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">【IOS美区】 Codex  Plus 官方充值 质保30天 (卡密可囤)</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">星连ai旗舰店</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥134.00</td>
+              <td class="py-3.5 px-4 font-medium text-ink">【卡密直接发货】G Plus 代充 【质保订阅】【菲区卡充】</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">爱搜 AISO</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥129.80</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/x6bn40" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://www.16688.com.cn/goods/G24389226" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">【IOS美区】 Codex  Plus 官方充值 质保30天 (卡密可囤)</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">50的小店</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥135.00</td>
+              <td class="py-3.5 px-4 font-medium text-ink">ChatGPT Plus ｜美区｜苹果商店代充自己账号｜批发价126 | 全自动充值 | 质保 30 天 · 默认规格</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">SHITAI</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥134.90</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://wzyp.cn/item/7antv0" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://shitaistore.com/products/ChatGPT%20Plus%20%EF%BD%9C%E7%BE%8E%E5%8C%BA%EF%BD%9CIOS%EF%BD%9C" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">ChatGPT Plus 独享成品号｜含 1 个月会员·质保 20-25 天 · 标准</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">KuaiXiang Cloud 368</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥138.00</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldbrand text-[11px] font-medium whitespace-nowrap">有货</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">【自营精品】🌟G plus codex【独享成品号一个月】 质保28天</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">极序科技</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥135.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://www.kxy368.cn/product/chatgpt-plus-shared-account-1m" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://catfk.com/item/3u37kx" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">ChatGPT Plus 代充CDK｜1个月</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">坏小子</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥137.80</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://catfk.com/item/ftuq8a" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
@@ -1288,11 +1365,22 @@
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span></td>
               <td class="py-3.5 px-4 font-medium text-ink">【美卡+封号也质保30天】plus成品号(续费130)</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">哈基米的AI小屋</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥140.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥139.42</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
                 <a href="https://wzyp.cn/item/3gd89t" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">直充</span><span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emeraldbrand border border-emerald-200/70 text-[11px] font-medium whitespace-nowrap">直充带质保</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">【官方充值】Codex Plus [美区] CDK 质保订阅30天</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">君羊AI杂货店</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥150.00</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://wzyp.cn/item/mfjvpb" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
@@ -1308,13 +1396,24 @@
             </tr>
             <tr class="hover:bg-paper/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
-              <td class="py-3.5 px-4 font-medium text-ink">G Plus 美区iOS官方直充年卡（12个月可覆盖），质保，可开发票</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">爱搜 AISO</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥1550.00</td>
+              <td class="py-3.5 px-4 font-medium text-ink">【独享成品号】ChatGPT Plus 3个月 全程质保 可续费</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">代理猫</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥250.00</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
               <td class="py-3.5 px-4 whitespace-nowrap text-right">
-                <a href="https://www.16688.com.cn/goods/G47215313" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+                <a href="https://catfk.com/item/albji5" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
+              </td>
+            </tr>
+            <tr class="hover:bg-paper/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted">Cursor/其他</span><span class="ml-1 px-2 py-0.5 rounded-md bg-paper border border-line text-[11px] text-muted font-medium whitespace-nowrap">裸低价</span></td>
+              <td class="py-3.5 px-4 font-medium text-ink">keypal plus硬件钱包</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-muted text-xs">轻帆 SAIL</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-ink tabular-nums">¥416.90</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-paper text-muted text-[11px] font-medium whitespace-nowrap">库存未知</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center"><span class="text-muted/60">—</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                <a href="https://wzyp.cn/item/fqo33s" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors">查看商家 ↗</a>
               </td>
             </tr>
           </tbody>
@@ -1514,77 +1613,86 @@
   <script>
     // === MUSE_PRICES_DATA_START ===
     const PRICES_DATA = [
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "🔥 超级低价--GPT Plus 一个月成品账号【质保全程订阅和封号】 · plus（质保全程）", "shop": "Token6 AI 账号批发", "isOwn": false, "price": 63.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://token6.us/item/84"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "🔥 超级低价--GPT Plus 一个月成品账号【质保全程订阅和封号】", "shop": "AI猪的店铺", "isOwn": false, "price": 64.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://aizzx.me/item/84"},
-      {"category": "成品号", "mode": "裸低价", "title": "【质保30天订阅】OpenAI Plus半价代充独享成品【支持续费，升级，换绑】【半成品，看说明】", "shop": "直连AI", "isOwn": false, "price": 68.44, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/ns4e01"},
-      {"category": "成品号", "mode": "裸低价", "title": "【质保30天订阅】OpenAI Plus半价代充独享成品【支持续费，升级，换绑】【半成品，看说明】", "shop": "ton", "isOwn": false, "price": 69.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/77uyrs"},
+      {"category": "成品号", "mode": "裸低价", "title": "【🎉质保订阅28天】🐔PT plus独享成品号，超稳定，搭配codex巨好用（随机接马）", "shop": "AI智联", "isOwn": false, "price": 60.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/ltguen"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "【质保30天订阅】OpenAI Plus半价代充独享成品【支持续费，升级，换绑】【半成品，看说明】", "shop": "HZ-AI", "isOwn": false, "price": 64.9, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/qho7iz"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "「先买号 再来充半价」Plus月卡 菲区卡充 质保30天", "shop": "海星AI", "isOwn": false, "price": 64.9, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/5c6otn"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "自营 Plus 越南实卡成品号 独享 全程质保订阅和封号", "shop": "AI之家", "isOwn": false, "price": 66.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/e5ugqb"},
+      {"category": "成品号", "mode": "裸低价", "title": "直登Codex已接马Plus月卡质保30天gmail越南实卡（超稳成品号）", "shop": "橘子Ai源头🍊越南成品号批发对接马：98qg3007", "isOwn": false, "price": 66.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/5srcr5"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "G Plus 一个月 日本实卡渠道 质保订阅和封号  可直接用codex", "shop": "Ai之家", "isOwn": false, "price": 66.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G91795938"},
+      {"category": "成品号", "mode": "裸低价", "title": "【质保25天】iCloud邮箱plus月卡成品号质保25天实卡渠道带邮箱链接（不可反代）", "shop": "超级棒棒糖小铺", "isOwn": false, "price": 68.36, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/r8ksrk"},
       {"category": "成品号", "mode": "裸低价", "title": "【质保30天订阅】OpenAI Plus半价代充独享成品【支持续费，升级，换绑】【半成品，看说明】", "shop": "AI小屋", "isOwn": false, "price": 69.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/j9qx5i"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "Codex PLUS 热销品稳定 独享月卡成品号（质保7内封号补发 日区 购买28天内非禁止网络账号问题可免费更换）", "shop": "one-ai", "isOwn": false, "price": 70.71, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/hpkynm"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "ChatGPT 半价Plus 菲区成品号 CDK 一个月（质保订阅） · DEFAULT", "shop": "ZeroAi", "isOwn": false, "price": 71.3, "stock": "in", "stockText": "有货", "rating": null, "url": "https://zeroai.si/products/12"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "稳定好货|满额度|PLUS成品|已活3天左右", "shop": "梦泽AI", "isOwn": false, "price": 72.6, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/8m6fne"},
-      {"category": "成品号", "mode": "裸低价", "title": "【🎉双质保28天】🐔PT plus独享成品号，超稳定，搭配codex巨好用（已接马）", "shop": "AI智联", "isOwn": false, "price": 73.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/ovj25t"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "【官方充值】GP。T 半价Plus 菲区成品号 CDK 一个月（质保订阅）", "shop": "JW精选超市", "isOwn": false, "price": 73.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G94419187"},
+      {"category": "成品号", "mode": "裸低价", "title": "直登codex（双质保）Plus质保30天越南实卡新渠道gmail邮箱个人独享成品号", "shop": "RanSpeed", "isOwn": false, "price": 70.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G81409802"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "Plus | 独享成品 稳定一个月 | 双保28天 | 日本实卡", "shop": "小猫AI低价源头分销码:umtwimzw 频道https://t.me/xiaomao22222", "isOwn": false, "price": 70.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/lu78vk"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "【独享成品号】ChatGPT Plus 1个月 全程质保 可续费", "shop": "代理猫", "isOwn": false, "price": 70.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://catfk.com/item/99h3sb"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "直登Codex已接马Plus月卡质保30天gmail越南实卡（超稳成品号）", "shop": "LeoLab", "isOwn": false, "price": 71.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/lgx0bq"},
       {"category": "成品号", "mode": "裸低价", "title": "plus成品号质保30天2人拼车|plus订阅拼车30天 全程质保🔥", "shop": "小智AI｜对接马：xzAI", "isOwn": false, "price": 75.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/eu9ek6"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "ChatGPT Plus 成品号｜日区｜质保 28 天 · 默认规格", "shop": "Nycto的AI小铺", "isOwn": false, "price": 75.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://nycto.store/products/chatgpt-plus-jp-2fa-account"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "1个月 Chatgpt Plus成品号（双质保）", "shop": "路西法小铺", "isOwn": false, "price": 75.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://luxifa.cc/item/131"},
-      {"category": "成品号", "mode": "裸低价", "title": "【质保30天封号和订阅】OpenAI Plus半价代充独享成品【带邮箱，支持续费，升级，换绑】【半成品 看说明】", "shop": "星月", "isOwn": false, "price": 75.4, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/s9qw6m"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "【质保30天订阅和封号】Plus正规半价直充成品【带官方账单，非0元试用号】【支持续费，升级，换绑】【半成品 看说明】", "shop": "主流Ai铺", "isOwn": false, "price": 77.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/cefj16"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "直登Codex已接马Plus月卡质保30天gmail越南实卡（超稳成品号）", "shop": "LeoLab", "isOwn": false, "price": 77.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/lgx0bq"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "已活1天|PLUS成品已接|iCloud邮箱满额度", "shop": "梦泽AI", "isOwn": false, "price": 78.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/7dyxkp"},
-      {"category": "成品号", "mode": "裸低价", "title": "Plus 1个月 双质保实卡半成品号（有账单/支持续费换绑）", "shop": "云捷AI数字铺", "isOwn": false, "price": 78.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/g5j0q5"},
-      {"category": "成品号", "mode": "裸低价", "title": "直登Codex已接马Plus月卡质保25天gmail越南实卡（超稳成品号）", "shop": "君羊AI杂货店", "isOwn": false, "price": 78.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/15zzwd"},
-      {"category": "成品号", "mode": "裸低价", "title": "PLUS 稳定特殊渠道独享月卡成品号10（已接马，新日区，支持反代，购买24小时内非禁止网络账号问题可免费更换一次）", "shop": "FT7", "isOwn": false, "price": 78.62, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/c3nroo"},
+      {"category": "成品号", "mode": "裸低价", "title": "【质保30天封号和订阅】OpenAI Plus半价代充独享成品【带邮箱，支持续费，升级，换绑】【半成品 看说明】", "shop": "ton", "isOwn": false, "price": 76.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/333c9g"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "PLUS 稳定特殊渠道独享月卡成品号8（已接马，新东南亚区，支持反代，购买24小时内非禁止网络账号问题可免费更换一次）", "shop": "豆包渠道低价plus", "isOwn": false, "price": 76.88, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/4q3l04"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "🐔pt 日区手搓 plus 成品号 质保28天", "shop": "蟹老板", "isOwn": false, "price": 77.9, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/67o0ks"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "ChatGPT 半价Plus 菲区成品号 CDK 一个月（质保订阅） · DEFAULT", "shop": "ZeroAi", "isOwn": false, "price": 78.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://zeroai.si/products/12"},
+      {"category": "成品号", "mode": "裸低价", "title": "【质保30天封号和订阅】OpenAI Plus半价代充独享成品【带邮箱，支持续费，升级，换绑】【半成品 看说明】 · 默认规格", "shop": "君羊卡网", "isOwn": false, "price": 79.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://store.junyang.cc/products/ld-zu6sam"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "G Plus一个月成品号 - |Gmail|质保28天 全网最稳的UPI|codex成品号", "shop": "AI源头批发旗舰店", "isOwn": false, "price": 80.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/wnqtcv"},
-      {"category": "成品号", "mode": "裸低价", "title": "直登Codex已接马Plus月卡质保25天gmail越南实卡（超稳成品号） · 默认规格", "shop": "君羊卡网", "isOwn": false, "price": 83.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://store.junyang.cc/products/ld-15zzwd"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "🔥【质保28天 G PLUS 独享成品号 未接手机验证码】#稳定实卡渠道 28至31天会员#", "shop": "鲨鱼辣椒", "isOwn": false, "price": 81.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/djprsm"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "【双质保Plus*1个月】正规代充半成品【正规官充月卡丨下单现开丨有账单】【支持续费，换绑】", "shop": "汇聚AI", "isOwn": false, "price": 85.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://catfk.com/item/6rfiu3"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "ChatGPT Plus 独享成品号（1个月 · 拿号即用 · 稳定双质保30天）", "shop": "AI-青桔", "isOwn": false, "price": 85.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://www.kmdian.com/item/KM85875811"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "【双保】 越南质保30天plus实卡成品号 封退（可开发票）", "shop": "极客铺", "isOwn": false, "price": 89.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://www.kmdian.com/item/KM07168132"},
-      {"category": "成品号", "mode": "裸低价", "title": "【可开票】美区半价plus成品号 / 一卡一付有账单 / 质保订阅30天 / 未接马", "shop": "专业订阅", "isOwn": false, "price": 90.2, "stock": "in", "stockText": "有货", "rating": null, "url": "https://www.16688.com.cn/goods/G25068013"},
+      {"category": "成品号", "mode": "裸低价", "title": "【可开票】美区半价plus成品号 / 一卡一付有账单 / 质保订阅30天 / 未接手机号", "shop": "专业订阅", "isOwn": false, "price": 90.2, "stock": "in", "stockText": "有货", "rating": null, "url": "https://www.16688.com.cn/goods/G25068013"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "【老渠道】codex-plus质保28天实卡开通成品号", "shop": "驼铃小卖铺", "isOwn": false, "price": 92.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/ly25x5"},
-      {"category": "成品号", "mode": "裸低价", "title": "ChatGPT Plus 成品号｜双保30天｜质保订阅和封号！！ · 默认规格", "shop": "SHITAI", "isOwn": false, "price": 99.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://shitaistore.com/products/wzyp-szmc18"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "GPT Plus 成品号（无5小时限制，周额度）保订阅保封号30天 （可开发票）", "shop": "店主80GBQWK", "isOwn": false, "price": 100.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://www.kmdian.com/item/KM89665858"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "G PLUS 月卡 成品账号 30天质保 封号包赔 独享", "shop": "无限星河AI", "isOwn": false, "price": 104.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/1w8gc3"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "【特价菲区】Codex Plus 成品号现开｜质保30天｜新开｜自动发货", "shop": "跳跳的AI店铺", "isOwn": false, "price": 105.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://www.16688.com.cn/goods/G36198947"},
-      {"category": "直充", "mode": "直充带质保", "title": "🔥【官网直充秒充】G|P|T Plus 1个月会员充自己号 质保30天订阅 24小时全自动充值", "shop": "逐梦AI", "isOwn": false, "price": 106.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G42061363"},
+      {"category": "直充", "mode": "裸低价", "title": "PLUS谷歌自助充值卡密 可覆盖 （保订阅，不保封号）先看商品介绍，购买即默认同意", "shop": "逐梦AI", "isOwn": false, "price": 105.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G40588928"},
       {"category": "直充", "mode": "直充带质保", "title": "【官方直充 】 菲区plus 月卡|直冲自己账号|质保订阅一个月|🌙 无地区限制 一卡一付 极速秒到 完美修复兑换", "shop": "GiPiTa 菲区源头 诚招代理", "isOwn": false, "price": 106.7, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G42128095"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "【官方正价充值】Plus 菲区代充/质保订阅30天/售后稳定/充值自己账号", "shop": "橙光AI订阅站", "isOwn": false, "price": 107.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G31204758"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "【自助菲充】Codex Plus [菲区] CDK 【质保30天】", "shop": "阳羊 AI（源头直冲）对接YANGYANG", "isOwn": false, "price": 107.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G83411264"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "【自助菲充】Codex Plus ⚡菲区⚡CDK 【质保30天】", "shop": "阳羊 AI（源头直冲）对接yangyang", "isOwn": false, "price": 107.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/i9a2qn"},
+      {"category": "直充", "mode": "直充带质保", "title": "🔥【官网正价直充】Plus会员【官方直充】✅【质保订阅30天】✅【售后同步官方】【带官方账单】【正规卡充值】🟢【可开票】支持未用卡密退款Codex", "shop": "AI源头特惠（可开票）", "isOwn": false, "price": 107.49, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G18154143"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "30秒到账plus官方充值月卡（质保30天）----直冲个人账号---自动发货-(24h全自动充值)----限时优惠", "shop": "AI代充源头  质保30天 可开发票", "isOwn": false, "price": 107.5, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G77635653"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "Chat GPT Plus 月卡 菲区卡充（安卓IOS通用）可囤 质保30天 · 🇵🇭菲区卡充", "shop": "CCAI权益站", "isOwn": false, "price": 108.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://aicici888.com/products/chatgptplusm"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "chatgpt-PLUS菲区直冲-质保全程订阅", "shop": "RuiLao的ai小店", "isOwn": false, "price": 110.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://ycy.baibaicat.site/item/87"},
-      {"category": "直充", "mode": "直充带质保", "title": "【官方充值】Codex Plus [菲区] CDK 质保订阅30天", "shop": "自我放飞", "isOwn": false, "price": 112.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/o6ftfl"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "【官方充值】Codex Plus [菲区] CDK 质保订阅30天", "shop": "布布AI（售后群：2152071598）", "isOwn": false, "price": 112.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/731jg3"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "GPT PLUS【官方直充｜月卡｜质保30天订阅】", "shop": "Token6 AI 账号批发", "isOwn": false, "price": 111.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://token6.us/item/51"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "GPT PLUS【官方直充｜月卡｜质保30天订阅】", "shop": "面包树AI小店", "isOwn": false, "price": 112.5, "stock": "in", "stockText": "有货", "rating": null, "url": "https://ai.mianbaoshuai.com/item/51"},
       {"category": "直充", "mode": "直充带质保", "title": "OpenAI Plus正价代充【菲律宾渠道】【带官方账单】【质保一个月】", "shop": "五十二的G小店", "isOwn": false, "price": 113.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/b1bk5y"},
+      {"category": "成品号", "mode": "裸低价", "title": "OpenAI Plus正价代充【菲律宾渠道】【带官方账单】【质保一个月】【可开票】", "shop": "RenWin AI资源低价频道", "isOwn": false, "price": 114.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/3sahfp"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "ChatGPT Plus 月卡 成品号 质保30天", "shop": "初璃AI工具站", "isOwn": false, "price": 115.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://www.kmdian.com/item/KM45762558"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "【官方充值】Codex Plus [菲区] CDK 质保订阅30天", "shop": "蟹老板", "isOwn": false, "price": 115.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/2gloqg"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "【官方充值】Codex Plus [菲区] CDK 质保订阅30天", "shop": "Z先生", "isOwn": false, "price": 115.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/2gloqg"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "【官方充值】Codex Plus [菲区] CDK 质保订阅30天", "shop": "柴柴AI", "isOwn": false, "price": 115.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/mqp67d"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "Codex plus 1个月丨菲区代充丨卡充带账单丨质保丨无法覆盖", "shop": "带鱼Ai充值源头  对接马：chongpro", "isOwn": false, "price": 115.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/dokqoa"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "[官方充值]Codex Plus [菲区] CDK 质保30天", "shop": "自我放飞", "isOwn": false, "price": 115.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://catfk.com/item/89rop2"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "GP Plus 【正价代充】🔥24小时自助充值🔥【质保订阅30天带账单】", "shop": "曼波ai", "isOwn": false, "price": 116.6, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G34397404"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "【官方充值】GP。T Plus 菲区 卡充CDK 一个月（质保订阅）", "shop": "ZeroAi.Si", "isOwn": false, "price": 116.6, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G20320687"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "【官方充值】Codex Plus [菲区] CDK 质保订阅30天", "shop": "AI小铺", "isOwn": false, "price": 117.5, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/o54lee"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "🔥🔥🔥🔥🔥🔥🔥【官网正价直充】Plus 官方充值30天直充自己号 秒冲秒到 新手友好 质保30天 可开国内发票报销--自动发货--限时优惠", "shop": "鲸鱼AI源头服务商", "isOwn": false, "price": 117.69, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G48940189"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "【官方充值】Codex Plus [菲区] CDK 质保订阅30天", "shop": "AI万能工具箱", "isOwn": false, "price": 117.7, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/tjpwwr"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "【官方充值】Codex Plus [菲区] CDK 质保订阅30天", "shop": "WenXi-ai", "isOwn": false, "price": 118.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/rsnyfz"},
       {"category": "成品号", "mode": "裸低价", "title": "plus官方充值月卡（质保30天）-直冲个人账号", "shop": "卡卡AI", "isOwn": false, "price": 118.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://www.16688.com.cn/goods/G49891729"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "【质保30天】Plus官方直充月卡【极速到账，官方发票】", "shop": "AI gogo渠道 （招代理对接马：gogo）", "isOwn": false, "price": 118.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/1ooprc"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "[无限制]GPT PLUS官方卡充 [质保订阅][有条件的质保封号]", "shop": "Antipro（请看店铺公告）", "isOwn": false, "price": 118.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://catfk.com/item/9eigkr"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "OpenAI Plus正价代充【菲律宾渠道】【带官方账单】【质保一个月】【可开票】", "shop": "nnnfff", "isOwn": false, "price": 119.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/j2km5x"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "【官方充值】菲区Gt。p plus cdk24小时（质保30天）正规充值", "shop": "Ai之家", "isOwn": false, "price": 119.89, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G67512876"},
+      {"category": "直充", "mode": "直充带质保", "title": "J*PT Codex Plus【IOS美区】官方充值 质保30天 有账单#009", "shop": "AI奥特曼【源头批发商】欢迎企业和代理对接 店铺保证金：8888元 对接ma：88888 放心对接 放心下单！！！QQ售后群1082851378", "isOwn": false, "price": 119.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G65566842"},
+      {"category": "直充", "mode": "直充带质保", "title": "GT.P Codex Plus【IOS美区】正规代充秒到账 【IOS渠道质保订阅】官冲质保", "shop": "AI咕咕嘎嘎【直充源头】【对公 合同 开票 质保一条龙服务】 售后群：1136189788 【万人群售后群】", "isOwn": false, "price": 119.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G70208067"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "🔥【官网正价直充渠道二，开票快】 Plus 1个月｜ 质保30天售后同步官方 充自己号｜带官方发票账单｜24H全自动秒充", "shop": "AI批发", "isOwn": false, "price": 119.89, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G11866759"},
-      {"category": "直充", "mode": "直充带质保", "title": "【菲区官方充值】OpenAI  Plus 正价代充【质保一个月】【带官方账单】", "shop": "娅姿AI", "isOwn": false, "price": 119.9, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/7dhdp1"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "ChatGPT Plus 代充", "shop": "AI9 商城", "isOwn": false, "price": 119.92, "stock": "in", "stockText": "有货", "rating": null, "url": "https://ai9.sale/?cid=1&tid=1"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "【官方充值】菲区G plus cdk24小时（质保30天）正规充值", "shop": "奶龙AI", "isOwn": false, "price": 120.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/2p2fbb"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "【官方充值】菲区G plus cdk24小时（质保30天）正规充值", "shop": "AI资源铺子", "isOwn": false, "price": 120.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/8pvxth"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "G*PT Codex Plus【IOS美区】官方充值 质保30天 有账单", "shop": "AI源头代充###【夯先生】", "isOwn": false, "price": 120.01, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.kmdian.com/item/KM58732121"},
-      {"category": "直充", "mode": "直充带质保", "title": "GT.P Codex Plus【IOS美区】正规代充秒到账 【IOS渠道质保订阅】官冲质保", "shop": "AI咕咕嘎嘎【直充源头】【对公 合同 开票 质保一条龙服务】 售后群：1136189788", "isOwn": false, "price": 120.99, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G70208067"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "ChatGPT Plus 代充", "shop": "AI9 商城", "isOwn": false, "price": 119.97, "stock": "in", "stockText": "有货", "rating": null, "url": "https://ai9.sale/?cid=1&tid=1"},
+      {"category": "直充", "mode": "直充带质保", "title": "OpenAI Plus正价代充【菲律宾渠道】【带官方账单】【质保一个月】【可开票】", "shop": "牛牛AI", "isOwn": false, "price": 120.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/21ntt3"},
+      {"category": "直充", "mode": "直充带质保", "title": "OpenAI Plus正价代充【菲律宾渠道】【带官方账单】【质保一个月】【可开票】", "shop": "星月", "isOwn": false, "price": 121.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/s9r7mx"},
+      {"category": "直充", "mode": "直充带质保", "title": "OpenAI Plus正价代充【菲律宾渠道】【带官方账单】【质保一个月】【可开票】", "shop": "美丽team", "isOwn": false, "price": 121.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/aqyq80"},
       {"category": "直充", "mode": "直充带质保", "title": "Plus 1个月|质保30天", "shop": "数卡星球(16688店)", "isOwn": true, "price": 122.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://www.16688.com.cn/goods/G25645664"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "【官方充值】菲区G plus cdk24小时（质保30天）正规充值", "shop": "商家4512", "isOwn": false, "price": 123.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/vtfxfp"},
+      {"category": "直充", "mode": "直充带质保", "title": "【官方充值】Codex Plus [菲区] CDK 质保订阅30天", "shop": "AI供应", "isOwn": false, "price": 124.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/jr9ddk"},
+      {"category": "直充", "mode": "直充带质保", "title": "【自营正价代充，自助绑定】 Plus 质保订阅 30天 ，1w➕单未有封号(超稳定，非低价渠道）", "shop": "AAA批发商", "isOwn": false, "price": 124.26, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/4b4iso"},
       {"category": "直充", "mode": "直充带质保", "title": "ChatGPT Plus 20 美元套餐｜官方代充自己账号｜批发价格109｜全自动充值｜质保 30 天 · 订阅菲律宾地区", "shop": "SHITAI", "isOwn": false, "price": 124.99, "stock": "in", "stockText": "有货", "rating": null, "url": "https://shitaistore.com/products/ChatGPT%20Plus"},
+      {"category": "直充", "mode": "直充带质保", "title": "【美区IOS官充】GPT Plus月卡｜源头代充 官方充值 质保30天", "shop": "自我放飞", "isOwn": false, "price": 125.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://catfk.com/item/qu9knw"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "【代充】G Plus 月卡 20刀｜到期后充值｜质保30天", "shop": "咔咔", "isOwn": false, "price": 125.4, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/zm0jfn"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "GPT PLUS【官方直充｜月卡｜质保30天订阅】", "shop": "AI猪的店铺", "isOwn": false, "price": 127.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://aizzx.me/item/51"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "OpenAI Plus正价代充【菲律宾渠道】【带官方账单】【质保一个月】【可开票】", "shop": "AI低价源头站", "isOwn": false, "price": 127.65, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/ads5fn"},
       {"category": "直充", "mode": "直充带质保", "title": "【质保一个月】OpenAI Plus正价代充（支持开发票~）", "shop": "早辞AI", "isOwn": false, "price": 128.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/w60b2o"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "ChatGPT Plus｜1个月成品号 · 订阅质保", "shop": "G神数字商品商城", "isOwn": false, "price": 130.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://ultralinktls.cn/GGOD/shop/product/SKU2FCB3C69CD284227A825CABFD641E118"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "【IOS美区】 Codex  Plus 官方充值 质保30天 (卡密可囤)", "shop": "星连ai旗舰店", "isOwn": false, "price": 134.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/x6bn40"},
-      {"category": "直充", "mode": "直充带质保", "title": "【IOS美区】 Codex  Plus 官方充值 质保30天 (卡密可囤)", "shop": "50的小店", "isOwn": false, "price": 135.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/7antv0"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "ChatGPT Plus 独享成品号｜含 1 个月会员·质保 20-25 天 · 标准", "shop": "KuaiXiang Cloud 368", "isOwn": false, "price": 138.0, "stock": "in", "stockText": "有货", "rating": null, "url": "https://www.kxy368.cn/product/chatgpt-plus-shared-account-1m"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "G Plus 1个月充值【IOS官方｜美区｜质保掉订阅｜可覆盖】", "shop": "痞老板-AI供货平台", "isOwn": false, "price": 129.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/cwlv3o"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "【卡密直接发货】G Plus 代充 【质保订阅】【菲区卡充】", "shop": "爱搜 AISO", "isOwn": false, "price": 129.8, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G24389226"},
+      {"category": "直充", "mode": "直充带质保", "title": "ChatGPT Plus ｜美区｜苹果商店代充自己账号｜批发价126 | 全自动充值 | 质保 30 天 · 默认规格", "shop": "SHITAI", "isOwn": false, "price": 134.9, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://shitaistore.com/products/ChatGPT%20Plus%20%EF%BD%9C%E7%BE%8E%E5%8C%BA%EF%BD%9CIOS%EF%BD%9C"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "【自营精品】🌟G plus codex【独享成品号一个月】 质保28天", "shop": "极序科技", "isOwn": false, "price": 135.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://catfk.com/item/3u37kx"},
+      {"category": "直充", "mode": "裸低价", "title": "ChatGPT Plus 代充CDK｜1个月", "shop": "坏小子", "isOwn": false, "price": 137.8, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://catfk.com/item/ftuq8a"},
       {"category": "直充", "mode": "裸低价", "title": "G-plus代充-渠道2", "shop": "HCAI", "isOwn": false, "price": 138.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://catfk.com/item/4mqkwi"},
-      {"category": "直充", "mode": "直充带质保", "title": "【美卡+封号也质保30天】plus成品号(续费130)", "shop": "哈基米的AI小屋", "isOwn": false, "price": 140.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/3gd89t"},
+      {"category": "直充", "mode": "直充带质保", "title": "【美卡+封号也质保30天】plus成品号(续费130)", "shop": "哈基米的AI小屋", "isOwn": false, "price": 139.42, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/3gd89t"},
+      {"category": "直充", "mode": "直充带质保", "title": "【官方充值】Codex Plus [美区] CDK 质保订阅30天", "shop": "君羊AI杂货店", "isOwn": false, "price": 150.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/mfjvpb"},
       {"category": "Cursor/其他", "mode": "裸低价", "title": "美区 | Codex Plus 20 美元套餐｜官方代充自己账号｜批发价格109｜全自动充值｜质保 30 天", "shop": "SHITAI", "isOwn": false, "price": 150.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G96946885"},
-      {"category": "Cursor/其他", "mode": "裸低价", "title": "G Plus 美区iOS官方直充年卡（12个月可覆盖），质保，可开发票", "shop": "爱搜 AISO", "isOwn": false, "price": 1550.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://www.16688.com.cn/goods/G47215313"}
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "【独享成品号】ChatGPT Plus 3个月 全程质保 可续费", "shop": "代理猫", "isOwn": false, "price": 250.0, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://catfk.com/item/albji5"},
+      {"category": "Cursor/其他", "mode": "裸低价", "title": "keypal plus硬件钱包", "shop": "轻帆 SAIL", "isOwn": false, "price": 416.9, "stock": "unknown", "stockText": "库存未知", "rating": null, "url": "https://wzyp.cn/item/fqo33s"}
     ];
     // === MUSE_PRICES_DATA_END ===
 
