@@ -29,4 +29,4 @@ excerpt: 遇到 ChatGPT Plus 自动续费扣款失败或原付款方式被系统
 
 1. **网页端开通的订阅：** 需回到官网网页版的 `My Plan` / `Manage my subscription`（Stripe 账单管理页）查看具体报错提示，更新有效卡片后再观察扣款状态。
 2. **通过 iOS App Store 等移动端内购开通的订阅：** 续费由对应的应用商店账户结算，无法在网页端直接修改银行卡，需前往对应应用商店的“订阅管理”中检查 Apple ID 余额或绑定支付方式。
-3. **实在无法自行解决时：** 如果手头没有可稳定扣款的海外支付卡片，可先核对当前主流订阅渠道的规则与交付方式（参考站内价格对比与[直通车说明](https://xwdeshenghuo.github.io/ai-subscription-price-compare/#direct-express)），或联系 `@wzrjjl` 沟通核查后再决定下一步处理方式。
+3. **实在无法自行解决时：** 如果手头没有可稳定扣款的海外支付卡片，可先核对当前主流订阅渠道的规则与交付方式（参考站内价格对比与[直通车说明](https://shukaplanet.com/#direct-express)），或联系 `@wzrjjl` 沟通核查后再决定下一步处理方式。

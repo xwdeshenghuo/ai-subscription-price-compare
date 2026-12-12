@@ -53,7 +53,7 @@ import statistics
 from datetime import datetime, timezone, timedelta
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-SITE_URL = "https://xwdeshenghuo.github.io/ai-subscription-price-compare/"
+SITE_URL = "https://shukaplanet.com/"
 REPO_URL = "https://github.com/xwdeshenghuo/ai-subscription-price-compare"
 # Plus ¥122 商品直达页:2026-12-09 经 CardNav 店铺页核实收录
 OWN_PLUS_URL = "https://www.16688.com.cn/goods/G25645664"

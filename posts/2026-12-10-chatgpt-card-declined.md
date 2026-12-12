@@ -33,6 +33,6 @@ excerpt: 绑 ChatGPT Plus 时弹出 Your card has been declined，不一定是�
 
 价格与库存以商家实际下单页为准。
 
-更多实时报价见本站比价页：https://xwdeshenghuo.github.io/ai-subscription-price-compare/
+更多实时报价见本站比价页：https://shukaplanet.com/
 
 每日行情与售后在 Telegram 频道 @wzrjjl：https://t.me/wzrjjl

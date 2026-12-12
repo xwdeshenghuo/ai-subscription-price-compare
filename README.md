@@ -2,7 +2,7 @@
 
 ChatGPT Plus 代充比价,先做 Plus 这一条赛道。静态站,GitHub Pages 发布。
 
-公开站:https://xwdeshenghuo.github.io/ai-subscription-price-compare/
+公开站:https://shukaplanet.com/
 
 ## 数据来源
 
