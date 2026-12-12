@@ -4,10 +4,9 @@ os.chdir(os.path.expanduser('~/workspace/money-system/card-auto-store/price-comp
 d = json.load(open('prices.json'))
 items = d['items']; meta = d['meta']
 
+from build_static import normalize_category, mode_of
 def mode(i):
-    t = i['title']
-    if '质保' in t or '保订阅' in t or '保全程' in t: return '直充带质保'
-    return '裸低价'
+    return mode_of(normalize_category(i.get('variant')), i['title'])
 
 rows = []
 for i in items:
