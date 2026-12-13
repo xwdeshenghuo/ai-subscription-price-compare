@@ -1,0 +1,43 @@
+{
+  "name": "AI订阅行情提醒-数卡星球",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "name": "Daily"
+    },
+    {
+      "parameters": {
+        "url": "https://shukaplanet.com/api/stats.json"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "name": "Fetch stats"
+    }
+  ],
+  "connections": {
+    "Daily": {
+      "main": [
+        [
+          {
+            "node": "Fetch stats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "source": "数卡星球 shukaplanet.com",
+    "note": "导入n8n后自行接通知节点;数据为公开报价统计"
+  }
+}

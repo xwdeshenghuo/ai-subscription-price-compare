@@ -1,0 +1,18 @@
+{
+  "pluginName": "ai-subscription-price",
+  "author": "数卡星球",
+  "homepage": "https://shukaplanet.com/",
+  "version": "1.0.0",
+  "description": "AI订阅比价与绑卡报错速查,数据每日更新",
+  "main": "index.html",
+  "features": [
+    {
+      "code": "price",
+      "explain": "查AI订阅行情",
+      "cmds": [
+        "AI订阅比价",
+        "Plus价格"
+      ]
+    }
+  ]
+}

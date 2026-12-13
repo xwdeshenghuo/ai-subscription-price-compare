@@ -1,0 +1,13 @@
+{
+  "name": "AI订阅每日比价提醒-数卡星球",
+  "flow": [
+    {
+      "module": "http:ActionSendData",
+      "mapper": {
+        "url": "https://shukaplanet.com/api/stats.json",
+        "method": "get"
+      }
+    }
+  ],
+  "note": "Make模板库提交备包;导入后接自己的通知渠道。来源:数卡星球"
+}

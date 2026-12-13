@@ -1,0 +1,6 @@
+# Dify公开应用模板备包:AI订阅排障机器人(数卡星球)
+# 导入Dify后把知识库换成 docs/agent-knowledge.md 内容
+app:
+  name: AI订阅避坑助手
+  description: 绑卡被拒/地区不支持/续费失败排查,行情来源 shukaplanet.com
+  mode: chat
