@@ -43,6 +43,26 @@
           }
         }
       }
+    },
+    "/api/stats.json": {
+      "get": {
+        "summary": "直充带质保统计（样本数/中位价/区间）",
+        "responses": {
+          "200": {
+            "description": "JSON：source/date/direct_warranty"
+          }
+        }
+      }
+    },
+    "/feed.xml": {
+      "get": {
+        "summary": "每日行情 RSS",
+        "responses": {
+          "200": {
+            "description": "RSS 2.0 XML"
+          }
+        }
+      }
     }
   }
 }

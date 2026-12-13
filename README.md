@@ -55,3 +55,4 @@ git add prices.json && git commit -m "prices 2026-12-07" && git push
 - 工具/指南：地区价计算器、直充vs成品号对照、年化成本、续费ICS、FAQ、报错词典、避坑手册、英文页（见官网页脚与 sitemap）
 - RSS：https://shukaplanet.com/feed.xml ；OpenAPI：https://shukaplanet.com/openapi.json
 - 查价脚本示例：`examples/query_prices.py`（拉公开 API 算中位价）
+- 第四批（2026-12-13）：报错码逐页8页、地区选择器、库存监控、海报生成器、多币种换算、订阅清单CSV、到期提醒；MCP查价服务 `examples/mcp_price_server.py`（文档 `docs/mcp.md`，目录提交清单 `server.json`）；导航提交包 `docs/submission-pack.md`；数据集卡 `docs/dataset-card.md` + 数据字典 `data/README.md` + `CITATION.cff`；死链巡检 `examples/check_links.py` + 每周 GitHub Actions。

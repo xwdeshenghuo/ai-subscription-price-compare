@@ -30,3 +30,6 @@
 - [Claude 风控排查](https://shukaplanet.com/guide/claude-risk/) / [Gemini 地区与家庭组](https://shukaplanet.com/guide/gemini-region/) / [Cursor 等订阅注意](https://shukaplanet.com/guide/other-ai-subscriptions/)
 - [分摊计算器](https://shukaplanet.com/tools/split-calculator/) / [付款方式匹配器](https://shukaplanet.com/tools/payment-matcher/) / [资格自查清单](https://shukaplanet.com/tools/eligibility-checklist/) / [账单地址说明](https://shukaplanet.com/guide/billing-address/)
 - [价格历史与中位价指数](https://shukaplanet.com/guide/price-history/) / [每日行情图](https://shukaplanet.com/daily-card.svg)
+- [报错码逐页](https://shukaplanet.com/guide/error-card-declined/) / [地区选择器](https://shukaplanet.com/tools/region-selector/) / [库存监控](https://shukaplanet.com/tools/stock-monitor/)
+- [行情海报生成器](https://shukaplanet.com/tools/poster/) / [多币种换算](https://shukaplanet.com/tools/currency-converter/) / [订阅清单CSV](https://shukaplanet.com/tools/subscription-list/) / [到期提醒](https://shukaplanet.com/tools/expiry-reminder/)
+- [统计API](https://shukaplanet.com/api/stats.json) / MCP查价服务见仓库 docs/mcp.md

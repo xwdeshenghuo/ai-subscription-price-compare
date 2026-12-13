@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+title: "数卡星球 AI 订阅每日报价数据"
+message: "引用本数据请注明来源：数卡星球 shukaplanet.com"
+authors:
+  - name: "数卡星球"
+url: "https://shukaplanet.com/"
+license: MIT

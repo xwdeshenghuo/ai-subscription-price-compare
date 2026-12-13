@@ -412,6 +412,10 @@ The site operator's own Plus listing is ¥122/month with 30-day warranty, priced
                 "responses": {"200": {"description": "CSV 文件"}}}},
             "/prices.json": {"get": {"summary": "原始抓取报价 JSON",
                 "responses": {"200": {"description": "JSON：meta/items"}}}},
+            "/api/stats.json": {"get": {"summary": "直充带质保统计（样本数/中位价/区间）",
+                "responses": {"200": {"description": "JSON：source/date/direct_warranty"}}}},
+            "/feed.xml": {"get": {"summary": "每日行情 RSS",
+                "responses": {"200": {"description": "RSS 2.0 XML"}}}},
         },
     }, ensure_ascii=False, indent=2) + "\n")
 
@@ -519,5 +523,9 @@ if __name__ == "__main__":
            '<text x="70" y="450" font-size="36" font-family="sans-serif" fill="#555">%d 条样本 · 区间 ¥%s–%s · 站长自营 ¥122 质保30天</text>'
            '<text x="70" y="560" font-size="32" font-family="sans-serif" fill="#888">shukaplanet.com · TG @wzrjjl · 整理:数卡星球</text></svg>\n'
            % (date_str, st["warr_med"], st["warr_n"], st["warr_lo"], st["warr_hi"]))
-    print("第二批+第三批承接页: %d 个新页 + feed.xml + openapi.json + examples + daily-card.svg" % len(urls))
+    # ---- 第四批:报错码逐页/工具页/MCP/导航提交包/数据集文档 ----
+    from extras_batch4 import build_batch4, build_batch4_docs
+    build_batch4(page, _write, st, kept, date_str, esc, errors, TOOL_CSS)
+    build_batch4_docs(_write, st, date_str)
+    print("第二批+第三批+第四批承接页: %d 个新页 + feed.xml + openapi.json + examples + daily-card.svg" % len(urls))
     return urls

@@ -1,0 +1,13 @@
+{
+  "name": "shukaplanet-price",
+  "description": "ChatGPT Plus 等 AI 订阅每日公开报价查询:直充带质保中位价与关键词搜价。来源:数卡星球 shukaplanet.com",
+  "version": "1.0.0",
+  "homepage": "https://shukaplanet.com/",
+  "repository": "https://github.com/xwdeshenghuo/ai-subscription-price-compare",
+  "license": "MIT",
+  "tools": [
+    "get_price_stats",
+    "search_prices"
+  ],
+  "note": "草稿:提交 MCP 官方 Registry/Glama/MCP.so/Smithery/PulseMCP 前,按各目录现行 schema 与规则核对后再交;不刷量、不重复提交。"
+}

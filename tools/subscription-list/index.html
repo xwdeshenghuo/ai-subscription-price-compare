@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>订阅清单管理：月总花费计算与 CSV 导出 · 数卡星球</title>
+  <meta name="description" content="列出你的 AI 与流媒体订阅，算月/年总花费，导出 CSV。本地处理不上传。数卡星球整理。" />
+  <link rel="canonical" href="https://shukaplanet.com/tools/subscription-list/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="数卡星球" />
+  <meta property="og:title" content="订阅清单管理：月总花费计算与 CSV 导出 · 数卡星球" />
+  <meta property="og:description" content="列出你的 AI 与流媒体订阅，算月/年总花费，导出 CSV。本地处理不上传。数卡星球整理。" />
+  <meta property="og:url" content="https://shukaplanet.com/tools/subscription-list/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="theme-color" content="#f6f6f4" />
+  <link rel="stylesheet" href="../../assets/site-v5.css" />
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">
+      <span class="brand-name">数卡星球</span>
+      <span class="brand-sub">海外 AI 订阅严选与排障</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../../#quotes">严选报价</a>
+      <a href="../../#diag">报错速查</a>
+      <a href="../../#vendors">六大厂</a>
+      <a href="../../#method">数据与方法</a>
+      <a href="../../posts/" style="color:var(--ink);font-weight:600">排障文章</a>
+    </nav>
+    <a class="head-tg" href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">
+      <svg class="tg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5 2 12.5l7 2.2M21 5l-2.5 14-5.5-4.3M21 5 9 14.7v4.8l3.5-3.3"/></svg><span>TG 日报</span><span class="handle">@wzrjjl</span>
+    </a>
+  </div>
+</header>
+<main class="wrap">
+  <article class="article">
+    <h1>订阅清单管理：月总花费计算与 CSV 导出</h1>
+    <p class="excerpt">列出你的 AI 与流媒体订阅，算月/年总花费，导出 CSV。本地处理不上传。数卡星球整理。</p>
+    <div class="prose tool">
+<style>
+.tool label{display:block;margin:14px 0 4px;font-size:14px}
+.tool input,.tool select{width:100%;max-width:420px;padding:10px;font-size:16px;box-sizing:border-box;border:1px solid #d8d8d2;border-radius:8px;background:#fff}
+.tool .out{background:#f4f6f2;border:1px solid #e2e6dc;border-radius:10px;padding:16px;margin:18px 0;font-size:17px;line-height:1.7}
+.tool button{padding:10px 18px;font-size:15px;border:0;border-radius:8px;background:#1c2b21;color:#fff;cursor:pointer;margin:8px 8px 0 0}
+.tool table{border-collapse:collapse;margin:14px 0;width:100%}
+.tool th,.tool td{border:1px solid #e0e0da;padding:8px 10px;text-align:left;font-size:14px}
+.tool th{background:#f6f6f4}
+</style>
+<p>把你的订阅一行一个填进来（名称,月价,到期日），算月总花费并导出 CSV。数据只在浏览器本地，不上传。</p>
+<label>订阅清单（每行：名称,月价,到期日）</label>
+<textarea id="list" rows="6" style="width:100%;max-width:520px;padding:10px;font-size:15px;box-sizing:border-box;border:1px solid #d8d8d2;border-radius:8px">ChatGPT Plus,122,2027-01-13
+YouTube Premium,85,2027-01-13</textarea>
+<div class="out" id="out"></div>
+<button id="dl">导出 CSV</button>
+<script>
+function rows(){return list.value.split('\n').map(function(s){return s.trim();})
+.filter(Boolean).map(function(s){var p=s.split(',');return{name:p[0]||'',price:+p[1]||0,expiry:p[2]||''};});}
+function calc(){var r=rows(),t=r.reduce(function(s,i){return s+i.price;},0);
+out.innerHTML='共 '+r.length+' 个订阅，月总花费 <b>¥'+t.toFixed(2)+'</b>，年化约 ¥'+(t*12).toFixed(2)+'。';}
+list.addEventListener('input',calc);calc();
+document.getElementById('dl').onclick=function(){
+var csv='名称,月价,到期日\n'+rows().map(function(i){return i.name+','+i.price+','+i.expiry;}).join('\n');
+var a=document.createElement('a');a.download='subscriptions.csv';
+a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.click();};
+</script>
+    </div>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">数卡星球 · 海外 AI 订阅严选与排障</div>
+        <p>独立第三方比价与排障站点，与 OpenAI、Google、Anthropic、Anysphere、Perplexity、xAI 等厂商无隶属关系。</p>
+        <p>透明披露：标注「站长自营」的商品由本站维护者经营，其余均为独立第三方公开报价，保留商家原始链接。报价每日自动抓取，价格、库存与第三方质保均以商家实际下单页为准。</p>
+      </div>
+      <div class="foot-links">
+        <a href="../../#quotes">ChatGPT Plus 严选报价</a>
+        <a href="../../#diag">常见付款与账号报错速查</a>
+        <a href="../../posts/">排障文章归档</a>
+        <a href="../../#method">数据来源与过滤方法</a>
+        <a href="../../#warranty">服务说明与售后边界</a>
+        <a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">Telegram 每日行情与售后 @wzrjjl ↗</a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 数卡星球 Shuka Planet</span>
+      <span>静态构建 · 数据公开可核验</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
