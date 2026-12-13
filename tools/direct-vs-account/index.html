@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>直充和成品号怎么选：价格与风险对照 · 数卡星球</title>
+  <meta name="description" content="用今日真实报价中位价对照直充带质保与成品号的价差、交付方式和售后边界，帮你按账号情况选。数卡星球整理。" />
+  <link rel="canonical" href="https://shukaplanet.com/tools/direct-vs-account/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="数卡星球" />
+  <meta property="og:title" content="直充和成品号怎么选：价格与风险对照 · 数卡星球" />
+  <meta property="og:description" content="用今日真实报价中位价对照直充带质保与成品号的价差、交付方式和售后边界，帮你按账号情况选。数卡星球整理。" />
+  <meta property="og:url" content="https://shukaplanet.com/tools/direct-vs-account/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="theme-color" content="#f6f6f4" />
+  <link rel="stylesheet" href="../../assets/site-v5.css" />
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">
+      <span class="brand-name">数卡星球</span>
+      <span class="brand-sub">海外 AI 订阅严选与排障</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../../#quotes">严选报价</a>
+      <a href="../../#diag">报错速查</a>
+      <a href="../../#vendors">六大厂</a>
+      <a href="../../#method">数据与方法</a>
+      <a href="../../posts/" style="color:var(--ink);font-weight:600">排障文章</a>
+    </nav>
+    <a class="head-tg" href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">
+      <svg class="tg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5 2 12.5l7 2.2M21 5l-2.5 14-5.5-4.3M21 5 9 14.7v4.8l3.5-3.3"/></svg><span>TG 日报</span><span class="handle">@wzrjjl</span>
+    </a>
+  </div>
+</header>
+<main class="wrap">
+  <article class="article">
+    <h1>直充和成品号怎么选：价格与风险对照</h1>
+    <p class="excerpt">用今日真实报价中位价对照直充带质保与成品号的价差、交付方式和售后边界，帮你按账号情况选。数卡星球整理。</p>
+    <div class="prose tool">
+<style>
+.tool label{display:block;margin:14px 0 4px;font-size:14px}
+.tool input,.tool select{width:100%;max-width:420px;padding:10px;font-size:16px;box-sizing:border-box;border:1px solid #d8d8d2;border-radius:8px;background:#fff}
+.tool .out{background:#f4f6f2;border:1px solid #e2e6dc;border-radius:10px;padding:16px;margin:18px 0;font-size:17px;line-height:1.7}
+.tool button{padding:10px 18px;font-size:15px;border:0;border-radius:8px;background:#1c2b21;color:#fff;cursor:pointer;margin:8px 8px 0 0}
+.tool table{border-collapse:collapse;margin:14px 0;width:100%}
+.tool th,.tool td{border:1px solid #e0e0da;padding:8px 10px;text-align:left;font-size:14px}
+.tool th{background:#f6f6f4}
+</style>
+<p>先看今日真实数字（2026-12-13，每日自动更新）：</p>
+<table><tr><th>类型</th><th>样本</th><th>中位价</th><th>交付</th><th>售后边界</th></tr>
+<tr><td>直充带质保</td><td>14 条</td><td>¥121.5</td><td>充到你自己的账号</td><td>标题写明质保时长，掉订阅按商家规则处理</td></tr>
+<tr><td>成品号</td><td>12 条</td><td>¥69.22</td><td>商家给的现成账号</td><td>账号不是你的，改密/找回/封号风险自担</td></tr>
+<tr><td>裸低价（其余）</td><td>53 条</td><td>¥110.0</td><td>各家不一</td><td>标题未写质保，下单前逐字看详情</td></tr></table>
+<h2>三问自查</h2>
+<label>你有自己长期用的账号吗？</label>
+<select id="q1"><option value="1">有，里面有对话记录</option><option value="0">没有，新号随便</option></select>
+<label>订阅中途掉了，你能接受重新买吗？</label>
+<select id="q2"><option value="0">不能，要稳</option><option value="1">能，便宜优先</option></select>
+<label>预算</label>
+<select id="q3"><option value="0">中位价附近，买省心</option><option value="1">越低越好</option></select>
+<div class="out" id="out"></div>
+<p>站长自营 Plus ¥122（直充带质保 30 天）与今日中位价 ¥121.5 基本持平，见<a href="../../#quotes">严选报价</a>。本站与 OpenAI 无隶属关系，价格库存以下单页为准。</p>
+<script>
+function calc(){var s=+q1.value*2+(+q2.value)+(+q3.value);
+out.innerHTML=s<=1?'建议：<b>直充带质保</b>，充自己账号，掉订阅有质保兜底。':
+(s>=3?'你偏向低价：成品号/裸低价便宜，但账号与售后风险要自己担，下单前看清质保写法。':
+'两可：预算紧可选裸低价里标题写清规则的；怕麻烦就直充带质保。');}
+document.querySelectorAll('select').forEach(function(i){i.addEventListener('change',calc)});calc();
+</script>
+    </div>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">数卡星球 · 海外 AI 订阅严选与排障</div>
+        <p>独立第三方比价与排障站点，与 OpenAI、Google、Anthropic、Anysphere、Perplexity、xAI 等厂商无隶属关系。</p>
+        <p>透明披露：标注「站长自营」的商品由本站维护者经营，其余均为独立第三方公开报价，保留商家原始链接。报价每日自动抓取，价格、库存与第三方质保均以商家实际下单页为准。</p>
+      </div>
+      <div class="foot-links">
+        <a href="../../#quotes">ChatGPT Plus 严选报价</a>
+        <a href="../../#diag">常见付款与账号报错速查</a>
+        <a href="../../posts/">排障文章归档</a>
+        <a href="../../#method">数据来源与过滤方法</a>
+        <a href="../../#warranty">服务说明与售后边界</a>
+        <a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">Telegram 每日行情与售后 @wzrjjl ↗</a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 数卡星球 Shuka Planet</span>
+      <span>静态构建 · 数据公开可核验</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

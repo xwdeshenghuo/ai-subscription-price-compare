@@ -638,10 +638,17 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     res = build_v5(prices_path=prices_path, out_html=out_html, is_preview=False,
                    _ctx={"data": data, "kept": kept, "fstats": fstats, "date_str": date_str})
 
-    # 3) 同步构建 v5 外观博客页 + sitemap.xml
+    # 3) 同步构建 v5 外观博客页 + 第二批承接页(工具/FAQ/RSS/OpenAPI/英文页) + sitemap.xml
     blog_urls = build_blog()
+    import glob as _glob
+    _posts = [parse_post(p) for p in sorted(_glob.glob(os.path.join(POSTS_DIR, "*.md")))]
+    _posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
+    from extras_pages import build_extras
+    extra_urls = build_extras(data, kept, date_str, _blog_shell, esc,
+                              normalize_category, mode_of, _posts)
     all_urls = [(SITE_URL, date_str, "daily", "1.0"), (SITE_URL+"tools/cost-calculator/", date_str, "weekly", "0.8")]
     all_urls += [(u["url"], u["lastmod"], "weekly", "0.8") for u in blog_urls]
+    all_urls += extra_urls
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                + "".join('  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq>'

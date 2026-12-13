@@ -1,0 +1,48 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "数卡星球 AI 订阅公开报价 API",
+    "version": "1.0.0",
+    "description": "每日更新的 ChatGPT Plus 公开报价数据。引用请注明来源：数卡星球 shukaplanet.com。价格库存以下单页为准。",
+    "contact": {
+      "url": "https://shukaplanet.com/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://shukaplanet.com"
+    }
+  ],
+  "paths": {
+    "/api/prices.json": {
+      "get": {
+        "summary": "全部报价（带来源字段）",
+        "responses": {
+          "200": {
+            "description": "JSON：source/meta/items"
+          }
+        }
+      }
+    },
+    "/prices.csv": {
+      "get": {
+        "summary": "全部报价 CSV",
+        "responses": {
+          "200": {
+            "description": "CSV 文件"
+          }
+        }
+      }
+    },
+    "/prices.json": {
+      "get": {
+        "summary": "原始抓取报价 JSON",
+        "responses": {
+          "200": {
+            "description": "JSON：meta/items"
+          }
+        }
+      }
+    }
+  }
+}

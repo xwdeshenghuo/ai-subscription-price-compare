@@ -18,3 +18,12 @@
 ## 引用说明
 
 引用本站数据时请注明来源「数卡星球 shukaplanet.com」与数据日期。价格每日变动，引用时请以当日页面为准。
+
+## 工具与指南
+
+- [常见问题 FAQ](https://shukaplanet.com/faq/): 绑卡被拒、直充与成品号、半价资格、质保范围。
+- [地区价计算器](https://shukaplanet.com/tools/region-price/): 当地货币价换算与渠道地区样本对照。
+- [直充和成品号怎么选](https://shukaplanet.com/tools/direct-vs-account/): 今日中位价对照与三问自查。
+- [年化成本计算器](https://shukaplanet.com/tools/annual-cost/) / [续费日历生成](https://shukaplanet.com/tools/renewal-calendar/)
+- [Plus/Pro/Go 区别](https://shukaplanet.com/guide/plus-pro-go/) / [付款报错词典](https://shukaplanet.com/guide/error-codes/) / [避坑手册](https://shukaplanet.com/handbook/)
+- [English](https://shukaplanet.com/en/) / [RSS](https://shukaplanet.com/feed.xml) / [OpenAPI](https://shukaplanet.com/openapi.json)

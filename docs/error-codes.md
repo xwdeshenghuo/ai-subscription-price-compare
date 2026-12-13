@@ -1,0 +1,12 @@
+# ChatGPT 付款报错词典
+
+整理：数卡星球 https://shukaplanet.com/guide/error-codes/
+
+- `Your card was declined`：发卡行拒绝。查卡是否开通境外线上支付、余额与限额，不要短时间反复重试。
+- `Insufficient funds`：余额不足或预授权占用。补足余额后再试，注意税费会让实际扣款高于标价。
+- `Authentication required / 3DS`：银行验证没完成。在银行 App 里确认这笔交易，或换一张支持 3DS 的卡。
+- `Billing address mismatch`：账单地址与发卡行记录不一致。按卡面/银行预留地址填写，真实地址优先。
+- `Region / country not supported`：账号或支付地区不支持。核对账号地区与支付方式地区是否一致。
+- `Subscription already active`：账号已有有效订阅，不能叠加覆盖。等到期后再续，或先取消自动续订。
+- `Too many attempts`：重试太频繁触发风控。停一段时间再试，期间不要换着卡连刷。
+- `Payment method not supported`：支付方式不被接受。换支持境外线上支付的卡，或走直充渠道。

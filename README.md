@@ -52,3 +52,6 @@ git add prices.json && git commit -m "prices 2026-12-07" && git push
 - 成本计算器：https://shukaplanet.com/tools/cost-calculator/
 
 数据每日 11:02（北京时间）自动更新，口径见官网「数据与方法」。站长自营商品在数据中如实标注。
+- 工具/指南：地区价计算器、直充vs成品号对照、年化成本、续费ICS、FAQ、报错词典、避坑手册、英文页（见官网页脚与 sitemap）
+- RSS：https://shukaplanet.com/feed.xml ；OpenAPI：https://shukaplanet.com/openapi.json
+- 查价脚本示例：`examples/query_prices.py`（拉公开 API 算中位价）
