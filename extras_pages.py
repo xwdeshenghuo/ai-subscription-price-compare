@@ -534,5 +534,7 @@ if __name__ == "__main__":
     print("第二批+第三批+第四批承接页: %d 个新页 + feed.xml + openapi.json + examples + daily-card.svg" % len(urls))
     from extras_batch7 import build_batch7
     build_batch7(page, _write, st, kept, date_str, esc, errors, TOOL_CSS)
+    from extras_batch8 import build_batch8
+    build_batch8(page, _write, st, kept, date_str, esc, errors, TOOL_CSS)
 
     return urls
