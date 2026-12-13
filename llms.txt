@@ -27,3 +27,6 @@
 - [年化成本计算器](https://shukaplanet.com/tools/annual-cost/) / [续费日历生成](https://shukaplanet.com/tools/renewal-calendar/)
 - [Plus/Pro/Go 区别](https://shukaplanet.com/guide/plus-pro-go/) / [付款报错词典](https://shukaplanet.com/guide/error-codes/) / [避坑手册](https://shukaplanet.com/handbook/)
 - [English](https://shukaplanet.com/en/) / [RSS](https://shukaplanet.com/feed.xml) / [OpenAPI](https://shukaplanet.com/openapi.json)
+- [Claude 风控排查](https://shukaplanet.com/guide/claude-risk/) / [Gemini 地区与家庭组](https://shukaplanet.com/guide/gemini-region/) / [Cursor 等订阅注意](https://shukaplanet.com/guide/other-ai-subscriptions/)
+- [分摊计算器](https://shukaplanet.com/tools/split-calculator/) / [付款方式匹配器](https://shukaplanet.com/tools/payment-matcher/) / [资格自查清单](https://shukaplanet.com/tools/eligibility-checklist/) / [账单地址说明](https://shukaplanet.com/guide/billing-address/)
+- [价格历史与中位价指数](https://shukaplanet.com/guide/price-history/) / [每日行情图](https://shukaplanet.com/daily-card.svg)

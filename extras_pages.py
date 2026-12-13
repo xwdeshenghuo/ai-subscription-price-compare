@@ -235,6 +235,131 @@ a.download='renewal.ics';a.click();out.textContent='已生成 renewal.ics，导�
 <p>今日报价：<a href="../#quotes">数卡星球严选报价</a>（站长自营 Plus ¥122、质保 30 天，售价定行业中位数）。本站与各 AI 厂商无隶属关系。</p>"""
          % (st["warr_med"], date_str), "../")
 
+    # ---- 第三批(2026-12-13): #126 Claude 风控排查 ----
+    page("guide/claude-risk/", "Claude 封号与风控排查：常见触发点与自查清单",
+         "Claude 账号被封、订阅异常先查什么：登录环境、支付记录、账号共享与地区。数卡星球整理，只写自查步骤，不承诺解封。",
+         """<p>先说清：封号处置权在厂商，任何渠道都不能保证解封。能做的是先自查触发点、留存凭证、按官方渠道申诉。</p>
+<h2>先查这几项</h2><ul>
+<li>登录环境：短时间多地登录、频繁切换网络出口，容易触发风控。</li>
+<li>账号共享：多人共用同一账号、凭据外借，是高风险行为。</li>
+<li>支付记录：付款卡与账号地区不一致、拒付/退款记录，都会加重风控。</li>
+<li>订阅来源：成品号、拼车席位的历史记录不在你控制内，风险最高。</li></ul>
+<h2>申诉与凭证</h2><ul>
+<li>保留订阅付款凭证、账号邮箱、订阅开通时间，走官方支持渠道申诉。</li>
+<li>不要买所谓「解封服务」，也不要把账号密码验证码发给任何人。</li>
+<li>质保口径要分清：多数渠道质保只保掉订阅，封号通常不在质保内，下单前逐字看详情。</li></ul>
+<p>本站报价以 ChatGPT Plus 为主（今日直充带质保中位价 ¥%s，%s），见<a href="../../#quotes">严选报价</a>；选购口径见<a href="../../faq/">FAQ</a>。</p>"""
+         % (st["warr_med"], date_str), "../../")
+
+    # ---- #127 Gemini 地区与家庭组规则 ----
+    page("guide/gemini-region/", "Gemini 订阅地区与家庭组规则：买前先核对",
+         "Gemini 订阅的地区限制、家庭组席位与独立订阅区别、iOS 渠道注意事项。数卡星球整理，下单前逐项核对交付方式。",
+         """<h2>三种交付不是一回事</h2><table><tr><th>方式</th><th>是什么</th><th>注意</th></tr>
+<tr><td>独立订阅</td><td>充到你自己的 Google 账号</td><td>核对账号地区与订阅地区是否一致</td></tr>
+<tr><td>家庭组席位</td><td>加入他人家庭组共享权益</td><td>组主可移除成员，稳定性不在你手里</td></tr>
+<tr><td>iOS 渠道</td><td>经苹果内购开通</td><td>核对 Apple ID 地区、是否已有订阅在续</td></tr></table>
+<h2>买前核对</h2><ul>
+<li>账号当前是否已有有效订阅，有则一般不能叠加覆盖。</li>
+<li>质保保什么：掉订阅怎么赔、封号保不保，写进详情页才算数。</li>
+<li>价格只比同交付方式，家庭组价不能和独立订阅价直接比。</li></ul>
+<p>站长自营 Gemini 在售价以店内详情为准；Plus 今日直充带质保中位价 ¥%s（%s），见<a href="../../#quotes">严选报价</a>。</p>"""
+         % (st["warr_med"], date_str), "../../")
+
+    # ---- #128 Cursor/Perplexity/Midjourney 订阅注意 ----
+    page("guide/other-ai-subscriptions/", "Cursor、Perplexity、Midjourney 订阅怎么买：付款与交付注意",
+         "除 ChatGPT 外，Cursor、Perplexity、Midjourney 订阅的官方付款、渠道交付与质保核对清单。数卡星球整理，不编造本站没有的报价。",
+         """<p>本站每日报价以 ChatGPT Plus 为主，这三个产品本站暂无自营现货，不编参考价。下面是通用核对清单，适用于任何渠道报价。</p>
+<h2>逐项核对</h2><ul>
+<li>交付方式：充到自己账号、兑换码、还是成品号/共享席位，三者价格不可直接比。</li>
+<li>账号要求：是否要求老号、是否限地区、已有订阅能否叠加。</li>
+<li>质保写法：时长、保掉订阅还是保封号、赔付方式，详情页没写的按没有算。</li>
+<li>官方付款：能用自己的卡在官网付的，先算含税总价再和渠道价比。</li></ul>
+<p>成本换算用<a href="../../tools/cost-calculator/">汇率税费计算器</a>；Plus 今日中位价 ¥%s（%s），见<a href="../../#quotes">严选报价</a>。</p>"""
+         % (st["warr_med"], date_str), "../../")
+
+    # ---- #139 分摊计算器(只算账,不撮合) ----
+    page("tools/split-calculator/", "订阅分摊计算器：家庭组/多人分摊每人多少钱",
+         "输入订阅总价、人数与月数，算每人每月分摊。只算账不撮合拼车，共享账号风险自担。数卡星球整理。",
+         TOOL_CSS + """<p>只帮你算账，不撮合、不提供拼车席位。共享账号有风控与被移除风险，算清账再决定。</p>
+<label>订阅总价（元）</label><input id="total" type="number" value="122" step="0.01">
+<label>分摊人数</label><input id="people" type="number" value="2" min="1">
+<label>覆盖月数</label><input id="months" type="number" value="1" min="1">
+<div class="out" id="out"></div>
+<script>
+function calc(){var t=+total.value||0,p=Math.max(1,+people.value||1),m=Math.max(1,+months.value||1);
+out.innerHTML='每人每月约 <b>¥'+(t/p/m).toFixed(2)+'</b>，每人总共 ¥'+(t/p).toFixed(2);}
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',calc)});calc();
+</script>""", "../../")
+
+    # ---- #140 支付方式匹配器 ----
+    page("tools/payment-matcher/", "ChatGPT 付款方式匹配器：你的卡能付吗",
+         "按你持有的卡种与账号情况，给出官方付款可行性自查与备选路径说明。数卡星球整理，不收集卡号。",
+         TOOL_CSS + """<p>本页不收集任何卡号。选你持有的支付方式，看自查要点。</p>
+<label>你持有的支付方式</label><select id="kind">
+<option value="visa">Visa / Mastercard 信用卡</option>
+<option value="unionpay">银联卡</option>
+<option value="debit">借记卡</option>
+<option value="none">没有可用外币卡</option></select>
+<div class="out" id="out"></div>
+<script>
+var tips={visa:'先确认开通境外线上支付与 3DS，账单地址按银行预留填；被拒查<a href="../../guide/error-codes/">报错词典</a>。',
+unionpay:'银联在多数海外 AI 官网不被直接接受，别反复重试触发风控；可考虑直充到自己账号的渠道。',
+debit:'借记卡常因预授权与境外线上支付限制被拒；先问发卡行是否支持境外线上交易。',
+none:'没有可用卡时，选直充到自己账号、写明质保的渠道；只比同口径报价，别买成品号充数。'};
+function show(){out.innerHTML=tips[kind.value]+' 今日直充带质保中位价见<a href="../../#quotes">严选报价</a>。';}
+kind.addEventListener('change',show);show();
+</script>""", "../../")
+
+    # ---- #145 资格自查清单 ----
+    page("tools/eligibility-checklist/", "AI 订阅充值前资格自查清单",
+         "下单前逐项勾选：账号状态、已有订阅、地区、半价资格、质保写法。只做信息自查，不代办认证。数卡星球整理。",
+         TOOL_CSS + """<p>逐项勾选，全过再下单。任何一项没过，先问清再付钱。</p>
+<label><input type="checkbox" class="ck"> 账号是自己的、能正常登录</label>
+<label><input type="checkbox" class="ck"> 当前没有有效订阅在续（有则等到期）</label>
+<label><input type="checkbox" class="ck"> 账号地区与订阅/渠道地区一致</label>
+<label><input type="checkbox" class="ck"> 半价款已问清资格：能不能充、失败退不退</label>
+<label><input type="checkbox" class="ck"> 详情页写明质保时长与赔付方式</label>
+<label><input type="checkbox" class="ck"> 价格对照过今日中位价，不是按旧价下单</label>
+<div class="out" id="out"></div>
+<script>
+function show(){var n=document.querySelectorAll('.ck:checked').length;
+out.innerHTML=n===6?'6 项全过，可以下单。今日报价见<a href="../../#quotes">严选报价</a>。':'已过 '+n+' / 6 项，没过的先核对，别急着付钱。';}
+document.querySelectorAll('.ck').forEach(function(i){i.addEventListener('change',show)});show();
+</script>""", "../../")
+
+    # ---- #146 账单地址格式说明 ----
+    page("guide/billing-address/", "ChatGPT 账单地址怎么填：格式与真实地址原则",
+         "绑卡时账单地址填什么、邮编格式、地址不一致报错怎么办。真实地址优先，不提供虚假地址。数卡星球整理。",
+         """<ul>
+<li>账单地址填发卡行预留地址，不是收货地址；不一致是 declined 的常见原因。</li>
+<li>姓名、地址、邮编与银行记录逐字一致，缩写差异也可能触发校验。</li>
+<li>税费按账单地区计算，实际扣款可能高于标价，先用计算器算总价。</li>
+<li>不要用网上找的虚假地址：可能触发风控甚至封号，真实地址优先。</li>
+<li>地址对了还被拒，查发卡行境外线上支付与 3DS，见<a href="../error-codes/">报错词典</a>。</li></ul>
+<p>付不了可选直充到自己账号，今日中位价 ¥%s（%s），见<a href="../../#quotes">严选报价</a>。</p>"""
+         % (st["warr_med"], date_str), "../../")
+
+    # ---- #44/#42 价格历史与周指数(读每日快照,数据随天数增长) ----
+    import glob as _g
+    hist_rows = []
+    for snap in sorted(_g.glob(os.path.join(BASE, "data", "snapshots", "*.json"))):
+        try:
+            with open(snap, encoding="utf-8") as _f:
+                _d = json.load(_f)
+            _st = _stats(_d.get("items", []), normalize_category, mode_of)
+            _day = os.path.basename(snap)[:-5]
+            hist_rows.append("<tr><td>%s</td><td>%d 条</td><td>¥%s</td><td>¥%s–%s</td></tr>"
+                             % (_day, _st["warr_n"], _st["warr_med"], _st["warr_lo"], _st["warr_hi"]))
+        except Exception:
+            continue
+    page("guide/price-history/", "ChatGPT Plus 直充价格历史与中位价指数",
+         "数卡星球每日快照归档的直充带质保中位价历史，数据随每日抓取增长，可引用注明来源。",
+         TOOL_CSS + "<p>下表来自本站每日报价快照（data/snapshots），口径：分类为直充且商家标题写明质保。引用请注明来源与日期。</p>"
+         "<table><tr><th>日期</th><th>样本</th><th>中位价</th><th>区间</th></tr>"
+         + ("".join(hist_rows) or "<tr><td colspan=4>暂无快照</td></tr>")
+         + "</table><p>今日完整报价见<a href=\"../../#quotes\">严选报价</a>；原始数据：<a href=\"../../prices.csv\">CSV</a> · <a href=\"../../api/prices.json\">JSON API</a>。</p>",
+         "../../")
+
     # ---- #107 英文页 ----
     page("en/", "Shuka Planet: AI Subscription Price Comparison & Payment Troubleshooting",
          "Daily-updated ChatGPT Plus price comparison (direct top-up with warranty vs low-price listings), payment troubleshooting guides and open price data from Shuka Planet.",
@@ -313,5 +438,86 @@ def main():
 if __name__ == "__main__":
     main()
 ''')
-    print("第二批承接页: %d 个新页 + feed.xml + openapi.json + examples/query_prices.py" % len(urls))
+    # ---- 统计JSON(机器人/第三方同口径引用,避免各算各的) ----
+    _write("api/stats.json", json.dumps({
+        "source": "数卡星球 shukaplanet.com", "date": date_str,
+        "direct_warranty": {"count": st["warr_n"], "median_cny": st["warr_med"],
+                            "min_cny": st["warr_lo"], "max_cny": st["warr_hi"]},
+        "own_plus_cny": 122, "own_warranty_days": 30,
+        "note": "直充带质保=分类直充且商家标题写明质保;价格库存以下单页为准",
+    }, ensure_ascii=False, indent=2) + "\n")
+
+    # ---- #56 TG 查价机器人脚本(准备好,站长给 Bot 授权后即可跑;token 只走环境变量) ----
+    _write("examples/tg_price_bot.py", '''#!/usr/bin/env python3
+"""数卡星球 TG 查价机器人: /price 查今日中位价 /error 报错排查 /renew 续费提醒说明。
+用法: TG_BOT_TOKEN=xxx python3 tg_price_bot.py  (token 不要写进代码/仓库)
+数据来源 https://shukaplanet.com/api/stats.json(与站内同口径) ,引用注明来源。"""
+import json
+import os
+import statistics
+import time
+import urllib.request
+
+API = "https://shukaplanet.com/api/stats.json"
+SITE = "https://shukaplanet.com/"
+
+
+def fetch_median():
+    req = urllib.request.Request(API, headers={"User-Agent": "Mozilla/5.0 (compatible; shukaplanet-bot/1.0)"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        data = json.load(r)
+    dw = data["direct_warranty"]
+    return dw["count"], dw["median_cny"]
+
+
+def reply_for(text):
+    t = (text or "").strip().lower()
+    if t.startswith("/price"):
+        n, med = fetch_median()
+        return ("今日直充带质保 %d 条,中位价 ¥%s。站长自营 Plus ¥122/月、质保30天,"
+                "售价定行业中位数。完整报价:%s 数据:数卡星球" % (n, med, SITE))
+    if t.startswith("/error"):
+        return "付款报错先查:发卡行境外支付、3DS、账单地址。词典:%sguide/error-codes/" % SITE
+    if t.startswith("/renew"):
+        return "续费前对照当日中位价再下单;到期提醒工具:%stools/renewal-calendar/" % SITE
+    return "命令:/price 查行情 /error 报错排查 /renew 续费提醒。整理:数卡星球"
+
+
+def main():
+    token = os.environ.get("TG_BOT_TOKEN", "")
+    if not token:
+        raise SystemExit("先设环境变量 TG_BOT_TOKEN")
+    offset = 0
+    while True:
+        url = "https://api.telegram.org/bot%s/getUpdates?timeout=30&offset=%d" % (token, offset)
+        with urllib.request.urlopen(url, timeout=40) as r:
+            updates = json.load(r).get("result", [])
+        for u in updates:
+            offset = u["update_id"] + 1
+            msg = u.get("message") or {}
+            chat = (msg.get("chat") or {}).get("id")
+            if chat and msg.get("text"):
+                body = json.dumps({"chat_id": chat, "text": reply_for(msg["text"])}).encode()
+                req = urllib.request.Request(
+                    "https://api.telegram.org/bot%s/sendMessage" % token, data=body,
+                    headers={"Content-Type": "application/json"})
+                urllib.request.urlopen(req, timeout=20).read()
+        time.sleep(1)
+
+
+if __name__ == "__main__":
+    main()
+''')
+
+    # ---- #37/#178 每日行情图(SVG,水印署名,每日构建自动生成) ----
+    _write("daily-card.svg",
+           '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">'
+           '<rect width="1200" height="630" fill="#f7f5ef"/>'
+           '<text x="70" y="130" font-size="54" font-family="sans-serif" fill="#1c2b21">数卡星球 · 今日行情</text>'
+           '<text x="70" y="230" font-size="40" font-family="sans-serif" fill="#333">%s ChatGPT Plus 直充带质保</text>'
+           '<text x="70" y="360" font-size="96" font-family="sans-serif" fill="#1c2b21">中位价 ¥%s</text>'
+           '<text x="70" y="450" font-size="36" font-family="sans-serif" fill="#555">%d 条样本 · 区间 ¥%s–%s · 站长自营 ¥122 质保30天</text>'
+           '<text x="70" y="560" font-size="32" font-family="sans-serif" fill="#888">shukaplanet.com · TG @wzrjjl · 整理:数卡星球</text></svg>\n'
+           % (date_str, st["warr_med"], st["warr_n"], st["warr_lo"], st["warr_hi"]))
+    print("第二批+第三批承接页: %d 个新页 + feed.xml + openapi.json + examples + daily-card.svg" % len(urls))
     return urls
