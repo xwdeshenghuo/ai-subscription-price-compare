@@ -649,6 +649,9 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     all_urls = [(SITE_URL, date_str, "daily", "1.0"), (SITE_URL+"tools/cost-calculator/", date_str, "weekly", "0.8")]
     all_urls += [(u["url"], u["lastmod"], "weekly", "0.8") for u in blog_urls]
     all_urls += extra_urls
+    _seen={}
+    for _u in all_urls: _seen[_u[0]]=_u  # sitemap去重:覆盖页只留一条
+    all_urls=list(_seen.values())
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                + "".join('  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq>'
