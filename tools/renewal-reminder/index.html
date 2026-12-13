@@ -83,6 +83,7 @@ a.download='renewal-reminder.ics';a.click();out.textContent='已生成，导入�
         <a href="../../#method">数据来源与过滤方法</a>
         <a href="../../#warranty">服务说明与售后边界</a>
         <a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">Telegram 每日行情与售后 @wzrjjl ↗</a>
+        <a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="nofollow sponsored noopener noreferrer">站长自营店 · 16688 搜「数卡星球」↗</a>
       </div>
     </div>
     <div class="copy">
@@ -91,5 +92,27 @@ a.download='renewal-reminder.ics';a.click();out.textContent='已生成，导入�
     </div>
   </div>
 </footer>
+<!-- shuka-analytics -->
+<script>
+(function(){
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var href = a.href || "";
+    var type = null;
+    if(href.indexOf("16688.com.cn/goods/") > -1 || href.indexOf("16688.com.cn/shop/") > -1) type = "order_click";
+    else if(href.indexOf("t.me/wzrjjl") > -1) type = "tg_click";
+    if(!type) return;
+    var payload = {page: location.pathname, href: href,
+                   text: (a.textContent || "").trim().slice(0, 60)};
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({event: type, page: payload.page, href: payload.href});
+    if(window.umami && typeof window.umami.track === "function"){
+      try { window.umami.track(type, payload); } catch(err) {}
+    }
+    try { document.dispatchEvent(new CustomEvent("shuka:" + type, {detail: payload})); } catch(err) {}
+  }, true);
+})();
+</script>
 </body>
 </html>

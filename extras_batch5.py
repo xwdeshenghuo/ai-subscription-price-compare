@@ -276,10 +276,17 @@ print("周报口径:只报真实抓取数;订单/询单以 inquiry-registry 台�
 ''')
 
     # ---- #99 Umami 接入说明(账号待站长注册,代码已留开关) ----
-    write("docs/umami-setup.md", """# Umami 统计接入（#99，2026-12-13 已备）
+    write("docs/umami-setup.md", """# 流量与点击统计接入（#99，2026-12-13 代码侧就绪）
 
-- 代码侧已就绪：build_static.py 顶部 UMAMI_WEBSITE_ID 留空则不注入；填入后每日构建自动注入。
-- 待站长一次操作：Umami Cloud 免费版注册 -> Add website（shukaplanet.com）-> 复制 Website ID 发回。
-- 填入后验证：打开首页看 Umami 实时访客 +1；只看来源/页面，不收集个人信息。
-- 在拿到 ID 前不冒充已接入、无访客数据不编造。
+配置在仓库根目录 analytics.json，二选一或都填，填完重新构建部署即生效：
+- cloudflare_beacon_token：Cloudflare 后台 -> Web Analytics -> 添加 shukaplanet.com -> 复制 beacon token 填入。只统计页面访问与来源，免费、不弹窗。
+- umami_website_id：Umami Cloud 建站（shukaplanet.com）后复制 Website ID 填入。
+- 两者都留空：不加载任何外部统计脚本，不报错、不拖慢。
+
+点击事件：全站已挂原生 JS 代码位，识别 16688 下单/店铺链接（order_click）与
+t.me/wzrjjl 频道链接（tg_click），带页面路径。Cloudflare Web Analytics 不支持
+自定义事件，点击数据经 Umami track 上报；未接入 Umami 前只进 window.dataLayer，
+不发外部请求。想看哪页带单，Umami 必须接；只想看访客来源，Cloudflare 就够。
+填入后验证：打开首页看对应后台实时访客 +1，点一次下单按钮看 Umami 事件。
+在拿到 token/ID 前不冒充已接入、无访客数据不编造。
 """)

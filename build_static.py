@@ -448,10 +448,11 @@ def parse_post(path):
 def _blog_shell(title, desc, body, root, url=""):
     """博客页外壳:与 v5 首页同款视觉、顶栏与页脚(assets/site-v5.css,零外部依赖)。
     root 为到站根的相对路径:文章页 ../../,列表页 ../。"""
-    umami = (
-        '\n  <script defer src="https://cloud.umami.is/script.js" data-website-id="%s"></script>'
-        % UMAMI_WEBSITE_ID
-    ) if UMAMI_WEBSITE_ID else ""
+    from analytics import load_config, head_snippet, CLICK_JS
+    _cfg = load_config()
+    if UMAMI_WEBSITE_ID and not _cfg["umami_website_id"]:
+        _cfg["umami_website_id"] = UMAMI_WEBSITE_ID
+    umami = head_snippet(_cfg)
     return """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -475,9 +476,11 @@ def _blog_shell(title, desc, body, root, url=""):
 {body}
 </main>
 {footer}
+{click_js}
 </body>
 </html>""".format(title=esc(title), desc=esc(desc), body=body, root=root, url=esc(url),
-                  umami=umami, header=_v5_header(root, is_home=False), footer=_v5_footer(root))
+                  umami=umami, click_js=CLICK_JS,
+                  header=_v5_header(root, is_home=False), footer=_v5_footer(root))
 
 
 def _article_body(post, html_body, root):
@@ -646,6 +649,20 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     from extras_pages import build_extras
     extra_urls = build_extras(data, kept, date_str, _blog_shell, esc,
                               normalize_category, mode_of, _posts)
+    # 老静态页 tools/cost-calculator 不经模板生成:补页脚转化入口+统计代码位(幂等)
+    _cc = os.path.join(BASE, "tools/cost-calculator/index.html")
+    if os.path.exists(_cc):
+        with open(_cc, encoding="utf-8") as _f:
+            _h = _f.read()
+        if "t.me/wzrjjl" not in _h:
+            _h = _h.replace("</body>",
+                '<p><small>站长自营店：<a href="https://www.16688.com.cn/shop/S833876" '
+                'rel="nofollow sponsored">16688 搜「数卡星球」</a> · '
+                'Telegram 每日行情 <a href="https://t.me/wzrjjl">@wzrjjl</a></small></p></body>', 1)
+        from analytics import inject as _inj
+        _h = _inj(_h)
+        with open(_cc, "w", encoding="utf-8", newline="\n") as _f:
+            _f.write(_h)
     all_urls = [(SITE_URL, date_str, "daily", "1.0"), (SITE_URL+"tools/cost-calculator/", date_str, "weekly", "0.8")]
     all_urls += [(u["url"], u["lastmod"], "weekly", "0.8") for u in blog_urls]
     all_urls += extra_urls
@@ -746,6 +763,7 @@ def _v5_footer(root):
         '        <a href="%s#method">数据来源与过滤方法</a>\n'
         '        <a href="%s#warranty">服务说明与售后边界</a>\n'
         '        <a href="%s" target="_blank" rel="noopener noreferrer">Telegram 每日行情与售后 @wzrjjl ↗</a>\n'
+        '        <a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="nofollow sponsored noopener noreferrer">站长自营店 · 16688 搜「数卡星球」↗</a>\n'
         '      </div>\n'
         '    </div>\n'
         '    <div class="copy">\n'
@@ -1046,11 +1064,11 @@ def build_v5(prices_path="prices.json", out_html="preview-v5/index.html", is_pre
             raise ValueError("v5 模板缺少占位符: %s" % k)
         page = page.replace(k, v)
 
-    if UMAMI_WEBSITE_ID:
-        page = must_replace(
-            page, "</head>",
-            '  <script defer src="https://cloud.umami.is/script.js" '
-            'data-website-id="%s"></script>\n</head>' % UMAMI_WEBSITE_ID, "Umami")
+    from analytics import load_config as _load_cfg, inject as _inject_analytics
+    _cfg = _load_cfg()
+    if UMAMI_WEBSITE_ID and not _cfg["umami_website_id"]:
+        _cfg["umami_website_id"] = UMAMI_WEBSITE_ID
+    page = _inject_analytics(page, _cfg)
 
     leftover = re.findall(r"\{\{[A-Z0-9_]+\}\}", page)
     if leftover:
