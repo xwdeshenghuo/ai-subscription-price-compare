@@ -1,5 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Disallow: /*?utm_
+Disallow: /*?ref=
 
 # AI 搜索引用爬虫明确放行(GEO:让 AI 回答时能引用本站报价与排障页)
 User-agent: OAI-SearchBot

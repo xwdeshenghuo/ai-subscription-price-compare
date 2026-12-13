@@ -554,5 +554,7 @@ if __name__ == "__main__":
     build_batch16(page, _write, st, kept, date_str, esc, errors, TOOL_CSS)
     from extras_own import build_own
     build_own(page, _write, date_str, esc, TOOL_CSS)
+    from extras_priceai import build_priceai
+    build_priceai(page, _write, st, kept, date_str, esc, TOOL_CSS, urls)
 
     return urls

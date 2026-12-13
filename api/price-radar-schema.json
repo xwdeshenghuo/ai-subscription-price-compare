@@ -1,0 +1,37 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "数卡星球 price-radar snapshot",
+ "type": "object",
+ "required": [
+  "source",
+  "generated_at",
+  "data_boundary",
+  "own_shop",
+  "products"
+ ],
+ "properties": {
+  "source": {
+   "type": "string"
+  },
+  "generated_at": {
+   "type": "string",
+   "description": "数据日期 YYYY-MM-DD"
+  },
+  "data_boundary": {
+   "type": "string",
+   "description": "数据来源与边界,引用时须保留"
+  },
+  "own_shop": {
+   "type": "object",
+   "description": "站长自营16688店与9件商品"
+  },
+  "chatgpt_plus_market": {
+   "type": "object",
+   "description": "当日Plus直充带质保样本统计"
+  },
+  "products": {
+   "type": "array",
+   "description": "标准商品页索引,own_price_cny为null表示未上架"
+  }
+ }
+}
