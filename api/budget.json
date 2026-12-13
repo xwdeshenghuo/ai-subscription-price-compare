@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-13",
+  "source": "shukaplanet.com",
+  "operator_own_disclosed": {
+    "plus_cny": 122,
+    "go_cny": 37,
+    "gemini_cny": 117,
+    "youtube_cny": 85,
+    "warranty_days": 30,
+    "note": "Confirm current price/stock on order page."
+  },
+  "months_per_500_cny_budget": {
+    "plus_cny": 4,
+    "go_cny": 13,
+    "gemini_cny": 4,
+    "youtube_cny": 5
+  },
+  "today_direct_warranty_median_cny": 121.5,
+  "note": "Arithmetic on disclosed own prices only; not sales or traffic data."
+}
