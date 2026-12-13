@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-13",
+  "source": "shukaplanet.com operator disclosure",
+  "shop": "数卡星球",
+  "warranty_days": 30,
+  "items": [
+    {
+      "name": "ChatGPT Plus",
+      "price_cny": 122
+    },
+    {
+      "name": "ChatGPT Go",
+      "price_cny": 37
+    },
+    {
+      "name": "Gemini Google AI Pro",
+      "price_cny": 117
+    },
+    {
+      "name": "YouTube Premium",
+      "price_cny": 85
+    }
+  ],
+  "note": "Confirm current price/stock on order page. Gemini cost verification pending; do not promote until verified."
+}
