@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-13",
+  "source": "shukaplanet.com",
+  "before_paying": [
+    "plan and billing period stated",
+    "region matches your account",
+    "direct top-up to your own account (not a finished/shared account)",
+    "warranty length in writing (full-period vs first-login only)",
+    "failure refund and dropped-subscription rules in writing",
+    "never send verification codes or passwords to any seller",
+    "prefer official payment when available"
+  ],
+  "today_direct_warranty_median_cny": 121.5,
+  "operator_own_disclosed": {
+    "plus_cny": 122,
+    "go_cny": 37,
+    "gemini_cny": 117,
+    "youtube_cny": 85,
+    "warranty_days": 30,
+    "note": "Confirm current price/stock on order page."
+  }
+}
