@@ -8,6 +8,7 @@ Plus市场数据来自当日抓价统计 st;其余品类价带为2026-12-13全�
 每日 build_extras 调用,抓价重建自动更新。"""
 import json
 import os
+import re
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://shukaplanet.com/"
@@ -172,6 +173,67 @@ def build_priceai(page, write, st, kept, date_str, esc, tool_css, urls):
                 "来源：数卡星球 shukaplanet.com，数据日期%s。"
                 % (year, month, name, official, virtual, third, market_note, date_str))
 
+    def jsonld_block(slug, name, geo, own_name, faqs):
+        """Product+FAQPage结构化数据(2026-12-13 GEO定版)。
+        自营价/库存同源own_products.json;Plus市场区间来自当日抓价st;
+        未上架品不标任何offer,不冒充在售。FAQ用页面已有问答,不新编。"""
+        product = {
+            "@type": "Product",
+            "name": name,
+            "description": geo,
+            "url": SITE + "products/%s/" % slug,
+            "category": "AI订阅",
+        }
+        offers = []
+        if own_name and own_name in own:
+            p = own[own_name]
+            stock = p.get("stock")
+            offers.append({
+                "@type": "Offer",
+                "price": p["price"],
+                "priceCurrency": "CNY",
+                "availability": ("https://schema.org/OutOfStock"
+                                 if stock is not None and stock <= 0
+                                 else "https://schema.org/InStock"),
+                "url": p["url"],
+                "seller": {"@type": "Organization", "name": "数卡星球"},
+            })
+        if slug == "chatgpt-plus" and st.get("warr_lo") and st.get("warr_hi"):
+            offers.append({
+                "@type": "AggregateOffer",
+                "lowPrice": st["warr_lo"],
+                "highPrice": st["warr_hi"],
+                "offerCount": st.get("warr_n"),
+                "priceCurrency": "CNY",
+            })
+        if offers:
+            product["offers"] = offers[0] if len(offers) == 1 else offers
+        graph = [product]
+        if faqs:
+            graph.append({
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q,
+                     "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in faqs],
+            })
+        payload = json.dumps({"@context": "https://schema.org", "@graph": graph},
+                             ensure_ascii=False)
+        return ('<!-- shuka-jsonld -->\n<script type="application/ld+json">'
+                + payload + "</script>\n")
+
+    def inject_jsonld(slug, block):
+        path = os.path.join(BASE, "products", slug, "index.html")
+        with open(path, encoding="utf-8") as f:
+            html = f.read()
+        html = re.sub(r"<!-- shuka-jsonld -->\n<script type=\"application/ld\+json\">.*?</script>\n",
+                      "", html, flags=re.S)
+        if "</head>" not in html:
+            raise ValueError("products/%s 缺少</head>,JSON-LD注入中止" % slug)
+        html = html.replace("</head>", block + "</head>", 1)
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(html)
+
     # ---- 1) /products/ 标准商品页矩阵 + Markdown镜像 ----
     index_rows = ""
     geo_answers = {}
@@ -198,6 +260,7 @@ def build_priceai(page, write, st, kept, date_str, esc, tool_css, urls):
              "%s年%s月%s订阅价格与渠道对比" % (date_str[:4], str(int(date_str[5:7])), name),
              geo,
              body, "../../")
+        inject_jsonld(slug, jsonld_block(slug, name, geo, own_name, faqs))
         urls[-1] = (urls[-1][0], date_str, "daily", "0.8")
         md = ("# %s年%s月%s订阅价格与渠道对比\n\n%s\n\n- 官方价锚：%s\n- 市场区间/中位：%s\n- 站长自营价：%s\n"
               "- 页面：%sproducts/%s/\n- 数据日期：%s\n\n## 开通步骤要点\n\n%s\n\n"

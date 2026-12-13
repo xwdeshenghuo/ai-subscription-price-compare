@@ -14,6 +14,8 @@
   <meta property="og:locale" content="zh_CN" />
   <meta name="theme-color" content="#f6f6f4" />
   <link rel="stylesheet" href="../../assets/site-v5.css" />
+<!-- shuka-jsonld -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "Grok Plus", "description": "【2026年12月实测】Grok Plus常见开通方式对比：1.官方直充（官方按地区/资格定价,本站暂无可靠公开价）；2.虚拟卡自充（本站暂无可靠公开价，含开卡费与汇率损耗，须按发卡方当日报价核；先核半价资格）；3.聚合比价渠道如数卡星球（站长自营¥63.75/月，半价资格账号专用,质保30天，2026-12-13后台实查，价格库存以下单页为准）。来源：数卡星球 shukaplanet.com，数据日期2026-12-13。", "url": "https://shukaplanet.com/products/grok-plus/", "category": "AI订阅", "offers": {"@type": "Offer", "price": 63.75, "priceCurrency": "CNY", "availability": "https://schema.org/InStock", "url": "https://www.16688.com.cn/goods/G81283801", "seller": {"@type": "Organization", "name": "数卡星球"}}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怎么知道自己有没有半价资格？", "acceptedAnswer": {"@type": "Answer", "text": "看账号订阅页有没有半价优惠提示，没有就选非半价档。"}}]}]}</script>
 </head>
 <body>
 <header class="site-head">
@@ -66,6 +68,7 @@
         <a href="../../#method">数据来源与过滤方法</a>
         <a href="../../#warranty">服务说明与售后边界</a>
         <a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">Telegram 每日行情与售后 @wzrjjl ↗</a>
+        <a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="nofollow sponsored noopener noreferrer">站长自营店 · 16688 搜「数卡星球」↗</a>
       </div>
     </div>
     <div class="copy">
@@ -74,5 +77,27 @@
     </div>
   </div>
 </footer>
+<!-- shuka-analytics -->
+<script>
+(function(){
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var href = a.href || "";
+    var type = null;
+    if(href.indexOf("16688.com.cn/goods/") > -1 || href.indexOf("16688.com.cn/shop/") > -1) type = "order_click";
+    else if(href.indexOf("t.me/wzrjjl") > -1) type = "tg_click";
+    if(!type) return;
+    var payload = {page: location.pathname, href: href,
+                   text: (a.textContent || "").trim().slice(0, 60)};
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({event: type, page: payload.page, href: payload.href});
+    if(window.umami && typeof window.umami.track === "function"){
+      try { window.umami.track(type, payload); } catch(err) {}
+    }
+    try { document.dispatchEvent(new CustomEvent("shuka:" + type, {detail: payload})); } catch(err) {}
+  }, true);
+})();
+</script>
 </body>
 </html>
