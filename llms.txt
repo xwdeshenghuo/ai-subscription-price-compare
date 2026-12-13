@@ -33,3 +33,4 @@
 - [报错码逐页](https://shukaplanet.com/guide/error-card-declined/) / [地区选择器](https://shukaplanet.com/tools/region-selector/) / [库存监控](https://shukaplanet.com/tools/stock-monitor/)
 - [行情海报生成器](https://shukaplanet.com/tools/poster/) / [多币种换算](https://shukaplanet.com/tools/currency-converter/) / [订阅清单CSV](https://shukaplanet.com/tools/subscription-list/) / [到期提醒](https://shukaplanet.com/tools/expiry-reminder/)
 - [统计API](https://shukaplanet.com/api/stats.json) / MCP查价服务见仓库 docs/mcp.md
+- [排障与工具全索引](https://shukaplanet.com/guide/) / [报错对照图库](https://shukaplanet.com/guide/error-gallery/) / [续费提醒](https://shukaplanet.com/tools/renewal-reminder/) / [友情链接](https://shukaplanet.com/links/)

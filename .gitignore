@@ -1,1 +1,4 @@
 node_modules/
+backup/
+drafts/
+__pycache__/

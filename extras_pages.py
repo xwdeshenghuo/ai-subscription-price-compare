@@ -527,5 +527,9 @@ if __name__ == "__main__":
     from extras_batch4 import build_batch4, build_batch4_docs
     build_batch4(page, _write, st, kept, date_str, esc, errors, TOOL_CSS)
     build_batch4_docs(_write, st, date_str)
+    # ---- 第五批:可做36条中不需站长登录项 ----
+    from extras_batch5 import build_batch5, build_batch5_docs
+    build_batch5(page, _write, st, kept, date_str, esc, errors, TOOL_CSS)
+    build_batch5_docs(_write, st, date_str, kept)
     print("第二批+第三批+第四批承接页: %d 个新页 + feed.xml + openapi.json + examples + daily-card.svg" % len(urls))
     return urls
