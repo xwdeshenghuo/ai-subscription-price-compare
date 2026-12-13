@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-13",
+  "source": "shukaplanet.com",
+  "before_renewing": [
+    "confirm auto-renew switch state on the official subscription page",
+    "check card supports recurring overseas billing and has enough balance",
+    "billing address region matches account region",
+    "do not retry declined payments repeatedly in a short window",
+    "keep order id and subscription-status screenshot for warranty claims",
+    "never send verification codes or passwords to any seller"
+  ],
+  "today_direct_warranty_median_cny": 121.5,
+  "operator_own_disclosed": {
+    "plus_cny": 122,
+    "go_cny": 37,
+    "gemini_cny": 117,
+    "youtube_cny": 85,
+    "warranty_days": 30,
+    "note": "Confirm current price/stock on order page."
+  }
+}

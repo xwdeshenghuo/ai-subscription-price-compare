@@ -544,5 +544,7 @@ if __name__ == "__main__":
     build_batch11(page, _write, st, kept, date_str, esc, errors, TOOL_CSS)
     from extras_batch12 import build_batch12
     build_batch12(page, _write, st, kept, date_str, esc, errors, TOOL_CSS)
+    from extras_batch13 import build_batch13
+    build_batch13(page, _write, st, kept, date_str, esc, errors, TOOL_CSS)
 
     return urls
