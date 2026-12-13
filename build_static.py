@@ -592,6 +592,21 @@ def build_blog():
     return urls
 
 
+def export_data_files(data, date_str):
+    """推广矩阵数据公开:#35/#152 CSV、#36 API JSON、#162 每日快照。引用请注明来源数卡星球 shukaplanet.com。"""
+    import csv as _csv, shutil
+    items = data.get("items", [])
+    fields = ["rank","shop","title","variant","price","currency","stock","platform","source","url","refreshed"]
+    with open(os.path.join(BASE,"prices.csv"),"w",encoding="utf-8",newline="") as f:
+        w=_csv.DictWriter(f,fieldnames=fields,extrasaction="ignore"); w.writeheader()
+        for it in items: w.writerow(it)
+    os.makedirs(os.path.join(BASE,"api"),exist_ok=True)
+    with open(os.path.join(BASE,"api","prices.json"),"w",encoding="utf-8") as f:
+        json.dump({"source":"数卡星球 https://shukaplanet.com","meta":data.get("meta",{}),"items":items},f,ensure_ascii=False)
+    snap_dir=os.path.join(BASE,"data","snapshots"); os.makedirs(snap_dir,exist_ok=True)
+    shutil.copyfile(os.path.join(BASE,"prices.json"),os.path.join(snap_dir,date_str+".json"))
+    print("数据公开导出: prices.csv / api/prices.json / data/snapshots/%s.json"%date_str)
+
 def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap.xml"):
     """主构建入口(由 fetch_prices.py 每日自动触发):用 v5 模板构建正式首页 + /posts/ + sitemap.xml。"""
     prices_path = os.path.join(BASE, prices_path) if not os.path.isabs(prices_path) else prices_path
@@ -612,6 +627,7 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
 
     # 1) 幂等记录今日库存历史,再套用严选过滤
     record_stock_history(items, date_str)
+    export_data_files(data, date_str)
     kept, flog, fstats = whitelist_filter(items, date_str, return_stats=True)
 
     print("抓取: %s 条 / %d 家店(fetched_at %s)" % (crawled if crawled else len(items), scanned_shops, fetched_at))
@@ -624,7 +640,7 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
 
     # 3) 同步构建 v5 外观博客页 + sitemap.xml
     blog_urls = build_blog()
-    all_urls = [(SITE_URL, date_str, "daily", "1.0")]
+    all_urls = [(SITE_URL, date_str, "daily", "1.0"), (SITE_URL+"tools/cost-calculator/", date_str, "weekly", "0.8")]
     all_urls += [(u["url"], u["lastmod"], "weekly", "0.8") for u in blog_urls]
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

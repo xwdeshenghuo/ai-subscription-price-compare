@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI订阅实际付款成本计算器（汇率+税费）｜数卡星球</title>
+<meta name="description" content="输入订阅美元价、汇率和税率，算出自己绑卡实际要付多少人民币，再和直充带质保的行情中位数对照。数卡星球整理。">
+<link rel="canonical" href="https://shukaplanet.com/tools/cost-calculator/">
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.7;color:#1a1a1a}
+label{display:block;margin:14px 0 4px}input{width:100%;padding:10px;font-size:16px;box-sizing:border-box}
+.out{background:#f4f6f8;border-radius:10px;padding:16px;margin-top:20px;font-size:18px}
+a{color:#0b5cad}small{color:#666}</style></head><body>
+<h1>AI订阅实际付款成本计算器</h1>
+<p>自己绑卡付官方订阅，实际扣款 = 美元价 × 汇率 ×（1+税率），银行还可能加货币转换费。先算清，再决定自己付还是走直充。</p>
+<label>订阅价格（美元/月，ChatGPT Plus官方价20）</label><input id="usd" type="number" value="20" step="0.01">
+<label>汇率（人民币/美元，按你银行实际扣款汇率填）</label><input id="fx" type="number" value="7.20" step="0.01">
+<label>税率（%，账单地址所在州税率，不确定填0）</label><input id="tax" type="number" value="0" step="0.1">
+<label>银行货币转换费（%，常见0–1.5）</label><input id="fee" type="number" value="0" step="0.1">
+<div class="out" id="out"></div>
+<p><small>对照参考：直充带质保行情每日更新，见<a href="https://shukaplanet.com/">数卡星球严选报价</a>（站长自营Plus也在列，售价定行业中位数）。本工具只算账，不收集任何输入。整理：数卡星球。</small></p>
+<script>
+function calc(){var u=+usd.value||0,f=+fx.value||0,t=+tax.value||0,e=+fee.value||0;
+var total=u*f*(1+t/100)*(1+e/100);
+out.innerHTML='实际约付：<b>¥'+total.toFixed(2)+'</b> / 月<br><small>美元价 $'+u.toFixed(2)+' × 汇率 '+f+' × 税 '+(100+t)+'% × 转换费 '+(100+e)+'%</small>';}
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',calc)});calc();
+</script></body></html>

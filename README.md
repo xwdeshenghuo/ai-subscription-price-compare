@@ -42,3 +42,13 @@ git add prices.json && git commit -m "prices 2026-12-07" && git push
 - V4.1 任务一(2026-12-10,Gemini 重新拍板):严选代充直通车只放 2 款月付低客单——ChatGPT Plus ¥122(商品直达页 G25645664,TG 老客续费 ¥119)、YouTube ¥85(无独立商品号,走店铺页 S833876 + TG @wzrjjl);Go ¥37 因成本 ¥35、扣 3% 平台费后净利仅约 ¥0.89 出局,Gemini ¥146、三合一 ¥127 未入选。改 template_v2.html + build_static.py,运行 build_static.py 重建 index.html,绝不只改 index.html;不建 CNAME,维持 GitHub Pages,等用户买域名并决定接入 Cloudflare Pages 后再配置。
 - Day 1 SEO(2026-12-10,Gemini 第 29 轮完整创业计划阶段一):首页 + 博客页补 canonical 与 OG 标签(无 og:image,无可用分享图不编);build_static.py 加构建守卫:canonical 丢了就报错不写出;stock_history.jsonl 重建又出现 2026-12-10 重复记录,已按任务一做法 revert 到 HEAD 不提交,下次重建前须先检查去重。任务三话术库初版在 ~/workspace/money-system/card-auto-store/shuka-scripts/话术库.md(不在本站仓库内)。
 - 基建区修正(2026-12-10,Muse 实查后执行):撤掉“野卡 / 美区虚拟信用卡”——rdvcc 2026-06-02 文称其虚拟卡业务已于 2025 年 7 月前后停卡、退款中、品牌转 WildAI 代充,官网 bewildcard.com 已抓不到可读内容;撤掉“海外一次性 SMS 接码”槽位(合规连坐风险,现阶段不接);Apple 礼品卡文案去绝对化(“最稳方案”改中性表述)。SEAGM 联盟真实存在(Impact 平台,佣金约 0.5%-0.7%/单,另有 Ministore 0.7%,均为 2024 年前后公开信息、须以官网后台实时展示为准),但佣金极薄——¥100 礼品卡一单佣金约 ¥0.5-0.7,无量不起量;其余 Bright Data / Oxylabs / Payoneer / Wise / SMS-Activate / 5SIM 均只核到“有公开联盟页”这一层,佣金、提现门槛、结算周期全部待核实,注册与拿真实推广链接只能用户本人在每日 1.5 小时窗口内打开官网联盟页完成。
+
+## 公开数据（引用请注明来源：数卡星球 shukaplanet.com）
+
+- 每日报价 JSON：https://shukaplanet.com/prices.json
+- 查价 API（同数据，带来源字段）：https://shukaplanet.com/api/prices.json
+- 每日报价 CSV：https://shukaplanet.com/prices.csv
+- 历史快照：`data/snapshots/YYYY-MM-DD.json`
+- 成本计算器：https://shukaplanet.com/tools/cost-calculator/
+
+数据每日 11:02（北京时间）自动更新，口径见官网「数据与方法」。站长自营商品在数据中如实标注。
