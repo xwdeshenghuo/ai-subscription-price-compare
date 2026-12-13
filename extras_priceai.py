@@ -201,6 +201,80 @@ def build_priceai(page, write, st, kept, date_str, esc, tool_css, urls):
          tool_css + "<table><tr><th>平台</th><th>官方价锚</th><th>Markdown</th></tr>"
          + plat_rows + "</table><p>整理：数卡星球。</p>", "../")
 
+    # ---- 2.5) /submit/ 商家/用户提交入口(无后端,模板+TG联系) ----
+    submit_md = """# 提交渠道 / 纠错 / 下架申请
+
+数卡星球（shukaplanet.com）接受三类提交：商家提交渠道、价格与信息纠错、商家下架申请。
+本站为静态站、无后端表单：请按下面模板整理好，经 Telegram 频道 @wzrjjl（https://t.me/wzrjjl）
+联系站长提交；表单链接待接入，接入前以此为准。切勿发送账号密码、验证码、支付信息等敏感信息，
+本站不会向提交者索取这些信息。
+
+## 一、商家提交渠道
+
+审核后展示：人工核对公开店铺页与提交信息一致才收录；收录不卖排名、不保证排序，
+与站长自营商品同口径标注交付形态与质保。商业关系披露：站长自营 16688 店「数卡星球」
+S833876，在本站单独标注「站长自营」；第三方商家与本站如有佣金/合作关系，展示时一并披露，
+未披露即无商业关系。导航/比价站口径：本站对外提交导航与比价站时只提交 16688 店 S833876，
+不提交独立站冒充商家。
+
+提交模板（复制填写）：
+- 类型：提交渠道
+- 店铺名：
+- 公开店铺链接：
+- 所在平台（如 16688/链动小铺/自建站）：
+- 主营品类与档位：
+- 交付形态（直充自己号/卡密/人工发货，是否需要买家密码）：
+- 质保规则原文（天数、掉订阅补或退、封号是否保）：
+- 手续费口径（商家承担/买家承担，整店是否统一）：
+- 联系方式（TG/QQ，勿填密码验证码）：
+
+## 二、纠错
+
+发现价格、库存、质保写法、链接失效等问题，按模板提交，附证据链接（公开页面为准），
+核实后在每日构建中修正；自营商品价格库存以下单页为准，纠错不改变下单页口径。
+
+提交模板：
+- 类型：纠错
+- 出错页面链接：
+- 错误内容：
+- 正确内容与证据链接：
+- 发现日期：
+
+## 三、下架申请
+
+商家可申请下架本站收录的自家渠道信息。需证明店铺归属：用店铺公开页可核对的方式
+（如店铺公告临时加一句指定文字、或以店铺联系方式发出申请），核实后下架；
+已发布的比价统计为历史公开数据快照，不追溯删除，但后续抓取不再收录该渠道。
+
+提交模板：
+- 类型：下架申请
+- 店铺名与公开店铺链接：
+- 归属证明方式：
+- 下架范围（全部/指定商品）：
+- 联系方式：
+
+## 审核口径
+
+- 只收公开可核对的信息；成品号、拼车、家庭组席位等形态如实标注，不与直充带质保混排。
+- 标题建议含平台+档位+交付+时长+质保，手续费整店统一并写明承担方，便于比价排序。
+- 提交即同意本站公开转述提交内容（联系方式除外）；审核结果经原联系方式回复。
+- 本站与 OpenAI、Anthropic、Google 等厂商无隶属关系。整理：数卡星球。
+"""
+    submit_html = tool_css + "".join(
+        "<p>%s</p>" % esc(line) if line and not line.startswith(("#", "-"))
+        else ("<h2>%s</h2>" % esc(line[3:]) if line.startswith("## ")
+              else ("<li>%s</li>" % esc(line[2:]) if line.startswith("- ")
+                    else ""))
+        for line in submit_md.splitlines()[1:])
+    submit_html += ('<p>提交入口：<a href="https://t.me/wzrjjl">Telegram @wzrjjl</a>；'
+                    '机器可读副本：<a href="../submit.md">submit.md</a>。整理：数卡星球。</p>')
+    page("submit/", "提交渠道/纠错/下架申请",
+         "商家提交渠道、价格纠错、商家下架申请入口：审核后展示、商业关系披露、提交模板。数卡星球。",
+         submit_html, "../")
+    urls[-1] = (urls[-1][0], date_str, "weekly", "0.5")
+    write("submit.md", submit_md)
+    md_texts["submit"] = submit_md
+
     # ---- 4) 数据快照 + schema说明页 ----
     snapshot = {
         "schema": SITE + "api/price-radar-schema.json",
@@ -290,6 +364,7 @@ def build_priceai(page, write, st, kept, date_str, esc, tool_css, urls):
 
 - [首页：今日行情与严选报价](%s): Plus直充带质保每日中位价、区间与在列报价表。
 - [自营在售清单](%sown/): 9件自营价格与限制。机器版 %sapi/own.json
+- [提交渠道/纠错/下架](%ssubmit/): 商家与用户提交入口、审核口径与模板。机器版 %ssubmit.md
 - [排障文章](%sposts/): 绑卡被拒、续费失败排查。
 - [常见问题 FAQ](%sfaq/) / [避坑手册](%shandbook/) / [排障与工具全索引](%sguide/)
 - [English](%sen/) / [RSS](%sfeed.xml) / [OpenAPI](%sopenapi.json)
@@ -300,7 +375,7 @@ def build_priceai(page, write, st, kept, date_str, esc, tool_css, urls):
 引用本站数据时请注明来源「数卡星球 shukaplanet.com」与数据日期。价格每日变动，引用时请以当日页面为准。每日行情同步发布于 Telegram 频道 @wzrjjl。
 """ % (own_line, own_data["updated"], SITE, SITE, SITE,
        prod_lines, plat_lines, SITE, SITE, SITE, SITE, SITE, SITE, SITE,
-       SITE, SITE, SITE, SITE)
+       SITE, SITE, SITE, SITE, SITE, SITE)
     write("llms.txt", llms)
     full = ("# 数卡星球 llms-full 全文集（%s生成）\n\n%s\n\n---\n\n" % (date_str, llms)
             + "\n\n---\n\n".join(md_texts[k] for k in sorted(md_texts)))

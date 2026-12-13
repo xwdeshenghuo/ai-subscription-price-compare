@@ -5,6 +5,7 @@
 """
 import collections
 import json
+import os
 import statistics
 
 SITE = "https://shukaplanet.com/"
@@ -183,6 +184,12 @@ out.innerHTML+='<br>已保存到本机浏览器。';};
 def build_batch4_docs(write, st, date_str):
     """#18/#195-198 MCP 服务与清单、#76-81/#203 导航提交包、#38 数据集卡、#108 签名模板。"""
     med = st["warr_med"]
+    # 自营口径同源 own_products.json 生成,防构建回滚成旧的只写Plus口径(2026-12-13隐患修复)
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           "own_products.json"), encoding="utf-8") as f:
+        own_data = json.load(f)
+    own_line = "、".join("%s ¥%s" % (p["name"], p["price"])
+                         for p in own_data["products"])
 
     # ---- MCP Server(标准库 JSON-RPC over stdio,零依赖) ----
     write("examples/mcp_price_server.py", '''#!/usr/bin/env python3
@@ -320,8 +327,9 @@ if __name__ == "__main__":
           "## 中文简介（约 150 字）\n\n"
           "数卡星球每日整理 ChatGPT Plus 等海外 AI 订阅的公开报价，按「直充带质保」与「裸低价/成品号」"
           "分口径标注，给出中位价与区间（今日直充带质保中位价 ¥%s，%s）。站内有绑卡报错词典、"
-          "地区价/成本计算器、避坑手册与公开数据 API。站长自营 Plus ¥122/月、质保 30 天，"
-          "售价定行业中位数，自营商品在报价中如实标注。本站与 OpenAI 等厂商无隶属关系，"
+          "地区价/成本计算器、避坑手册与公开数据 API。站长自营 16688 店「数卡星球」S833876 "
+          "共 %d 件（%s，%s 实查），售价定行业中位数附近，自营商品如实标注，"
+          "导航/比价站只提交该 16688 店。本站与 OpenAI 等厂商无隶属关系，"
           "价格库存以下单页为准。\n\n"
           "## English (for SaaSHub / Product Hunt)\n\n"
           "- Name: Shuka Planet\n"
@@ -338,7 +346,8 @@ if __name__ == "__main__":
           "| 智多星卡券资源网 | 已收录待维护 | | |\n| 模真真/棱镜比价 | 已有收录页待维护 | | |\n"
           "| AI 工具导航站（逐个） | 待提交 | | |\n| SaaSHub | 待提交（需登录） | | |\n"
           "| Product Hunt | 待提交（需登录） | | |\n"
-          % (med, date_str))
+          % (med, date_str, len(own_data["products"]), own_line,
+             own_data["updated"]))
 
     # ---- 数据集卡(Hugging Face 等,登录后上传;先备好) ----
     write("docs/dataset-card.md",

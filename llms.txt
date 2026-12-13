@@ -38,6 +38,7 @@
 
 - [首页：今日行情与严选报价](https://shukaplanet.com/): Plus直充带质保每日中位价、区间与在列报价表。
 - [自营在售清单](https://shukaplanet.com/own/): 9件自营价格与限制。机器版 https://shukaplanet.com/api/own.json
+- [提交渠道/纠错/下架](https://shukaplanet.com/submit/): 商家与用户提交入口、审核口径与模板。机器版 https://shukaplanet.com/submit.md
 - [排障文章](https://shukaplanet.com/posts/): 绑卡被拒、续费失败排查。
 - [常见问题 FAQ](https://shukaplanet.com/faq/) / [避坑手册](https://shukaplanet.com/handbook/) / [排障与工具全索引](https://shukaplanet.com/guide/)
 - [English](https://shukaplanet.com/en/) / [RSS](https://shukaplanet.com/feed.xml) / [OpenAPI](https://shukaplanet.com/openapi.json)
