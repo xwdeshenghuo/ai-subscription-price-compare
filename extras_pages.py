@@ -552,6 +552,8 @@ if __name__ == "__main__":
     build_batch15(page, _write, st, kept, date_str, esc, errors, TOOL_CSS)
     from extras_batch16 import build_batch16
     build_batch16(page, _write, st, kept, date_str, esc, errors, TOOL_CSS)
+    from extras_batch17 import build_batch17
+    build_batch17(page, _write, st, kept, date_str, esc, errors, TOOL_CSS)
     from extras_own import build_own
     build_own(page, _write, date_str, esc, TOOL_CSS)
     from extras_priceai import build_priceai
