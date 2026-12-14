@@ -1,1 +1,1 @@
-{"_说明":"流量统计配置。cloudflare_beacon_token:站长在Cloudflare后台Web Analytics开通shukaplanet.com后复制的token;umami_website_id:Umami Cloud建站后的Website ID。两者都留空则不加载任何外部统计脚本,点击事件代码位照常挂载。填任一或都填,改完重新构建部署即生效。详见docs/umami-setup.md","cloudflare_beacon_token":"","umami_website_id":""}
+{"_说明": "流量统计配置。cloudflare_beacon_token:站长在Cloudflare后台Web Analytics开通shukaplanet.com后复制的token;umami_website_id:Umami Cloud建站后的Website ID。两者都留空则不加载任何外部统计脚本,点击事件代码位照常挂载。填任一或都填,改完重新构建部署即生效。详见docs/umami-setup.md", "cloudflare_beacon_token": "", "umami_website_id": "96126570-9179-40d5-a352-ef0225e488ab"}

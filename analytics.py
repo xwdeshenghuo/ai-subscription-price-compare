@@ -74,12 +74,15 @@ def head_snippet(cfg=None):
 
 
 def inject(page, cfg=None):
-    """把统计脚本位注入完整 HTML 页(幂等:已有标记不重复注入)。"""
-    if MARKER in page:
-        return page
+    """把统计脚本位注入完整 HTML 页(幂等:脚本/点击标记各自不重复注入)。
+
+    旧页可能已有点击标记但当时未填 token/id,此时仍须补 head 统计脚本。
+    """
     head = head_snippet(cfg)
-    if head and "</head>" in page:
+    if head and "cloud.umami.is/script.js" not in page \
+            and "static.cloudflareinsights.com/beacon.min.js" not in page \
+            and "</head>" in page:
         page = page.replace("</head>", head + "\n</head>", 1)
-    if "</body>" in page:
+    if MARKER not in page and "</body>" in page:
         page = page.replace("</body>", CLICK_JS + "\n</body>", 1)
     return page
