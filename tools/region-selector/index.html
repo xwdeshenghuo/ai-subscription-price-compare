@@ -49,15 +49,15 @@
 .tool th,.tool td{border:1px solid #e0e0da;padding:8px 10px;text-align:left;font-size:14px}
 .tool th{background:#f6f6f4}
 </style>
-<p>地区是商家标题的说法，本站不逐单核实交付地区。下面按今日公开报价的地区样本（2026-12-13）帮你缩小范围，样本少的地区结论要打折。</p>
+<p>地区是商家标题的说法，本站不逐单核实交付地区。下面按今日公开报价的地区样本（2026-12-14）帮你缩小范围，样本少的地区结论要打折。</p>
 <label>你的预算上限（元/月）</label><input id="budget" type="number" value="125">
 <label>你更看重</label><select id="pref">
 <option value="stable">稳定优先（样本多、中位价附近）</option>
 <option value="cheap">便宜优先（中位价低）</option></select>
 <div class="out" id="out"></div>
-<p>直充带质保今日中位价 ¥121.5，站长自营 Plus ¥122、质保 30 天，售价定行业中位数。完整报价见<a href="../../#quotes">严选报价</a>。</p>
+<p>直充带质保今日中位价 ¥124.99，站长自营 Plus ¥122、质保 30 天，售价定行业中位数。完整报价见<a href="../../#quotes">严选报价</a>。</p>
 <script>
-var R=[{"name": "美区", "n": 9, "med": 125.0, "lo": 66.0, "hi": 150.0}, {"name": "菲区", "n": 13, "med": 113.0, "lo": 67.5, "hi": 129.8}];
+var R=[{"name": "日区", "n": 2, "med": 70.58, "lo": 64.15, "hi": 77.0}, {"name": "美区", "n": 6, "med": 127.0, "lo": 62.29, "hi": 150.0}, {"name": "菲区", "n": 23, "med": 114.0, "lo": 62.5, "hi": 129.8}];
 function calc(){var b=+budget.value||0,p=pref.value;
 var list=R.filter(function(r){return r.med<=b;});
 list.sort(function(a,c){return p==='cheap'?a.med-c.med:c.n-a.n;});

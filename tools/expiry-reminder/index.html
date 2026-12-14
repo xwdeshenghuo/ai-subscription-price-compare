@@ -60,7 +60,7 @@ if(s){name.value=s.name;expiry.value=s.expiry;}}catch(e){}
 function calc(){if(!expiry.value){out.innerHTML='选到期日后显示剩余天数。';return;}
 var d=Math.ceil((new Date(expiry.value)-new Date(new Date().toDateString()))/86400000);
 out.innerHTML='<b>'+name.value+'</b> '+(d>0?'还剩 <b>'+d+' 天</b>到期':(d===0?'今天到期':'已过期 '+(-d)+' 天'))
-+'。今日直充带质保中位价 ¥121.5，续费报价见<a href="../../#quotes">严选报价</a>；TG @wzrjjl 每日行情日报。';}
++'。今日直充带质保中位价 ¥124.99，续费报价见<a href="../../#quotes">严选报价</a>；TG @wzrjjl 每日行情日报。';}
 [name,expiry].forEach(function(i){i.addEventListener('input',calc)});calc();
 document.getElementById('save').onclick=function(){
 localStorage.setItem('shuka-expiry',JSON.stringify({name:name.value,expiry:expiry.value}));

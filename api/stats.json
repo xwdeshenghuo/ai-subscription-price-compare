@@ -1,11 +1,11 @@
 {
   "source": "数卡星球 shukaplanet.com",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "direct_warranty": {
-    "count": 14,
-    "median_cny": 121.5,
-    "min_cny": 106.0,
-    "max_cny": 150.0
+    "count": 13,
+    "median_cny": 124.99,
+    "min_cny": 107.38,
+    "max_cny": 135.0
   },
   "own_plus_cny": 122,
   "own_warranty_days": 30,

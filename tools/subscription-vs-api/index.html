@@ -49,13 +49,13 @@
 .tool th,.tool td{border:1px solid #e0e0da;padding:8px 10px;text-align:left;font-size:14px}
 .tool th{background:#f6f6f4}
 </style>
-<label>订阅月费（元，默认今日中位价）</label><input id="s" type="number" value="121.5" step="0.01">
+<label>订阅月费（元，默认今日中位价）</label><input id="s" type="number" value="124.99" step="0.01">
 <label>API每千次调用成本（元，按服务商公开价填）</label><input id="a" type="number" value="10" step="0.01">
 <label>每月调用次数</label><input id="n" type="number" value="5000" step="100">
 <div class="out" id="out"></div><script>
 function c(){var api=(+a.value||0)*(+n.value||0)/1000,sub=+s.value||0;
 out.innerHTML='API约 <b>¥'+api.toFixed(2)+'/月</b>，订阅约 <b>¥'+sub.toFixed(2)+'/月</b>。'+(api<sub?'当前用量API更便宜，注意接口真伪与限流。':'当前用量订阅更省心。');}
-document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script><p>今日直充带质保中位价 ¥121.5（2026-12-13，14条样本）。站长自营：Plus ¥122、Go ¥37、Gemini ¥117、YouTube ¥85，质保30天。整理：数卡星球。能官方付款优先官方，验证码不要发给任何商家。</p>
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script><p>今日直充带质保中位价 ¥124.99（2026-12-14，13条样本）。站长自营：Plus ¥122、Go ¥37、Gemini ¥117、YouTube ¥85，质保30天。整理：数卡星球。能官方付款优先官方，验证码不要发给任何商家。</p>
     </div>
   </article>
 </main>

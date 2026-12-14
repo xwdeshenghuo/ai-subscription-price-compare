@@ -51,14 +51,14 @@
 </style>
 <label>商家报价（元）</label><input id="p" type="number" value="122" step="0.01">
 <div class="out" id="out"></div><script>
-var LO=106.0,MED=121.5,HI=150.0;
+var LO=107.38,MED=124.99,HI=135.0;
 function c(){var p=+document.getElementById('p').value||0,t;
 if(p<LO)t='低于今日直充带质保区间下限，先核是不是成品号/只保首登，别只看低价。';
 else if(p<=MED)t='在区间下半段且不高于中位，重点核质保30天与直充到自己账号。';
 else if(p<=HI)t='在区间上半段，问清贵在哪：质保/渠道/交付，答不清就换中位附近的。';
 else t='高于今日区间上限，先对照官方价与中位价，别为信息差多付。';
 out.innerHTML='今日区间 ¥'+LO+'–'+HI+'，中位 ¥'+MED+'。'+t+'<br>说明：按区间位置粗估，不是真实分位数，样本每日更新。';}
-document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script><p>今日直充带质保中位价 ¥121.5（2026-12-13，14条样本，区间¥106.0–150.0）。站长自营：Plus ¥122、Go ¥37、Gemini ¥117、YouTube ¥85，质保30天，价格以下单页为准。整理：数卡星球。能官方付款优先官方，验证码不要发给任何商家。</p>
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script><p>今日直充带质保中位价 ¥124.99（2026-12-14，13条样本，区间¥107.38–135.0）。站长自营：Plus ¥122、Go ¥37、Gemini ¥117、YouTube ¥85，质保30天，价格以下单页为准。整理：数卡星球。能官方付款优先官方，验证码不要发给任何商家。</p>
     </div>
   </article>
 </main>

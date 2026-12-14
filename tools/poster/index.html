@@ -51,18 +51,18 @@
 </style>
 <p>生成一张今日行情海报（PNG），图上带数卡星球水印，可转发到群里。全部在你的浏览器本地生成，不上传。</p>
 <button id="dl">下载海报 PNG</button>
-<div class="out">今日（2026-12-13）直充带质保中位价 ¥121.5，站长自营 Plus ¥122、质保 30 天。</div>
+<div class="out">今日（2026-12-14）直充带质保中位价 ¥124.99，站长自营 Plus ¥122、质保 30 天。</div>
 <canvas id="cv" width="1200" height="630" style="max-width:100%;border:1px solid #ddd"></canvas>
 <script>
 var cv=document.getElementById('cv'),x=cv.getContext('2d');
 x.fillStyle='#f7f5ef';x.fillRect(0,0,1200,630);
 x.fillStyle='#1c2b21';x.font='54px sans-serif';x.fillText('数卡星球 · 今日行情',70,130);
-x.fillStyle='#333';x.font='40px sans-serif';x.fillText('2026-12-13 ChatGPT Plus 直充带质保',70,230);
-x.fillStyle='#1c2b21';x.font='96px sans-serif';x.fillText('中位价 ¥121.5',70,360);
+x.fillStyle='#333';x.font='40px sans-serif';x.fillText('2026-12-14 ChatGPT Plus 直充带质保',70,230);
+x.fillStyle='#1c2b21';x.font='96px sans-serif';x.fillText('中位价 ¥124.99',70,360);
 x.fillStyle='#555';x.font='36px sans-serif';x.fillText('站长自营 ¥122 · 质保30天 · 售价定行业中位数',70,450);
 x.fillStyle='#888';x.font='32px sans-serif';x.fillText('shukaplanet.com · TG @wzrjjl · 整理：数卡星球',70,560);
 document.getElementById('dl').onclick=function(){var a=document.createElement('a');
-a.download='shukaplanet-2026-12-13.png';a.href=cv.toDataURL('image/png');a.click();};
+a.download='shukaplanet-2026-12-14.png';a.href=cv.toDataURL('image/png');a.click();};
 </script>
     </div>
   </article>
