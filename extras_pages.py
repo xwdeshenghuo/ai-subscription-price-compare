@@ -126,7 +126,7 @@ document.querySelectorAll('select').forEach(function(i){i.addEventListener('chan
     page("tools/annual-cost/", "AI 订阅年化成本计算器：一年到底花多少",
          "把 ChatGPT、Claude、Gemini、YouTube 等订阅月费加总，算月支出与年支出，看看哪些该砍。数卡星球整理，只算账不收集输入。",
          TOOL_CSS + """
-<p>月费看着小，一年加总吓一跳。预填的是站长自营在售价（Plus ¥122、Go ¥37、Gemini ¥146、YouTube ¥85），不用就清零，改成你自己的实际月费。</p>
+<p>月费看着小，一年加总吓一跳。预填的是站长自营在售价（Plus ¥122、Go ¥42、Gemini ¥117、YouTube ¥85），不用就清零，改成你自己的实际月费。</p>
 <label>ChatGPT Plus（元/月）</label><input class="m" type="number" value="122">
 <label>ChatGPT Go（元/月）</label><input class="m" type="number" value="0">
 <label>Gemini（元/月）</label><input class="m" type="number" value="0">
@@ -193,7 +193,7 @@ a.download='renewal.ics';a.click();out.textContent='已生成 renewal.ics，导�
     page("guide/plus-pro-go/", "ChatGPT Plus、Pro、Go 怎么选：档位区别与今日行情",
          "Go 是低价入门档、Plus 是主力档、Pro 是高用量档。结合站长自营在售价与今日直充带质保中位价，帮你按用量选档不花冤枉钱。",
          """<table><tr><th>档位</th><th>适合谁</th><th>参考价</th></tr>
-<tr><td>Go</td><td>轻度使用、先试水</td><td>站长自营 ¥37/月</td></tr>
+<tr><td>Go</td><td>轻度使用、先试水</td><td>站长自营 ¥42/月</td></tr>
 <tr><td>Plus</td><td>每天都用、主力档</td><td>官方 $20/月；站长自营直充 ¥122/月、质保 30 天；今日直充带质保中位价 ¥%s（%d 条，%s）</td></tr>
 <tr><td>Pro</td><td>重度用量、额度敏感</td><td>官方高价档，渠道价差大，下单前逐字核对交付与质保</td></tr></table>
 <p>选档原则：先按用量选档，再比渠道价；不要为了便宜买错档，也不要轻度使用上高价档。已有有效订阅的账号一般不能叠加覆盖充值，等到期再续。完整报价见<a href="../../#quotes">严选报价</a>，年化成本用<a href="../../tools/annual-cost/">年化成本计算器</a>算。</p>"""

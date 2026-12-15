@@ -18,7 +18,7 @@
 - 库存:红线 2(连续 3 天"库存未知"踢出)须 3 天历史;历史从本版开始记录
   (stock_history.jsonl),未满 3 天不执行、不瞎踢。
 - 6 大厂矩阵里 Cursor/Gemini/Perplexity 无抓取报价,不得编造"参考价":
-  Cursor 标"暂无自营现货",Gemini 标店内在售价(2026-12-09 晚后台实查 ¥146)。
+  Cursor 标"暂无自营现货",Gemini 标店内在售价(2026-12-14 PriceAI供货关联实查 ¥117)。
 - 排障卡片里无来源的百分比(如 90%)一律删掉/软化。
 - TG 老客续费 ¥119 沿用用户贴来的设计(¥122 立减 ¥3),金额本身尚未经用户确认,
   改价只改 PINNED_RENEWAL 一处。
@@ -29,7 +29,7 @@
   构建守卫校验行数一致。
 - 模式标注:每行一个 mode(直充带质保/裸低价),只按标题是否写明质保判定,
   不编造、不核实第三方质保;静态行与 PRICES_DATA 共用同一规则。
-- 六大厂矩阵顺序(模板内重排):Plus(有货有内容)→Gemini(店内在售 ¥146)→
+- 六大厂矩阵顺序(模板内重排):Plus(有货有内容)→Gemini(店内在售 ¥117)→
   Claude(有防封自检内容、无货)→Cursor→Perplexity→SuperGrok(均无货无内容)。
 - 质保口径:只写流程、不编处理时限(2026-12-11 commit 63ce3be 已定),本站不改动。
 
@@ -1053,8 +1053,8 @@ def build_v5(prices_path="prices.json", out_html="preview-v5/index.html", is_pre
         "{{SEG_BARE}}": str(len(bare_rows)),
         "{{QUOTE_ROWS}}": "".join(_render_row_v5(r) for r in rows),
         "{{TG_URL}}": TG_CHANNEL_URL,
-        "{{GEMINI_PRICE}}": "146",
-        "{{GEMINI_DATE}}": "2026-12-09",
+        "{{GEMINI_PRICE}}": "117",
+        "{{GEMINI_DATE}}": "2026-12-14",
         "{{TRACKER_DATE}}": esc(tracker_date),
         "{{FUNNEL}}": _render_funnel_v5(meta, fstats),
     }
