@@ -10,3 +10,4 @@
 - `Subscription already active`：账号已有有效订阅，不能叠加覆盖。等到期后再续，或先取消自动续订。
 - `Too many attempts`：重试太频繁触发风控。停一段时间再试，期间不要换着卡连刷。
 - `Payment method not supported`：支付方式不被接受。换支持境外线上支付的卡，或走直充渠道。
+- `Payment was not approved（付款未获批准）`：只说明付款没完成，看不出是谁拒的。先查银行有没有记录，再查地区、卡片信息、3DS 验证和试用资格，详解见本站「付款未获批准」排障页。

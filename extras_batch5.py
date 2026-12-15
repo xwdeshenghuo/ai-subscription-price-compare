@@ -52,6 +52,7 @@ a.download='renewal-reminder.ics';a.click();out.textContent='已生成，导入�
     # ---- #106 SEO 长尾枢纽页(内链矩阵) ----
     links = [
         ("guide/error-codes/", "付款报错词典"), ("guide/error-gallery/", "报错对照图库"),
+        ("guide/error-payment-not-approved/", "付款未获批准排障"),
         ("guide/plus-pro-go/", "Plus/Pro/Go 区别"), ("guide/claude-risk/", "Claude 风控排查"),
         ("guide/gemini-region/", "Gemini 地区规则"), ("guide/billing-address/", "账单地址格式"),
         ("guide/price-history/", "价格历史与中位价指数"), ("guide/other-ai-subscriptions/", "Cursor 等订阅注意"),
