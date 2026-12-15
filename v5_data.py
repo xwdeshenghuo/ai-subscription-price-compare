@@ -19,7 +19,7 @@ DIRECT, FINISHED, SHARED, CONDITIONAL, CREDITS, UNKNOWN = (
     "本人账号直充", "成品账号", "共享账号", "资格型商品", "额度包", "待核实商品"
 )
 GROUPS = (DIRECT, FINISHED, SHARED, CONDITIONAL, CREDITS, UNKNOWN)
-PENDING = "待站长确认"
+PENDING = "非官方授权，第三方代充"
 # The plan descriptors and USD reference prices stay in the existing catalog.
 # Only own_products.json supplies the audited CNY prices and quantities.
 BRANDS = {
@@ -141,12 +141,12 @@ def _catalog(own):
         r = by_name.get(own_name, {})
         n = r.get("stock")
         conditions = r.get("note", "暂无自营报价，适用条件以官方页面为准")
-        stock = ("库存未知" if n is None else "缺货" if not n else f"余 {n} 件") if r else "未上架"
+        stock = ("以16688页为准" if n is None else "缺货" if not n else f"余 {n} 件") if r else "未上架"
         p = dict(id=key, name=name, brand=brand, official_url=official,
                  official_price=GEO_OFFICIAL.get(key, [None])[0],
                  price=r.get("price"), period="250 额度" if key == "codex-credits" else "月",
                  delivery=category if r else UNKNOWN, warranty=warranty(conditions),
-                 terms="只保掉订，封号不保" if "只保掉订" in conditions else "封号不保，其他条款待站长确认" if "封号不保" in conditions else "具体保障范围待站长确认",
+                 terms=("只保掉订，封号不保" if "只保掉订" in conditions else "质保30天，封号不保" if "质保30天" in conditions or "质保订阅30天" in conditions else "人工发货，以16688商品页条款为准" if "人工发货" in conditions else "额度包非订阅，Free号不可用" if "额度包" in conditions else "埃及区商品，下单前确认地区资格" if "埃及区" in conditions else "以16688商品页条款为准"),
                  conditions=conditions, stock=stock, stock_count=n, shop=own["shop"] if r else "",
                  url=r.get("url", ""), source="自营台账" if r else "站内参考",
                  collected_at=r.get("updated",own["updated"]) if r else "", verification="站内台账" if r else "待核实",

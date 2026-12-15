@@ -137,7 +137,7 @@ def conflict(p):
     seen=checks['observations'].get(p['id'])
     if seen is None or p['collected_at']!=checks['ledger'] or seen==p['price']:
         return ''
-    return f'<span class="conflict">{checks["checked"]} 店铺展示 {money(seen)}，与台账不同，待站长确认。</span>'
+    return f'<span class="conflict">{checks["checked"]} 店铺展示 {money(seen)}，与台账不同，以店铺展示价为准。</span>'
 
 def offer_note(p):
     if p['price'] is None:
@@ -240,7 +240,7 @@ def shop_section(m):
     indexed={p['id']:p for p in m['own']}
     tiles=''.join(product_tile(indexed[k]) for k in (PLUS,'claude-pro','gemini-pro','youtube-premium') if k in indexed)
     return f'''<section class="block" id="direct-express">
-    {section('自营商城','查看全部','/own/', '数卡星球经营 · 授权及供货待站长确认')}
+    {section('自营商城','查看全部','/own/', '数卡星球经营 · 非官方授权，第三方代充')}
     <div class="paper tiles" id="vendors">{tiles}</div><a class="after-link" href="/support/#terms">{icon("ShieldCheck")}查看自营售后范围与退款说明{icon("ChevronRight")}</a>
     </section>'''
 
@@ -267,7 +267,7 @@ def own(m):
     cards=[]
     for p in m['own']:
         pid=p['id']
-        detail=btn('查看详情',path(p),'btn',i='ChevronRight',event='own_product_click',pid=pid,channel='own') if pid in INFO else btn('核对条件','/guide/ai-bundle-check/','btn',i='ChevronRight')
+        detail=btn('去16688购买',p['url'],'btn',i='ChevronRight',event='own_product_click',pid=pid,channel='16688')
         cards.append(f'''<article class="paper listing" id="{pid}">
         <div class="named">{logo(pid)}<h2>{esc(p["name"])}</h2></div>
         <div class="listing-value">{money(p["price"])} <small>/ {esc(p['period'])}</small></div>
@@ -338,7 +338,7 @@ def product(m,p):
     <aside class="paper purchase"><h2>购买条件</h2><p>{advisory}</p>
     <dl><div><dt>交付方式</dt><dd>{esc(p['delivery'])}</dd></div>
     <div><dt>台账库存</dt><dd>{esc(p['stock'])}</dd></div>
-    <div><dt>自营授权</dt><dd>{esc(p['authorization'])}</dd></div></dl>
+    <div><dt>授权性质</dt><dd>{esc(p['authorization'])}</dd></div></dl>
     <div class="pair">{direct}{own_link}{btn('售后说明','/support/#terms','btn','','support_click',pid)}</div></aside>
     </div>'''
     if plus:
