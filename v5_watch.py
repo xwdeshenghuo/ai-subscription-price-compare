@@ -95,4 +95,3 @@ def render(renew, m):
 
 def pages(m):
     return {RENEW: render(True, m), WATCH: render(False, m)}
-

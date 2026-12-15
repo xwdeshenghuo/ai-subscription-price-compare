@@ -143,4 +143,3 @@ const sizes = [360, 390, 768, 1280, 1440, 1920];
       ' | 2 pages, validation, leap day, ICS, local storage, private events, pricing, bulletin, edit/delete, storage errors');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });
-
