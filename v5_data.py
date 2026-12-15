@@ -31,7 +31,7 @@ BRANDS = {
     "grok-plus": ("xAI", "https://grok.com/plans", CONDITIONAL),
     "grok-premium": ("xAI", "https://grok.com/plans", UNKNOWN),
     "codex-credits": ("OpenAI", "https://developers.openai.com/codex/pricing/", CREDITS),
-    "cursor-pro": ("Cursor", "https://cursor.com/pricing", UNKNOWN),
+    "cursor-pro": ("Cursor", "https://cursor.com/", UNKNOWN),
     "perplexity-pro": ("Perplexity", "https://www.perplexity.ai/pro", UNKNOWN),
     "midjourney": ("Midjourney", "https://www.midjourney.com/", UNKNOWN),
     "bundle-premium": ("Grok / X / Cursor", "", CONDITIONAL),

@@ -1,0 +1,11 @@
+<label>订阅价格（美元/月，可调整）</label><input id="usd" type="number" value="{USD}" step="0.01">
+<label>汇率（人民币/美元，按你银行实际扣款汇率填）</label><input id="fx" type="number" value="7.20" step="0.01">
+<label>税率（%，账单地址所在州税率，不确定填0）</label><input id="tax" type="number" value="0" step="0.1">
+<label>银行货币转换费（%，常见0–1.5）</label><input id="fee" type="number" value="0" step="0.1">
+<div class="out" id="out"></div>
+<script>
+function calc(){var u=+usd.value||0,f=+fx.value||0,t=+tax.value||0,e=+fee.value||0;
+var total=u*f*(1+t/100)*(1+e/100);
+out.innerHTML='实际约付：<b>¥'+total.toFixed(2)+'</b> / 月<br><small>美元价 $'+u.toFixed(2)+' × 汇率 '+f+' × 税 '+(100+t)+'% × 转换费 '+(100+e)+'%</small>';}
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',calc)});calc();
+</script>

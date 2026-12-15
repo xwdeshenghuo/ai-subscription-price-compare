@@ -257,7 +257,7 @@ def whitelist_filter(items, date_str, return_stats=False):
     log = []
     bl_shops, bl_titles = load_blacklist()
     hist = load_stock_history()
-    hist_dates = sorted({d for m in hist.values() for d in m})
+    hist_dates = sorted({d for m in hist.values() for d in m if d <= date_str})
     kept = []
     n_rule1 = n_rule2 = n_rule4 = n_rule5 = n_out = n_noprice = 0
     for it in items:
@@ -607,7 +607,8 @@ def export_data_files(data, date_str):
     with open(os.path.join(BASE,"api","prices.json"),"w",encoding="utf-8") as f:
         json.dump({"source":"数卡星球 https://shukaplanet.com","meta":data.get("meta",{}),"items":items},f,ensure_ascii=False)
     snap_dir=os.path.join(BASE,"data","snapshots"); os.makedirs(snap_dir,exist_ok=True)
-    shutil.copyfile(os.path.join(BASE,"prices.json"),os.path.join(snap_dir,date_str+".json"))
+    with open(os.path.join(snap_dir,date_str+".json"),"w",encoding="utf-8",newline="\n") as snapshot:
+        json.dump(data,snapshot,ensure_ascii=False,indent=2)
     print("数据公开导出: prices.csv / api/prices.json / data/snapshots/%s.json"%date_str)
 
 def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap.xml"):
@@ -637,9 +638,11 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     for line in flog:
         print(line)
 
-    # 2) 构建 v5 正式首页
-    res = build_v5(prices_path=prices_path, out_html=out_html, is_preview=False,
-                   _ctx={"data": data, "kept": kept, "fstats": fstats, "date_str": date_str})
+    from v5_data import load, export
+    market = load(data, kept)
+    summary = market["summary"]
+    res = dict(displayed=len(kept), warr=summary["count"], bare=len(kept)-summary["count"],
+               median_warr=summary["median"])
 
     # 3) 同步构建 v5 外观博客页 + 第二批承接页(工具/FAQ/RSS/OpenAPI/英文页) + sitemap.xml
     blog_urls = build_blog()
@@ -649,26 +652,16 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     from extras_pages import build_extras
     extra_urls = build_extras(data, kept, date_str, _blog_shell, esc,
                               normalize_category, mode_of, _posts)
-    # 老静态页 tools/cost-calculator 不经模板生成:补页脚转化入口+统计代码位(幂等)
-    _cc = os.path.join(BASE, "tools/cost-calculator/index.html")
-    if os.path.exists(_cc):
-        with open(_cc, encoding="utf-8") as _f:
-            _h = _f.read()
-        if "t.me/wzrjjl" not in _h:
-            _h = _h.replace("</body>",
-                '<p><small>站长自营店：<a href="https://www.16688.com.cn/shop/S833876" '
-                'rel="nofollow sponsored">16688 搜「数卡星球」</a> · '
-                'Telegram 每日行情 <a href="https://t.me/wzrjjl">@wzrjjl</a></small></p></body>', 1)
-        from analytics import inject as _inj
-        _h = _inj(_h)
-        with open(_cc, "w", encoding="utf-8", newline="\n") as _f:
-            _f.write(_h)
     all_urls = [(SITE_URL, date_str, "daily", "1.0"), (SITE_URL+"tools/cost-calculator/", date_str, "weekly", "0.8")]
     all_urls += [(u["url"], u["lastmod"], "weekly", "0.8") for u in blog_urls]
     all_urls += extra_urls
+    all_urls.append((SITE_URL+"support/", date_str, "monthly", "0.7"))
     _seen={}
     for _u in all_urls: _seen[_u[0]]=_u  # sitemap去重:覆盖页只留一条
     all_urls=list(_seen.values())
+    from v5_pages import publish
+    export(market)
+    publish(market, all_urls, _posts, out_html)
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                + "".join('  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq>'

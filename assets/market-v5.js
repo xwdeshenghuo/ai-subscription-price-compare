@@ -1,0 +1,147 @@
+'use strict';
+(() => {
+  const $ = (s,root=document) => root.querySelector(s);
+  const $$ = (s,root=document) => Array.from(root.querySelectorAll(s));
+  const track = (event,props) => window.shukaTrack?.(event,props);
+  function tag(name,text,cls=''){
+    const el=document.createElement(name);
+    el.textContent=text; el.className=cls; return el;
+  }
+  const menu=$('.menu'), nav=$('#nav');
+  function setMenu(open) {
+    nav.classList.toggle('open',open);
+    menu.setAttribute('aria-expanded',String(open));
+  }
+  menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+  document.addEventListener('click',e=>{
+    if(!menu.contains(e.target))setMenu(false);
+    if(!e.target.closest('.search') && $('#matches'))$('#matches').hidden=true;
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){setMenu(false); if($('#matches'))$('#matches').hidden=true}
+    if(e.key==='/' && !e.target.closest('input,select,textarea') && $('.search') && !$('dialog[open]')){
+      e.preventDefault();$('.search input').focus();
+    }
+  });
+  if(location.pathname==='/'){
+    function update(){
+      const y=window.scrollY+108;
+      const active=y>=$('#trends').offsetTop?'/#trends':y>=$('#quotes').offsetTop?'/#quotes':'/';
+      $$('a',nav).forEach(a=>{if(a.getAttribute('href')===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    }
+    window.addEventListener('scroll',update,{passive:true});update();
+  }
+  const form=$('.search');
+  if(form){
+    const list=$('#matches'),input=$('input',form);
+    let index,loading=false;
+    function show(){
+      if(!index)return;
+      const term=input.value.trim().toLowerCase();
+      const matched=index.filter(item=>term.split(/\s+/).every(word=>item.join(' ').toLowerCase().includes(word))).slice(0,9);
+      list.replaceChildren();
+      matched.forEach(([label,url,type])=>{
+        const a=tag('a',label);a.href=url;a.prepend(tag('small',type));
+        a.addEventListener('click',()=>track('search_query',{channel:'search',category:type==='订阅'?'product':type==='工具'?'tool':'guide',product:url.split('/')[2]}));
+        list.append(a);
+      });
+      if(!matched.length)list.append(tag('p','没有匹配结果，试试 Plus、续费或绑卡。'));
+      list.hidden=false;
+    }
+    async function load(){
+      if(loading)return;
+      if(!index){
+        loading=true;list.replaceChildren(tag('p','正在读取商品与指南…'));list.hidden=false;
+        try{
+          const res=await fetch('/assets/search-v5.json');
+          if(!res.ok)throw Error();
+          index=await res.json();
+        }catch{
+          list.replaceChildren(tag('p','索引暂不可用，请重新点击搜索框重试。'));
+          return;
+        }finally{loading=false}
+      }
+      if(document.activeElement===input)show();
+    }
+    input.addEventListener('focus',load);
+    input.addEventListener('input',load);
+    input.addEventListener('keydown',e=>{if(e.key==='ArrowDown' && !list.hidden){e.preventDefault();$('a',list)?.focus()}});
+    form.addEventListener('submit',e=>{e.preventDefault();show();$('a',list)?.click()});
+    form.addEventListener('focusout',e=>{if(!form.contains(e.relatedTarget))list.hidden=true});
+  }
+  function activate(el){
+    for(const other of el.parentElement.children)other.setAttribute('aria-pressed',String(other===el));
+  }
+  $$('[data-show]').forEach(el=>el.addEventListener('click',()=>{
+    activate(el);
+    const show=el.dataset.show;
+    $$('.listing').forEach(item=>item.hidden=show!=='all' && (show==='credits')!==(item.id==='codex-credits'));
+    track('compare_filter',{channel:'own',category:show==='credits'?'credits':'all'});
+  }));
+  const sheet=$('.sheet'), box=$('#sheet-content');
+  $('[data-close]').onclick=()=>sheet.close();
+  sheet.addEventListener('click',e=>{
+    if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.x||e.clientX>r.right||e.clientY<r.y||e.clientY>r.bottom)sheet.close()}});
+  function offer(row){
+    const q=JSON.parse(row.dataset.quote);
+    $('#sheet-title').textContent='报价详情';
+    box.replaceChildren(tag('h3',q.shop+' · ¥'+q.price),tag('p',q.title));
+    const fields=tag('dl','');
+    const facts=[['交付方式',q.delivery],['商家标注质保',q.warranty],['库存',q.stock_text],
+      ['记录来源',(q.own?'自营台账':'CardNav')+' / '+q.platform],['数据时间',(q.collected_at||'待核实').slice(0,16).replace('T',' ')],
+      ['商品授权',q.authorization]];
+    for (const [key,val] of facts){const d=tag('div','');d.append(tag('dt',key),tag('dd',val));fields.append(d)}
+    const links=tag('div','','pair');
+    const support=tag('a',q.own?'售后说明':'分类说明','btn'); support.href='/support/#'+(q.own?'terms':'method');links.append(support);
+    if(q.merchant_id){
+      const archive=tag('a','历史报价','btn'); archive.href='/merchants/#'+q.merchant_id;links.append(archive);
+    }
+    if(/^https:\/\//.test(q.url)){
+      const source=tag('a','原始来源','btn');source.href=q.url;source.target='_blank';source.rel='noopener noreferrer nofollow';
+      Object.assign(source.dataset,{event:q.own?'own_product_click':'merchant_click',channel:q.own?'own':'merchant',product:q.product_id,category:row.dataset.kind});
+      links.append(source);
+    }
+    box.append(fields,tag('p',q.risk+'。请向原商家核实条款。','tip'),links);
+    sheet.showModal();
+  }
+  const comparison=$('.comparison');
+  if(comparison){
+    const rows=$$('#qBody tr'), stock=$('.available'), sort=$('.sorting'), type=$('.delivery'), paging=$('.pagination');
+    const [back,next]=$$('button',paging);
+    const limit=8;
+    let mode='direct', page=0;
+    const notes={
+      direct:'充值到本人账号，商家明确写有质保。第三方售后承诺未经本站核验。',
+      bare:'含成品、共享、资格商品及信息不足的报价，部分仍标注质保，不与本人直充混算。',
+      all:'所有交付类型按价格排序，低价可能需要换号或满足特定条件。'
+    };
+    function draw(){
+      const show=rows.filter(r=>(mode==='all'||mode===r.dataset.mode)&&(!stock.checked||r.dataset.stock==='1')&&(type.value==='all'||type.value===r.dataset.kind));
+      const ordered=sort.value==='asc'?rows.slice():rows.slice().reverse();
+      if(sort.value==='desc')show.reverse();
+      const part=new Set(show.slice(page*limit,(page+1)*limit));
+      for(const r of ordered)r.hidden=!part.has(r);
+      $('#qBody').replaceChildren(...ordered);
+      $('.empty').hidden=show.length>0;
+      $('.context-note span').textContent=notes[mode];
+      $('span',paging).textContent='共 '+show.length+' 条报价';
+      $('b',paging).textContent=(show.length?page+1:0)+' / '+Math.ceil(show.length/limit);
+      back.disabled=page===0;next.disabled=(page+1)*limit>=show.length;
+    }
+    function change(category){
+      page=0; draw();track('compare_filter',{product:'chatgpt-plus',channel:'compare',category});
+    }
+    $$('[data-group]').forEach(el=>el.onclick=()=>{
+      mode=el.dataset.group;activate(el);type.value='all';change(mode==='bare'?'unknown':mode);
+    });
+    stock.onchange=()=>change('stock');type.onchange=()=>change(type.value);sort.onchange=()=>change('sort');
+    $('[data-reset]').onclick=()=>{
+      stock.checked=false;type.value='all';sort.value='asc';$('[data-group="all"]').click();
+    };
+    back.onclick=()=>{page--;draw();comparison.scrollIntoView()};
+    next.onclick=()=>{page++;draw();comparison.scrollIntoView()};
+    if($('.plan-switch'))$('.plan-switch').onchange=e=>{const u=e.target.value; e.target.selectedIndex=0;location.href=u};
+    $('#qBody').onclick=e=>{const r=e.target.closest('tr');if(r)offer(r)};
+    draw();
+  }
+})();
