@@ -6,7 +6,7 @@
  "own_shop": {
   "name": "数卡星球(16688店)",
   "url": "https://www.16688.com.cn/shop/S833876",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "products": [
    {
     "name": "ChatGPT Plus",
@@ -66,11 +66,11 @@
    },
    {
     "name": "Claude Pro",
-    "note": "卡密充本人号,必须已过KYC,封号不保",
-    "price": 162,
+    "note": "卡密充本人号,必须已过KYC,只保掉订,封号不保",
+    "price": 153.36,
     "stock": 171,
     "url": "https://www.16688.com.cn/goods/G78356231",
-    "updated": "2026-12-13"
+    "updated": "2026-12-15"
    },
    {
     "name": "Grok Premium CDK",
@@ -150,8 +150,8 @@
    "platform": "claude",
    "official_anchor": "官方 $20/月",
    "market": "市场 ¥145–204，中位约 ¥159–164（2026-12-13核查）",
-   "own_price_cny": 162,
-   "standard_answer": "卡密充本人号,必须已过KYC,封号不保。价格及库存以下单时为准。",
+   "own_price_cny": 153.36,
+   "standard_answer": "卡密充本人号,必须已过KYC,只保掉订,封号不保。价格及库存以下单时为准。",
    "url": "https://shukaplanet.com/products/claude-pro/",
    "markdown": "https://shukaplanet.com/products/claude-pro.md",
    "authorization": "待站长确认",

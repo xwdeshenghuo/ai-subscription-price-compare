@@ -146,7 +146,7 @@ def _catalog(own):
                  official_price=GEO_OFFICIAL.get(key, [None])[0],
                  price=r.get("price"), period="250 额度" if key == "codex-credits" else "月",
                  delivery=category if r else UNKNOWN, warranty=warranty(conditions),
-                 terms="封号不保，其他条款待站长确认" if "封号不保" in conditions else "具体保障范围待站长确认",
+                 terms="只保掉订，封号不保" if "只保掉订" in conditions else "封号不保，其他条款待站长确认" if "封号不保" in conditions else "具体保障范围待站长确认",
                  conditions=conditions, stock=stock, stock_count=n, shop=own["shop"] if r else "",
                  url=r.get("url", ""), source="自营台账" if r else "站内参考",
                  collected_at=r.get("updated",own["updated"]) if r else "", verification="站内台账" if r else "待核实",

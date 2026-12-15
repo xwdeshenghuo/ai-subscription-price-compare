@@ -1,5 +1,5 @@
 {
-  "note": "2026-12-13 自营台账，12-14 根据已确认的店内实查同步 Go 和 Gemini 价格（cbcfd66）。库存为原台账记录，实际以交易页为准。",
+  "note": "2026-12-13 自营台账，12-14 根据已确认的店内实查同步 Go 和 Gemini 价格（cbcfd66）；12-15 店价实核 Claude Pro ¥153.36 并统一台账。库存为原台账记录，实际以交易页为准。",
   "products": [
     {
       "name": "ChatGPT Plus",
@@ -59,11 +59,11 @@
     },
     {
       "name": "Claude Pro",
-      "note": "卡密充本人号,必须已过KYC,封号不保",
-      "price": 162,
+      "note": "卡密充本人号,必须已过KYC,只保掉订,封号不保",
+      "price": 153.36,
       "stock": 171,
       "url": "https://www.16688.com.cn/goods/G78356231",
-      "updated": "2026-12-13"
+      "updated": "2026-12-15"
     },
     {
       "name": "Grok Premium CDK",
@@ -76,5 +76,5 @@
   ],
   "shop": "数卡星球(16688店)",
   "shop_url": "https://www.16688.com.cn/shop/S833876",
-  "updated": "2026-12-14"
+  "updated": "2026-12-15"
 }

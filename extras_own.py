@@ -23,6 +23,6 @@ def build_own(page, write, date_str, esc, tool_css):
 <p>整店入口：<a href="%s" rel="nofollow sponsored">16688搜「数卡星球」</a>。能官方付款优先官方；验证码不要发给任何商家。整理：数卡星球。</p>
 """ % (data["updated"], len(data["products"]), rows, data["shop_url"])
     page("own/", "数卡星球自营在售清单：Plus/Claude/Grok/Codex价格与限制",
-         "站长自营16688店9件在售：ChatGPT Plus ¥122、Claude Pro ¥162、Grok Plus ¥63.75、Grok Premium ¥219、Codex 250额度 ¥85等，半价专用与KYC限制逐项标注。",
+         "站长自营16688店9件在售：ChatGPT Plus ¥122、Claude Pro ¥153.36、Grok Plus ¥63.75、Grok Premium ¥219、Codex 250额度 ¥85等，半价专用与KYC限制逐项标注。",
          body, "../")
     write("api/own.json", json.dumps(data, ensure_ascii=False, indent=1))

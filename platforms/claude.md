@@ -4,7 +4,7 @@
 
 ## 档位
 
-- [Claude Pro](https://shukaplanet.com/products/claude-pro/)：官方 $20/月，自营¥162
+- [Claude Pro](https://shukaplanet.com/products/claude-pro/)：官方 $20/月，自营¥153.36
 
 ## 排障与指南
 
