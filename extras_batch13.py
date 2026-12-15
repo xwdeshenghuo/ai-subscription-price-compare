@@ -1,55 +1,53 @@
 #!/usr/bin/env python3
 """推广矩阵第十三批(2026-12-13):不需登录15项,扩浏览量。
 创作正文等Gemini:只做结构化清单/计算器/数据页。未上架品类不标自营价。
-自营Plus122/Go37/Gemini117/YouTube85(2026-12-13核实,质保30天,价格以下单页为准)。"""
+自营信息以统一商品目录为准。"""
 import json
 
 def build_batch13(page, write, st, kept, date_str, esc, errors, tool_css):
     med = st["warr_med"]
-    foot = ("<p>今日直充带质保中位价 ¥%s（%s，%d条样本，区间¥%s–%s）。站长自营：Plus ¥122、Go ¥37、Gemini ¥117、YouTube ¥85，质保30天，价格以下单页为准。整理：数卡星球。能官方付款优先官方，验证码不要发给任何商家。</p>"
-            % (med, date_str, st["warr_n"], st["warr_lo"], st["warr_hi"]))
     # 1 工具:订阅还剩几天
     page("tools/days-left/", "AI订阅还剩几天：到期剩余天数计算器",
          "填订阅到期日，算还剩几天、每天折合多少钱。数卡星球整理，本地计算。",
          tool_css + """
 <label>订阅到期日</label><input id="d" type="date">
-<label>本期已付金额（元，可选）</label><input id="p" type="number" value="122" min="0">
+<label>本期已付金额（元，可选）</label><input id="p" type="number" data-price-field="chatgpt-plus" value="" min="0">
 <label>本期总天数</label><input id="n" type="number" value="30" min="1" max="366">
 <div class="out" id="out"></div><script>
 function c(){var v=document.getElementById('d').value;if(!v){out.textContent='先选到期日。';return}
 var e=new Date(v+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);
 var left=Math.round((e-now)/86400000),p=+document.getElementById('p').value||0,n=Math.max(1,+document.getElementById('n').value||30);
 out.innerHTML=(left>=0?'还剩约 <b>'+left+'</b> 天。':'已过期约 <b>'+(-left)+'</b> 天。')+(p>0?' 本期折合每天约 <b>¥'+(p/n).toFixed(2)+'</b>。':'')+'到期日以平台订阅页为准，续费前先核对自动续订开关。';}
-document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""" + foot, "../../")
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""", "../../")
     # 2 工具:年付折月付
     page("tools/monthly-equivalent/", "AI订阅年付折月付计算器：年付到底省多少",
          "填年付价和月付价，算折合月价、一年省多少、几个月回本。数卡星球整理。",
          tool_css + """
 <label>年付总价（元）</label><input id="y" type="number" value="1200" min="0">
-<label>月付价（元/月）</label><input id="m" type="number" value="122" min="0">
+<label>月付价（元/月）</label><input id="m" type="number" data-price-field="chatgpt-plus" value="" min="0">
 <div class="out" id="out"></div><script>
 function c(){var y=+document.getElementById('y').value||0,m=+document.getElementById('m').value||0;
 if(!y||!m){out.textContent='填年付和月付价。';return}
 var save=m*12-y,be=Math.ceil(y/m);
 out.innerHTML='年付折合每月约 <b>¥'+(y/12).toFixed(2)+'</b>，比月付一年'+(save>=0?'省约 <b>¥'+save.toFixed(0)+'</b>':'贵约 <b>¥'+(-save).toFixed(0)+'</b>')+'；连续用满约 <b>'+be+'</b> 个月才回本。用不满就别年付，高客单年付先核质保与退款。';}
-document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""" + foot, "../../")
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""", "../../")
     # 3 工具:多人分摊人均
     page("tools/per-person-cost/", "AI订阅人均成本计算器：几个人分摊划算",
          "填订阅总价、人数和月数，算人均每月。提醒：共享账号有封号与隐私风险。数卡星球整理。",
          tool_css + """
-<label>订阅总价（元）</label><input id="p" type="number" value="122" min="0">
+<label>订阅总价（元）</label><input id="p" type="number" data-price-field="chatgpt-plus" value="" min="0">
 <label>分摊人数</label><input id="n" type="number" value="2" min="1" max="20">
 <label>覆盖月数</label><input id="m" type="number" value="1" min="1" max="24">
 <div class="out" id="out"></div><script>
 function c(){var p=+document.getElementById('p').value||0,n=Math.max(1,+document.getElementById('n').value||1),m=Math.max(1,+document.getElementById('m').value||1);
 out.innerHTML='人均约 <b>¥'+(p/n/m).toFixed(2)+'/月</b>。注意：多人共用同一账号可能触发平台风控、隐私互相可见；官方家庭/团队席位与私下拼车不是一回事，下单前看清条款。';}
-document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""" + foot, "../../")
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""", "../../")
     # 4-7 品类长尾(未上架不标价)
     for slug, name, note in [
-        ("windsurf-check", "Windsurf下单前自查", "看清档位、积分/额度口径、续费方式与地区；本站未上架前不标价、不预售。"),
-        ("elevenlabs-check", "ElevenLabs下单前自查", "看清字符额度、商用授权、声音克隆规则与续费方式；本站未上架前不标价、不预售。"),
-        ("kling-check", "可灵Kling下单前自查", "看清档位、灵感值/积分口径、商用规则与到期清零规则；本站未上架前不标价、不预售。"),
-        ("gamma-check", "Gamma下单前自查", "看清档位、AI额度、导出与商用规则、续费方式；本站未上架前不标价、不预售。"),
+        ("windsurf-check", "Windsurf下单前自查", "看清档位、积分/额度口径、续费方式与地区。"),
+        ("elevenlabs-check", "ElevenLabs下单前自查", "看清字符额度、商用授权、声音克隆规则与续费方式。"),
+        ("kling-check", "可灵Kling下单前自查", "看清档位、灵感值/积分口径、商用规则与到期清零规则。"),
+        ("gamma-check", "Gamma下单前自查", "看清档位、AI额度、导出与商用规则、续费方式。"),
     ]:
         page("guide/%s/" % slug, name, "%s：档位、额度、地区、质保、退款逐项核对。数卡星球整理。" % name,
              tool_css + """
@@ -61,7 +59,7 @@ document.querySelectorAll('input').forEach(function(i){i.addEventListener('input
 <div class="out" id="out"></div><script>
 function c(){var n=document.querySelectorAll('input:checked').length;
 out.textContent=n>=4?'四项齐全再比同档报价下单。':'还差 '+(4-n)+' 项，先核清再付。';}
-document.querySelectorAll('input').forEach(function(i){i.addEventListener('change',c)});c();</script>""" % note + foot, "../../")
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('change',c)});c();</script>""" % note, "../../")
     # 8-9 英文长尾(未上架不标价)
     for slug, title, desc, label in [
         ("cursor-pro-check", "Cursor Pro checklist: plan, region, warranty",
@@ -77,8 +75,7 @@ document.querySelectorAll('input').forEach(function(i){i.addEventListener('chang
 <tr><td>Delivery</td><td>Direct top-up to your own account</td></tr>
 <tr><td>Warranty</td><td>Length and drop/refund rules in writing</td></tr>
 <tr><td>Codes</td><td>Never share verification codes or passwords</td></tr></table>
-<p>Disclosure: operator currently sells Plus/Go/Gemini/YouTube direct top-up; %s is not listed here, no price is quoted for it.</p>
-<p><a href="../../">shukaplanet.com</a> · <a href="../">English index</a></p>""" % label, "../../")
+<p><a href="../../">shukaplanet.com</a> · <a href="../">English index</a></p>""", "../../")
     # 10 数据:续费核对JSON(供AI引用)
     write("api/renewal.json", json.dumps({
         "date": date_str, "source": "shukaplanet.com",
@@ -91,9 +88,6 @@ document.querySelectorAll('input').forEach(function(i){i.addEventListener('chang
             "never send verification codes or passwords to any seller",
         ],
         "today_direct_warranty_median_cny": med,
-        "operator_own_disclosed": {"plus_cny": 122, "go_cny": 37, "gemini_cny": 117,
-                                   "youtube_cny": 85, "warranty_days": 30,
-                                   "note": "Confirm current price/stock on order page."},
     }, ensure_ascii=False, indent=2) + "\n")
     # 11 数据:第十三批落地页清单CSV
     rows = [

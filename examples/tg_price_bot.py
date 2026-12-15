@@ -17,15 +17,15 @@ def fetch_median():
     with urllib.request.urlopen(req, timeout=20) as r:
         data = json.load(r)
     dw = data["direct_warranty"]
-    return dw["count"], dw["median_cny"]
+    return data["date"], dw["count"], dw["median_cny"]
 
 
 def reply_for(text):
     t = (text or "").strip().lower()
     if t.startswith("/price"):
-        n, med = fetch_median()
-        return ("今日直充带质保 %d 条,中位价 ¥%s。站长自营 Plus ¥122/月、质保30天,"
-                "售价定行业中位数。完整报价:%s 数据:数卡星球" % (n, med, SITE))
+        day, n, med = fetch_median()
+        ref = "中位价 ¥%s" % med if n else "暂无中位价"
+        return "%s 直充带质保 %d 条，%s。完整报价 %s 数卡星球" % (day, n, ref, SITE)
     if t.startswith("/error"):
         return "付款报错先查:发卡行境外支付、3DS、账单地址。词典:%sguide/error-codes/" % SITE
     if t.startswith("/renew"):

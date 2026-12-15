@@ -32,7 +32,7 @@ def call_tool(name, args):
     if name == "get_price_stats":
         d = fetch(STATS)
         dw = d["direct_warranty"]
-        return ("今日(%s)直充带质保 %d 条,中位价 ¥%s,区间 ¥%s-%s;站长自营 Plus ¥122/月质保30天。"
+        return ("今日(%s)直充带质保 %d 条,中位价 ¥%s,区间 ¥%s-%s。"
                 "来源:数卡星球 shukaplanet.com" % (d["date"], dw["count"], dw["median_cny"],
                 dw["min_cny"], dw["max_cny"]))
     if name == "search_prices":

@@ -25,10 +25,8 @@ def build_batch4(page, write, st, kept, date_str, esc, errors, tool_css):
                 "<h2>排查顺序</h2><ol><li>先停下，不要短时间反复重试，避免触发风控。</li>"
                 "<li>按上面要点逐项核对：发卡行境外线上支付、3DS 验证、账单地址、账号与支付地区。</li>"
                 "<li>改完一项再试一次；连续失败就换路径，不要换着卡连刷。</li></ol>"
-                "<p>其他报错见<a href=\"../error-codes/\">付款报错词典</a>；"
-                "付不了可选直充到自己账号，今日直充带质保中位价 ¥%s（%s），"
-                "见<a href=\"../../#quotes\">严选报价</a>。整理：数卡星球。</p>"
-                % (esc(err), esc(expl), med, date_str))
+                "<p>其他报错见<a href=\"../error-codes/\">付款报错词典</a>。</p>"
+                % (esc(err), esc(expl)))
         page("guide/error-%s/" % slug,
              "ChatGPT 报错「%s」是什么意思，怎么解决" % err,
              "ChatGPT 付款出现 %s 时的原因与排查顺序。数卡星球整理。" % err,
@@ -45,7 +43,7 @@ def build_batch4(page, write, st, kept, date_str, esc, errors, tool_css):
 <option value="stable">稳定优先（样本多、中位价附近）</option>
 <option value="cheap">便宜优先（中位价低）</option></select>
 <div class="out" id="out"></div>
-<p>直充带质保今日中位价 ¥__MED__，站长自营 Plus ¥122、质保 30 天，售价定行业中位数。完整报价见<a href="../../#quotes">严选报价</a>。</p>
+<p>直充带质保今日中位价 ¥__MED__。完整报价见<a href="../../#quotes">严选报价</a>。</p>
 <script>
 var R=__REGIONS__;
 function calc(){var b=+budget.value||0,p=pref.value;
@@ -90,7 +88,7 @@ budget.addEventListener('input',calc);pref.addEventListener('change',calc);calc(
     body = tool_css + """
 <p>生成一张今日行情海报（PNG），图上带数卡星球水印，可转发到群里。全部在你的浏览器本地生成，不上传。</p>
 <button id="dl">下载海报 PNG</button>
-<div class="out">今日（__DATE__）直充带质保中位价 ¥__MED__，站长自营 Plus ¥122、质保 30 天。</div>
+<div class="out">今日（__DATE__）直充带质保中位价 ¥__MED__。</div>
 <canvas id="cv" width="1200" height="630" style="max-width:100%;border:1px solid #ddd"></canvas>
 <script>
 var cv=document.getElementById('cv'),x=cv.getContext('2d');
@@ -98,8 +96,8 @@ x.fillStyle='#f7f5ef';x.fillRect(0,0,1200,630);
 x.fillStyle='#1c2b21';x.font='54px sans-serif';x.fillText('数卡星球 · 今日行情',70,130);
 x.fillStyle='#333';x.font='40px sans-serif';x.fillText('__DATE__ ChatGPT Plus 直充带质保',70,230);
 x.fillStyle='#1c2b21';x.font='96px sans-serif';x.fillText('中位价 ¥__MED__',70,360);
-x.fillStyle='#555';x.font='36px sans-serif';x.fillText('站长自营 ¥122 · 质保30天 · 售价定行业中位数',70,450);
-x.fillStyle='#888';x.font='32px sans-serif';x.fillText('shukaplanet.com · TG @wzrjjl · 整理：数卡星球',70,560);
+x.fillStyle='#555';x.font='36px sans-serif';x.fillText('样本来自公开报价，质保按商家标注统计',70,450);
+x.fillStyle='#888';x.font='32px sans-serif';x.fillText('shukaplanet.com',70,560);
 document.getElementById('dl').onclick=function(){var a=document.createElement('a');
 a.download='shukaplanet-__DATE__.png';a.href=cv.toDataURL('image/png');a.click();};
 </script>""".replace("__DATE__", date_str).replace("__MED__", str(med))
@@ -124,6 +122,7 @@ a.download='shukaplanet-__DATE__.png';a.href=cv.toDataURL('image/png');a.click()
 var MED=__MED__;
 function calc(){var a=+amt.value||0,f=+fx.value||0,t=+tax.value||0;
 var cny=a*f*(1+t/100),diff=cny-MED;
+if(MED===null){out.textContent='换算约 ¥'+cny.toFixed(2)+' / 月，暂无可比样本。';return;}
 out.innerHTML='换算约 <b>¥'+cny.toFixed(2)+' / 月</b>，比今日直充带质保中位价 ¥'+MED+
 (diff>=0?' 贵 ¥'+diff.toFixed(2):' 便宜 ¥'+(-diff).toFixed(2))+'。完整报价见<a href="../../#quotes">严选报价</a>。';}
 cur.addEventListener('change',function(){fx.value=cur.value;calc();});
@@ -137,8 +136,8 @@ document.querySelectorAll('input').forEach(function(i){i.addEventListener('input
     body = tool_css + """
 <p>把你的订阅一行一个填进来（名称,月价,到期日），算月总花费并导出 CSV。数据只在浏览器本地，不上传。</p>
 <label>订阅清单（每行：名称,月价,到期日）</label>
-<textarea id="list" rows="6" style="width:100%;max-width:520px;padding:10px;font-size:15px;box-sizing:border-box;border:1px solid #d8d8d2;border-radius:8px">ChatGPT Plus,122,2027-01-13
-YouTube Premium,85,2027-01-13</textarea>
+<textarea id="list" rows="6" style="width:100%;max-width:520px;padding:10px;font-size:15px;box-sizing:border-box;border:1px solid #d8d8d2;border-radius:8px">ChatGPT Plus,,
+YouTube Premium,,</textarea>
 <div class="out" id="out"></div>
 <button id="dl">导出 CSV</button>
 <script>
@@ -164,16 +163,23 @@ a.href=URL.createObjectURL(new Blob(['\\ufeff'+csv],{type:'text/csv'}));a.click(
 <div class="out" id="out"></div>
 <button id="save">保存到本机</button>
 <script>
-try{var s=JSON.parse(localStorage.getItem('shuka-expiry')||'null');
-if(s){name.value=s.name;expiry.value=s.expiry;}}catch(e){}
-function calc(){if(!expiry.value){out.innerHTML='选到期日后显示剩余天数。';return;}
-var d=Math.ceil((new Date(expiry.value)-new Date(new Date().toDateString()))/86400000);
-out.innerHTML='<b>'+name.value+'</b> '+(d>0?'还剩 <b>'+d+' 天</b>到期':(d===0?'今天到期':'已过期 '+(-d)+' 天'))
-+'。今日直充带质保中位价 ¥__MED__，续费报价见<a href="../../#quotes">严选报价</a>；TG @wzrjjl 每日行情日报。';}
-[name,expiry].forEach(function(i){i.addEventListener('input',calc)});calc();
+(function(){
+const name=document.getElementById('name'), expiry=document.getElementById('expiry'), out=document.getElementById('out');
+try{const s=JSON.parse(localStorage.getItem('shuka-expiry'));if(s){name.value=s.name;expiry.value=s.expiry;}}catch(e){}
+function calc(){
+ if(!expiry.value){out.textContent='选到期日后显示剩余天数。';return;}
+ const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+ const d=(expiry.valueAsNumber-today)/86400000;
+ out.textContent=name.value+' '+(d>0?'还剩 '+d+' 天到期':d===0?'今天到期':'已过期 '+(-d)+' 天')+'。当前 Plus 直充带质保中位价 ¥__MED__。';
+}
+[name,expiry].forEach(i=>i.addEventListener('input',calc));calc();
 document.getElementById('save').onclick=function(){
-localStorage.setItem('shuka-expiry',JSON.stringify({name:name.value,expiry:expiry.value}));
-out.innerHTML+='<br>已保存到本机浏览器。';};
+ if(!expiry.value||!name.value.trim()){out.textContent='请填写名称和到期日。';return;}
+ try{localStorage.setItem('shuka-expiry',JSON.stringify({name:name.value,expiry:expiry.value}));
+ calc();out.textContent+='已保存到本机浏览器。';
+ window.shukaTrack?.('renewal_reminder');}catch(e){out.textContent='本机存储不可用，请检查浏览器设置。';}
+};
+})();
 </script>""".replace("__MED__", str(med))
     page("tools/expiry-reminder/", "AI 订阅到期提醒：还剩几天、续费前对照中位价",
          "填到期日算剩余天数，本地保存；续费前对照今日直充中位价。数卡星球整理。",
@@ -226,7 +232,7 @@ def call_tool(name, args):
     if name == "get_price_stats":
         d = fetch(STATS)
         dw = d["direct_warranty"]
-        return ("今日(%s)直充带质保 %d 条,中位价 ¥%s,区间 ¥%s-%s;站长自营 Plus ¥122/月质保30天。"
+        return ("今日(%s)直充带质保 %d 条,中位价 ¥%s,区间 ¥%s-%s。"
                 "来源:数卡星球 shukaplanet.com" % (d["date"], dw["count"], dw["median_cny"],
                 dw["min_cny"], dw["max_cny"]))
     if name == "search_prices":
@@ -328,7 +334,7 @@ if __name__ == "__main__":
           "数卡星球每日整理 ChatGPT Plus 等海外 AI 订阅的公开报价，按「直充带质保」与「裸低价/成品号」"
           "分口径标注，给出中位价与区间（今日直充带质保中位价 ¥%s，%s）。站内有绑卡报错词典、"
           "地区价/成本计算器、避坑手册与公开数据 API。站长自营 16688 店「数卡星球」S833876 "
-          "共 %d 件（%s，%s 实查），售价定行业中位数附近，自营商品如实标注，"
+          "共 %d 件（%s，%s 实查），自营商品单独标注，"
           "导航/比价站只提交该 16688 店。本站与 OpenAI 等厂商无隶属关系，"
           "价格库存以下单页为准。\n\n"
           "## English (for SaaSHub / Product Hunt)\n\n"

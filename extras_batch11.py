@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """推广矩阵第十一批(2026-12-13):不需登录15项,扩浏览量。
 创作正文等Gemini:只做结构化清单/计算器/数据页。未上架品类不标自营价。
-自营Plus122/Go37/Gemini117/YouTube85(2026-12-13核实,质保30天,价格以下单页为准)。"""
+自营信息以统一商品目录为准。"""
 import json
 
 def build_batch11(page, write, st, kept, date_str, esc, errors, tool_css):
     med = st["warr_med"]
-    foot = ("<p>今日直充带质保中位价 ¥%s（%s，%d条样本，区间¥%s–%s）。站长自营：Plus ¥122、Go ¥37、Gemini ¥117、YouTube ¥85，质保30天，价格以下单页为准。整理：数卡星球。能官方付款优先官方，验证码不要发给任何商家。</p>"
-            % (med, date_str, st["warr_n"], st["warr_lo"], st["warr_hi"]))
     # 1 工具:续费总成本预测
     page("tools/renewal-cost-forecast/", "AI订阅续费总成本预测：未来12个月花多少",
          "填当前月费、预计涨幅和续费月数，算未来总支出。数卡星球整理，本地计算。",
@@ -20,22 +18,22 @@ function c(){var m=+m0(),g=(+document.getElementById('g').value||0)/100,n=Math.m
 function m0(){return +document.getElementById('m').value||0}
 for(var i=0;i<n;i++){s+=m*Math.pow(1+g,i)}
 out.innerHTML='未来'+n+'个月约 <b>¥'+s.toFixed(2)+'</b>，月均约 <b>¥'+(s/n).toFixed(2)+'</b>。续费前对照当日中位价，别按旧截图续。';}
-document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""".replace("__MED__", str(med)) + foot, "../../")
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""".replace("__MED__", str(med)), "../../")
     # 2 工具:报价位置估算(只按区间粗估并明示)
     page("tools/price-position/", "AI订阅报价位置估算：你的报价在区间哪头",
          "输入报价，对照今日直充带质保区间与中位价看位置。粗估工具，数卡星球整理。",
          tool_css + """
-<label>商家报价（元）</label><input id="p" type="number" value="122" step="0.01">
+<label>商家报价（元）</label><input id="p" type="number" data-price-field="chatgpt-plus" value="" step="0.01">
 <div class="out" id="out"></div><script>
 var LO=__LO__,MED=__MED__,HI=__HI__;
 function c(){var p=+document.getElementById('p').value||0,t;
 if(p<LO)t='低于今日直充带质保区间下限，先核是不是成品号/只保首登，别只看低价。';
-else if(p<=MED)t='在区间下半段且不高于中位，重点核质保30天与直充到自己账号。';
+else if(p<=MED)t='在区间下半段且不高于中位，核对质保期限和账号归属。';
 else if(p<=HI)t='在区间上半段，问清贵在哪：质保/渠道/交付，答不清就换中位附近的。';
 else t='高于今日区间上限，先对照官方价与中位价，别为信息差多付。';
 out.innerHTML='今日区间 ¥'+LO+'–'+HI+'，中位 ¥'+MED+'。'+t+'<br>说明：按区间位置粗估，不是真实分位数，样本每日更新。';}
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>"""
-         .replace("__LO__", str(st["warr_lo"])).replace("__MED__", str(med)).replace("__HI__", str(st["warr_hi"])) + foot, "../../")
+         .replace("__LO__", str(st["warr_lo"])).replace("__MED__", str(med)).replace("__HI__", str(st["warr_hi"])), "../../")
     # 3 工具:店铺可信度自查(清单不打分造假)
     page("tools/shop-checklist/", "AI订阅店铺下单前自查清单",
          "质保、交付、退款、联系方式逐项核对再付。数卡星球整理，不给第三方店铺打分。",
@@ -49,13 +47,13 @@ document.querySelectorAll('input').forEach(function(i){i.addEventListener('input
 function c(){var n=document.querySelectorAll('input:checked').length;
 out.textContent=n>=5?'五项齐全再下单，聊天与订单截图留好。':'还差 '+(5-n)+' 项，先问客服答清再付。';}
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('change',c)});c();</script>
-<p>本站不给第三方店铺评分背书，只提供自查方法；站长自营披露见页脚。</p>""" + foot, "../../")
+<p>本站不给第三方店铺评分背书，只提供自查方法；站长自营披露见页脚。</p>""", "../../")
     # 4-7 品类长尾(未上架不标价,Go为自营)
     for slug, name, note in [
-        ("chatgpt-go-check", "ChatGPT Go下单前自查", "看清Go与Plus功能/限额区别，先用免费版确认够用；站长自营Go ¥37、质保30天，价格以下单页为准。"),
-        ("claude-pro-check", "Claude Pro下单前自查", "看清档位、地区与账号风控边界，封号通常不在售后范围；本站未上架前不标价、不预售。"),
-        ("midjourney-check", "Midjourney下单前自查", "看清Basic/Standard档位、并发与商用规则、续费方式；本站未上架前不标价、不预售。"),
-        ("ai-bundle-check", "Spotify/Canva等AI工具订阅下单前自查", "逐个看清地区、家庭组/年付规则与质保写法，别买打包来路不明的账号；本站未上架前不标价、不预售。"),
+        ("chatgpt-go-check", "ChatGPT Go下单前自查", "看清Go与Plus功能/限额区别，先用免费版确认够用，单独核对地区和续费条件。"),
+        ("claude-pro-check", "Claude Pro下单前自查", "看清档位、地区与账号风控边界，封号通常不在售后范围。"),
+        ("midjourney-check", "Midjourney下单前自查", "看清Basic/Standard档位、并发与商用规则、续费方式。"),
+        ("ai-bundle-check", "Spotify/Canva等AI工具订阅下单前自查", "逐个看清地区、家庭组/年付规则与质保写法，别买打包来路不明的账号。"),
     ]:
         page("guide/%s/" % slug, name, "%s：档位、地区、质保、退款逐项核对。数卡星球整理。" % name,
              tool_css + """
@@ -67,13 +65,13 @@ document.querySelectorAll('input').forEach(function(i){i.addEventListener('chang
 <div class="out" id="out"></div><script>
 function c(){var n=document.querySelectorAll('input:checked').length;
 out.textContent=n>=4?'四项齐全再比同档报价下单。':'还差 '+(4-n)+' 项，先核清再付。';}
-document.querySelectorAll('input').forEach(function(i){i.addEventListener('change',c)});c();</script>""" % note + foot, "../../")
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('change',c)});c();</script>""" % note, "../../")
     # 8 英文长尾 Go
     page("en/chatgpt-go-price/", "ChatGPT Go price check: what to verify",
          "Check Go vs Plus limits, region and warranty before buying. By Shuka Planet.",
          tool_css + """
-<p>Before paying: confirm Go limits fit your use, account region matches, delivery is direct top-up to your own account, and 30-day warranty is stated in writing.</p>
-<p>Operator's own Go listing: ¥37 on 2026-12-13 (disclosed, 30-day warranty); confirm current price on the order page. Prefer official payment. Never send verification codes to any seller.</p>
+<p>Before paying: confirm Go limits fit your use, account region matches, delivery is direct top-up to your own account, and any warranty terms are stated in writing.</p>
+<p data-catalog="chatgpt-go"></p>
 <p><a href="../../">shukaplanet.com</a> · <a href="../">English index</a></p>""", "../../")
     # 9 英文长尾 Claude
     page("en/claude-pro-check/", "Claude Pro subscription checklist",
@@ -85,7 +83,6 @@ document.querySelectorAll('input').forEach(function(i){i.addEventListener('chang
 <tr><td>Delivery</td><td>Direct top-up to your own account</td></tr>
 <tr><td>Warranty</td><td>Length and drop/refund rules in writing</td></tr>
 <tr><td>Codes</td><td>Never share verification codes or passwords</td></tr></table>
-<p>Disclosure: operator currently sells Plus/Go/Gemini/YouTube direct top-up; Claude is not listed here, no price is quoted for it.</p>
 <p><a href="../../">shukaplanet.com</a> · <a href="../">English index</a></p>""", "../../")
     # 10 数据:价格带JSON
     write("api/bands.json", json.dumps({

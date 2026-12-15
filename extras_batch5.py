@@ -21,7 +21,7 @@ def build_batch5(page, write, st, kept, date_str, esc, errors, tool_css):
 <label>提前几天提醒</label><input id="n" type="number" value="3" min="0" max="30">
 <div class="out" id="out">选日期后点下面按钮。</div>
 <button id="dl">下载日历提醒 .ics</button>
-<p>今日直充带质保中位价 ¥__MED__（__DATE__），站长自营 Plus ¥122、质保 30 天。行情日报：<a href="https://t.me/wzrjjl">TG @wzrjjl</a>；报价见<a href="../../#quotes">严选报价</a>。整理：数卡星球。</p>
+<p>今日直充带质保中位价 ¥__MED__（__DATE__）。行情日报：<a href="https://t.me/wzrjjl">TG @wzrjjl</a>；报价见<a href="../../#quotes">严选报价</a>。整理：数卡星球。</p>
 <script>
 dl.onclick=function(){if(!d.value){out.textContent='先选到期日';return;}
 var end=new Date(d.value+'T09:00:00');var rem=new Date(end-(+n.value||0)*864e5);
@@ -79,9 +79,7 @@ a.download='renewal-reminder.ics';a.click();out.textContent='已生成，导入�
     page("guide/error-gallery/", "ChatGPT 付款报错对照图库：看到这句先查什么",
          "常见付款报错原文与排查要点对照卡。文字示意、非真实截图，避免误导。数卡星球整理。",
          tool_css + "<p>下面是报错原文的<b>文字示意卡</b>（不是真实截图）：你在付款页看到哪句，就按卡片要点查。逐条详解见<a href=\"../error-codes/\">报错词典</a>。</p>"
-         + cards +
-         "<p>付不了可选直充到自己账号，今日直充带质保中位价 ¥%s（%s），见<a href=\"../../#quotes\">严选报价</a>。整理：数卡星球。</p>"
-         % (med, date_str), "../../")
+         + cards, "../../")
 
 
 def build_batch5_docs(write, st, date_str, kept):
@@ -104,10 +102,10 @@ def build_batch5_docs(write, st, date_str, kept):
         "source": "数卡星球客服草稿，人工确认后发送；店内不引流外站",
         "replies": {
             "问来源": "亲，方便问下你是从哪看到我们店的吗？比价站/搜索店名/朋友推荐/其他，回复一个就行。",
-            "质保": "直充带质保30天，订阅中途掉了联系客服按规则原号处理，先别反复重试登录。",
-            "交付": "按订单说明提供账号邮箱即可，不要发密码，充到你自己账号。",
-            "发票": "个人卖家暂开不了增值税发票，抱歉；需要发票请下单前确认。",
-            "续费": "到期前3天可联系客服续同号，价格以下单时店内价为准。",
+            "质保": "质保期限和适用范围请核对具体商品与原订单。",
+            "交付": "请先确认商品的交付方式，不要发送密码或验证码。",
+            "发票": "发票类型和开具条件待站长确认。",
+            "续费": "请先核实该商品能否续费，续费价格以下单页为准。",
         }}, ensure_ascii=False, indent=2) + "\n")
 
     # ---- #102/#186 老客到期提醒脚本 ----
@@ -180,9 +178,12 @@ def get(u):
     req = urllib.request.Request(u, headers=UA)
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.load(r)
-stats = get("https://shukaplanet.com/api/stats.json")["direct_warranty"]
+report = get("https://shukaplanet.com/api/stats.json")
+stats = report["direct_warranty"]
 med, n = stats["median_cny"], stats["count"]
 print("直充带质保 %d 条中位价 ¥%s" % (n, med))
+if not n or not med:
+    raise SystemExit("本日没有可比样本")
 if n < 5:
     print("报警:带质保样本<5条,中位价不可靠,先查抓取")
 items = get("https://shukaplanet.com/api/prices.json")["items"]
@@ -190,7 +191,9 @@ low = [i for i in items if i.get("price") and float(i["price"]) < med * 0.75]
 print("低于中位价75%%的报价 %d 条(疑裸低价/高风险,展示时已标注模式,不跟价)" % len(low))
 for i in low[:5]:
     print(" -", i.get("shop"), i.get("price"), (i.get("title") or "")[:40])
-print("自营¥122与中位价偏离 %.1f%%(定价原则:行业中位数,偏离>5%%才议调价)" % ((122-med)/med*100))
+own = report.get("own_plus_cny")
+if med and own:
+    print("自营¥%s 与中位价偏离 %.1f%%" % (own, (own-med)/med*100))
 ''')
 
     # ---- #179 数据仓自动更新(默认dry-run) / #189 站点备份 ----
@@ -276,18 +279,19 @@ for p in files:
 print("周报口径:只报真实抓取数;订单/询单以 inquiry-registry 台账为准。")
 ''')
 
-    # ---- #99 Umami 接入说明(账号待站长注册,代码已留开关) ----
-    write("docs/umami-setup.md", """# 流量与点击统计接入（#99，2026-12-13 代码侧就绪）
+    write("docs/umami-setup.md", """# V5 访问与事件统计
 
-配置在仓库根目录 analytics.json，二选一或都填，填完重新构建部署即生效：
-- cloudflare_beacon_token：Cloudflare 后台 -> Web Analytics -> 添加 shukaplanet.com -> 复制 beacon token 填入。只统计页面访问与来源，免费、不弹窗。
-- umami_website_id：Umami Cloud 建站（shukaplanet.com）后复制 Website ID 填入。
-- 两者都留空：不加载任何外部统计脚本，不报错、不拖慢。
+analytics.json 的 umami_website_id 用于现有 Umami 站点，cloudflare_beacon_token 可选。
+未填写时不加载相应外部脚本。首次测试请用隔离浏览器和虚拟 ID，不向线上站点提交测试数据。
 
-点击事件：全站已挂原生 JS 代码位，识别 16688 下单/店铺链接（order_click）与
-t.me/wzrjjl 频道链接（tg_click），带页面路径。Cloudflare Web Analytics 不支持
-自定义事件，点击数据经 Umami track 上报；未接入 Umami 前只进 window.dataLayer，
-不发外部请求。想看哪页带单，Umami 必须接；只想看访客来源，Cloudflare 就够。
-填入后验证：打开首页看对应后台实时访客 +1，点一次下单按钮看 Umami 事件。
-在拿到 token/ID 前不冒充已接入、无访客数据不编造。
+analytics.head_snippet() 先加载 assets/v5-metrics.js，再加载 Umami。
+只有 shukaplanet.com 和 www.shukaplanet.com 启用统计提交。
+自定义事件只含公开页面路径、预设商品 ID、渠道与分类，不上报搜索原文、支付信息或提醒内容。
+
+商品浏览记录 product_view。自营、商家、官方、售后和频道入口分别记录
+own_product_click、merchant_click、official_click、support_click、channel_click。
+筛选记录 compare_filter，文章转商品记录 article_to_product，搜索记录 search_query。
+提醒保存成功后才记录 renewal_reminder 或 price_alert_create。跳转次数不能当作实际订单。
+
+脚本未加载时仅保留当前页的 window.dataLayer 记录。离线测试见 tests/v5-metrics.test.cjs。
 """)
