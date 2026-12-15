@@ -671,6 +671,14 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
         _report_url = None
     if _report_url and _report_url[0] not in {u[0] for u in all_urls}:
         all_urls.append(_report_url)  # publish 不处理报告页路由,构建后并入 sitemap
+    try:
+        from compare_sites_page import build_hub
+        _hub_url = build_hub(date_str)
+    except Exception as _e:  # 枢纽页失败不拖垮每日构建
+        print("枢纽页生成失败(已跳过): %s" % _e)
+        _hub_url = None
+    if _hub_url and _hub_url[0] not in {u[0] for u in all_urls}:
+        all_urls.append(_hub_url)
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                + "".join('  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq>'
