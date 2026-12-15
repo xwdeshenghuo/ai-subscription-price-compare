@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-15",
-  "source": "shukaplanet.com daily tracker",
-  "direct_warranty": {
-    "n": 16,
-    "median_cny": 118.58,
-    "lo_cny": 108.0,
-    "hi_cny": 150.0
-  },
-  "bare": {
-    "n": 58,
-    "median_cny": 103.5
-  },
-  "finished_account": {
-    "n": 15,
-    "median_cny": 73.0
-  },
-  "note": "Compare like with like: delivery type and warranty length first. Confirm price/stock on order page."
+ "date": "2026-12-15",
+ "source": "shukaplanet.com",
+ "direct_warranty": {
+  "n": 12,
+  "median_cny": 116.82,
+  "lo_cny": 108.0,
+  "hi_cny": 127.0
+ },
+ "bare": {
+  "n": 62,
+  "median_cny": 107.5
+ },
+ "finished_account": {
+  "n": 30,
+  "median_cny": 75.98
+ },
+ "note": "Compare like with like: delivery type and warranty length first. Confirm price/stock on order page."
 }

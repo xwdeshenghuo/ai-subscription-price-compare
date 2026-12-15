@@ -1,141 +1,36 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>排障与避坑文章 · 数卡星球</title>
-  <meta name="description" content="海外 AI 订阅绑卡、付款、封号的实操排查文章。" />
-  <link rel="canonical" href="https://shukaplanet.com/posts/" />
-  <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="数卡星球" />
-  <meta property="og:title" content="排障与避坑文章 · 数卡星球" />
-  <meta property="og:description" content="海外 AI 订阅绑卡、付款、封号的实操排查文章。" />
-  <meta property="og:url" content="https://shukaplanet.com/posts/" />
-  <meta property="og:locale" content="zh_CN" />
-  <meta name="theme-color" content="#f6f6f4" />
-  <link rel="stylesheet" href="../assets/site-v5.css" />
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab"></script>
-</head>
-<body>
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="../">
-      <span class="brand-name">数卡星球</span>
-      <span class="brand-sub">海外 AI 订阅严选与排障</span>
-    </a>
-    <nav class="nav" aria-label="主导航">
-      <a href="../#quotes">严选报价</a>
-      <a href="../#diag">报错速查</a>
-      <a href="../#vendors">六大厂</a>
-      <a href="../#method">数据与方法</a>
-      <a href="../posts/" style="color:var(--ink);font-weight:600">排障文章</a>
-    </nav>
-    <a class="head-tg" href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">
-      <svg class="tg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5 2 12.5l7 2.2M21 5l-2.5 14-5.5-4.3M21 5 9 14.7v4.8l3.5-3.3"/></svg><span>TG 日报</span><span class="handle">@wzrjjl</span>
-    </a>
-  </div>
-</header>
-<main class="wrap">
-  <section class="section" style="padding-top:40px">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Troubleshooting</div>
-        <h1 class="section-title">排障文章</h1>
-        <p class="section-desc">海外 AI 订阅绑卡被拒、续费失败与账号异常的实操排查记录，只写核实过的步骤。</p>
-      </div>
-    </div>
-    <div class="controls" style="margin-bottom:16px">
-      <div id="catChips" class="seg" role="group" aria-label="按分类筛选">
-        <button type="button" data-cat="全部" aria-pressed="true">全部<span class="c">2</span></button>
-        <button type="button" data-cat="排障" aria-pressed="false">排障<span class="c">2</span></button>
-      </div>
-    </div>
-    <div id="postList" class="post-list">
-      <a href="./2026-12-10-chatgpt-plus-renewal-failed/" data-cat="排障" class="panel post-item">
-        <div class="article-meta">
-          <span class="tag tag-warr">排障</span>
-          <span class="num">2026-12-10</span>
-        </div>
-        <h2>ChatGPT Plus 续费失败、付款方式被移除怎么办？3 步排查思路</h2>
-        <p>遇到 ChatGPT Plus 自动续费扣款失败或原付款方式被系统移除时，从扣款环境、卡段与账单信息、订阅入口三个环节逐一排查，减少反复重试触发风控。</p>
-      </a>
-      <a href="./2026-12-10-chatgpt-card-declined/" data-cat="排障" class="panel post-item">
-        <div class="article-meta">
-          <span class="tag tag-warr">排障</span>
-          <span class="num">2026-12-09</span>
-        </div>
-        <h2>ChatGPT Plus 绑卡被拒怎么办：Your card has been declined 3 步排查</h2>
-        <p>绑 ChatGPT Plus 时弹出 Your card has been declined，不一定是余额不够。先核对卡片与真实账单地址，再问银行拒付原因，别反复点重试。</p>
-      </a>
-    </div>
-    <div id="postEmpty" class="panel empty">这个分类下暂无文章。</div>
-  </section>
-  <script>
-  (function () {
-    var btns = document.querySelectorAll("#catChips button");
-    var cards = document.querySelectorAll("#postList .post-item");
-    var empty = document.getElementById("postEmpty");
-    btns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var cat = btn.getAttribute("data-cat");
-        btns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-        var shown = 0;
-        cards.forEach(function (el) {
-          var ok = cat === "全部" || el.getAttribute("data-cat") === cat;
-          el.style.display = ok ? "" : "none";
-          if (ok) shown++;
-        });
-        empty.style.display = shown ? "none" : "block";
-      });
-    });
-  })();
-  </script>
-</main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <div class="foot-brand">数卡星球 · 海外 AI 订阅严选与排障</div>
-        <p>独立第三方比价与排障站点，与 OpenAI、Google、Anthropic、Anysphere、Perplexity、xAI 等厂商无隶属关系。</p>
-        <p>透明披露：标注「站长自营」的商品由本站维护者经营，其余均为独立第三方公开报价，保留商家原始链接。报价每日自动抓取，价格、库存与第三方质保均以商家实际下单页为准。</p>
-      </div>
-      <div class="foot-links">
-        <a href="../#quotes">ChatGPT Plus 严选报价</a>
-        <a href="../#diag">常见付款与账号报错速查</a>
-        <a href="../posts/">排障文章归档</a>
-        <a href="../#method">数据来源与过滤方法</a>
-        <a href="../#warranty">服务说明与售后边界</a>
-        <a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">Telegram 每日行情与售后 @wzrjjl ↗</a>
-        <a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="nofollow sponsored noopener noreferrer">站长自营店 · 16688 搜「数卡星球」↗</a>
-      </div>
-    </div>
-    <div class="copy">
-      <span>© 2026 数卡星球 Shuka Planet</span>
-      <span>静态构建 · 数据公开可核验</span>
-    </div>
-  </div>
-</footer>
-<!-- shuka-analytics -->
-<script>
-(function(){
-  document.addEventListener("click", function(e){
-    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-    if(!a) return;
-    var href = a.href || "";
-    var type = null;
-    if(href.indexOf("16688.com.cn/goods/") > -1 || href.indexOf("16688.com.cn/shop/") > -1) type = "order_click";
-    else if(href.indexOf("t.me/wzrjjl") > -1) type = "tg_click";
-    if(!type) return;
-    var payload = {page: location.pathname, href: href,
-                   text: (a.textContent || "").trim().slice(0, 60)};
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({event: type, page: payload.page, href: payload.href});
-    if(window.umami && typeof window.umami.track === "function"){
-      try { window.umami.track(type, payload); } catch(err) {}
-    }
-    try { document.dispatchEvent(new CustomEvent("shuka:" + type, {detail: payload})); } catch(err) {}
-  }, true);
-})();
-</script>
-</body>
-</html>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>文章列表 · 数卡星球</title><meta name="description" content="从具体报错到订阅选择，按问题查找解决方法。">
+<link rel="canonical" href="https://shukaplanet.com/posts/"><link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff"><meta property="og:site_name" content="数卡星球">
+<meta property="og:title" content="文章列表 · 数卡星球"><meta property="og:description" content="从具体报错到订阅选择，按问题查找解决方法。">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shukaplanet.com/posts/"><meta property="og:image" content="https://shukaplanet.com/assets/og-card.png">
+<link rel="stylesheet" href="/assets/market-v5.css"><link rel="stylesheet" href="/assets/reading-v5.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://shukaplanet.com/"},{"@type":"ListItem","position":2,"name":"文章列表","item":"https://shukaplanet.com/posts/"}]}]}</script>
+
+  <!-- shuka-analytics -->
+  <script defer src="/assets/v5-metrics.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab" data-domains="shukaplanet.com,www.shukaplanet.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="shukaBeforeSend" referrerpolicy="no-referrer"></script>
+  <!-- /shuka-analytics -->
+<script defer src="/assets/market-v5.js"></script></head>
+<body id="top"><a class="skip" href="#main">跳至正文</a>
+<header class="mast"><div class="wrap bar"><a href="/" class="brand"><img src="/assets/brand/planet.svg" alt="" width="42" height="37">数卡星球</a><nav aria-label="主导航" id="nav"><a href="/">首页</a><a href="/#quotes">订阅比价</a><a href="/own/">自营商城</a><a href="/#trends">价格走势</a><a href="/guide/" aria-current="page">排障指南</a><a href="/support/">售后服务</a></nav>
+<div class="actions"><a class="tg" data-event="channel_click" data-channel="telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/wzrjjl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg> TG 日报</a>
+<a class="btn primary" href="/tools/renewal-reminder/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>续费提醒</a>
+<button class="menu" aria-label="菜单" aria-controls="nav" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button></div></div></header>
+<main id="main" class="wrap"><nav aria-label="面包屑" class="trail"><a href="/">首页</a><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span aria-current="page">文章列表</span></nav><div class="intro sub"><div><h1>文章列表</h1><p>从具体报错到订阅选择，按问题查找解决方法。</p></div><form class="search" role="search" autocomplete="off">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input type="search" placeholder="搜索订阅、工具或报错" aria-label="搜索订阅、工具或报错" maxlength="72" aria-controls="matches">
+      <kbd>/</kbd><div id="matches" hidden aria-live="polite"></div></form></div><div class="paper stories"><a class="story" href="/posts/2026-12-10-chatgpt-plus-renewal-failed/"><small>2026-12-10　·　文章</small><h2>ChatGPT Plus 续费失败、付款方式被移除怎么办？3 步排查思路</h2><p>遇到 ChatGPT Plus 自动续费扣款失败或原付款方式被系统移除时，从扣款环境、卡段与账单信息、订阅入口三个环节逐一排查，减少反复重试触发风控。</p></a><a class="story" href="/posts/2026-12-10-chatgpt-card-declined/"><small>2026-12-09　·　文章</small><h2>ChatGPT Plus 绑卡被拒怎么办：Your card has been declined 3 步排查</h2><p>绑 ChatGPT Plus 时弹出 Your card has been declined，不一定是余额不够。先核对卡片与真实账单地址，再问银行拒付原因，别反复点重试。</p></a><a class="story" href="/guide/plus-pro-go/"><small>2026-12-15　·　指南</small><h2>ChatGPT Plus、Pro、Go 怎么选：档位区别与今日行情</h2><p>Go 是低价入门档、Plus 是主力档、Pro 是高用量档。结合自营参考价与今日直充带质保中位价，帮你按用量选档不花冤枉钱。</p></a><a class="story" href="/guide/error-codes/"><small>2026-12-15　·　指南</small><h2>ChatGPT 付款报错词典：英文报错对照与排查</h2><p>card declined、insufficient funds、3DS、地区不支持等常见英文付款报错是什么意思、先查什么。</p></a><a class="story" href="/guide/claude-risk/"><small>2026-12-15　·　指南</small><h2>Claude 封号与风控排查：常见触发点与自查清单</h2><p>Claude 账号被封、订阅异常先查什么：登录环境、支付记录、账号共享与地区。只写自查步骤，不承诺解封。</p></a><a class="story" href="/guide/gemini-region/"><small>2026-12-15　·　指南</small><h2>Gemini 订阅地区与家庭组规则：买前先核对</h2><p>Gemini 订阅的地区限制、家庭组席位与独立订阅区别、iOS 渠道注意事项。下单前逐项核对交付方式。</p></a><a class="story" href="/guide/other-ai-subscriptions/"><small>2026-12-15　·　指南</small><h2>Cursor、Perplexity、Midjourney 订阅怎么买：付款与交付注意</h2><p>除 ChatGPT 外，Cursor、Perplexity、Midjourney 订阅的官方付款、渠道交付与质保核对清单。不编造本站没有的报价。</p></a><a class="story" href="/guide/billing-address/"><small>2026-12-15　·　指南</small><h2>ChatGPT 账单地址怎么填：格式与真实地址原则</h2><p>绑卡时账单地址填什么、邮编格式、地址不一致报错怎么办。真实地址优先，不提供虚假地址。</p></a><a class="story" href="/guide/price-history/"><small>2026-12-15　·　指南</small><h2>ChatGPT Plus 直充价格历史与中位价指数</h2><p>数卡星球每日快照归档的直充带质保中位价历史，数据随每日抓取增长，可引用注明来源。</p></a><a class="story" href="/guide/error-card-declined/"><small>2026-12-15　·　指南</small><h2>ChatGPT 报错「Your card was declined」是什么意思，怎么解决</h2><p>ChatGPT 付款出现 Your card was declined 时的原因与排查顺序。</p></a><a class="story" href="/guide/error-insufficient-funds/"><small>2026-12-15　·　指南</small><h2>ChatGPT 报错「Insufficient funds」是什么意思，怎么解决</h2><p>ChatGPT 付款出现 Insufficient funds 时的原因与排查顺序。</p></a><a class="story" href="/guide/error-authentication-required/"><small>2026-12-15　·　指南</small><h2>ChatGPT 报错「Authentication required / 3DS」是什么意思，怎么解决</h2><p>ChatGPT 付款出现 Authentication required / 3DS 时的原因与排查顺序。</p></a><a class="story" href="/guide/error-billing-address-mismatch/"><small>2026-12-15　·　指南</small><h2>ChatGPT 报错「Billing address mismatch」是什么意思，怎么解决</h2><p>ChatGPT 付款出现 Billing address mismatch 时的原因与排查顺序。</p></a><a class="story" href="/guide/error-region-not-supported/"><small>2026-12-15　·　指南</small><h2>ChatGPT 报错「Region / country not supported」是什么意思，怎么解决</h2><p>ChatGPT 付款出现 Region / country not supported 时的原因与排查顺序。</p></a><a class="story" href="/guide/error-subscription-already-active/"><small>2026-12-15　·　指南</small><h2>ChatGPT 报错「Subscription already active」是什么意思，怎么解决</h2><p>ChatGPT 付款出现 Subscription already active 时的原因与排查顺序。</p></a><a class="story" href="/guide/error-too-many-attempts/"><small>2026-12-15　·　指南</small><h2>ChatGPT 报错「Too many attempts」是什么意思，怎么解决</h2><p>ChatGPT 付款出现 Too many attempts 时的原因与排查顺序。</p></a><a class="story" href="/guide/error-payment-method-not-supported/"><small>2026-12-15　·　指南</small><h2>ChatGPT 报错「Payment method not supported」是什么意思，怎么解决</h2><p>ChatGPT 付款出现 Payment method not supported 时的原因与排查顺序。</p></a><a class="story" href="/guide/error-gallery/"><small>2026-12-15　·　指南</small><h2>ChatGPT 付款报错对照图库：看到这句先查什么</h2><p>常见付款报错原文与排查要点对照卡。文字示意、非真实截图，避免误导。</p></a><a class="story" href="/guide/renewal-failed/"><small>2026-12-15　·　指南</small><h2>AI订阅续费失败排查顺序</h2><p>续费扣款失败先查余额、卡过期、自动续费开关和官方账单页，别连刷。</p></a><a class="story" href="/guide/price-median-explained/"><small>2026-12-15　·　指南</small><h2>中位价怎么看：为什么不只看最低价</h2><p>最低价常对应保首登或无质保；中位价才是同档直充带质保的真实坐标。</p></a><a class="story" href="/guide/chatgpt-plus-worth-it/"><small>2026-12-15　·　指南</small><h2>ChatGPT Plus值不值得买：下单前自查清单</h2><p>按使用频率、官方付款条件和今日中位价自查，再决定买不买Plus。</p></a><a class="story" href="/guide/claude-pro-vs-plus/"><small>2026-12-15　·　指南</small><h2>Claude Pro和ChatGPT Plus怎么选：对照清单</h2><p>按用途、付款方式、质保写法对照两档订阅，核对交付限制。</p></a><a class="story" href="/guide/gemini-advanced-check/"><small>2026-12-15　·　指南</small><h2>Gemini Advanced/Google AI Pro下单前自查</h2><p>地区、家庭组、渠道与质保逐项核对后再下单。</p></a><a class="story" href="/guide/student-discount-check/"><small>2026-12-15　·　指南</small><h2>AI订阅学生优惠资格自查（不代办认证）</h2><p>只做资格信息自查：学校邮箱、在读证明、官方入口。不代办学生认证。</p></a><a class="story" href="/guide/cursor-pro-check/"><small>2026-12-15　·　指南</small><h2>Cursor Pro下单前自查</h2><p>Cursor Pro下单前自查：档位、地区、质保逐项核对。</p></a><a class="story" href="/guide/perplexity-pro-check/"><small>2026-12-15　·　指南</small><h2>Perplexity Pro下单前自查</h2><p>Perplexity Pro下单前自查：档位、地区、质保逐项核对。</p></a><a class="story" href="/guide/grok-check/"><small>2026-12-15　·　指南</small><h2>Grok订阅下单前自查：半价资格和非半价两档别买错</h2><p>核对 Grok Plus 与 Grok Premium 的适用资格和质保范围。</p></a><a class="story" href="/guide/youtube-premium-check/"><small>2026-12-15　·　指南</small><h2>YouTube Premium下单前自查</h2><p>YouTube Premium下单前自查：档位、地区、质保逐项核对。</p></a><a class="story" href="/guide/chatgpt-go-check/"><small>2026-12-15　·　指南</small><h2>ChatGPT Go下单前自查</h2><p>ChatGPT Go下单前自查：档位、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/claude-pro-check/"><small>2026-12-15　·　指南</small><h2>Claude Pro下单前自查：KYC/质保/封号先核清</h2><p>核对 Claude Pro 交付方式、账号条件和质保除外情形。</p></a><a class="story" href="/guide/midjourney-check/"><small>2026-12-15　·　指南</small><h2>Midjourney下单前自查</h2><p>Midjourney下单前自查：档位、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/ai-bundle-check/"><small>2026-12-15　·　指南</small><h2>Spotify/Canva等AI工具订阅下单前自查</h2><p>Spotify/Canva等AI工具订阅下单前自查：档位、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/codex-check/"><small>2026-12-15　·　指南</small><h2>Codex额度下单前自查：额度包不是订阅，Free号不可用</h2><p>核对 Codex 额度包适用账号、交付方式及退换条件。</p></a><a class="story" href="/guide/suno-check/"><small>2026-12-15　·　指南</small><h2>Suno下单前自查</h2><p>Suno下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/runway-check/"><small>2026-12-15　·　指南</small><h2>Runway下单前自查</h2><p>Runway下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/notion-ai-check/"><small>2026-12-15　·　指南</small><h2>Notion AI下单前自查</h2><p>Notion AI下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/windsurf-check/"><small>2026-12-15　·　指南</small><h2>Windsurf下单前自查</h2><p>Windsurf下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/elevenlabs-check/"><small>2026-12-15　·　指南</small><h2>ElevenLabs下单前自查</h2><p>ElevenLabs下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/kling-check/"><small>2026-12-15　·　指南</small><h2>可灵Kling下单前自查</h2><p>可灵Kling下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/gamma-check/"><small>2026-12-15　·　指南</small><h2>Gamma下单前自查</h2><p>Gamma下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/descript-check/"><small>2026-12-15　·　指南</small><h2>Descript下单前自查</h2><p>Descript下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/heygen-check/"><small>2026-12-15　·　指南</small><h2>HeyGen下单前自查</h2><p>HeyGen下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/leonardo-check/"><small>2026-12-15　·　指南</small><h2>Leonardo AI下单前自查</h2><p>Leonardo AI下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/firefly-check/"><small>2026-12-15　·　指南</small><h2>Adobe Firefly下单前自查</h2><p>Adobe Firefly下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/pika-check/"><small>2026-12-15　·　指南</small><h2>Pika下单前自查</h2><p>Pika下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/luma-check/"><small>2026-12-15　·　指南</small><h2>Luma AI下单前自查</h2><p>Luma AI下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/ideogram-check/"><small>2026-12-15　·　指南</small><h2>Ideogram下单前自查</h2><p>Ideogram下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/recraft-check/"><small>2026-12-15　·　指南</small><h2>Recraft下单前自查</h2><p>Recraft下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/krea-check/"><small>2026-12-15　·　指南</small><h2>Krea AI下单前自查</h2><p>Krea AI下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/freepik-check/"><small>2026-12-15　·　指南</small><h2>Freepik下单前自查</h2><p>Freepik下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/canva-check/"><small>2026-12-15　·　指南</small><h2>Canva下单前自查</h2><p>Canva下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/spotify-check/"><small>2026-12-15　·　指南</small><h2>Spotify下单前自查</h2><p>Spotify下单前自查：档位、额度、地区、质保、退款逐项核对。</p></a><a class="story" href="/guide/error-payment-not-approved/"><small>2026-12-15　·　指南</small><h2>ChatGPT 提示「付款未获批准 / Payment was not approved」怎么办？先别急着换卡</h2><p>ChatGPT 结账提示付款未获批准时，先查银行有没有记录，再查地区、卡片信息、3DS 验证和试用资格。依据 OpenAI 帮助中心 2026 年 12 月页面整理，数卡星球。</p></a></div></main>
+<footer class="base" id="warranty"><div class="wrap">
+<div class="foot">
+<div><a href="/" class="brand"><img src="/assets/brand/planet.svg" alt="" width="42" height="37">数卡星球</a><p>独立的海外 AI 订阅比价与排障平台。<br>本站同时经营自营店，与各产品厂商无隶属关系。</p></div>
+<section><h2>订阅服务</h2><a href="/products/">全部商品</a><a href="/platforms/">服务平台</a><a href="/own/">自营商城</a><a href="/tools/price-alert-threshold/">降价监测</a></section>
+<section><h2>数据与方法</h2><a href="/support/#method">来源与分类</a><a href="/support/#disclosure">利益披露</a><a href="/api/schema/">行情数据接口</a><a href="/submit/">报价纠错</a></section>
+<section><h2>帮助中心</h2><a href="/guide/">排障与工具</a><a href="/posts/">文章列表</a><a href="/support/" data-event="support_click">售后服务</a><a href="/support/#privacy">隐私政策</a></section>
+</div><div class="legal"><span>© 2026 数卡星球　Shuka Planet</span><span>价格与库存以原页面为准</span>
+<a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="noopener noreferrer nofollow" data-event="own_product_click" data-channel="16688">16688 店铺信息 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+<a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">Telegram 日报 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+</div></footer>
+<dialog class="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><h2 id="sheet-title">报价详情</h2><button aria-label="关闭" data-close><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div id="sheet-content"></div></dialog>
+</body></html>

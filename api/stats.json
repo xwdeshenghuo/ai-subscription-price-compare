@@ -1,13 +1,13 @@
 {
-  "source": "数卡星球 shukaplanet.com",
-  "date": "2026-12-15",
-  "direct_warranty": {
-    "count": 16,
-    "median_cny": 118.58,
-    "min_cny": 108.0,
-    "max_cny": 150.0
-  },
-  "own_plus_cny": 122,
-  "own_warranty_days": 30,
-  "note": "直充带质保=分类直充且商家标题写明质保;价格库存以下单页为准"
+ "source": "shukaplanet.com",
+ "date": "2026-12-15",
+ "direct_warranty": {
+  "count": 12,
+  "median_cny": 116.82,
+  "min_cny": 108.0,
+  "max_cny": 127.0
+ },
+ "own_plus_cny": 122,
+ "own_warranty_days": 30,
+ "note": "直充带质保按商家标题、规格和自营台账判断，不代表已核验第三方承诺。"
 }

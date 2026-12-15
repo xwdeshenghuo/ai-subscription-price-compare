@@ -1,20 +1,21 @@
 {
-  "date": "2026-12-15",
-  "source": "shukaplanet.com",
-  "operator_own_disclosed": {
-    "plus_cny": 122,
-    "go_cny": 37,
-    "gemini_cny": 117,
-    "youtube_cny": 85,
-    "warranty_days": 30,
-    "note": "Confirm current price/stock on order page."
-  },
-  "cost_per_use_at_20_uses_cny": {
-    "plus_cny": 6.1,
-    "go_cny": 1.85,
-    "gemini_cny": 5.85,
-    "youtube_cny": 4.25
-  },
-  "today_direct_warranty_median_cny": 118.58,
-  "note": "Arithmetic on disclosed own prices only; not sales or traffic data."
+ "date": "2026-12-15",
+ "source": "shukaplanet.com",
+ "operator_own_disclosed": {
+  "plus_cny": 122,
+  "go_cny": 37,
+  "gemini_cny": 117,
+  "youtube_cny": 85,
+  "warranty_days": 30,
+  "updated": "2026-12-13",
+  "note": "Warranty days refer only to Plus. Check stock and terms with each seller."
+ },
+ "cost_per_use_at_20_uses_cny": {
+  "plus_cny": 6.1,
+  "go_cny": 1.85,
+  "gemini_cny": 5.85,
+  "youtube_cny": 4.25
+ },
+ "today_direct_warranty_median_cny": 116.82,
+ "note": "Arithmetic on disclosed own prices only; not sales or traffic data."
 }
