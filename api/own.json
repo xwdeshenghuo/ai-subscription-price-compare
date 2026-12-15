@@ -1,71 +1,80 @@
 {
- "note": "站长自营在售清单,2026-12-13后台实查。价格库存以下单页为准。改自营清单只改本文件,每日构建自动生成 own/ 页与 api/own.json。",
+ "note": "2026-12-13 自营台账，12-14 根据已确认的店内实查同步 Go 和 Gemini 价格（cbcfd66）。库存为原台账记录，实际以交易页为准。",
  "products": [
   {
    "name": "ChatGPT Plus",
    "note": "直充自己号,质保30天",
    "price": 122,
    "stock": 11,
-   "url": "https://www.16688.com.cn/goods/G25645664"
+   "url": "https://www.16688.com.cn/goods/G25645664",
+   "updated": "2026-12-13"
   },
   {
    "name": "ChatGPT Go(埃及)",
    "note": "埃及区,下单前看清地区",
-   "price": 37,
+   "price": 42,
    "stock": 67,
-   "url": "https://www.16688.com.cn/shop/S833876"
+   "url": "https://www.16688.com.cn/shop/S833876",
+   "updated": "2026-12-14"
   },
   {
    "name": "Gemini Google AI Pro",
    "note": "iOS渠道,质保订阅30天",
    "price": 117,
    "stock": 60,
-   "url": "https://www.16688.com.cn/shop/S833876"
+   "url": "https://www.16688.com.cn/shop/S833876",
+   "updated": "2026-12-14"
   },
   {
    "name": "YouTube Premium",
    "note": "人工发货",
    "price": 85,
    "stock": null,
-   "url": "https://www.16688.com.cn/shop/S833876"
+   "url": "https://www.16688.com.cn/shop/S833876",
+   "updated": "2026-12-13"
   },
   {
    "name": "三合一Premium半价",
    "note": "人工发货,半价账号专用,无半价资格勿拍",
    "price": 132,
    "stock": null,
-   "url": "https://www.16688.com.cn/goods/G49405026"
+   "url": "https://www.16688.com.cn/goods/G49405026",
+   "updated": "2026-12-13"
   },
   {
    "name": "Codex 250额度",
    "note": "额度包非订阅,Free号不可用",
    "price": 85,
    "stock": 6,
-   "url": "https://www.16688.com.cn/goods/G19654044"
+   "url": "https://www.16688.com.cn/goods/G19654044",
+   "updated": "2026-12-13"
   },
   {
    "name": "Grok Plus CDK",
    "note": "半价资格账号专用,质保30天",
    "price": 63.75,
    "stock": 22,
-   "url": "https://www.16688.com.cn/goods/G81283801"
+   "url": "https://www.16688.com.cn/goods/G81283801",
+   "updated": "2026-12-13"
   },
   {
    "name": "Claude Pro",
    "note": "卡密充本人号,必须已过KYC,封号不保",
    "price": 162,
    "stock": 171,
-   "url": "https://www.16688.com.cn/goods/G78356231"
+   "url": "https://www.16688.com.cn/goods/G78356231",
+   "updated": "2026-12-13"
   },
   {
    "name": "Grok Premium CDK",
    "note": "非半价账号可用,质保30天",
    "price": 219,
    "stock": 31,
-   "url": "https://www.16688.com.cn/goods/G44681835"
+   "url": "https://www.16688.com.cn/goods/G44681835",
+   "updated": "2026-12-13"
   }
  ],
  "shop": "数卡星球(16688店)",
  "shop_url": "https://www.16688.com.cn/shop/S833876",
- "updated": "2026-12-13"
+ "updated": "2026-12-14"
 }

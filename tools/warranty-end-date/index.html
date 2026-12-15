@@ -3,6 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI订阅质保到期日计算器：保到哪天 · 数卡星球</title><meta name="description" content="填到账日和质保天数，算质保截止日，掉订阅先看还在不在保内。">
 <link rel="canonical" href="https://shukaplanet.com/tools/warranty-end-date/"><link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
+<script>if(location.hostname==='xwdeshenghuo.github.io' && location.pathname.startsWith('/ai-subscription-price-compare/'))location.replace(document.querySelector('link[rel=canonical]').href+location.hash)</script>
 <meta name="theme-color" content="#ffffff"><meta property="og:site_name" content="数卡星球">
 <meta property="og:title" content="AI订阅质保到期日计算器：保到哪天 · 数卡星球"><meta property="og:description" content="填到账日和质保天数，算质保截止日，掉订阅先看还在不在保内。">
 <meta property="og:type" content="article"><meta property="og:url" content="https://shukaplanet.com/tools/warranty-end-date/"><meta property="og:image" content="https://shukaplanet.com/assets/og-card.png">
@@ -25,7 +26,7 @@
        <div class="prose tool">
 
 <label for="d">订阅到账日</label><input id="d" type="date">
-<label for="n">质保天数（自营30天）</label><input id="n" type="number" value="30" min="1" max="365">
+<label for="n">质保天数（请按订单填写）</label><input id="n" type="number" value="30" min="1" max="365">
 <div class="out" id="out"></div><script>
 function fmt(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
 function c(){var v=document.getElementById('d').value;if(!v){out.textContent='先选到账日。';return}

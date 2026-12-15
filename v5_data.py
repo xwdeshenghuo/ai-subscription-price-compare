@@ -149,7 +149,7 @@ def _catalog(own):
                  terms="封号不保，其他条款待站长确认" if "封号不保" in conditions else "具体保障范围待站长确认",
                  conditions=conditions, stock=stock, stock_count=n, shop=own["shop"] if r else "",
                  url=r.get("url", ""), source="自营台账" if r else "站内参考",
-                 collected_at=own["updated"] if r else "", verification="站内台账" if r else "待核实",
+                 collected_at=r.get("updated",own["updated"]) if r else "", verification="站内台账" if r else "待核实",
                  authorization=PENDING, authorized=False, verified=False)
         if key != "bundle-premium":
             products.append(p)
@@ -316,7 +316,7 @@ def export(market, root=BASE):
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["name", "price_cny", "note", "url", "updated"])
         for p in market["own_data"]["products"]:
-            w.writerow([p["name"], p["price"], p["note"], p["url"], market["own_data"]["updated"]])
+            w.writerow([p["name"], p["price"], p["note"], p["url"], p.get("updated", market["own_data"]["updated"])])
     latest = api / "latest.json"
     if latest.exists():
         snapshot = read(latest)

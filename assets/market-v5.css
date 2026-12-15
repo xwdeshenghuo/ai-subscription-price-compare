@@ -335,3 +335,5 @@ html:has(dialog[open]){overflow:hidden}
   .product-grid .values strong{font-size:18px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.foot-badge{margin-top:16px;min-height:43px}.foot-badge img{max-width:100%}

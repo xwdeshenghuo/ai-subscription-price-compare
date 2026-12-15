@@ -3,16 +3,16 @@
  "source": "shukaplanet.com",
  "operator_own_disclosed": {
   "plus_cny": 122,
-  "go_cny": 37,
+  "go_cny": 42,
   "gemini_cny": 117,
   "youtube_cny": 85,
   "warranty_days": 30,
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "note": "Warranty days refer only to Plus. Check stock and terms with each seller."
  },
  "months_per_500_cny_budget": {
   "plus_cny": 4,
-  "go_cny": 13,
+  "go_cny": 11,
   "gemini_cny": 4,
   "youtube_cny": 5
  },

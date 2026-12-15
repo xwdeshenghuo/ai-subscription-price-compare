@@ -88,6 +88,8 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
     else:
         nodes.append({'@type':'WebSite','name':'数卡星球','url':DOMAIN+'/'})
     links=''.join(f'<a href="{u}"'+(' aria-current="page"' if u==active else '')+f'>{label}</a>' for u,label in NAV)
+    badge=('<div class="foot-badge"><a href="https://openhunts.com" target="_blank" rel="noopener" title="OpenHunts Club">'
+           '<img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a></div>') if route=='/' else ''
     full=esc(title+' · 数卡星球')
     share=DOMAIN+'/assets/og-card.png'
     return f'''<!doctype html>
@@ -95,6 +97,7 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{full}</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{DOMAIN+route}"><link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
+<script>if(location.hostname==='xwdeshenghuo.github.io' && location.pathname.startsWith('/ai-subscription-price-compare/'))location.replace(document.querySelector('link[rel=canonical]').href+location.hash)</script>
 <meta name="theme-color" content="#ffffff"><meta property="og:site_name" content="数卡星球">
 <meta property="og:title" content="{full}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="{'article' if active=='/guide/' else 'website'}"><meta property="og:url" content="{DOMAIN+route}"><meta property="og:image" content="{share}">
@@ -110,7 +113,7 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
 <main id="main" class="wrap">{trail(parts) if route!='/' else ''}{body}</main>
 <footer class="base" id="warranty"><div class="wrap">
 <div class="foot">
-<div>{brand()}<p>独立的海外 AI 订阅比价与排障平台。<br>本站同时经营自营店，与各产品厂商无隶属关系。</p></div>
+<div>{brand()}<p>独立的海外 AI 订阅比价与排障平台。<br>本站同时经营自营店，与各产品厂商无隶属关系。</p>{badge}</div>
 <section><h2>订阅服务</h2><a href="/products/">全部商品</a><a href="/platforms/">服务平台</a><a href="/own/">自营商城</a><a href="/tools/price-alert-threshold/">降价监测</a></section>
 <section><h2>数据与方法</h2><a href="/support/#method">来源与分类</a><a href="/support/#disclosure">利益披露</a><a href="/api/schema/">行情数据接口</a><a href="/submit/">报价纠错</a></section>
 <section><h2>帮助中心</h2><a href="/guide/">排障与工具</a><a href="/posts/">文章列表</a><a href="/support/" data-event="support_click">售后服务</a><a href="/support/#privacy">隐私政策</a></section>

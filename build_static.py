@@ -18,7 +18,7 @@
 - 库存:红线 2(连续 3 天"库存未知"踢出)须 3 天历史;历史从本版开始记录
   (stock_history.jsonl),未满 3 天不执行、不瞎踢。
 - 6 大厂矩阵里 Cursor/Gemini/Perplexity 无抓取报价,不得编造"参考价":
-  Cursor 标"暂无自营现货",Gemini 标店内在售价(2026-12-09 晚后台实查 ¥146)。
+  Cursor 标"暂无自营现货",Gemini 标店内在售价(2026-12-14 PriceAI供货关联实查 ¥117)。
 - 排障卡片里无来源的百分比(如 90%)一律删掉/软化。
 - TG 老客续费 ¥119 沿用用户贴来的设计(¥122 立减 ¥3),金额本身尚未经用户确认,
   改价只改 PINNED_RENEWAL 一处。
@@ -29,7 +29,7 @@
   构建守卫校验行数一致。
 - 模式标注:每行一个 mode(直充带质保/裸低价),只按标题是否写明质保判定,
   不编造、不核实第三方质保;静态行与 PRICES_DATA 共用同一规则。
-- 六大厂矩阵顺序(模板内重排):Plus(有货有内容)→Gemini(店内在售 ¥146)→
+- 六大厂矩阵顺序(模板内重排):Plus(有货有内容)→Gemini(店内在售 ¥117)→
   Claude(有防封自检内容、无货)→Cursor→Perplexity→SuperGrok(均无货无内容)。
 - 质保口径:只写流程、不编处理时限(2026-12-11 commit 63ce3be 已定),本站不改动。
 
@@ -739,7 +739,15 @@ def _v5_header(root, is_home=True):
     )
 
 
-def _v5_footer(root):
+def _v5_footer(root, openhunts_badge=False):
+    # OpenHunts 官方徽章:href/图片须原样、不得加 nofollow(官方验证要求),仅首页页脚展示
+    badge = (
+        '    <div class="foot-badge" style="margin-top:20px">\n'
+        '      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club">\n'
+        '        <img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486">\n'
+        '      </a>\n'
+        '    </div>\n'
+    ) if openhunts_badge else ""
     return (
         '<footer class="site-foot">\n'
         '  <div class="wrap">\n'
@@ -759,13 +767,14 @@ def _v5_footer(root):
         '        <a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="nofollow sponsored noopener noreferrer">站长自营店 · 16688 搜「数卡星球」↗</a>\n'
         '      </div>\n'
         '    </div>\n'
+        '<!--OPENHUNTS_BADGE-->'
         '    <div class="copy">\n'
         '      <span>© 2026 数卡星球 Shuka Planet</span>\n'
         '      <span>静态构建 · 数据公开可核验</span>\n'
         '    </div>\n'
         '  </div>\n'
         '</footer>' % (root, root, root, root, root, TG_CHANNEL_URL)
-    )
+    ).replace("<!--OPENHUNTS_BADGE-->", badge)
 
 
 def _render_chart_v5(warr_rows, med_warr):
@@ -1027,7 +1036,7 @@ def build_v5(prices_path="prices.json", out_html="preview-v5/index.html", is_pre
         "{{ROOT}}": root,
         "{{PREVIEW_BAR}}": preview_bar,
         "{{HEADER}}": _v5_header(root),
-        "{{FOOTER}}": _v5_footer(root),
+        "{{FOOTER}}": _v5_footer(root, openhunts_badge=True),
         "{{ASOF}}": esc(asof),
         "{{STAT_MEDIAN}}": ("¥%s" % _fmt_price_short(med_warr)) if med_warr is not None else "—",
         "{{STAT_RANGE}}": ("¥%s–%s" % (_fmt_price_short(lo_warr), _fmt_price_short(hi_warr))) if lo_warr is not None else "—",
@@ -1046,8 +1055,8 @@ def build_v5(prices_path="prices.json", out_html="preview-v5/index.html", is_pre
         "{{SEG_BARE}}": str(len(bare_rows)),
         "{{QUOTE_ROWS}}": "".join(_render_row_v5(r) for r in rows),
         "{{TG_URL}}": TG_CHANNEL_URL,
-        "{{GEMINI_PRICE}}": "146",
-        "{{GEMINI_DATE}}": "2026-12-09",
+        "{{GEMINI_PRICE}}": "117",
+        "{{GEMINI_DATE}}": "2026-12-14",
         "{{TRACKER_DATE}}": esc(tracker_date),
         "{{FUNNEL}}": _render_funnel_v5(meta, fstats),
     }

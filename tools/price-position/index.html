@@ -3,6 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI订阅报价位置估算：你的报价在区间哪头 · 数卡星球</title><meta name="description" content="输入报价，对照今日直充带质保区间与中位价看位置。粗估工具，">
 <link rel="canonical" href="https://shukaplanet.com/tools/price-position/"><link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
+<script>if(location.hostname==='xwdeshenghuo.github.io' && location.pathname.startsWith('/ai-subscription-price-compare/'))location.replace(document.querySelector('link[rel=canonical]').href+location.hash)</script>
 <meta name="theme-color" content="#ffffff"><meta property="og:site_name" content="数卡星球">
 <meta property="og:title" content="AI订阅报价位置估算：你的报价在区间哪头 · 数卡星球"><meta property="og:description" content="输入报价，对照今日直充带质保区间与中位价看位置。粗估工具，">
 <meta property="og:type" content="article"><meta property="og:url" content="https://shukaplanet.com/tools/price-position/"><meta property="og:image" content="https://shukaplanet.com/assets/og-card.png">
@@ -29,7 +30,7 @@
 var LO=108.0,MED=116.82,HI=127.0;
 function c(){var p=+document.getElementById('p').value||0,t;
 if(p<LO)t='低于今日直充带质保区间下限，先核是不是成品号/只保首登，别只看低价。';
-else if(p<=MED)t='在区间下半段且不高于中位，重点核质保30天与直充到自己账号。';
+else if(p<=MED)t='在区间下半段且不高于中位，核对质保期限和账号归属。';
 else if(p<=HI)t='在区间上半段，问清贵在哪：质保/渠道/交付，答不清就换中位附近的。';
 else t='高于今日区间上限，先对照官方价与中位价，别为信息差多付。';
 out.innerHTML='今日区间 ¥'+LO+'–'+HI+'，中位 ¥'+MED+'。'+t+'<br>说明：按区间位置粗估，不是真实分位数，样本每日更新。';}
