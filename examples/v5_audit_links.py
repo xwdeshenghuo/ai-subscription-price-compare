@@ -116,12 +116,19 @@ def main():
             rec={**rec,"first_status":rec.get("status"),"method":"GET",**retry[url]}
         elif rec["status"]>=400 or not rec["status"]:
             rec={**probe(url,hosts,"GET"),"first_status":rec["status"]}
+        # A successful response can still lead to a different provider.
+        dest = urlsplit(rec.get("url") or url)
+        if dest.hostname != urlsplit(url).hostname:
+            rec["review_redirect_to"] = dest.hostname
+        if dest.query and rec.get("url") != url:
+            rec["url"] = dest._replace(query="",fragment="").geturl()
         return rec
 
     with ThreadPoolExecutor(max_workers=3) as pool:
         rows=list(pool.map(test,sorted(links.out)))
     print(Counter(row["status"] for row in rows))
     print("Reused:",sum(bool(r.get("reused")) for r in rows))
+    print("Review redirected hosts:",[r["review_redirect_to"] for r in rows if "review_redirect_to" in r])
     args.out.parent.mkdir(exist_ok=True,parents=True)
     args.out.write_text(json.dumps(rows,indent=2,ensure_ascii=False),encoding="utf-8")
     return int(any(r["status"] in [404,410] for r in rows))
