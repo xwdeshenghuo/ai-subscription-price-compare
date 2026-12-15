@@ -663,6 +663,14 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     from v5_pages import publish
     export(market)
     publish(market, all_urls, _posts, out_html)
+    try:
+        from report_page import build_report
+        _report_url = build_report(data, date_str)
+    except Exception as _e:  # 报告页失败不拖垮每日构建
+        print("报告页生成失败(已跳过): %s" % _e)
+        _report_url = None
+    if _report_url and _report_url[0] not in {u[0] for u in all_urls}:
+        all_urls.append(_report_url)  # publish 不处理报告页路由,构建后并入 sitemap
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                + "".join('  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq>'
