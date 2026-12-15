@@ -655,6 +655,7 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     all_urls = [(SITE_URL, date_str, "daily", "1.0"), (SITE_URL+"tools/cost-calculator/", date_str, "weekly", "0.8")]
     all_urls += [(u["url"], u["lastmod"], "weekly", "0.8") for u in blog_urls]
     all_urls += extra_urls
+    all_urls.append((SITE_URL+"merchants/", date_str, "daily", "0.8"))
     all_urls.append((SITE_URL+"support/", date_str, "monthly", "0.7"))
     _seen={}
     for _u in all_urls: _seen[_u[0]]=_u  # sitemap去重:覆盖页只留一条

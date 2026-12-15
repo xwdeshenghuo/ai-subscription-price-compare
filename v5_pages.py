@@ -127,9 +127,14 @@ def legacy(url,m):
 
 def publish(m,urls,posts,out):
     from build_static import md_to_html
+    import v5_history, v5_watch, v5_chart
+    v5_history.enrich(m)
     byurl={'/posts/'+p['slug']+'/':p for p in posts}
     fixed={'/':ui.home(m),'/own/':ui.own(m),'/products/':catalog(m),'/support/':support(m)}
     fixed.update({path(p):ui.product(m,p) for p in m['products']})
+    fixed['/merchants/']=v5_history.archive(m)
+    fixed['/guide/price-history/']=v5_chart.history_page(m)
+    fixed.update(v5_watch.pages(m))
     items={}
     for href,day,*_ in urls:
         u=urlparse(href).path
@@ -143,7 +148,11 @@ def publish(m,urls,posts,out):
             name,desc,body=legacy(u,m)
             kind='工具' if u.startswith('/tools/') else '指南'
         items[u]=(name,desc,v5_copy.clean(u,body,m),day,kind)
-    fixed['/guide/']=directory(items)
+    directory_items=dict(items)
+    for route in ('/guide/price-history/','/tools/renewal-reminder/','/tools/price-alert-threshold/','/merchants/'):
+        label=html.unescape(re.search(r'<h1[^>]*>(.*?)</h1>',fixed[route],re.S)[1])
+        directory_items[route]=(label,'','',m['asof'][:10],'工具')
+    fixed['/guide/']=directory(directory_items)
     fixed['/posts/']=directory(items,True)
     for u,fields in items.items():
         fixed[u]=article(m,u,*fields)

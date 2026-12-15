@@ -101,7 +101,7 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
 <meta name="theme-color" content="#ffffff"><meta property="og:site_name" content="数卡星球">
 <meta property="og:title" content="{full}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="{'article' if active=='/guide/' else 'website'}"><meta property="og:url" content="{DOMAIN+route}"><meta property="og:image" content="{share}">
-<link rel="stylesheet" href="/assets/market-v5.css"><link rel="stylesheet" href="/assets/reading-v5.css">
+<link rel="stylesheet" href="/assets/market-v5.css"><link rel="stylesheet" href="/assets/reading-v5.css"><link rel="stylesheet" href="/assets/v5-trend.css">
 <script type="application/ld+json">{script_data({'@context':'https://schema.org','@graph':nodes})}</script>
 {analytics.head_snippet()}
 <script defer src="/assets/market-v5.js"></script>{extra}</head>
@@ -115,7 +115,7 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
 <div class="foot">
 <div>{brand()}<p>独立的海外 AI 订阅比价与排障平台。<br>本站同时经营自营店，与各产品厂商无隶属关系。</p>{badge}</div>
 <section><h2>订阅服务</h2><a href="/products/">全部商品</a><a href="/platforms/">服务平台</a><a href="/own/">自营商城</a><a href="/tools/price-alert-threshold/">降价监测</a></section>
-<section><h2>数据与方法</h2><a href="/support/#method">来源与分类</a><a href="/support/#disclosure">利益披露</a><a href="/api/schema/">行情数据接口</a><a href="/submit/">报价纠错</a></section>
+<section><h2>数据与方法</h2><a href="/support/#method">来源与分类</a><a href="/merchants/">商家报价档案</a><a href="/support/#disclosure">利益披露</a><a href="/api/schema/">行情数据接口</a><a href="/submit/">报价纠错</a></section>
 <section><h2>帮助中心</h2><a href="/guide/">排障与工具</a><a href="/posts/">文章列表</a><a href="/support/" data-event="support_click">售后服务</a><a href="/support/#privacy">隐私政策</a></section>
 </div><div class="legal"><span>© 2026 数卡星球　Shuka Planet</span><span>价格与库存以原页面为准</span>
 <a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="noopener noreferrer nofollow" data-event="own_product_click" data-channel="16688">16688 店铺信息 {icon('ArrowUpRight')}</a>
@@ -164,24 +164,14 @@ def hot_list(m):
 def price_header():
     return f'''<a href="/products/chatgpt-plus/" class="named">{logo(PLUS)}<h2>ChatGPT Plus</h2>{icon('ArrowUpRight')}</a>'''
 
-def plot(m,compact=False):
-    values=sorted([q['price'] for q in m['quotes'] if q['direct']])
-    if not values:
-        return '<div class="state">暂无同类报价，未计算中位价。</div>'
-    lo,hi=min(values),max(values)
-    positions=[12+376*(p-lo)/(hi-lo or 1) for p in values]
-    dots=''.join(f'<circle cx="{x:.1f}" cy="{120-i*95/max(len(values)-1,1)}" r="4.8" fill="#235de8"><title>{money(v)}</title></circle>' for i,(x,v) in enumerate(zip(positions,values)))
-    return f'''<div class="distribution"><svg viewBox="0 0 400 164" aria-label="按价格升序排列，每个点是一条同类报价" role="img">
-    <path d="M12 35H388M12 82H388M12 133H388" stroke="#dce4ef" stroke-dasharray="4 4"/>{dots}
-    <text x="10" y="156">{money(lo)}</text><text x="390" text-anchor="end" y="156">{money(hi)}</text></svg></div>'''
-
 def lead(m):
+    from v5_chart import spark,change
     s=m['summary']
     return f'''<section class="paper main-price">
        <div class="sec-head">{price_header()}<span class="source-line">CardNav · 自营台账</span></div>
        <div class="focus-data"><div><p>直充带质保 · 中位价</p>
        <div class="hero-value">{money(s["median"])}</div>
-       <p class="metric-sub">{s["count"]} 条同类报价</p></div>{plot(m,True)}</div>
+       {change(m["history"])}<p class="metric-sub">{s["count"]} 条同类报价</p></div>{spark(m["history"])}</div>
        <div class="mini-stats"><span>最低 <b>{money(s["min"])}</b></span><span>最高 <b>{money(s["max"])}</b></span>{btn("查看报价","#quotes",i="ArrowRight")}</div>
        </section>'''
 
@@ -239,8 +229,8 @@ def shop_section(m):
     </section>'''
 
 def trends(m):
-    return f'''<section class="block" id="trends">{section("报价分布","历史数据","/guide/price-history/")}
-    <div class="paper full-chart">{plot(m)}<p>仅比较商家写明质保的本人账号直充。每个点代表一条报价。</p></div></section>'''
+    from v5_chart import render
+    return render(m)
 
 def home(m):
     asof=m['asof'][:16].replace('T',' ')
@@ -340,4 +330,5 @@ def samples(m):
 
 if __name__=='__main__':
     import v5_data
-    samples(v5_data.load())
+    from v5_history import enrich
+    samples(enrich(v5_data.load()))
