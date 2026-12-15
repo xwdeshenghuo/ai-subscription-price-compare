@@ -525,6 +525,15 @@ User-agent: Claude-SearchBot
 Allow: /
 User-agent: Bingbot
 Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Googlebot
+Allow: /
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Disallow: /*?utm_
+Disallow: /*?ref=
 
 Sitemap: https://shukaplanet.com/sitemap.xml
 """)
