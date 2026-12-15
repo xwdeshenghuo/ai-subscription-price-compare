@@ -182,7 +182,7 @@ def seller_name(text):
 def comp(m,all_products=True):
     rows=[]
     visible=0
-    for q in m['quotes']:
+    for position,q in enumerate(m['quotes']):
         visible+=int(q['direct'])
         hidden='' if q['direct'] and visible<=8 else ' hidden' 
         label=seller_name(q['shop'])
@@ -191,6 +191,7 @@ def comp(m,all_products=True):
         stock=q['stock_text']
         source='自营台账' if q['own'] else 'CardNav'
         details={k:q.get(k,'') for k in ('shop','title','warranty','stock_text','url','platform','collected_at','delivery','risk','authorization','own','merchant_id','price','product_id','mode','verification')}
+        details["position"]=position
         attrs=esc(script_data(details))
         rows.append(f'''<tr{hidden} data-mode="{'direct' if q['direct'] else 'bare'}" data-kind="{TYPES[q['delivery']]}" data-price="{q['price']}" data-stock="{int(stock=='有货')}" data-quote="{attrs}">
         <td><div class="seller">{esc(label)}{extra}</div><span class="stock {'yes' if stock=='有货' else ''}">{esc(stock)}</span></td>

@@ -197,7 +197,11 @@ summary{font-weight:500}
 #sheet-content{padding:var(--space)}
 #sheet-content h3{overflow-wrap:anywhere}
 #sheet-content p{font-size:14px;line-height:1.7;color:var(--text);margin:12px 0;overflow-wrap:anywhere}
-#sheet-content .pair{margin-top:20px}
+#sheet-content .pair{margin-top:20px;flex-wrap:wrap}
+#sheet-content>.text-link{margin-top:18px}
+#correction{display:grid;grid-template-columns:minmax(0,1fr)}
+#correction button{width:fit-content}
+#correction #result{color:var(--green);margin-top:10px}
 html:has(dialog[open]){overflow:hidden}
 @media(max-width:1120px){
   :root{--space:20px;--head:66px}

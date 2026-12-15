@@ -128,13 +128,19 @@ def legacy(url,m):
 def publish(m,urls,posts,out):
     from build_static import md_to_html
     import v5_history, v5_watch, v5_chart
+    import v5_public
     v5_history.enrich(m)
+    v5_public.export(m)
     byurl={'/posts/'+p['slug']+'/':p for p in posts}
     fixed={'/':ui.home(m),'/own/':ui.own(m),'/products/':catalog(m),'/support/':support(m)}
     fixed.update({path(p):ui.product(m,p) for p in m['products']})
     fixed['/merchants/']=v5_history.archive(m)
     fixed['/guide/price-history/']=v5_chart.history_page(m)
     fixed.update(v5_watch.pages(m))
+    fixed["/submit/"]=v5_public.correction(m)
+    fixed["/api/schema/"]=article(m,'/api/schema/','公开行情接口与数据字典',
+        '按日读取价格、交付方式、适用条件与样本统计。所有接口只读，不含经营或订单数据。',
+        v5_public.docs(m),m["asof"][:10],'工具')
     items={}
     for href,day,*_ in urls:
         u=urlparse(href).path

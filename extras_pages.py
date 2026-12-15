@@ -384,7 +384,7 @@ The operator's recorded Plus price is ¥%s/month as of %s. Confirm eligibility a
          % (date_str, st["warr_n"], st["warr_med"], st["warr_lo"], st["warr_hi"], price or "—", plus["collected_at"]), "../")
 
     # ---- #143/#163 RSS ----
-    now = datetime.now(CST)
+    now = datetime.fromisoformat(data["meta"]["fetched_at"]).astimezone(CST)
     items_xml = []
     items_xml.append(
         "<item><title>今日行情 %s：直充带质保中位价 ¥%s</title><link>%s</link>"

@@ -101,7 +101,9 @@
       Object.assign(source.dataset,{event:q.own?'own_product_click':'merchant_click',channel:q.own?'own':'merchant',product:q.product_id,category:row.dataset.kind});
       links.append(source);
     }
-    box.append(fields,tag('p',q.risk+'。请向原商家核实条款。','tip'),links);
+    const correction=tag('a','反馈报价错误','text-link');
+    correction.href='/submit/#quote-'+q.position;
+    box.append(fields,tag('p',q.risk+'。请向原商家核实条款。','tip'),links,correction);
     sheet.showModal();
   }
   const comparison=$('.comparison');

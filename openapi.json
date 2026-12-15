@@ -1,68 +1,148 @@
 {
-  "openapi": "3.0.3",
-  "info": {
-    "title": "数卡星球 AI 订阅公开报价 API",
-    "version": "1.0.0",
-    "description": "每日更新的 ChatGPT Plus 公开报价数据。引用请注明来源：数卡星球 shukaplanet.com。价格库存以下单页为准。",
-    "contact": {
-      "url": "https://shukaplanet.com/"
-    }
-  },
-  "servers": [
-    {
-      "url": "https://shukaplanet.com"
-    }
-  ],
-  "paths": {
-    "/api/prices.json": {
-      "get": {
-        "summary": "全部报价（带来源字段）",
-        "responses": {
-          "200": {
-            "description": "JSON：source/meta/items"
-          }
-        }
-      }
-    },
-    "/prices.csv": {
-      "get": {
-        "summary": "全部报价 CSV",
-        "responses": {
-          "200": {
-            "description": "CSV 文件"
-          }
-        }
-      }
-    },
-    "/prices.json": {
-      "get": {
-        "summary": "原始抓取报价 JSON",
-        "responses": {
-          "200": {
-            "description": "JSON：meta/items"
-          }
-        }
-      }
-    },
-    "/api/stats.json": {
-      "get": {
-        "summary": "直充带质保统计（样本数/中位价/区间）",
-        "responses": {
-          "200": {
-            "description": "JSON：source/date/direct_warranty"
-          }
-        }
-      }
-    },
-    "/feed.xml": {
-      "get": {
-        "summary": "每日行情 RSS",
-        "responses": {
-          "200": {
-            "description": "RSS 2.0 XML"
-          }
-        }
-      }
-    }
+ "openapi": "3.0.3",
+ "info": {
+  "title": "数卡星球 AI 订阅公开报价 API",
+  "version": "1.0.0",
+  "description": "每日更新的 ChatGPT Plus 公开报价数据。引用请注明来源：数卡星球 shukaplanet.com。价格库存以下单页为准。",
+  "contact": {
+   "url": "https://shukaplanet.com/"
   }
+ },
+ "servers": [
+  {
+   "url": "https://shukaplanet.com"
+  }
+ ],
+ "paths": {
+  "/api/prices.json": {
+   "get": {
+    "summary": "采集明细",
+    "description": "items 包含初筛后的报价。复算直充带质保中位价时，仅取 included 和 direct 同为 true 的记录。",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/prices.csv": {
+   "get": {
+    "summary": "全部报价 CSV",
+    "responses": {
+     "200": {
+      "description": "CSV 文件"
+     }
+    }
+   }
+  },
+  "/prices.json": {
+   "get": {
+    "summary": "原始抓取报价 JSON",
+    "responses": {
+     "200": {
+      "description": "JSON：meta/items"
+     }
+    }
+   }
+  },
+  "/api/stats.json": {
+   "get": {
+    "summary": "直充带质保统计（样本数/中位价/区间）",
+    "responses": {
+     "200": {
+      "description": "JSON：source/date/direct_warranty"
+     }
+    }
+   }
+  },
+  "/feed.xml": {
+   "get": {
+    "summary": "每日行情 RSS",
+    "responses": {
+     "200": {
+      "description": "RSS 2.0 XML"
+     }
+    }
+   }
+  },
+  "/api/catalog.json": {
+   "get": {
+    "summary": "商品清单",
+    "description": "商品、参考价格、库存记录和适用限制。额度商品与订阅分开，未上架的自营价格为 null。",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/median.json": {
+   "get": {
+    "summary": "当日行情",
+    "description": "直充带质保、裸低价和成品号的样本量与中位价。成品号与裸低价存在交集，不应相加。",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/history.json": {
+   "get": {
+    "summary": "历史走势",
+    "description": "真实采集日和不同交付类型的样本数、低价、中位价与高价。无报价时不插值。",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/latest.json": {
+   "get": {
+    "summary": "兼容快照",
+    "description": "保留既有商品索引与自营清单，对应 /.well-known/price-radar.json。",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
 }

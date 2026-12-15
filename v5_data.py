@@ -335,6 +335,10 @@ def export(market, root=BASE):
                                 "updated": market["own_data"]["updated"], "products": market["own_data"]["products"]}
         s = market["summary"]
         snapshot["generated_at"] = market["asof"][:10]
+        snapshot["data_boundary"] = (
+            "市场报价来自当日严选样本，交付与质保依据商家标注，未逐项核实。"
+            "自营价格按清单逐项记录，其他市场价带为历史参考。库存及条款请向原商家核对。"
+            "本站与各厂商无隶属关系。")
         snapshot["chatgpt_plus_market"] = {"direct_warranty_count": s["count"],
                                          "direct_warranty_median_cny": s["median"],
                                          "direct_warranty_range_cny": [s["min"], s["max"]],
