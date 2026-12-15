@@ -19,7 +19,9 @@ import argparse
 import html
 import json
 import re
+import sys
 import time
+import v5_health as health
 from pathlib import Path
 import urllib.parse
 import urllib.request
@@ -213,19 +215,46 @@ def main():
     ap.add_argument("--no-build", action="store_true", help="只采集供检查，不写静态页面")
     ap.add_argument("--out", default="prices.json")
     ap.add_argument("--pages", type=int, default=2)
+    ap.add_argument("--health-dir", help="站外采集报告目录，默认在仓库同级 .shuka-health")
+    ap.add_argument("--check", action="store_true", help="仅检查上次采集是否已超过 36 小时")
     args = ap.parse_args()
 
     if args.pages < 1:
         ap.error("--pages 至少为 1")
+    folder = health.report_dir(args.health_dir)
+    stats = {"stage": "freshness" if args.check else "fetch", "warnings": []}
+    try:
+        if args.check:
+            health.freshness(Path(args.out))
+        else:
+            collect(args, stats, folder)
+    except Exception as error:
+        code = error.code if isinstance(error, health.Alert) else {
+            "fetch": "FETCH_FAILED", "parse": "PARSE_FAILED",
+            "tracker": "TRACKER_UNAVAILABLE" if isinstance(error, OSError) else "TRACKER_CONFLICT",
+            "freshness": "NO_VALID_SNAPSHOT",
+            "validation": "VALIDATION_FAILED", "build": "STATIC_BUILD_FAILED",
+            "write": "WRITE_FAILED"
+        }.get(stats["stage"], "COLLECTION_FAILED")
+        health.report(folder, stats, "failed", code)
+        print(f"采集检查失败 {code}，请查看站外报告。", file=sys.stderr)
+        raise
+    health.report(folder, stats, "warning" if stats["warnings"] else "ok", "COMPLETE")
+
+
+def collect(args, stats, folder):
     crawled = []
     for page in range(1, args.pages + 1):
         url = CARDNAV_BASE if page == 1 else f"{CARDNAV_BASE}?page={page}"
-        print(f"fetch {url}")
+        stats.update(stage="fetch", page=page)
         html_text = fetch(url)
+        stats["stage"] = "parse"
         rows = parse_rows(html_text)
         if not rows or not any(it["shop"] and it["title"] for it in rows):
             raise ValueError(f"第 {page} 页未解析到有效的公开报价，保留上次采集文件。")
-        print(f"  page {page}: {len(rows)} rows")
+        stats.setdefault("counts", []).append(len(rows))
+        if len(rows) < 70 or any(not it["shop"] or not it["title"] for it in rows):
+            raise health.Alert("PARTIAL_PAGE")
         crawled.extend(rows)
         if page < args.pages:
             time.sleep(2)
@@ -255,6 +284,7 @@ def main():
         kept.append(it)
 
     # 并入台账两店价(若爬取结果里已有同店同名商品则不重复)
+    stats["stage"] = "tracker"
     tracker = load_tracker(args.tracker)
     merged = 0
     for t in tracker["items"]:
@@ -266,7 +296,6 @@ def main():
             kept = [k for k in kept if k["url"] != t["url"]]
             dup = False
         if dup:
-            print(f"  tracker {t['shop']} {t['title']} 已在爬取结果中,跳过")
             continue
         kept.append(t)
         merged += 1
@@ -292,21 +321,18 @@ def main():
         },
         "items": kept,
     }
-    from v5_data import load
+    stats["stage"] = "validation"
     if not any(r["source"] == "cardnav" for r in kept):
         raise ValueError("过滤后无公开报价，未更新采集文件。")
-    load(data=data, kept=kept)
-    target = Path(args.out)
-    tmp = target.with_suffix(target.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
-    tmp.replace(target)
-    print(f"crawled={len(uniq)} dropped={dropped} merged_own={merged} "
-          f"listed={len(kept)} -> {args.out}")
-    # Do not permit downstream commit or deployment when rendering fails.
-    if not args.no_build:
-        import build_static
-        build_static.build(str(target.resolve()))
+    target = Path(args.out).resolve()
+    health.check(data, target, args.pages, stats)
+    health.commit_snapshot(data, target, folder, not args.no_build, stats)
+    print(f"crawled={len(uniq)} dropped={dropped} merged_own={merged} listed={len(kept)}")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        print("未完成采集检查。", file=sys.stderr)
+        raise SystemExit(1) from None

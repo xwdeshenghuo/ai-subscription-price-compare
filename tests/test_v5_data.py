@@ -118,7 +118,8 @@ class Sources(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "prices.json"
             path.write_text("old", encoding="utf-8")
-            with patch.object(sys, "argv", ["fetch_prices.py", "--out", str(path), "--no-build"]), \
+            with patch.object(sys, "argv", ["fetch_prices.py", "--out", str(path), "--no-build",
+                                            "--health-dir", directory]), \
                  patch.object(fetch_prices, "fetch", return_value="<html></html>"):
                 with self.assertRaisesRegex(ValueError, "未解析"):
                     fetch_prices.main()
