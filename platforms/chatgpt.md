@@ -6,7 +6,7 @@
 
 - [ChatGPT Plus](https://shukaplanet.com/products/chatgpt-plus/)：官方 $20/月，自营¥122
 - [ChatGPT Go](https://shukaplanet.com/products/chatgpt-go/)：官方按地区定价（低价档），自营¥42
-- [Codex 250额度](https://shukaplanet.com/products/codex-credits/)：额度包，无官方月费锚，自营¥85
+- [Codex 250额度](https://shukaplanet.com/products/codex-credits/)：额度包，无官方月费锚，自营¥85.75
 - [Cursor Pro](https://shukaplanet.com/products/cursor-pro/)：官方 $20/月，自营未上架
 
 ## 排障与指南

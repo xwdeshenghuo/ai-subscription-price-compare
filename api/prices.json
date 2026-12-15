@@ -47,7 +47,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -74,7 +74,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -101,7 +101,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -128,7 +128,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -155,7 +155,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -182,7 +182,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -209,7 +209,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -236,7 +236,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -263,7 +263,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -290,7 +290,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -317,7 +317,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -344,7 +344,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -371,7 +371,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -398,7 +398,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -425,7 +425,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -452,7 +452,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -479,7 +479,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -506,7 +506,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -533,7 +533,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -560,7 +560,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -587,7 +587,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -614,7 +614,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -641,7 +641,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -668,7 +668,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -695,7 +695,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -722,7 +722,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -749,7 +749,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -776,7 +776,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -803,7 +803,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -830,7 +830,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -857,7 +857,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -884,7 +884,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -911,7 +911,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -938,7 +938,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -965,7 +965,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -992,7 +992,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1019,7 +1019,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1046,7 +1046,7 @@
    "risk": "多人共享，核对隐私和权限限制",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -1073,7 +1073,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1100,7 +1100,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1127,7 +1127,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1154,7 +1154,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1181,7 +1181,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1208,7 +1208,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -1235,7 +1235,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1262,7 +1262,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -1289,7 +1289,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1316,7 +1316,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1343,7 +1343,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1370,7 +1370,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -1397,7 +1397,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1424,7 +1424,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1451,7 +1451,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -1478,7 +1478,7 @@
    "risk": "须确认账号资格和适用地区",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1505,7 +1505,7 @@
    "risk": "多人共享，核对隐私和权限限制",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1532,7 +1532,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1559,7 +1559,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -1586,7 +1586,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -1613,7 +1613,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1640,7 +1640,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1667,7 +1667,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -1694,7 +1694,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1721,7 +1721,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1748,7 +1748,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1775,7 +1775,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -1802,7 +1802,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1829,7 +1829,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -1856,7 +1856,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1883,7 +1883,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1910,7 +1910,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1937,7 +1937,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -1964,7 +1964,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -1991,7 +1991,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -2018,7 +2018,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -2045,7 +2045,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -2072,7 +2072,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2099,7 +2099,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2126,7 +2126,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2153,7 +2153,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -2180,7 +2180,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2207,7 +2207,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2234,7 +2234,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -2261,7 +2261,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -2288,7 +2288,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2315,7 +2315,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2342,7 +2342,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -2369,7 +2369,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -2396,7 +2396,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2423,7 +2423,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -2450,7 +2450,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2477,7 +2477,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2504,7 +2504,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2531,7 +2531,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -2558,7 +2558,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2585,7 +2585,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -2612,7 +2612,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2639,7 +2639,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -2666,7 +2666,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2693,7 +2693,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2720,7 +2720,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2747,7 +2747,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2774,7 +2774,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2801,7 +2801,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2828,7 +2828,7 @@
    "risk": "核对账号归属、找回与续费条件",
    "verification": "商家标注",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -2855,7 +2855,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   },
@@ -2882,7 +2882,7 @@
    "risk": "交付或规格不明确，先向商家核实",
    "verification": "待核实",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": false
   },
@@ -2910,7 +2910,7 @@
    "risk": "确认充值账号和订阅生效时间",
    "verification": "站内台账",
    "verified": false,
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "商家标注，授权未核实",
    "authorized": false,
    "included": true
   }

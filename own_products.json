@@ -1,5 +1,5 @@
 {
-  "note": "2026-12-13 自营台账，12-14 根据已确认的店内实查同步 Go 和 Gemini 价格（cbcfd66）；12-15 店价实核 Claude Pro ¥153.36 并统一台账。库存为原台账记录，实际以交易页为准。",
+  "note": "2026-12-15实核:Codex85.75,YouTube质保一个月,Max20x1625同步;Go/Gemini/YouTube/Max直达链接待补,不得以店铺首页冒充直达。",
   "products": [
     {
       "name": "ChatGPT Plus",
@@ -27,11 +27,11 @@
     },
     {
       "name": "YouTube Premium",
-      "note": "人工发货",
+      "note": "人工发货,质保一个月",
       "price": 85,
       "stock": null,
       "url": "https://www.16688.com.cn/shop/S833876",
-      "updated": "2026-12-13"
+      "updated": "2026-12-15"
     },
     {
       "name": "三合一Premium半价",
@@ -44,10 +44,10 @@
     {
       "name": "Codex 250额度",
       "note": "额度包非订阅,Free号不可用",
-      "price": 85,
+      "price": 85.75,
       "stock": 6,
       "url": "https://www.16688.com.cn/goods/G19654044",
-      "updated": "2026-12-13"
+      "updated": "2026-12-15"
     },
     {
       "name": "Grok Plus CDK",
@@ -72,6 +72,14 @@
       "stock": 31,
       "url": "https://www.16688.com.cn/goods/G44681835",
       "updated": "2026-12-13"
+    },
+    {
+      "name": "Claude Max 20x",
+      "note": "高客单,下单前向店铺核对资格与售后",
+      "price": 1625,
+      "stock": null,
+      "url": "https://www.16688.com.cn/shop/S833876",
+      "updated": "2026-12-15"
     }
   ],
   "shop": "数卡星球(16688店)",

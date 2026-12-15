@@ -19,17 +19,19 @@ DIRECT, FINISHED, SHARED, CONDITIONAL, CREDITS, UNKNOWN = (
     "本人账号直充", "成品账号", "共享账号", "资格型商品", "额度包", "待核实商品"
 )
 GROUPS = (DIRECT, FINISHED, SHARED, CONDITIONAL, CREDITS, UNKNOWN)
-PENDING = "非官方授权，第三方代充"
+PENDING = "商家标注，授权未核实"
+OWN_AUTH = "站长自营，未声称厂商官方授权"
 # The plan descriptors and USD reference prices stay in the existing catalog.
 # Only own_products.json supplies the audited CNY prices and quantities.
 BRANDS = {
     "chatgpt-plus": ("OpenAI", "https://chatgpt.com/pricing/", DIRECT),
     "chatgpt-go": ("OpenAI", "https://chatgpt.com/pricing/", CONDITIONAL),
-    "gemini-pro": ("Google", "https://one.google.com/about/google-ai-plans/", UNKNOWN),
-    "youtube-premium": ("YouTube", "https://www.youtube.com/premium", UNKNOWN),
+    "gemini-pro": ("Google", "https://one.google.com/about/google-ai-plans/", "iOS渠道"),
+    "youtube-premium": ("YouTube", "https://www.youtube.com/premium", "人工发货"),
     "claude-pro": ("Anthropic", "https://claude.com/pricing", DIRECT),
     "grok-plus": ("xAI", "https://grok.com/plans", CONDITIONAL),
-    "grok-premium": ("xAI", "https://grok.com/plans", UNKNOWN),
+    "grok-premium": ("xAI", "https://grok.com/plans", "CDK兑换"),
+    "claude-max": ("Anthropic", "https://claude.com/pricing", "下单前核对"),
     "codex-credits": ("OpenAI", "https://developers.openai.com/codex/pricing/", CREDITS),
     "cursor-pro": ("Cursor", "https://cursor.com/", UNKNOWN),
     "perplexity-pro": ("Perplexity", "https://www.perplexity.ai/pro", UNKNOWN),
@@ -136,6 +138,7 @@ def _catalog(own):
     products, indexed = [], {}
     definitions = [(p[0], p[1], p[5]) for p in PRODUCTS]
     definitions.append(("bundle-premium", "三合一 Premium 半价", "三合一Premium半价"))
+    definitions.append(("claude-max", "Claude Max 20x", "Claude Max 20x"))
     for key, name, own_name in definitions:
         brand, official, category = BRANDS[key]
         r = by_name.get(own_name, {})
@@ -146,11 +149,11 @@ def _catalog(own):
                  official_price=GEO_OFFICIAL.get(key, [None])[0],
                  price=r.get("price"), period="250 额度" if key == "codex-credits" else "月",
                  delivery=category if r else UNKNOWN, warranty=warranty(conditions),
-                 terms=("只保掉订，封号不保" if "只保掉订" in conditions else "质保30天，封号不保" if "质保30天" in conditions or "质保订阅30天" in conditions else "人工发货，以16688商品页条款为准" if "人工发货" in conditions else "额度包非订阅，Free号不可用" if "额度包" in conditions else "埃及区商品，下单前确认地区资格" if "埃及区" in conditions else "以16688商品页条款为准"),
+                 terms=("只保掉订，封号不保" if "只保掉订" in conditions else "质保30天，范围以商品页为准" if "质保30天" in conditions or "质保订阅30天" in conditions else "质保一个月，范围以商品页为准" if "质保一个月" in conditions else "人工发货，以16688商品页条款为准" if "人工发货" in conditions else "额度包非订阅，Free号不可用" if "额度包" in conditions else "埃及区商品，下单前确认地区资格" if "埃及区" in conditions else "以16688商品页条款为准"),
                  conditions=conditions, stock=stock, stock_count=n, shop=own["shop"] if r else "",
                  url=r.get("url", ""), source="自营台账" if r else "站内参考",
                  collected_at=r.get("updated",own["updated"]) if r else "", verification="站内台账" if r else "待核实",
-                 authorization=PENDING, authorized=False, verified=False)
+                 authorization=OWN_AUTH if r else "暂无自营商品", authorized=False, verified=False)
         if key != "bundle-premium":
             products.append(p)
         if r:

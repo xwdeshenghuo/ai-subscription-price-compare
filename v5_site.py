@@ -240,7 +240,7 @@ def shop_section(m):
     indexed={p['id']:p for p in m['own']}
     tiles=''.join(product_tile(indexed[k]) for k in (PLUS,'claude-pro','gemini-pro','youtube-premium') if k in indexed)
     return f'''<section class="block" id="direct-express">
-    {section('自营商城','查看全部','/own/', '数卡星球经营 · 非官方授权，第三方代充')}
+    {section('自营商城','查看全部','/own/', '数卡星球经营 · 未声称厂商官方授权')}
     <div class="paper tiles" id="vendors">{tiles}</div><a class="after-link" href="/support/#terms">{icon("ShieldCheck")}查看自营售后范围与退款说明{icon("ChevronRight")}</a>
     </section>'''
 
@@ -267,7 +267,7 @@ def own(m):
     cards=[]
     for p in m['own']:
         pid=p['id']
-        detail=btn('去16688购买',p['url'],'btn',i='ChevronRight',event='own_product_click',pid=pid,channel='16688')
+        detail=btn('去16688购买',p['url'],'btn',i='ChevronRight',event='own_product_click',pid=pid,channel='16688') if '/goods/' in p['url'] else btn('到店铺核对',p['url'],'btn',i='ChevronRight',event='own_product_click',pid=pid,channel='16688')
         cards.append(f'''<article class="paper listing" id="{pid}">
         <div class="named">{logo(pid)}<h2>{esc(p["name"])}</h2></div>
         <div class="listing-value">{money(p["price"])} <small>/ {esc(p['period'])}</small></div>
@@ -301,7 +301,7 @@ def product(m,p):
     plus=pid==PLUS
     route=path(p)
     name=esc(p['name'])
-    _,_,_,anchor,_,_,steps,risk,faq=INFO[pid]
+    _,_,_,anchor,_,_,steps,risk,faq=INFO.get(pid,(pid,p['name'],'','按档位',None,None,'高客单商品，下单前向店铺核对资格、交付与售后。','价格高，先核对账号资格与质保范围再付款。',[('为什么先核对？','直达链接与售后范围未逐项核实前，不主动推广购买。')]))
     if plus:
         risk='成品号需要换号。仅保首次登录的商品未必涵盖后续订阅失效。请勿把验证码或密码交给商家。'
         steps='本人账号直充。先确认订单对应的账号和套餐，完成后在订阅设置中核对档位及到期日。'
@@ -314,7 +314,7 @@ def product(m,p):
         risk={
             'cursor-pro':'请确认套餐是在个人 Cursor 账号上开通，另行售卖的 API 用量不能直接对比 Pro 月费。',
             'perplexity-pro':'确认 Pro 权益是否包含所需的积分，并核对积分重置时间及订阅周期。',
-            'midjourney':'比较 Basic 与 Standard 时，请一并核对快速生成时长和续费周期。共享席位需另查账号权限。'
+            'claude-max':'高客单，先核对资格与售后。','midjourney':'比较 Basic 与 Standard 时，请一并核对快速生成时长和续费周期。共享席位需另查账号权限。'
         }[pid]
         faq=[('为什么看不到自营价格？','当前自营台账没有该商品记录，暂无可核对的报价与交付条件。')]
     price=money(p['price'])
@@ -323,7 +323,7 @@ def product(m,p):
     summary=('额度包' if p['delivery']=='额度包' else '月度订阅')
     summary+=' · '+(p['delivery'] if p['delivery'] not in ('待核实商品','额度包') else ('交付待核实' if p['price'] is not None else '官方参考'))
     if p['delivery']=='额度包': summary=period+' · 按量计费'
-    direct=btn('16688自营购买',p.get('url') or 'https://www.16688.com.cn/shop/S833876','btn primary','ArrowUpRight','own_product_click',pid,'16688')
+    direct=btn('16688自营购买',p['url'],'btn primary','ArrowUpRight','own_product_click',pid,'16688') if p.get('url') and '/goods/' in p['url'] else (btn('到店铺核对',p['url'],'btn primary','ArrowUpRight','own_product_click',pid,'16688') if p.get('url') else '')
     own_link=btn('查看官方渠道',p['official_url'],'btn','ArrowUpRight','official_click',pid,'official')
     body=f'''<div class="product-head named">{logo(pid)}<div><h1>{name}</h1><p>{esc(p["brand"])} · {esc(summary)}</p></div></div>
     <div class="product-grid">

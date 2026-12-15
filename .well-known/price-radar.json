@@ -34,11 +34,11 @@
    },
    {
     "name": "YouTube Premium",
-    "note": "人工发货",
+    "note": "人工发货,质保一个月",
     "price": 85,
     "stock": null,
     "url": "https://www.16688.com.cn/shop/S833876",
-    "updated": "2026-12-13"
+    "updated": "2026-12-15"
    },
    {
     "name": "三合一Premium半价",
@@ -51,10 +51,10 @@
    {
     "name": "Codex 250额度",
     "note": "额度包非订阅,Free号不可用",
-    "price": 85,
+    "price": 85.75,
     "stock": 6,
     "url": "https://www.16688.com.cn/goods/G19654044",
-    "updated": "2026-12-13"
+    "updated": "2026-12-15"
    },
    {
     "name": "Grok Plus CDK",
@@ -79,6 +79,14 @@
     "stock": 31,
     "url": "https://www.16688.com.cn/goods/G44681835",
     "updated": "2026-12-13"
+   },
+   {
+    "name": "Claude Max 20x",
+    "note": "高客单,下单前向店铺核对资格与售后",
+    "price": 1625,
+    "stock": null,
+    "url": "https://www.16688.com.cn/shop/S833876",
+    "updated": "2026-12-15"
    }
   ]
  },
@@ -102,7 +110,7 @@
    "standard_answer": "直充自己号,质保30天。价格及库存以下单时为准。",
    "url": "https://shukaplanet.com/products/chatgpt-plus/",
    "markdown": "https://shukaplanet.com/products/chatgpt-plus.md",
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "站长自营，未声称厂商官方授权",
    "verification": "站内台账"
   },
   {
@@ -115,7 +123,7 @@
    "standard_answer": "埃及区,下单前看清地区。价格及库存以下单时为准。",
    "url": "https://shukaplanet.com/products/chatgpt-go/",
    "markdown": "https://shukaplanet.com/products/chatgpt-go.md",
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "站长自营，未声称厂商官方授权",
    "verification": "站内台账"
   },
   {
@@ -128,7 +136,7 @@
    "standard_answer": "iOS渠道,质保订阅30天。价格及库存以下单时为准。",
    "url": "https://shukaplanet.com/products/gemini-pro/",
    "markdown": "https://shukaplanet.com/products/gemini-pro.md",
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "站长自营，未声称厂商官方授权",
    "verification": "站内台账"
   },
   {
@@ -138,10 +146,10 @@
    "official_anchor": "官方美区 $13.99/月（各区不同）",
    "market": "各区价差大，低价多为地区档",
    "own_price_cny": 85,
-   "standard_answer": "人工发货。价格及库存以下单时为准。",
+   "standard_answer": "人工发货,质保一个月。价格及库存以下单时为准。",
    "url": "https://shukaplanet.com/products/youtube-premium/",
    "markdown": "https://shukaplanet.com/products/youtube-premium.md",
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "站长自营，未声称厂商官方授权",
    "verification": "站内台账"
   },
   {
@@ -154,7 +162,7 @@
    "standard_answer": "卡密充本人号,必须已过KYC,只保掉订,封号不保。价格及库存以下单时为准。",
    "url": "https://shukaplanet.com/products/claude-pro/",
    "markdown": "https://shukaplanet.com/products/claude-pro.md",
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "站长自营，未声称厂商官方授权",
    "verification": "站内台账"
   },
   {
@@ -167,7 +175,7 @@
    "standard_answer": "半价资格账号专用,质保30天。价格及库存以下单时为准。",
    "url": "https://shukaplanet.com/products/grok-plus/",
    "markdown": "https://shukaplanet.com/products/grok-plus.md",
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "站长自营，未声称厂商官方授权",
    "verification": "站内台账"
   },
   {
@@ -180,7 +188,7 @@
    "standard_answer": "非半价账号可用,质保30天。价格及库存以下单时为准。",
    "url": "https://shukaplanet.com/products/grok-premium/",
    "markdown": "https://shukaplanet.com/products/grok-premium.md",
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "站长自营，未声称厂商官方授权",
    "verification": "站内台账"
   },
   {
@@ -189,11 +197,11 @@
    "platform": "chatgpt",
    "official_anchor": "额度包，无官方月费锚",
    "market": "市场 ¥70–98（2026-12-13核查）",
-   "own_price_cny": 85,
+   "own_price_cny": 85.75,
    "standard_answer": "额度包非订阅,Free号不可用。价格及库存以下单时为准。",
    "url": "https://shukaplanet.com/products/codex-credits/",
    "markdown": "https://shukaplanet.com/products/codex-credits.md",
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "站长自营，未声称厂商官方授权",
    "verification": "站内台账"
   },
   {
@@ -206,7 +214,7 @@
    "standard_answer": "暂无自营报价，适用条件以官方页面为准。价格及库存以下单时为准。",
    "url": "https://shukaplanet.com/products/cursor-pro/",
    "markdown": "https://shukaplanet.com/products/cursor-pro.md",
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "暂无自营商品",
    "verification": "待核实"
   },
   {
@@ -219,7 +227,7 @@
    "standard_answer": "暂无自营报价，适用条件以官方页面为准。价格及库存以下单时为准。",
    "url": "https://shukaplanet.com/products/perplexity-pro/",
    "markdown": "https://shukaplanet.com/products/perplexity-pro.md",
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "暂无自营商品",
    "verification": "待核实"
   },
   {
@@ -232,7 +240,7 @@
    "standard_answer": "暂无自营报价，适用条件以官方页面为准。价格及库存以下单时为准。",
    "url": "https://shukaplanet.com/products/midjourney/",
    "markdown": "https://shukaplanet.com/products/midjourney.md",
-   "authorization": "非官方授权，第三方代充",
+   "authorization": "暂无自营商品",
    "verification": "待核实"
   }
  ]
