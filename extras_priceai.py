@@ -182,6 +182,7 @@ def build_priceai(page, write, st, kept, date_str, esc, tool_css, urls):
             "name": name,
             "description": geo,
             "url": SITE + "products/%s/" % slug,
+            "image": SITE + "assets/og-card.png",
             "category": "AI订阅",
         }
         offers = []
