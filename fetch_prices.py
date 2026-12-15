@@ -196,7 +196,9 @@ def load_tracker(path=None):
         tracker = {"date": "", "items": []}
     catalog = json.loads(Path(__file__).with_name("own_products.json").read_text(encoding="utf-8"))
     plus = next((p for p in catalog["products"] if p["name"] == "ChatGPT Plus"), None)
-    records = [q for q in tracker["items"] if q["platform"] != "16688"]
+    # bijia-tracker stopped 2026-12-09: its old 链动 prices are no longer merged.
+    # The ledger is only used above to cross-check the 16688 Plus price.
+    records = []
     if plus:
         if any(q["price"] != plus["price"] for q in tracker["items"] if q["platform"] == "16688"):
             raise ValueError("ChatGPT Plus 台账与自营清单价格冲突，未更新采集文件。")
@@ -206,7 +208,7 @@ def load_tracker(path=None):
                         "price": plus["price"], "currency": "CNY", "stock": "", "verified_live": False,
                         "score": None, "score_type": "shop", "platform": "16688", "source": "tracker",
                         "url": plus["url"], "refreshed": catalog["updated"]})
-    return {"items": records, "date": tracker["date"], "catalog_date": catalog["updated"]}
+    return {"items": records, "date": "", "catalog_date": catalog["updated"]}
 
 
 def main():

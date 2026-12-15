@@ -31,9 +31,9 @@
 <option value="stable">稳定优先（样本多、中位价附近）</option>
 <option value="cheap">便宜优先（中位价低）</option></select>
 <div class="out" id="out"></div>
-<p>直充带质保今日中位价 ¥116.82。完整报价见<a href="../../#quotes">严选报价</a>。</p>
+<p>直充带质保今日中位价 ¥117.0。完整报价见<a href="../../#quotes">严选报价</a>。</p>
 <script>
-var R=[{"name": "美区", "n": 6, "med": 150.0, "lo": 132.0, "hi": 157.5}, {"name": "菲区", "n": 16, "med": 112.0, "lo": 62.5, "hi": 140.0}];
+var R=[{"name": "美区", "n": 8, "med": 142.5, "lo": 66.0, "hi": 157.5}, {"name": "菲区", "n": 15, "med": 112.0, "lo": 62.5, "hi": 125.0}];
 function calc(){var b=+budget.value||0,p=pref.value;
 var list=R.filter(function(r){return r.med<=b;});
 list.sort(function(a,c){return p==='cheap'?a.med-c.med:c.n-a.n;});

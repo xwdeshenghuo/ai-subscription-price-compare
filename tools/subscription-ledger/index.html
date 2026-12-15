@@ -27,7 +27,7 @@
 
 <p>个人和小团队最容易漏的是到期日。下载模板填上你的订阅，到期前对照当日中位价再续。</p>
 <button id="dl">下载台账模板 CSV</button>
-<div class="out">今日直充带质保中位价 ¥116.82（2026-12-15）。</div>
+<div class="out">今日直充带质保中位价 ¥117.0（2026-12-15）。</div>
 <script>
 dl.onclick=function(){var csv='订阅名称,账号邮箱,开通日,到期日,月费(元),渠道,质保到期,备注\nChatGPT Plus,,,,,,,示例行可删\n';
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='ai-subscription-ledger.csv';a.click();};
