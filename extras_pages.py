@@ -5,7 +5,6 @@
 """
 import json
 import os
-import statistics
 from datetime import datetime, timezone, timedelta
 from email.utils import format_datetime
 
@@ -33,22 +32,23 @@ def _write(rel, content):
 
 
 def _stats(items, normalize_category, mode_of):
+    # Match the storefront and public reports. The old arguments are kept
+    # so existing batch generators can continue calling this helper.
+    from v5_data import classify, median as med
     warr, bare, finished = [], [], []
     regions = {}
     for it in items:
         price = it.get("price")
         if price is None:
             continue
-        cat = it.get("_reclass") or normalize_category(it.get("variant"))
-        mode = mode_of(cat, it.get("title") or "")
+        profile = classify(it)
+        mode = profile["mode"]
         (warr if mode == "直充带质保" else bare).append(float(price))
-        if cat == "成品号":
+        if profile["delivery"] == "成品账号":
             finished.append(float(price))
         for kw in ("菲区", "美区", "土区", "埃及", "港区", "日区", "欧区", "英区"):
             if kw in (it.get("title") or ""):
                 regions.setdefault(kw, []).append(float(price))
-    def med(xs):
-        return round(statistics.median(xs), 2) if xs else None
     return {
         "warr_n": len(warr), "warr_med": med(warr),
         "warr_lo": min(warr) if warr else None, "warr_hi": max(warr) if warr else None,
@@ -64,6 +64,15 @@ def _article(title, excerpt, body_html, root):
 
 
 def build_extras(data, kept, date_str, blog_shell, esc, normalize_category, mode_of, posts):
+    from v5_data import load
+    market = load(data, kept)
+    catalog = {p["id"]: p for p in market["products"]}
+    plus = catalog["chatgpt-plus"]
+    price = plus["price"]
+    go = catalog["chatgpt-go"]
+    youtube = catalog["youtube-premium"]["price"]
+    disclosure = ("自营 Plus ¥%s，%s（台账日期 %s）" %
+                  (price, esc(plus["conditions"]), plus["collected_at"])) if price else "暂无自营报价"
     st = _stats(kept, normalize_category, mode_of)
     urls = []
 
@@ -88,12 +97,12 @@ def build_extras(data, kept, date_str, blog_shell, esc, normalize_category, mode
 <div class="out" id="out"></div>
 <h2>今日公开报价：标题写明地区的渠道样本（%s）</h2>
 <table><tr><th>地区（商家标题原文）</th><th>样本</th><th>中位价</th><th>区间</th></tr>%s</table>
-<p>说明：地区是商家标题的说法，本站不逐单核实交付地区；样本少于 2 条的地区不列。直充带质保今日中位价 ¥%s（%d 条），站长自营 Plus ¥122、质保 30 天，售价定行业中位数。完整报价见<a href="../../#quotes">严选报价</a>。</p>
+<p>地区来自商品标题，本站未逐单核实交付地区。样本少于 2 条的地区不列。直充带质保中位价 ¥%s（%d 条）。%s。完整报价见<a href="../../#quotes">严选报价</a>。</p>
 <script>
 function calc(){var a=+amt.value||0,f=+fx.value||0,t=+tax.value||0;
 out.innerHTML='换算约 <b>¥'+(a*f*(1+t/100)).toFixed(2)+'</b> / 月';}
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',calc)});calc();
-</script>""" % (date_str, rows, st["warr_med"], st["warr_n"]), "../../")
+</script>""" % (date_str, rows, st["warr_med"], st["warr_n"], disclosure), "../../")
 
     # ---- #49 直充 vs 成品号对照工具 ----
     page("tools/direct-vs-account/", "直充和成品号怎么选：价格与风险对照",
@@ -101,9 +110,9 @@ document.querySelectorAll('input').forEach(function(i){i.addEventListener('input
          TOOL_CSS + """
 <p>先看今日真实数字（%s，每日自动更新）：</p>
 <table><tr><th>类型</th><th>样本</th><th>中位价</th><th>交付</th><th>售后边界</th></tr>
-<tr><td>直充带质保</td><td>%d 条</td><td>¥%s</td><td>充到你自己的账号</td><td>标题写明质保时长，掉订阅按商家规则处理</td></tr>
+<tr><td>直充带质保</td><td>%d 条</td><td>¥%s</td><td>充到你自己的账号</td><td>商家标注质保，时长和赔付范围须另行确认</td></tr>
 <tr><td>成品号</td><td>%d 条</td><td>¥%s</td><td>商家给的现成账号</td><td>账号不是你的，改密/找回/封号风险自担</td></tr>
-<tr><td>裸低价（其余）</td><td>%d 条</td><td>¥%s</td><td>各家不一</td><td>标题未写质保，下单前逐字看详情</td></tr></table>
+<tr><td>裸低价（含成品号）</td><td>%d 条</td><td>¥%s</td><td>各家不一</td><td>未满足直充带质保比较条件，交付与质保需单独核实</td></tr></table>
 <h2>三问自查</h2>
 <label>你有自己长期用的账号吗？</label>
 <select id="q1"><option value="1">有，里面有对话记录</option><option value="0">没有，新号随便</option></select>
@@ -112,7 +121,7 @@ document.querySelectorAll('input').forEach(function(i){i.addEventListener('input
 <label>预算</label>
 <select id="q3"><option value="0">中位价附近，买省心</option><option value="1">越低越好</option></select>
 <div class="out" id="out"></div>
-<p>站长自营 Plus ¥122（直充带质保 30 天）与今日中位价 ¥%s 基本持平，见<a href="../../#quotes">严选报价</a>。本站与 OpenAI 无隶属关系，价格库存以下单页为准。</p>
+<p>%s。完整价格见<a href="../../#quotes">严选报价</a>。本站与 OpenAI 无隶属关系，价格库存以下单页为准。</p>
 <script>
 function calc(){var s=+q1.value*2+(+q2.value)+(+q3.value);
 out.innerHTML=s<=1?'建议：<b>直充带质保</b>，充自己账号，掉订阅有质保兜底。':
@@ -120,17 +129,17 @@ out.innerHTML=s<=1?'建议：<b>直充带质保</b>，充自己账号，掉订�
 '两可：预算紧可选裸低价里标题写清规则的；怕麻烦就直充带质保。');}
 document.querySelectorAll('select').forEach(function(i){i.addEventListener('change',calc)});calc();
 </script>""" % (date_str, st["warr_n"], st["warr_med"], st["fin_n"], st["fin_med"],
-              st["bare_n"], st["bare_med"], st["warr_med"]), "../../")
+              st["bare_n"], st["bare_med"], disclosure), "../../")
 
     # ---- #138 订阅年化成本计算器 ----
     page("tools/annual-cost/", "AI 订阅年化成本计算器：一年到底花多少",
          "把 ChatGPT、Claude、Gemini、YouTube 等订阅月费加总，算月支出与年支出，看看哪些该砍。数卡星球整理，只算账不收集输入。",
          TOOL_CSS + """
-<p>月费看着小，一年加总吓一跳。预填的是站长自营在售价（Plus ¥122、Go ¥37、Gemini ¥146、YouTube ¥85），不用就清零，改成你自己的实际月费。</p>
-<label>ChatGPT Plus（元/月）</label><input class="m" type="number" value="122">
+<p>Plus 和 YouTube 的示例月费取自 %s 自营台账。请按自己的实际月费调整，不使用的项目可填 0。</p>
+<label>ChatGPT Plus（元/月）</label><input class="m" type="number" min="0" step="0.01" value="%s">
 <label>ChatGPT Go（元/月）</label><input class="m" type="number" value="0">
 <label>Gemini（元/月）</label><input class="m" type="number" value="0">
-<label>YouTube Premium（元/月）</label><input class="m" type="number" value="85">
+<label>YouTube Premium（元/月）</label><input class="m" type="number" min="0" step="0.01" value="%s">
 <label>Claude / Cursor / 其他（元/月）</label><input class="m" type="number" value="0">
 <div class="out" id="out"></div>
 <p>省钱顺序：先砍一个月没打开过的；再把年付/家庭组资格问清；最后比渠道价——今日直充带质保中位价 ¥%s，见<a href="../../#quotes">严选报价</a>。</p>
@@ -138,7 +147,7 @@ document.querySelectorAll('select').forEach(function(i){i.addEventListener('chan
 function calc(){var s=0;document.querySelectorAll('.m').forEach(function(i){s+=+i.value||0});
 out.innerHTML='月支出 <b>¥'+s.toFixed(2)+'</b>，年支出 <b>¥'+(s*12).toFixed(2)+'</b>';}
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',calc)});calc();
-</script>""" % st["warr_med"], "../../")
+</script>""" % (plus["collected_at"], price or 0, youtube or 0, st["warr_med"]), "../../")
 
     # ---- #142 续费日历 ICS 生成 ----
     page("tools/renewal-calendar/", "AI 订阅续费提醒日历生成（ICS）",
@@ -170,8 +179,8 @@ a.download='renewal.ics';a.click();out.textContent='已生成 renewal.ics，导�
          "直充是把订阅充到你自己的账号，账号和记录都是你的；成品号是商家给的现成账号，便宜但改密、找回、封号风险自担。今日报价中位价对照见本站「直充和成品号怎么选」工具页。"),
         ("半价 Plus 是真的吗？",
          "半价渠道通常只限符合优惠资格的部分账号，不是人人能充。买之前问清三句：我的账号能不能充、失败是否全额退、多久退款。资格写不清的不要买。"),
-        ("质保 30 天保什么？",
-         "一般保订阅在质保期内掉线/失效，按商家规则补或退；封号通常不在质保内。具体以商品详情页写法为准，本站只摘录商家标题原文，不核实第三方质保。站长自营 Plus 质保 30 天。"),
+        ("质保包括哪些情况？",
+         "先问订阅失效能否补充或退款，再核对封号等例外条件。具体以订单条款为准。本站未核实第三方承诺。"),
         ("数卡星球是官方吗？",
          "不是。本站是独立第三方比价与排障站点，与 OpenAI、Google、Anthropic 等厂商无隶属关系。标注「站长自营」的商品由本站维护者经营，其余为第三方公开报价。"),
         ("价格多久更新一次？",
@@ -193,11 +202,11 @@ a.download='renewal.ics';a.click();out.textContent='已生成 renewal.ics，导�
     page("guide/plus-pro-go/", "ChatGPT Plus、Pro、Go 怎么选：档位区别与今日行情",
          "Go 是低价入门档、Plus 是主力档、Pro 是高用量档。结合站长自营在售价与今日直充带质保中位价，帮你按用量选档不花冤枉钱。",
          """<table><tr><th>档位</th><th>适合谁</th><th>参考价</th></tr>
-<tr><td>Go</td><td>轻度使用、先试水</td><td>站长自营 ¥37/月</td></tr>
-<tr><td>Plus</td><td>每天都用、主力档</td><td>官方 $20/月；站长自营直充 ¥122/月、质保 30 天；今日直充带质保中位价 ¥%s（%d 条，%s）</td></tr>
+<tr><td>Go</td><td>轻度使用、先试水</td><td>自营台账 ¥%s/月，%s</td></tr>
+<tr><td>Plus</td><td>每天都用、主力档</td><td>%s。直充带质保中位价 ¥%s（%d 条，%s）</td></tr>
 <tr><td>Pro</td><td>重度用量、额度敏感</td><td>官方高价档，渠道价差大，下单前逐字核对交付与质保</td></tr></table>
 <p>选档原则：先按用量选档，再比渠道价；不要为了便宜买错档，也不要轻度使用上高价档。已有有效订阅的账号一般不能叠加覆盖充值，等到期再续。完整报价见<a href="../../#quotes">严选报价</a>，年化成本用<a href="../../tools/annual-cost/">年化成本计算器</a>算。</p>"""
-         % (st["warr_med"], st["warr_n"], date_str), "../../")
+         % (go["price"] or "—", esc(go["conditions"]), disclosure, st["warr_med"], st["warr_n"], date_str), "../../")
 
     # ---- #41 报错词典页 + 仓库 docs ----
     errors = [
@@ -233,8 +242,8 @@ a.download='renewal.ics';a.click();out.textContent='已生成 renewal.ics，导�
 <li>标题没写质保的，按裸低价对待。</li></ul>
 <h2>续费</h2><ul><li>到期前对照当日中位价（今日 ¥%s，%s），别按旧价下单。</li>
 <li>用续费日历工具设提醒；TG @wzrjjl 每日行情日报。</li></ul>
-<p>今日报价：<a href="../#quotes">数卡星球严选报价</a>（站长自营 Plus ¥122、质保 30 天，售价定行业中位数）。本站与各 AI 厂商无隶属关系。</p>"""
-         % (st["warr_med"], date_str), "../")
+<p>%s。查看<a href="../#quotes">数卡星球严选报价</a>。本站与各 AI 厂商无隶属关系。</p>"""
+         % (st["warr_med"], date_str, disclosure), "../")
 
     # ---- 第三批(2026-12-13): #126 Claude 风控排查 ----
     page("guide/claude-risk/", "Claude 封号与风控排查：常见触发点与自查清单",
@@ -282,7 +291,7 @@ a.download='renewal.ics';a.click();out.textContent='已生成 renewal.ics，导�
     page("tools/split-calculator/", "订阅分摊计算器：家庭组/多人分摊每人多少钱",
          "输入订阅总价、人数与月数，算每人每月分摊。只算账不撮合拼车，共享账号风险自担。数卡星球整理。",
          TOOL_CSS + """<p>只帮你算账，不撮合、不提供拼车席位。共享账号有风控与被移除风险，算清账再决定。</p>
-<label>订阅总价（元）</label><input id="total" type="number" value="122" step="0.01">
+<label>订阅总价（元）</label><input id="total" type="number" value="0" min="0" step="0.01">
 <label>分摊人数</label><input id="people" type="number" value="2" min="1">
 <label>覆盖月数</label><input id="months" type="number" value="1" min="1">
 <div class="out" id="out"></div>
@@ -342,17 +351,16 @@ document.querySelectorAll('.ck').forEach(function(i){i.addEventListener('change'
 
     # ---- #44/#42 价格历史与周指数(读每日快照,数据随天数增长) ----
     import glob as _g
+    from build_static import whitelist_filter
     hist_rows = []
     for snap in sorted(_g.glob(os.path.join(BASE, "data", "snapshots", "*.json"))):
-        try:
-            with open(snap, encoding="utf-8") as _f:
-                _d = json.load(_f)
-            _st = _stats(_d.get("items", []), normalize_category, mode_of)
-            _day = os.path.basename(snap)[:-5]
-            hist_rows.append("<tr><td>%s</td><td>%d 条</td><td>¥%s</td><td>¥%s–%s</td></tr>"
-                             % (_day, _st["warr_n"], _st["warr_med"], _st["warr_lo"], _st["warr_hi"]))
-        except Exception:
-            continue
+        with open(snap, encoding="utf-8") as _f:
+            _d = json.load(_f)
+        _day = os.path.basename(snap)[:-5]
+        _rows = whitelist_filter(_d["items"], _day)[0]
+        _st = _stats(_rows, normalize_category, mode_of)
+        hist_rows.append("<tr><td>%s</td><td>%d 条</td><td>¥%s</td><td>¥%s–%s</td></tr>"
+                         % (_day, _st["warr_n"], _st["warr_med"] or "—", _st["warr_lo"] or "—", _st["warr_hi"] or "—"))
     page("guide/price-history/", "ChatGPT Plus 直充价格历史与中位价指数",
          "数卡星球每日快照归档的直充带质保中位价历史，数据随每日抓取增长，可引用注明来源。",
          TOOL_CSS + "<p>下表来自本站每日报价快照（data/snapshots），口径：分类为直充且商家标题写明质保。引用请注明来源与日期。</p>"
@@ -367,13 +375,13 @@ document.querySelectorAll('.ck').forEach(function(i){i.addEventListener('change'
          """<p>Shuka Planet tracks public ChatGPT Plus listings daily and labels each by delivery type:
 <strong>direct top-up with warranty</strong> (charged to your own account) vs <strong>bare low-price</strong> listings.</p>
 <p>Today (%s): %d direct-top-up-with-warranty listings, median ¥%s (range ¥%s–%s).
-The site operator's own Plus listing is ¥122/month with 30-day warranty, priced at the market median.</p>
+The operator's recorded Plus price is ¥%s/month as of %s. Confirm eligibility and coverage before paying.</p>
 <ul><li><a href="../#quotes">Today's price comparison</a></li>
 <li><a href="../faq/">FAQ (Chinese)</a></li>
 <li><a href="../api/prices.json">Open price data (JSON)</a> · <a href="../prices.csv">CSV</a></li>
 <li><a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">Telegram daily report @wzrjjl</a></li></ul>
 <p>Independent third-party site, not affiliated with OpenAI, Google or Anthropic. Prices and stock are subject to each seller's checkout page. Cite data as: Shuka Planet, shukaplanet.com.</p>"""
-         % (date_str, st["warr_n"], st["warr_med"], st["warr_lo"], st["warr_hi"]), "../")
+         % (date_str, st["warr_n"], st["warr_med"], st["warr_lo"], st["warr_hi"], price or "—", plus["collected_at"]), "../")
 
     # ---- #143/#163 RSS ----
     now = datetime.now(CST)
@@ -381,9 +389,9 @@ The site operator's own Plus listing is ¥122/month with 30-day warranty, priced
     items_xml.append(
         "<item><title>今日行情 %s：直充带质保中位价 ¥%s</title><link>%s</link>"
         "<guid>%s#%s</guid><pubDate>%s</pubDate>"
-        "<description>%d 条直充带质保样本，中位价 ¥%s，区间 ¥%s–%s；站长自营 Plus ¥122。数卡星球每日更新。</description></item>"
+        "<description>%d 条直充带质保样本，中位价 ¥%s，区间 ¥%s–%s。%s。</description></item>"
         % (date_str, st["warr_med"], SITE, SITE, date_str, format_datetime(now),
-           st["warr_n"], st["warr_med"], st["warr_lo"], st["warr_hi"]))
+           st["warr_n"], st["warr_med"], st["warr_lo"], st["warr_hi"], disclosure))
     for p in posts:
         try:
             pub = format_datetime(datetime.strptime(p["date"], "%Y-%m-%d").replace(tzinfo=CST))
@@ -423,7 +431,7 @@ The site operator's own Plus listing is ¥122/month with 30-day warranty, priced
     # ---- #40 开源查价脚本示例 ----
     _write("examples/query_prices.py", '''#!/usr/bin/env python3
 """数卡星球公开报价查价示例:拉取 https://shukaplanet.com/api/prices.json,
-按标题是否写明质保分直充带质保/裸低价,输出中位价。引用数据请注明来源。"""
+按公开标注的严选与直充带质保口径，输出中位价。引用数据请注明来源。"""
 import json
 import statistics
 import urllib.request
@@ -434,23 +442,18 @@ def main():
     req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (compatible; shukaplanet-example/1.0)"})
     with urllib.request.urlopen(req, timeout=20) as r:
         data = json.load(r)
-    items = [i for i in data["items"] if i.get("price") is not None]
-    warr = [i["price"] for i in items if "质保" in (i.get("title") or "")]
+    from decimal import Decimal, ROUND_HALF_UP
+    items = [i for i in data["items"] if i.get("included")]
+    warr = [Decimal(str(i["price"])) for i in items if i.get("direct")]
     print("来源:", data.get("source"))
-    print("报价 %d 条,标题写明质保 %d 条,中位价 ¥%.2f" % (
-        len(items), len(warr), statistics.median(warr) if warr else 0))
+    mid = statistics.median(warr).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP) if warr else None
+    print("报价 %d 条,直充带质保 %d 条,中位价 %s" % (
+        len(items), len(warr), "¥" + str(mid) if mid is not None else "暂无报价"))
 
 if __name__ == "__main__":
     main()
 ''')
-    # ---- 统计JSON(机器人/第三方同口径引用,避免各算各的) ----
-    _write("api/stats.json", json.dumps({
-        "source": "数卡星球 shukaplanet.com", "date": date_str,
-        "direct_warranty": {"count": st["warr_n"], "median_cny": st["warr_med"],
-                            "min_cny": st["warr_lo"], "max_cny": st["warr_hi"]},
-        "own_plus_cny": 122, "own_warranty_days": 30,
-        "note": "直充带质保=分类直充且商家标题写明质保;价格库存以下单页为准",
-    }, ensure_ascii=False, indent=2) + "\n")
+    # v5_data.export() writes stats.json for consumers, including the example below.
 
     # ---- #56 TG 查价机器人脚本(准备好,站长给 Bot 授权后即可跑;token 只走环境变量) ----
     _write("examples/tg_price_bot.py", '''#!/usr/bin/env python3
@@ -472,15 +475,15 @@ def fetch_median():
     with urllib.request.urlopen(req, timeout=20) as r:
         data = json.load(r)
     dw = data["direct_warranty"]
-    return dw["count"], dw["median_cny"]
+    return data["date"], dw["count"], dw["median_cny"]
 
 
 def reply_for(text):
     t = (text or "").strip().lower()
     if t.startswith("/price"):
-        n, med = fetch_median()
-        return ("今日直充带质保 %d 条,中位价 ¥%s。站长自营 Plus ¥122/月、质保30天,"
-                "售价定行业中位数。完整报价:%s 数据:数卡星球" % (n, med, SITE))
+        day, n, med = fetch_median()
+        ref = "中位价 ¥%s" % med if n else "暂无中位价"
+        return "%s 直充带质保 %d 条，%s。完整报价 %s 数卡星球" % (day, n, ref, SITE)
     if t.startswith("/error"):
         return "付款报错先查:发卡行境外支付、3DS、账单地址。词典:%sguide/error-codes/" % SITE
     if t.startswith("/renew"):
@@ -521,7 +524,7 @@ if __name__ == "__main__":
            '<text x="70" y="130" font-size="54" font-family="sans-serif" fill="#1c2b21">数卡星球 · 今日行情</text>'
            '<text x="70" y="230" font-size="40" font-family="sans-serif" fill="#333">%s ChatGPT Plus 直充带质保</text>'
            '<text x="70" y="360" font-size="96" font-family="sans-serif" fill="#1c2b21">中位价 ¥%s</text>'
-           '<text x="70" y="450" font-size="36" font-family="sans-serif" fill="#555">%d 条样本 · 区间 ¥%s–%s · 站长自营 ¥122 质保30天</text>'
+           '<text x="70" y="450" font-size="36" font-family="sans-serif" fill="#555">%d 条样本 · 区间 ¥%s–%s · 质保由商家标注，未逐单核验</text>'
            '<text x="70" y="560" font-size="32" font-family="sans-serif" fill="#888">shukaplanet.com · TG @wzrjjl · 整理:数卡星球</text></svg>\n'
            % (date_str, st["warr_med"], st["warr_n"], st["warr_lo"], st["warr_hi"]))
     # ---- 第四批:报错码逐页/工具页/MCP/导航提交包/数据集文档 ----

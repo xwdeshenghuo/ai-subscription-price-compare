@@ -1,0 +1,399 @@
+"""Single read model for Shuka's public pages, reports and market snapshots."""
+from __future__ import annotations
+
+import csv
+import json
+import math
+import re
+import statistics
+import unicodedata
+from datetime import datetime
+from decimal import Decimal, ROUND_HALF_UP
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from extras_priceai import PRODUCTS, GEO_OFFICIAL
+
+BASE = Path(__file__).resolve().parent
+DIRECT, FINISHED, SHARED, CONDITIONAL, CREDITS, UNKNOWN = (
+    "本人账号直充", "成品账号", "共享账号", "资格型商品", "额度包", "待核实商品"
+)
+GROUPS = (DIRECT, FINISHED, SHARED, CONDITIONAL, CREDITS, UNKNOWN)
+PENDING = "待站长确认"
+# The plan descriptors and USD reference prices stay in the existing catalog.
+# Only own_products.json supplies the audited CNY prices and quantities.
+BRANDS = {
+    "chatgpt-plus": ("OpenAI", "https://chatgpt.com/pricing/", DIRECT),
+    "chatgpt-go": ("OpenAI", "https://chatgpt.com/pricing/", CONDITIONAL),
+    "gemini-pro": ("Google", "https://one.google.com/about/google-ai-plans/", UNKNOWN),
+    "youtube-premium": ("YouTube", "https://www.youtube.com/premium", UNKNOWN),
+    "claude-pro": ("Anthropic", "https://claude.com/pricing", DIRECT),
+    "grok-plus": ("xAI", "https://grok.com/plans", CONDITIONAL),
+    "grok-premium": ("xAI", "https://grok.com/plans", UNKNOWN),
+    "codex-credits": ("OpenAI", "https://developers.openai.com/codex/pricing/", CREDITS),
+    "cursor-pro": ("Cursor", "https://cursor.com/pricing", UNKNOWN),
+    "perplexity-pro": ("Perplexity", "https://www.perplexity.ai/pro", UNKNOWN),
+    "midjourney": ("Midjourney", "https://www.midjourney.com/", UNKNOWN),
+    "bundle-premium": ("Grok / X / Cursor", "", CONDITIONAL),
+}
+RISKS = {
+    DIRECT: "确认充值账号和订阅生效时间",
+    FINISHED: "核对账号归属、找回与续费条件",
+    SHARED: "多人共享，核对隐私和权限限制",
+    CONDITIONAL: "须确认账号资格和适用地区",
+    CREDITS: "按额度计费，不能等同于月付订阅",
+    UNKNOWN: "交付或规格不明确，先向商家核实",
+}
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def _clean(text):
+    return re.sub(r"[\s\u200b-\u200f\ufeff]", "", unicodedata.normalize("NFKC", text or "")).lower()
+
+
+def warranty(title):
+    """Extract duration only when its wording explicitly describes warranty."""
+    t = _clean(title)
+    t = re.sub(r"封号(?:不保|不质保)|不保封号", "", t)
+    if re.search(r"无质保|不质保|不含质保|不提供质保|质保(?:无|0天)", t):
+        return "无质保"
+    if "质保" not in t:
+        return "未注明"
+    length = r"(\d+天|\d+小时|(?:\d+|一)个月)"
+    match = (re.search(r"质保(?:订阅和封号|订阅|封号)?[:·|/-]?" + length, t)
+             or re.search(length + r"[:·|/-]?(?:官方|全程)?质保", t))
+    if match:
+        return match[1].replace("一", "1")
+    if re.search(r"全程质保|质保全程", t):
+        return "全程（标题标注）"
+    return "有质保，期限未明"
+
+
+def classify(item):
+    """Delivery and coverage are orthogonal. Do not infer either from price."""
+    t = _clean(item.get("title"))
+    v = _clean(item.get("variant"))
+    # Shop-level labels may list many services. Only a single clear variant
+    # may disambiguate a sparse title, never silently override a contradiction.
+    single = not re.search(r"[/、,与+]", v)
+    own = item.get("source") == "tracker" and item.get("platform") == "16688"
+    shared = r"拼车|共享|合租|车位|家庭组|多人共用|共享号|拼团"
+    credit = r"额度包|点数包|积分包|额度充值|充值额度|codex(?:\d+额度|额度|积分)|\d+(?:点数|积分)"
+    finished = r"成品|成号|现成账号|带邮箱|账号密码|账密发货|全新账号"
+    special = r"半价|资格号|资格专用|需资格|限新客|新用户专用|仅限学生|学生资格"
+    direct = r"直[冲充]|[冲充](?:值到?|到)?(?:你|您|自己|本人|个人)(?:的)?(?:账号|帐号|账户|号)"
+    def found(regex):
+        return re.search(regex, t) or (single and re.search(regex, v))
+    if re.search(shared, re.sub(r"非共享|不共享|非拼车|不拼车", "", t)) or (single and re.search(shared, v)):
+        delivery = SHARED
+    elif found(credit):
+        delivery = CREDITS
+    elif re.search(finished, t):
+        delivery = FINISHED
+    elif re.search(special, re.sub("非半价|无需半价资格", "", t)):
+        delivery = CONDITIONAL
+    elif re.search(r"非直充|不支持直充|非本人|不是直充|年卡|季卡|日卡|周卡|首登|(?:[2-9]|1[02])个月", t):
+        delivery = UNKNOWN
+    elif single and re.search(finished, v):
+        delivery = UNKNOWN if re.search(direct, t) else FINISHED
+    elif single and re.search(special, v):
+        delivery = CONDITIONAL
+    elif ("codex" in t and not re.search(r"自己|本人|个人账号|chatgpt", t)):
+        delivery = UNKNOWN
+    elif (own or re.search(direct, t)
+          or (single and re.search(direct, v) and re.search("代充|充值|官充|自助", t))):
+        delivery = DIRECT
+    else:
+        delivery = UNKNOWN
+    cover = warranty(t)
+    comparable = (delivery == DIRECT and cover not in ("未注明", "无质保", "1天", "24小时")
+                  and "不退不换" not in t)
+    evidence = "自营台账" if own else "商品标题及规格"
+    return {"delivery": delivery, "warranty": cover, "direct": comparable, "evidence": evidence,
+            "mode": "直充带质保" if comparable else "裸低价", "risk": RISKS[delivery],
+            "verification": "站内台账" if own else "待核实" if delivery == UNKNOWN else "商家标注",
+            "verified": False, "authorization": PENDING, "authorized": False}
+
+
+def median(values):
+    if not values:
+        return None
+    n = statistics.median(Decimal(str(v)) for v in values)
+    return float(n.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def summarize(quotes):
+    values = [q["price"] for q in quotes]
+    return {"count": len(values), "min": min(values, default=None), "max": max(values, default=None),
+            "median": median(values)}
+
+
+def _catalog(own):
+    by_name = {row["name"]: row for row in own["products"]}
+    products, indexed = [], {}
+    definitions = [(p[0], p[1], p[5]) for p in PRODUCTS]
+    definitions.append(("bundle-premium", "三合一 Premium 半价", "三合一Premium半价"))
+    for key, name, own_name in definitions:
+        brand, official, category = BRANDS[key]
+        r = by_name.get(own_name, {})
+        n = r.get("stock")
+        conditions = r.get("note", "暂无自营报价，适用条件以官方页面为准")
+        stock = ("库存未知" if n is None else "缺货" if not n else f"余 {n} 件") if r else "未上架"
+        p = dict(id=key, name=name, brand=brand, official_url=official,
+                 official_price=GEO_OFFICIAL.get(key, [None])[0],
+                 price=r.get("price"), period="250 额度" if key == "codex-credits" else "月",
+                 delivery=category if r else UNKNOWN, warranty=warranty(conditions),
+                 terms="封号不保，其他条款待站长确认" if "封号不保" in conditions else "具体保障范围待站长确认",
+                 conditions=conditions, stock=stock, stock_count=n, shop=own["shop"] if r else "",
+                 url=r.get("url", ""), source="自营台账" if r else "站内参考",
+                 collected_at=own["updated"] if r else "", verification="站内台账" if r else "待核实",
+                 authorization=PENDING, authorized=False, verified=False)
+        if key != "bundle-premium":
+            products.append(p)
+        if r:
+            indexed[own_name] = p
+    return products, [indexed[k] for k in by_name if k in indexed]
+
+
+def _quote(row, asof):
+    from build_static import parse_stock
+    own = row.get("source") == "tracker"
+    return {**row, **classify(row), "own": own, "product_id": "chatgpt-plus",
+            "collected_at": row.get("refreshed") if own else asof,
+            "stock_text": parse_stock(str(row.get("stock") or ""))[1]}
+
+
+def load(data=None, kept=None):
+    from build_static import whitelist_filter
+    if data is None:
+        data = read(BASE / "prices.json")
+    asof = data["meta"]["fetched_at"]
+    if any(not _valid_price(q.get("price")) for q in data["items"]):
+        raise ValueError("原始采集中存在空值、非正数或非有限价格")
+    if kept is None:
+        kept = whitelist_filter(data["items"], asof[:10])[0]
+    own_data = read(BASE / "own_products.json")
+    products, own = _catalog(own_data)
+    quotes = sorted((_quote(it, asof) for it in kept), key=lambda q:q["price"])
+    plus = next(p for p in products if p["id"] == "chatgpt-plus")
+    for q in quotes:
+        if q["own"] and q["platform"] == "16688":
+            q["url"] = plus["url"]
+    market = dict(products=products, own=own, quotes=quotes, asof=asof, raw=data,
+                  own_data=own_data, summary=summarize(q for q in quotes if q["direct"]))
+    _check(market)
+    return market
+
+
+def _valid_price(v):
+    return type(v) in (float, int) and math.isfinite(v) and v > 0
+
+
+def _check(m):
+    """Block conflicting quotes before rendering. Never reconcile by guessing."""
+    errors = []
+    datetime.fromisoformat(m["asof"])
+    if len(m["own"]) != len(m["own_data"]["products"]):
+        errors.append("自营清单存在重名或尚未映射的商品")
+    own = {p["id"]: p for p in m["own"]}
+    for p in m["own"]:
+        if not _valid_price(p["price"]):
+            errors.append(f"{p['id']} 自营报价无效")
+        n = p["stock_count"]
+        if n is not None and (type(n) is not int or n < 0):
+            errors.append(f"{p['id']} 库存无效")
+    seen = {}
+    for q in m["raw"]["items"]:
+        if not _valid_price(q.get("price")) or q.get("currency") != "CNY":
+            errors.append(f"价格或币种异常 {q.get('shop')}")
+        if q.get("source") == "tracker" and q.get("platform") == "16688":
+            if own.get("chatgpt-plus", {}).get("price") != q["price"]:
+                errors.append("ChatGPT Plus 自营清单与采集台账的报价冲突")
+        if q.get("source") == "cardnav":
+            key = q["url"], q.get("variant")
+            if key in seen and seen[key] != q["price"]:
+                errors.append(f"同一商品出现不同报价 {key[0]}")
+            seen[key] = q["price"]
+    for item in m["own"] + m["quotes"] + m["raw"]["items"]:
+        link = urlsplit(item.get("url") or "")
+        if link.scheme not in ("https", "http") or not link.hostname or link.username:
+            errors.append(f"商品链接无效 {item['shop']}")
+    if errors:
+        raise ValueError(json.dumps({"errors": errors}, ensure_ascii=False))
+
+
+def _write_json(path, obj):
+    path.parent.mkdir(exist_ok=True, parents=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=1, allow_nan=False) + "\n", encoding="utf-8")
+
+
+def _figures(m):
+    """Adapt the unified model to existing integrations without changing URLs."""
+    day, main = m["asof"][:10], m["summary"]
+    q = m["quotes"]
+    stats = {
+        "direct_warranty": main,
+        "bare": summarize(r for r in q if not r["direct"]),
+        "finished_account": summarize(r for r in q if r["delivery"] == FINISHED),
+    }
+    listed = {p["id"]: p for p in m["products"]}
+    recorded = {
+        name: listed[slug]["price"] for name, slug in [
+            ("Plus", "chatgpt-plus"), ("Go", "chatgpt-go"),
+            ("Gemini", "gemini-pro"), ("YouTube", "youtube-premium")
+        ]
+    }
+    days = re.fullmatch(r"(\d+)天", listed["chatgpt-plus"]["warranty"])
+    warranty_days = int(days[1]) if days else None
+    own = {k.lower() + "_cny": v for k, v in recorded.items()}
+    disclosed = {**own, "warranty_days": warranty_days, "updated": m["own_data"]["updated"],
+                 "note": "Warranty days refer only to Plus. Check stock and terms with each seller."}
+    def totals(formula):
+        return {k: round(formula(v), 2) if v is not None else None for k, v in own.items()}
+    common = {"date": day, "source": "shukaplanet.com"}
+    bands = {k: {"n": s["count"], "median_cny": s["median"]} for k,s in stats.items()}
+    daily = {**common, "operator_own_disclosed": disclosed,
+             "today_direct_warranty_median_cny": main["median"]}
+    return {
+        "stats": {**common, "direct_warranty": {"count": main["count"], "median_cny": main["median"],
+                  "min_cny": main["min"], "max_cny": main["max"]},
+                  "own_plus_cny": recorded["Plus"], "own_warranty_days": warranty_days,
+                  "note": "直充带质保按商家标题、规格和自营台账判断，不代表已核验第三方承诺。"},
+        "median": {**common, **bands, "direct_warranty": {**bands["direct_warranty"],
+                   "lo": main["min"], "hi": main["max"]},
+                   "own_disclosed": {**recorded, "warranty_days": warranty_days}},
+        "bands": {**common, **bands, "direct_warranty": {**bands["direct_warranty"],
+                  "lo_cny": main["min"], "hi_cny": main["max"]}},
+        "budget": {**daily, "months_per_500_cny_budget": totals(lambda p:int(500//p))},
+        "cost-per-use": {**daily, "cost_per_use_at_20_uses_cny": totals(lambda p:p/20)},
+        "daily": {**daily, "daily_cost_per_30_days_cny": totals(lambda p:p/30),
+                  "yearly_total_cny": totals(lambda p:p*12)},
+        "renewal": daily, "checklist": daily
+    }
+
+
+def export(market, root=BASE):
+    """Finalise existing public feeds after the legacy page batches run."""
+    _check(market)
+    root = Path(root)
+    api = root / "api"
+    figures = _figures(market)
+    for slug, values in figures.items():
+        path = api / (slug + ".json")
+        previous = read(path) if path.is_file() else {}
+        _write_json(path, {**previous, **values})
+    _write_json(api / "own.json", market["own_data"])
+    # Keep the original machine-readable API's raw sample; flag inclusion for
+    # consumers that want to reproduce the published subset and its median.
+    raw = market["raw"]
+    shown = {(q["shop"], q["title"], q["price"], q.get("rank")) for q in market["quotes"]}
+    rows = [{**q, **classify(q),
+             "included": (q["shop"], q["title"], q["price"], q.get("rank")) in shown}
+            for q in raw["items"]]
+    _write_json(api / "prices.json", {"source": "数卡星球 https://shukaplanet.com",
+                "meta": {**raw["meta"], "displayed": len(market["quotes"])}, "items": rows})
+    data_dir = root / "data"
+    data_dir.mkdir(exist_ok=True)
+    # The Sheets CSV is a convenience view of the published subset. Escape
+    # untrusted merchant text only for spreadsheets, never alter the raw snapshot.
+    with (data_dir / "sheets_import.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["shop", "title", "price_cny", "platform", "url"])
+        for row in market["quotes"]:
+            cells = [row[k] for k in ("shop", "title", "price", "platform", "url")]
+            w.writerow(["'" + x if isinstance(x, str) and x.lstrip().startswith(("=", "+", "-", "@"))
+                        else x for x in cells])
+    with (data_dir / "price_bands.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["date", "type", "n", "median_cny"])
+        for key in ("direct_warranty", "bare", "finished_account"):
+            item = figures["median"][key]
+            w.writerow([market["asof"][:10], key, item["n"], item["median_cny"]])
+    with (data_dir / "own_prices.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["name", "price_cny", "note", "url", "updated"])
+        for p in market["own_data"]["products"]:
+            w.writerow([p["name"], p["price"], p["note"], p["url"], market["own_data"]["updated"]])
+    latest = api / "latest.json"
+    if latest.exists():
+        snapshot = read(latest)
+        products = {p["id"]: p for p in market["products"]}
+        for p in snapshot["products"]:
+            details = products[p["slug"]]
+            p["own_price_cny"] = details["price"]
+            p["authorization"] = details["authorization"]
+            p["verification"] = details["verification"]
+            if p["slug"] == "chatgpt-plus":
+                s = market["summary"]
+                p["market"] = (f"直充带质保 {s['count']} 条，中位价 ¥{s['median']:g}，"
+                               f"区间 ¥{s['min']:g}–{s['max']:g}" if s["count"] else "暂无同类报价")
+            p["standard_answer"] = details["conditions"] + "。价格及库存以下单时为准。"
+        snapshot["own_shop"] = {"name": market["own_data"]["shop"], "url": market["own_data"]["shop_url"],
+                                "updated": market["own_data"]["updated"], "products": market["own_data"]["products"]}
+        s = market["summary"]
+        snapshot["generated_at"] = market["asof"][:10]
+        snapshot["chatgpt_plus_market"] = {"direct_warranty_count": s["count"],
+                                         "direct_warranty_median_cny": s["median"],
+                                         "direct_warranty_range_cny": [s["min"], s["max"]],
+                                         "date": market["asof"][:10]}
+        _write_json(latest, snapshot)
+        _write_json(root / ".well-known" / "price-radar.json", snapshot)
+    validate(market, root)
+
+
+def validate(market, root=BASE):
+    root = Path(root)
+    errors = []
+    for slug, expected in _figures(market).items():
+        actual = read(root / "api" / (slug + ".json"))
+        for field, value in expected.items():
+            if actual.get(field) != value:
+                errors.append(f"api/{slug}.json 的 {field} 不一致")
+    own = read(root / "api" / "own.json")
+    if own["products"] != market["own_data"]["products"]:
+        errors.append("api/own.json 与自营清单不一致")
+    with (root / "data" / "sheets_import.csv").open(encoding="utf-8", newline="") as f:
+        sheets = [(r["url"], float(r["price_cny"])) for r in csv.DictReader(f)]
+        if sheets != [(q["url"], q["price"]) for q in market["quotes"]]:
+            errors.append("data/sheets_import.csv 报价与页面展示不一致")
+    with (root / "data" / "own_prices.csv").open(encoding="utf-8", newline="") as f:
+        tiers = [(r["name"], float(r["price_cny"])) for r in csv.DictReader(f)]
+        if tiers != [(q["name"], q["price"]) for q in own["products"]]:
+            errors.append("data/own_prices.csv 与自营清单不一致")
+    items = read(root / "api" / "prices.json")["items"]
+    if summarize(q for q in items if q["included"] and q["direct"]) != market["summary"]:
+        errors.append("api/prices.json 与当日同类中位价不一致")
+    latest = root / "api" / "latest.json"
+    if latest.exists():
+        snapshot = read(latest)
+        if snapshot != read(root / ".well-known" / "price-radar.json"):
+            errors.append("快照别名与 api/latest.json 不一致")
+        if snapshot["chatgpt_plus_market"]["direct_warranty_median_cny"] != market["summary"]["median"]:
+            errors.append("api/latest.json 统计口径不一致")
+        indexed = {p["id"]: p["price"] for p in market["products"]}
+        for p in snapshot["products"]:
+            if p["own_price_cny"] != indexed[p["slug"]]:
+                errors.append(f"api/latest.json 自营报价不一致 {p['slug']}")
+    if errors:
+        raise ValueError(json.dumps({"errors": errors}, ensure_ascii=False))
+    return {"date": market["asof"], "products": len(market["products"]),
+            "own": len(market["own"]), "displayed": len(market["quotes"]),
+            "direct_warranty": market["summary"], "errors": []}
+
+
+if __name__ == "__main__":
+    import argparse
+    cli = argparse.ArgumentParser(description="核对统一数据与已构建的报价接口")
+    cli.add_argument("--report", type=Path)
+    args = cli.parse_args()
+    try:
+        result = validate(load())
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        result = {"errors": [str(exc)]}
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if args.report:
+        _write_json(args.report, result)
+    raise SystemExit(bool(result["errors"]))
