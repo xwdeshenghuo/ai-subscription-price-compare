@@ -50,11 +50,11 @@
 .tool th{background:#f6f6f4}
 </style>
 <label>商家报价（元）</label><input id="p" type="number" value="122" step="0.01">
-<label>今日中位价（元）</label><input id="m" type="number" value="124.99" step="0.01">
+<label>今日中位价（元）</label><input id="m" type="number" value="118.58" step="0.01">
 <div class="out" id="out"></div><script>
 function c(){var d=(+p.value||0)-(+m.value||0);
 out.innerHTML='价差 <b>¥'+d.toFixed(2)+'</b>。'+(d>15?'明显高于中位，先问清贵在哪：质保/渠道/交付。':d<-15?'明显低于中位，先核质保写法，别只看低价。':'在中位附近，重点核质保与交付方式。');}
-document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script><p>今日直充带质保中位价 ¥124.99（2026-12-14，13条样本）。站长自营：Plus ¥122、Go ¥37、Gemini ¥117、YouTube ¥85，质保30天。整理：数卡星球。能官方付款优先官方，验证码不要发给任何商家。</p>
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script><p>今日直充带质保中位价 ¥118.58（2026-12-15，16条样本）。站长自营：Plus ¥122、Go ¥37、Gemini ¥117、YouTube ¥85，质保30天。整理：数卡星球。能官方付款优先官方，验证码不要发给任何商家。</p>
     </div>
   </article>
 </main>
