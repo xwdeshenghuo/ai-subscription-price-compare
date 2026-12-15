@@ -341,3 +341,6 @@ html:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 .foot-badge{margin-top:16px;min-height:43px}.foot-badge img{max-width:100%}
+
+.help-line{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:14px;color:var(--brand);margin:16px 0}
+#sheet-content dd{overflow-wrap:anywhere}

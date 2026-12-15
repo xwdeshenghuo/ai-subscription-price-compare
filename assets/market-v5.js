@@ -134,7 +134,7 @@
       page=0; draw();track('compare_filter',{product:'chatgpt-plus',channel:'compare',category});
     }
     $$('[data-group]').forEach(el=>el.onclick=()=>{
-      mode=el.dataset.group;activate(el);type.value='all';change(mode==='bare'?'unknown':mode);
+      mode=el.dataset.group;activate(el);type.value='all';change(mode);
     });
     stock.onchange=()=>change('stock');type.onchange=()=>change(type.value);sort.onchange=()=>change('sort');
     $('[data-reset]').onclick=()=>{

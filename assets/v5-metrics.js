@@ -13,7 +13,7 @@
     'guide', 'tool', 'reminder', 'alert', 'site', '16688'
   ]);
   const categories = new Set([
-    'direct', 'account', 'shared', 'eligible', 'credits', 'unknown', 'all', 'stock', 'sort',
+    'direct', 'bare', 'account', 'shared', 'eligible', 'credits', 'unknown', 'all', 'stock', 'sort',
     'guide', 'article', 'product', 'tool', 'own', 'alert', 'renewal', 'trend', 'shop'
   ]);
   const defaults = new Map([
