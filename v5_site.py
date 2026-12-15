@@ -323,8 +323,8 @@ def product(m,p):
     summary=('额度包' if p['delivery']=='额度包' else '月度订阅')
     summary+=' · '+(p['delivery'] if p['delivery'] not in ('待核实商品','额度包') else ('交付待核实' if p['price'] is not None else '官方参考'))
     if p['delivery']=='额度包': summary=period+' · 按量计费'
-    direct=btn('查看官方渠道',p['official_url'],'btn primary','ArrowUpRight','official_click',pid,'official')
-    own_link=btn('前往自营店',p["url"],'btn','ArrowUpRight','own_product_click',pid,'16688') if p['authorized'] and p.get('verified') and p['url'] else ''
+    direct=btn('16688自营购买',p.get('url') or 'https://www.16688.com.cn/shop/S833876','btn primary','ArrowUpRight','own_product_click',pid,'16688')
+    own_link=btn('查看官方渠道',p['official_url'],'btn','ArrowUpRight','official_click',pid,'official')
     body=f'''<div class="product-head named">{logo(pid)}<div><h1>{name}</h1><p>{esc(p["brand"])} · {esc(summary)}</p></div></div>
     <div class="product-grid">
     <section class="paper summary"><h2>价格概览</h2>
