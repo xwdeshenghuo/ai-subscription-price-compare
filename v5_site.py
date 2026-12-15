@@ -165,11 +165,19 @@ def price_header():
 def lead(m):
     from v5_chart import spark,change
     s=m['summary']
+    prices=sorted(q['price'] for q in m['quotes'] if q['direct'])
+    n=len(prices)
+    if n and n%2==0:
+        mid=f'中间两条 {money(prices[n//2-1])} / {money(prices[n//2])} 均值'
+    elif n:
+        mid=f'中间一条 {money(prices[n//2])}'
+    else:
+        mid='暂无同类报价'
     return f'''<section class="paper main-price">
        <div class="sec-head">{price_header()}<span class="source-line">CardNav · 自营台账</span></div>
        <div class="focus-data"><div><p>直充带质保 · 中位价</p>
        <div class="hero-value">{money(s["median"])}</div>
-       {change(m["history"])}<p class="metric-sub">{s["count"]} 条同类报价</p></div>{spark(m["history"])}</div>
+       {change(m["history"])}<p class="metric-sub">{s["count"]} 条同类报价 · {mid}</p></div>{spark(m["history"])}</div>
        <div class="mini-stats"><span>最低 <b>{money(s["min"])}</b></span><span>最高 <b>{money(s["max"])}</b></span>{btn("查看报价","#quotes",i="ArrowRight")}</div>
        </section>'''
 
@@ -185,7 +193,16 @@ def comp(m,all_products=True):
         hidden='' if q['direct'] and visible<=8 else ' hidden' 
         label=seller_name(q['shop'])
         extra=f'<span class="own-flag">自营</span>' if q['own'] else ''
-        status='已核验' if q['verified'] else ('台账记录' if q['own'] else '待核实')
+        day=(q.get('collected_at') or '')[5:10]
+        # verified 仅表示本站逐项核验履约；采集到商家标注不等于已核验。
+        if q['verified']:
+            status='已核验'
+        elif q['own']:
+            status=f'台账记录 · {day}'
+        elif q.get('verification')=='商家标注':
+            status=f'商家标注 · {day}采集'
+        else:
+            status=f'待核实 · {day}采集'
         stock=q['stock_text']
         source='自营台账' if q['own'] else 'CardNav'
         details={k:q.get(k,'') for k in ('shop','title','warranty','stock_text','url','platform','collected_at','delivery','risk','authorization','own','merchant_id','price','product_id','mode','verification')}
@@ -212,8 +229,8 @@ def comp(m,all_products=True):
         <select aria-label="交付类型" class="delivery"><option value="all">全部交付方式</option>{types}</select>
         <select aria-label="排序" class="sorting"><option value="asc">价格从低到高</option><option value="desc">价格从高到低</option></select>
       </div>
-      <div class="context-note">{icon('Info')}<span>充值到本人账号，商家明确写有质保。第三方售后承诺未经本站核验。</span></div>
-      <table class="quotes"><thead><tr><th>商家 / 库存</th><th>报价（元）</th><th>交付方式</th><th>标注质保</th><th>数据来源</th><th>核验状态</th><th>操作</th></tr></thead>
+      <div class="context-note">{icon('Info')}<span>充值到本人账号，商家明确写有质保。报价为 {m['asof'][:10]} 采集的商家标注，第三方售后承诺未经本站逐项核验。</span></div>
+      <table class="quotes"><thead><tr><th>商家 / 库存</th><th>报价（元）</th><th>交付方式</th><th>标注质保</th><th>数据来源</th><th>来源状态</th><th>操作</th></tr></thead>
       <tbody id="qBody">{''.join(rows)}</tbody></table>
       <div class="empty state" hidden>没有符合条件的报价。<button class="text-link" data-reset>清除筛选</button></div>
       <div class="pagination"><span aria-live="polite"></span><button aria-label="上一页">{icon("ChevronLeft")}</button><b></b><button aria-label="下一页">{icon("ChevronRight")}</button></div>
