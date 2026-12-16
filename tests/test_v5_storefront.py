@@ -27,7 +27,9 @@ class PublicPages(unittest.TestCase):
                 if p['price'] is not None:
                     self.assertIn('<span>自营售价</span><strong>'+money(p['price'])+'</strong>',text)
                     self.assertIn(p['requirement'],text)
-                    self.assertIn(p['terms'],text)
+                    # Plus/Go 页面把条款开头的「开通后 30 天内，」改写为标题「30 天订阅保障」下的「保障从开通当天算起。」(v5_site.product)
+                    shown=p['terms'].replace('开通后 30 天内，','保障从开通当天算起。') if p['id'] in ('chatgpt-plus','chatgpt-go') and p['warranty']=='30天' else p['terms']
+                    self.assertIn(shown,text)
                     if store_link(p):
                         self.assertEqual(text.count(store_link(p)),2)
                 else:
