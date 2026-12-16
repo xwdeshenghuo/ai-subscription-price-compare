@@ -305,8 +305,100 @@ calc();
                                       '<a href="/tools/cost-calculator/">工具</a> · AI订阅回本计算器')
 
 
+def page_annual_bill(date_str):
+    path = "tools/annual-ai-bill/"
+    title = "我的年度AI账单生成器:一年AI订阅到底花了多少钱"
+    answer = ("把你订的AI会员逐个填进去(名称、月价、订了几个月),一键生成年度账单图:"
+              "总支出、月均、日均一目了然。纯前端生成,不上传数据,不编造排名。")
+    body = """
+<h2>填你的订阅</h2>
+<p class="note">预填的是常见组合示例(自营价口径),改成你自己的真实数字;金额为0的行不计入。</p>
+<div id="rows"></div>
+<button type="button" id="add" style="padding:8px 16px;font-size:15px">+ 再加一个订阅</button>
+<label>账单年份 <input id="year" type="number" value="2026" min="2020" max="2035"></label>
+<p class="result" id="out"></p>
+<canvas id="card" width="800" height="1000" style="width:100%;max-width:480px;border:1px solid #ddd;display:block;margin:16px 0"></canvas>
+<button type="button" id="dl" style="padding:10px 20px;font-size:16px">下载账单图(PNG)</button>
+<script>
+var PRESET=[["ChatGPT Plus",122,12],["Gemini AI Pro",117,6],["YouTube Premium",85,12],["Claude Pro",153,3]];
+function addRow(name,price,months){
+  var d=document.createElement('div');
+  d.innerHTML='<label>名称 <input class="n" type="text" style="width:160px" value="'+name+'"></label>'
+    +'<label>月价(元) <input class="p" type="number" min="0" step="1" value="'+price+'"></label>'
+    +'<label>订了几个月 <input class="m" type="number" min="0" max="12" step="1" value="'+months+'"></label><hr>';
+  document.getElementById('rows').appendChild(d);
+  d.querySelectorAll('input').forEach(function(i){i.addEventListener('input',calc);});
+}
+function collect(){
+  var items=[],total=0;
+  document.querySelectorAll('#rows > div').forEach(function(d){
+    var n=d.querySelector('.n').value.trim()||'未命名订阅';
+    var p=parseFloat(d.querySelector('.p').value)||0;
+    var m=parseFloat(d.querySelector('.m').value)||0;
+    if(p>0&&m>0){items.push([n,p,m,p*m]);total+=p*m;}
+  });
+  return [items,total];
+}
+function calc(){
+  var r=collect(),items=r[0],total=r[1];
+  var year=document.getElementById('year').value||'2026';
+  document.getElementById('out').textContent=items.length
+    ? year+'年AI订阅总支出 ¥'+total.toFixed(0)+',月均 ¥'+(total/12).toFixed(0)+',日均 ¥'+(total/365).toFixed(2)+',共'+items.length+'个订阅。'
+    : '先填至少一个订阅的月价和月数。';
+  draw(year,items,total);
+}
+function draw(year,items,total){
+  var c=document.getElementById('card'),x=c.getContext('2d');
+  x.fillStyle='#0f2a1d';x.fillRect(0,0,800,1000);
+  x.fillStyle='#f5f1e6';x.font='bold 44px sans-serif';x.fillText('我的'+year+'年度AI账单',60,110);
+  x.font='24px sans-serif';x.fillStyle='#b9c9bd';x.fillText('AI订阅总支出',60,180);
+  x.fillStyle='#ffffff';x.font='bold 96px sans-serif';x.fillText('¥'+total.toFixed(0),60,290);
+  x.font='28px sans-serif';x.fillStyle='#e8e2d0';
+  x.fillText('月均 ¥'+(total/12).toFixed(0)+' · 日均 ¥'+(total/365).toFixed(2),60,350);
+  var y=440;
+  items.slice(0,8).forEach(function(it){
+    x.font='30px sans-serif';x.fillStyle='#f5f1e6';x.fillText(it[0],60,y);
+    x.font='26px sans-serif';x.fillStyle='#b9c9bd';
+    x.fillText('¥'+it[1]+'/月 × '+it[2]+'个月 = ¥'+it[3].toFixed(0),60,y+40);
+    y+=95;
+  });
+  x.font='24px sans-serif';x.fillStyle='#8fae97';
+  x.fillText('数卡星球 · AI订阅比价 shukaplanet.com',60,950);
+}
+document.getElementById('add').addEventListener('click',function(){addRow('',0,12);calc();});
+document.getElementById('year').addEventListener('input',calc);
+document.getElementById('dl').addEventListener('click',function(){
+  var a=document.createElement('a');
+  a.download='annual-ai-bill.png';
+  a.href=document.getElementById('card').toDataURL('image/png');
+  a.click();
+});
+PRESET.forEach(function(r){addRow(r[0],r[1],r[2]);});
+calc();
+</script>
+<h2>账单算完,下一步看什么</h2>
+<ul>
+<li>月均太高先砍闲置的:一周用不到一次的订阅,到期别续。</li>
+<li>续费前比价:同一订阅直充带质保和裸低价差很多,先看<a href="/reports/chatgpt-plus-price-report/">每日报价报告</a>再下单。</li>
+<li>拿不准包月划不划算,用<a href="/tools/subscription-calculator/">回本计算器</a>算回本次数。</li>
+</ul>
+<p>延伸阅读:<a href="/guide/chatgpt-go-vs-plus/">Go和Plus区别</a> · <a href="/products/chatgpt-plus/">Plus实时比价</a></p>
+"""
+    faq = [
+        ("年度AI账单怎么算?",
+         "每个订阅的月价乘以订购月数,逐个相加就是年度总支出;月均是总支出除以12,日均除以365。"),
+        ("账单图会上传我的数据吗?",
+         "不会。纯前端生成,数字只在你的浏览器里计算,图片在本机生成下载,不发送到任何服务器。"),
+        ("预填的价格是官方价吗?",
+         "不是。预填为本站自营价口径示例(2026-12-15实核),只是演示填法,请改成你自己的实际支出。"),
+    ]
+    return path, title, answer, shell(path, title, answer, body, faq, date_str,
+                                      '<a href="/tools/cost-calculator/">工具</a> · 年度AI账单生成器')
+
+
 BUILDERS = [page_go_vs_plus, page_pro_worth_it, page_youtube_cheap,
-            page_payment_failed, page_alipay_wechat, page_calculator]
+            page_payment_failed, page_alipay_wechat, page_calculator,
+            page_annual_bill]
 
 
 def build_pages(date_str):
