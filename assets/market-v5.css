@@ -436,4 +436,8 @@ html:has(dialog[open]){overflow:hidden}
   .dual-price{grid-template-columns:1.25fr 1fr}
   .mini-stats .btn{order:-1;width:100%}
   .gain li{font-size:13px}
+  p.usage-note{font-size:13px}
 }
+/* The shop's usage reminder, stated next to its offer. */
+p.usage-note{display:flex;align-items:flex-start;gap:9px;margin-top:16px;padding:12px 14px;border-radius:var(--small);background:var(--wash);font-size:13.5px;line-height:1.7;color:var(--text)}
+p.usage-note .ic{width:17px;height:17px;flex:none;margin-top:3px;color:var(--brand)}

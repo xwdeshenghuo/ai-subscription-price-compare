@@ -342,6 +342,11 @@ def selling_points(p):
         return []
     return [h for h in p.get('highlights') or [] if h]+[p['conditions']]
 
+def usage_note(p):
+    """How the shop says its listing should be used; shown next to the offer, in the shop's words."""
+    note=p.get('usage_note') or ''
+    return f'<p class="usage-note">{icon("Info")}<span>{esc(note)}</span></p>' if note else ''
+
 def own(m):
     cards=[]
     for p in m['own']:
@@ -355,12 +360,13 @@ def own(m):
         desc=p['requirement'] if pid in (PLUS,'chatgpt-go','gemini-pro','youtube-premium') else p['conditions']
         if pid in (PLUS,'chatgpt-go'):
             desc=('埃及区' if pid=='chatgpt-go' else '')+'个人免费账号，无有效订阅或自动续费'
+        usage=usage_note(p)
         cards.append(f'''<article class="paper listing" id="{pid}">
         <div class="named">{logo(pid)}<h2>{esc(p["name"])}</h2></div>
         <div class="listing-value">{money(p["price"])} <small>/ {esc(p['period'])}</small></div>
         <p>{esc(desc)}{conflict(p)}</p>
         <dl><div><dt>交付方式</dt><dd>{esc(p['fulfillment'])}</dd></div><div><dt>售后保障</dt><dd>{esc(p['warranty'])}</dd></div>
-        <div><dt>库存状态</dt><dd>{esc(p['stock'])}</dd></div></dl>{more}
+        <div><dt>库存状态</dt><dd>{esc(p['stock'])}</dd></div></dl>{usage}{more}
         <div class="spread">{detail}{store_link(p,True)}</div></article>''')
     after=btn('售后与退款','/support/#terms','btn','ArrowRight','support_click')
     body=intro('自营商城',f'由数卡星球独立提供服务 · {m["own_data"]["updated"]} 核对 · 价格与库存以 16688 商品页为准',after)
@@ -441,7 +447,7 @@ def product(m,p):
     <section class="paper summary"><div class="spread"><h2>价格概览</h2>{median_note(m) if plus else ''}</div>
     <div class="values">{price_cells}</div>
     <p class="dateline">{icon("Clock3")} {esc(note)}</p>
-    {gain}<div class="cta">{caution}{actions}</div>
+    {gain}{usage_note(p)}<div class="cta">{caution}{actions}</div>
     <div class="tip">{icon("ShieldCheck")}<div><b>{protection if listed else '套餐选择'}</b><p>{tip}</p>{limits}</div></div>
     </section>
     <aside class="paper purchase"><div class="spread"><h2>{'适用条件' if listed else '官方订阅'}</h2>{service if listed else ''}</div>

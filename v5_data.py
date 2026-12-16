@@ -152,6 +152,7 @@ def _catalog(own):
                  terms=r.get("coverage","具体保障范围请查看商品说明。"),
                  requirement=r.get("requirement",conditions), fulfillment=r.get("fulfillment",category),
                  limits=r.get("limits",""), credentials_required=r.get("credentials_required",False),
+                 usage_note=r.get("usage_note",""),
                  highlights=[h for h in r.get("highlights",[]) if isinstance(h,str) and h.strip()],
                  conditions=conditions, stock=stock, stock_count=n, shop=own["shop"] if r else "",
                  url=r.get("url", ""), source="数卡星球自营" if r else "站内参考",

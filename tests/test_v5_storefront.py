@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 import v5_data
-from v5_site import money,path,store_link,median_note,conflict
+from v5_site import money,path,store_link,median_note,conflict,esc
 
 ROOT=Path(__file__).resolve().parents[1]
 def doc(url):
@@ -149,6 +149,22 @@ class PublicPages(unittest.TestCase):
                 self.assertIn('暂无自营报价',text)
                 self.assertNotIn('/goods/',text.split('<main',1)[1].split('</main>',1)[0])
                 self.assertIn('href="/own/"',text.split('class="phone-dock"',1)[1].split('</div>',1)[0])
+
+    def test_usage_note(self):
+        """The shop's usage reminder is stated next to its offer: before the buy button, and on the store page."""
+        claude=next(x for x in self.m['own'] if x['id']=='claude-pro')
+        self.assertTrue(claude['usage_note'])
+        top=doc(path(claude)).split('<main',1)[1].split('id="quotes"',1)[0]
+        self.assertIn(esc(claude['usage_note']),top)
+        self.assertLess(top.index('class="usage-note"'),top.index('class="cta"'))
+        tile=doc('/own/').split('id="claude-pro"',1)[1].split('</article>')[0]
+        self.assertIn(esc(claude['usage_note']),tile)
+        # A listing without a reminder in the ledger shows none.
+        for p in self.m['own']:
+            if p['id']=='bundle-premium':
+                continue
+            with self.subTest(u=path(p)):
+                self.assertEqual('class="usage-note"' in doc(path(p)),bool(p['usage_note']))
 
     def test_vacuum_pages(self):
         """The topic pages from the daily build are site pages and lead to the own listing."""
