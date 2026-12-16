@@ -52,7 +52,9 @@ def _own_card(p,english):
     label='Own store' if english else '逛自营商城'
     return f'<div class="own-offer"><small>{note}</small>{btn(label,"/own/","btn primary",i="ArrowRight",event="own_product_click",channel="own")}</div>'
 
-def article(m,url,title,desc,markup,day,kind='指南',footer='',active='/guide/'):
+def article(m,url,title,desc,markup,day,kind='指南',footer='',active='/guide/',related=None,faq=(),extra=''):
+    """`related` names the product a page is about when the title does not say it; `faq` is the
+    visible question-and-answer list at the end of the page, repeated as structured data."""
     english=url.startswith('/en/')
     parent=('/en/','English') if english else ('/posts/','文章列表') if kind=='文章' else ('/guide/','排障与工具')
     parent_list=[] if active=='/support/' or url==parent[0] else [parent]
@@ -61,7 +63,7 @@ def article(m,url,title,desc,markup,day,kind='指南',footer='',active='/guide/'
     markup=re.sub(r'<style[^>]*>.*?</style>', '', markup,flags=re.S)
     markup=re.sub(r'<label>(.*?)</label>\s*<(input|select|textarea) id="([^"]+)"',r'<label for="\3">\1</label><\2 id="\3"',markup)
     markup,toc=contents(markup)
-    related=next((p for p in m['products'] if p['name'].lower() in title.lower()),None)
+    related=related or next((p for p in m['products'] if p['name'].lower() in title.lower()),None)
     if not related:
         key=next((k for k in ('gemini','claude','youtube','grok','codex','perplexity','cursor','midjourney') if k in url+title.lower()),'chatgpt')
         related=next(p for p in m['products'] if p['id'].startswith(key))
@@ -84,9 +86,11 @@ def article(m,url,title,desc,markup,day,kind='指南',footer='',active='/guide/'
        <h1>{esc(title)}</h1><p class="by">{icon('Clock3')}{by}</p>
        <p class="standfirst">{esc(desc)}</p>{strip}
        <div class="prose tool">{markup}</div></article>{asides}</div>{footer}'''
-    schema=[] if tool or url=='/support/' else [{'@type':'Article','headline':title,'description':desc,
-       'mainEntityOfPage':DOMAIN+url,'dateModified':day,'author':{'@type':'Organization','name':'数卡星球','url':DOMAIN+'/support/'}}]
-    return shell(url,title,desc,main,active,parent_list,graph=schema,lang='en' if english else 'zh-CN')
+    schema=[{'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in faq]}] if faq else []
+    if not tool and url!='/support/':
+        schema.append({'@type':'Article','headline':title,'description':desc,
+           'mainEntityOfPage':DOMAIN+url,'dateModified':day,'author':{'@type':'Organization','name':'数卡星球','url':DOMAIN+'/support/'}})
+    return shell(url,title,desc,main,active,parent_list,graph=schema,extra=extra,lang='en' if english else 'zh-CN')
 
 def support(m):
     return article(m,'/support/','售后与信任中心','先确认订单来自哪一家店。自营订单按原订单规则核查，第三方订单请直接联系对应商家。',f'''

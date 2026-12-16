@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的年度AI账单生成器:一年AI订阅到底花了多少钱 · 数卡星球</title><meta name="description" content="把你订的AI会员逐个填进去(名称、月价、订了几个月),一键生成年度账单图:总支出、月均、日均一目了然。纯前端生成,不上传数据,不编造排名。">
+<link rel="canonical" href="https://shukaplanet.com/tools/annual-ai-bill/"><link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
+<script>if(location.hostname==='xwdeshenghuo.github.io' && location.pathname.startsWith('/ai-subscription-price-compare/'))location.replace(document.querySelector('link[rel=canonical]').href+location.hash)</script>
+<meta name="theme-color" content="#ffffff"><meta property="og:site_name" content="数卡星球">
+<meta property="og:title" content="我的年度AI账单生成器:一年AI订阅到底花了多少钱 · 数卡星球"><meta property="og:description" content="把你订的AI会员逐个填进去(名称、月价、订了几个月),一键生成年度账单图:总支出、月均、日均一目了然。纯前端生成,不上传数据,不编造排名。">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shukaplanet.com/tools/annual-ai-bill/"><meta property="og:image" content="https://shukaplanet.com/assets/og-card.png">
+<link rel="stylesheet" href="/assets/market-v5.css"><link rel="stylesheet" href="/assets/reading-v5.css"><link rel="stylesheet" href="/assets/v5-trend.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"年度AI账单怎么算?","acceptedAnswer":{"@type":"Answer","text":"每个订阅的月价乘以订购月数,逐个相加就是年度总支出;月均是总支出除以12,日均除以365。"}},{"@type":"Question","name":"账单图会上传我的数据吗?","acceptedAnswer":{"@type":"Answer","text":"不会。纯前端生成,数字只在你的浏览器里计算,图片在本机生成下载,不发送到任何服务器。"}},{"@type":"Question","name":"预填的价格是官方价吗?","acceptedAnswer":{"@type":"Answer","text":"不是。预填为本站自营价口径示例(月价取整),只是演示填法,请改成你自己的实际支出。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://shukaplanet.com/"},{"@type":"ListItem","position":2,"name":"排障与工具","item":"https://shukaplanet.com/guide/"},{"@type":"ListItem","position":3,"name":"我的年度AI账单生成器:一年AI订阅到底花了多少钱","item":"https://shukaplanet.com/tools/annual-ai-bill/"}]}]}</script>
+
+  <!-- shuka-analytics -->
+  <script defer src="/assets/v5-metrics.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab" data-domains="shukaplanet.com,www.shukaplanet.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="shukaBeforeSend" referrerpolicy="no-referrer"></script>
+  <!-- /shuka-analytics -->
+<script defer src="/assets/market-v5.js"></script><style>.vac-own{padding:14px 18px;background:#fff8e1;border-left:3px solid #f9a825;font-size:14px;line-height:1.8;margin:20px 0}.vac-note{color:var(--muted);font-size:13px;line-height:1.7}#rows>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:6px 14px;padding:12px 0;border-bottom:1px solid var(--line)}#rows label{margin:0;font-size:13px;font-weight:400;color:var(--muted)}#rows input{width:100%;margin:0}#rows hr{display:none}@media(max-width:560px){#rows>div{grid-template-columns:1fr 1fr}#rows>div>label:first-child{grid-column:1/-1}}</style></head>
+<body id="top"><a class="skip" href="#main">跳至正文</a>
+<header class="mast"><div class="wrap bar"><a href="/" class="brand"><img src="/assets/brand/planet.svg" alt="" width="42" height="37">数卡星球</a><nav aria-label="主导航" id="nav"><a href="/">首页</a><a href="/#quotes">订阅比价</a><a href="/own/">自营商城</a><a href="/#trends">价格走势</a><a href="/guide/" aria-current="page">排障指南</a><a href="/support/">售后服务</a><a class="narrow-only" href="/tools/renewal-reminder/">续费提醒</a><a class="narrow-only" href="/tools/price-alert-threshold/">降价监测</a></nav>
+<div class="actions"><a class="btn primary shop-cta" href="/own/" data-event="own_product_click" data-channel="own"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg>自营商城</a>
+<a class="tg" data-event="channel_click" data-channel="telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/wzrjjl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg> TG 日报</a>
+<a class="btn remind" href="/tools/renewal-reminder/"><span class="bell"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></span>续费提醒</a>
+<button class="menu" aria-label="菜单" aria-controls="nav" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button></div></div></header>
+<main id="main" class="wrap"><nav aria-label="面包屑" class="trail"><a href="/">首页</a><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a href="/guide/">排障与工具</a><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span aria-current="page">我的年度AI账单生成器:一年AI订阅到底花了多少钱</span></nav><div class="reader paper"><article>
+       <h1>我的年度AI账单生成器:一年AI订阅到底花了多少钱</h1><p class="by"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg>更新于 2026-12-15　·　数卡星球工具　·　<a href="/support/#method">行情来源</a></p>
+       <p class="standfirst">把你订的AI会员逐个填进去(名称、月价、订了几个月),一键生成年度账单图:总支出、月均、日均一目了然。纯前端生成,不上传数据,不编造排名。</p><p class="own-strip"><b>自营</b><a href="/products/chatgpt-plus/" data-event="own_product_click" data-channel="own" data-product="chatgpt-plus">ChatGPT Plus</a><span class="own-price">¥122</span><span>本人账号直充，30 天订阅保障</span><a class="btn primary" href="https://www.16688.com.cn/goods/G25645664" target="_blank" rel="noopener" data-event="own_product_click" data-product="chatgpt-plus" data-channel="16688">去 16688 购买<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
+       <div class="prose tool">
+<h2 id="section-1">填你的订阅</h2>
+<p class="vac-note">预填的是常见组合示例(自营价口径,月价取整),改成你自己的真实数字;金额为0的行不计入。</p>
+<div id="rows"></div>
+<button type="button" id="add">+ 再加一个订阅</button>
+<label>账单年份 <input id="year" type="number" value="2026" min="2020" max="2035"></label>
+<p class="out" id="out"></p>
+<canvas id="card" width="800" height="1000" style="width:100%;max-width:480px;border:1px solid #ddd;display:block;margin:16px 0"></canvas>
+<button type="button" id="dl">下载账单图(PNG)</button>
+<script>
+var PRESET=[["ChatGPT Plus", 122, 12], ["Gemini AI Pro", 117, 6], ["YouTube Premium", 85, 12], ["Claude Pro", 153, 3]];
+function addRow(name,price,months){
+  var d=document.createElement('div');
+  d.innerHTML='<label>名称 <input class="n" type="text" value="'+name+'"></label>'
+    +'<label>月价(元) <input class="p" type="number" min="0" step="1" value="'+price+'"></label>'
+    +'<label>订了几个月 <input class="m" type="number" min="0" max="12" step="1" value="'+months+'"></label><hr>';
+  document.getElementById('rows').appendChild(d);
+  d.querySelectorAll('input').forEach(function(i){i.addEventListener('input',calc);});
+}
+function collect(){
+  var items=[],total=0;
+  document.querySelectorAll('#rows > div').forEach(function(d){
+    var n=d.querySelector('.n').value.trim()||'未命名订阅';
+    var p=parseFloat(d.querySelector('.p').value)||0;
+    var m=parseFloat(d.querySelector('.m').value)||0;
+    if(p>0&&m>0){items.push([n,p,m,p*m]);total+=p*m;}
+  });
+  return [items,total];
+}
+function calc(){
+  var r=collect(),items=r[0],total=r[1];
+  var year=document.getElementById('year').value||'2026';
+  document.getElementById('out').textContent=items.length
+    ? year+'年AI订阅总支出 ¥'+total.toFixed(0)+',月均 ¥'+(total/12).toFixed(0)+',日均 ¥'+(total/365).toFixed(2)+',共'+items.length+'个订阅。'
+    : '先填至少一个订阅的月价和月数。';
+  draw(year,items,total);
+}
+function draw(year,items,total){
+  var c=document.getElementById('card'),x=c.getContext('2d');
+  x.fillStyle='#0f2a1d';x.fillRect(0,0,800,1000);
+  x.fillStyle='#f5f1e6';x.font='bold 44px sans-serif';x.fillText('我的'+year+'年度AI账单',60,110);
+  x.font='24px sans-serif';x.fillStyle='#b9c9bd';x.fillText('AI订阅总支出',60,180);
+  x.fillStyle='#ffffff';x.font='bold 96px sans-serif';x.fillText('¥'+total.toFixed(0),60,290);
+  x.font='28px sans-serif';x.fillStyle='#e8e2d0';
+  x.fillText('月均 ¥'+(total/12).toFixed(0)+' · 日均 ¥'+(total/365).toFixed(2),60,350);
+  var y=440;
+  items.slice(0,8).forEach(function(it){
+    x.font='30px sans-serif';x.fillStyle='#f5f1e6';x.fillText(it[0],60,y);
+    x.font='26px sans-serif';x.fillStyle='#b9c9bd';
+    x.fillText('¥'+it[1]+'/月 × '+it[2]+'个月 = ¥'+it[3].toFixed(0),60,y+40);
+    y+=95;
+  });
+  x.font='24px sans-serif';x.fillStyle='#8fae97';
+  x.fillText('数卡星球 · AI订阅比价 shukaplanet.com',60,950);
+}
+document.getElementById('add').addEventListener('click',function(){addRow('',0,12);calc();});
+document.getElementById('year').addEventListener('input',calc);
+document.getElementById('dl').addEventListener('click',function(){
+  var a=document.createElement('a');
+  a.download='annual-ai-bill.png';
+  a.href=document.getElementById('card').toDataURL('image/png');
+  a.click();
+});
+PRESET.forEach(function(r){addRow(r[0],r[1],r[2]);});
+calc();
+</script>
+<h2 id="section-2">账单算完,下一步看什么</h2>
+<ul>
+<li>月均太高先砍闲置的:一周用不到一次的订阅,到期别续。</li>
+<li>续费前比价:同一订阅直充带质保和裸低价差很多,先看<a href="/reports/chatgpt-plus-price-report/">每日报价报告</a>再下单。</li>
+<li>拿不准包月划不划算,用<a href="/tools/subscription-calculator/">回本计算器</a>算回本次数。</li>
+</ul>
+<p>延伸阅读:<a href="/guide/chatgpt-go-vs-plus/">Go和Plus区别</a> · <a href="/products/chatgpt-plus/">Plus实时比价</a></p>
+<p class="vac-own"><strong>利益披露：</strong>本页由数卡星球编写。数卡星球自营AI订阅直充并运营本站<a href="/">shukaplanet.com</a>,页内自营价为自家商品价,第三方中位价来自每日抓取样本,两者口径不同、不要混比。第三方订阅存在封号与质保兑现风险,购买前请核对质保条款,不要把账号密码或验证码交给商家。</p><h2 id="section-3">常见问题</h2><h3>年度AI账单怎么算?</h3><p>每个订阅的月价乘以订购月数,逐个相加就是年度总支出;月均是总支出除以12,日均除以365。</p><h3>账单图会上传我的数据吗?</h3><p>不会。纯前端生成,数字只在你的浏览器里计算,图片在本机生成下载,不发送到任何服务器。</p><h3>预填的价格是官方价吗?</h3><p>不是。预填为本站自营价口径示例(月价取整),只是演示填法,请改成你自己的实际支出。</p><p class="vac-note">核查日期:2026-12-16。自营价为2026-12-16自家店铺实核,官方价为公开来源检索,标注未核实处以官网结账页为准;价格库存随时变化,下单前以店铺页为准。</p></div></article><aside><nav class="toc" aria-label="本页目录"><h2>本页目录</h2><a href="#section-1">填你的订阅</a><a href="#section-2">账单算完,下一步看什么</a><a href="#section-3">常见问题</a></nav><div class="takeaways"><h2>相关服务</h2><div class="own-offer"><b><a href="/products/chatgpt-plus/" data-event="own_product_click" data-channel="own" data-product="chatgpt-plus">ChatGPT Plus</a></b><span class="own-price">¥122 <small>/ 月</small></span><small>本人账号直充，30 天订阅保障</small><a class="btn primary" href="https://www.16688.com.cn/goods/G25645664" target="_blank" rel="noopener" data-event="own_product_click" data-product="chatgpt-plus" data-channel="16688">去 16688 购买<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="text-link" href="/products/chatgpt-plus/" >服务详情<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div><a class="text-link" href="/products/chatgpt-plus/" >ChatGPT Plus<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="text-link" href="/#quotes" >订阅比价<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a class="text-link" href="/support/#terms" >售后与退款<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div></aside></div><section class="block"><div class="sec-head"><h2>更多指南</h2><span></span><a class="text-link" href="/posts/" >全部文章<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div><div class="paper reading-list"><a href="/posts/2026-12-10-chatgpt-card-declined/"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></i><div><strong>绑卡被拒，先查哪一步？</strong><small>Your card has been declined</small></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a href="/guide/error-payment-not-approved/"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg></i><div><strong>付款未获批准，如何排查？</strong><small>Payment was not approved</small></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a href="/posts/2026-12-10-chatgpt-plus-renewal-failed/"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></i><div><strong>自动续费失败怎么办？</strong><small>付款方式被移除与重新订阅</small></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a href="/tools/direct-vs-account/"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></i><div><strong>直充和成品号怎么选？</strong><small>核对账号归属、续费和质保</small></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div></section></main>
+<footer class="base" id="warranty"><div class="wrap">
+<div class="foot">
+<div><a href="/" class="brand"><img src="/assets/brand/planet.svg" alt="" width="42" height="37">数卡星球</a><p>独立的海外 AI 订阅比价与排障平台。<br>本站同时经营自营店，与各产品厂商无隶属关系。</p></div>
+<section><h2>订阅服务</h2><a href="/products/">全部商品</a><a href="/platforms/">服务平台</a><a href="/own/">自营商城</a><a class="" href="https://www.16688.com.cn/goods/G25645664" target="_blank" rel="noopener" data-event="own_product_click" data-product="chatgpt-plus" data-channel="16688">ChatGPT Plus ¥122</a><a class="" href="https://www.16688.com.cn/goods/G78356231" target="_blank" rel="noopener" data-event="own_product_click" data-product="claude-pro" data-channel="16688">Claude Pro ¥153.36</a><a class="" href="https://www.16688.com.cn/goods/G83576458" target="_blank" rel="noopener" data-event="own_product_click" data-product="gemini-pro" data-channel="16688">Gemini Google AI Pro ¥117</a><a href="/tools/price-alert-threshold/">降价监测</a><a href="/tools/renewal-reminder/">续费提醒</a></section>
+<section><h2>数据与方法</h2><a href="/support/#method">来源与分类</a><a href="/merchants/">商家报价档案</a><a href="/support/#disclosure">利益披露</a><a href="/api/schema/">行情数据接口</a><a href="/submit/">报价纠错</a></section>
+<section><h2>帮助中心</h2><a href="/guide/">排障与工具</a><a href="/posts/">文章列表</a><a href="/support/#terms" data-event="support_click">售后与退款规则</a><a href="/support/#privacy">隐私政策</a></section>
+</div><div class="legal"><span>© 2026 数卡星球　Shuka Planet</span><span>价格与库存以原页面为准</span>
+<a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="noopener" data-event="own_product_click" data-channel="16688">16688 店铺信息 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+<a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">Telegram 日报 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+</div></footer>
+<dialog class="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><h2 id="sheet-title">报价详情</h2><button aria-label="关闭" data-close><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div id="sheet-content"></div></dialog>
+</body></html>

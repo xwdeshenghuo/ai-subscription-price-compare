@@ -689,6 +689,13 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
         _hub_url = None
     if _hub_url and _hub_url[0] not in {u[0] for u in all_urls}:
         all_urls.append(_hub_url)
+    try:
+        from vacuum_pages import build_pages
+        for _u in build_pages(date_str):
+            if _u[0] not in {x[0] for x in all_urls}:
+                all_urls.append(_u)
+    except Exception as _e:  # 真空页失败不拖垮每日构建
+        print("真空页生成失败(已跳过): %s" % _e)
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                + "".join('  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq>'

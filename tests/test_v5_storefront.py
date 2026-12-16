@@ -150,6 +150,36 @@ class PublicPages(unittest.TestCase):
                 self.assertNotIn('/goods/',text.split('<main',1)[1].split('</main>',1)[0])
                 self.assertIn('href="/own/"',text.split('class="phone-dock"',1)[1].split('</div>',1)[0])
 
+    def test_vacuum_pages(self):
+        """The topic pages from the daily build are site pages and lead to the own listing."""
+        plus=next(x for x in self.m['own'] if x['id']=='chatgpt-plus')
+        for u in ('/guide/chatgpt-go-vs-plus/','/guide/chatgpt-pro-worth-it/','/guide/chatgpt-payment-failed/',
+                  '/guide/ai-subscription-alipay-wechat/','/tools/subscription-calculator/','/tools/annual-ai-bill/'):
+            text=doc(u)
+            main=text.split('<main',1)[1].split('</main>',1)[0]
+            with self.subTest(u=u):
+                self.assertIn('class="own-strip"',main)
+                self.assertIn('去 16688 购买',main)
+                self.assertIn('"@type":"FAQPage"',text)
+                self.assertIn('常见问题</h2>',main)
+        # The prices in the text are the ledger's, not numbers typed into the page.
+        self.assertIn(money(plus['price'])+'/月,质保30天',doc('/guide/chatgpt-payment-failed/'))
+        for u,mark in (('/tools/subscription-calculator/','__PLUS__'),('/tools/annual-ai-bill/','__PRESET__')):
+            self.assertNotIn(mark,doc(u))
+        # The YouTube listing asks for the buyer's password: the page says so and does not sell it.
+        text=doc('/guide/youtube-premium-cheap/')
+        main=text.split('<main',1)[1].split('</main>',1)[0]
+        self.assertNotIn('class="own-strip"',main)
+        self.assertNotIn('去 16688 购买',main)
+        self.assertIn('店铺要求提供账号密码',main)
+        for gone in ('人工发货只需要账号邮箱','是省事选项'):
+            self.assertNotIn(gone,text)
+        # The home page lists them in its guide list, above the footer.
+        home=doc('/')
+        picks=home.split('class="paper reading-list"',1)[1].split('</section>',1)[0]
+        for u in ('/guide/chatgpt-go-vs-plus/','/tools/annual-ai-bill/','/tools/subscription-calculator/'):
+            self.assertIn('href="'+u+'"',picks)
+
     def test_median_note(self):
         for prices in ([],[100],[100,120],[100,110,120],[117,117]):
             quotes=[{'price':x,'direct':True} for x in prices]
