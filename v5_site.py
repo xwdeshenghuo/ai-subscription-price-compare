@@ -56,7 +56,11 @@ def btn(label,url,kind='text-link',i='ArrowRight',event='',pid='',channel='site'
     ext = url.startswith('https://')
     if not (ext or url.startswith(('/', '#'))) or url.startswith('//'):
         return '<span>链接待核实</span>'
-    attrs = 'target="_blank" rel="noopener noreferrer nofollow"' if ext else ''
+    # The own shop sees where the buyer came from; every other external link stays private.
+    attrs = ''
+    if ext:
+        own_shop=bool(re.fullmatch(r'https://www\.16688\.com\.cn/(goods/G[0-9]+|shop/S833876)/?',url))
+        attrs='target="_blank" rel="'+('noopener' if own_shop else 'noopener noreferrer nofollow')+'"'
     if event:
         attrs += f' data-event="{event}" data-product="{esc(pid)}" data-channel="{channel}"'
     return f'<a class="{kind}" href="{esc(url)}" {attrs}>{esc(label)}{icon(i) if i else ""}</a>'
@@ -86,6 +90,8 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
     else:
         nodes.append({'@type':'WebSite','name':'数卡星球','url':DOMAIN+'/'})
     links=''.join(f'<a href="{u}"'+(' aria-current="page"' if u==active else '')+f'>{label}</a>' for u,label in NAV)
+    # Below 390 px the header bar drops the reminder button to fit; the menu lists the tools there.
+    links+='<a class="narrow-only" href="/tools/renewal-reminder/">续费提醒</a><a class="narrow-only" href="/tools/price-alert-threshold/">降价监测</a>'
     badge=('<div class="foot-badge"><a href="https://openhunts.com" target="_blank" rel="noopener" title="OpenHunts Club">'
            '<img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a></div>') if route=='/' else ''
     full=esc(title+' · 数卡星球')
@@ -105,22 +111,33 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
 <script defer src="/assets/market-v5.js"></script>{extra}</head>
 <body id="top"><a class="skip" href="#main">跳至正文</a>
 <header class="mast"><div class="wrap bar">{brand()}<nav aria-label="主导航" id="nav">{links}</nav>
-<div class="actions"><a class="tg" data-event="channel_click" data-channel="telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/wzrjjl">{icon("Send")} TG 日报</a>
-<a class="btn primary" href="/tools/renewal-reminder/">{icon("Bell")}续费提醒</a>
+<div class="actions"><a class="btn primary shop-cta" href="/own/" data-event="own_product_click" data-channel="own">{icon("Store")}自营商城</a>
+<a class="tg" data-event="channel_click" data-channel="telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/wzrjjl">{icon("Send")} TG 日报</a>
+<a class="btn remind" href="/tools/renewal-reminder/"><span class="bell">{icon("Bell")}</span>续费提醒</a>
 <button class="menu" aria-label="菜单" aria-controls="nav" aria-expanded="false">{icon("Menu")}</button></div></div></header>
 <main id="main" class="wrap">{trail(parts) if route!='/' else ''}{body}</main>
 <footer class="base" id="warranty"><div class="wrap">
 <div class="foot">
 <div>{brand()}<p>独立的海外 AI 订阅比价与排障平台。<br>本站同时经营自营店，与各产品厂商无隶属关系。</p>{badge}</div>
-<section><h2>订阅服务</h2><a href="/products/">全部商品</a><a href="/platforms/">服务平台</a><a href="/own/">自营商城</a><a href="/tools/price-alert-threshold/">降价监测</a></section>
+<section><h2>订阅服务</h2><a href="/products/">全部商品</a><a href="/platforms/">服务平台</a><a href="/own/">自营商城</a>{own_quick_links()}<a href="/tools/price-alert-threshold/">降价监测</a><a href="/tools/renewal-reminder/">续费提醒</a></section>
 <section><h2>数据与方法</h2><a href="/support/#method">来源与分类</a><a href="/merchants/">商家报价档案</a><a href="/support/#disclosure">利益披露</a><a href="/api/schema/">行情数据接口</a><a href="/submit/">报价纠错</a></section>
 <section><h2>帮助中心</h2><a href="/guide/">排障与工具</a><a href="/posts/">文章列表</a><a href="/support/#terms" data-event="support_click">售后与退款规则</a><a href="/support/#privacy">隐私政策</a></section>
 </div><div class="legal"><span>© 2026 数卡星球　Shuka Planet</span><span>价格与库存以原页面为准</span>
-<a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="noopener noreferrer nofollow" data-event="own_product_click" data-channel="16688">16688 店铺信息 {icon('ArrowUpRight')}</a>
+<a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="noopener" data-event="own_product_click" data-channel="16688">16688 店铺信息 {icon('ArrowUpRight')}</a>
 <a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">Telegram 日报 {icon('ArrowUpRight')}</a></div>
 </div></footer>
 <dialog class="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><h2 id="sheet-title">报价详情</h2><button aria-label="关闭" data-close>{icon('X')}</button></div><div id="sheet-content"></div></dialog>
 </body></html>'''
+
+def own_quick_links():
+    """Footer shortcuts to the shop's own listings for the plans it always stocks."""
+    if not _QUICK:
+        import v5_data
+        items={p['id']:p for p in v5_data.load()['own']}
+        _QUICK.extend(btn(f'{p["name"]} {money(p["price"])}',p['url'],'','', 'own_product_click',k,'16688')
+                      for k in ('chatgpt-plus','claude-pro','gemini-pro') if (p:=items.get(k)) and buyable(p))
+    return ''.join(_QUICK)
+_QUICK=[]
 
 def section(title,link='',url='',sub=''):
     return f'<div class="sec-head"><h2>{title}</h2><span>{esc(sub)}</span>{btn(link,url,i="ChevronRight") if url else ""}</div>'
@@ -147,10 +164,11 @@ def product_tile(p):
 
 def hot_list(m):
     items={p['id']:p for p in m['own']}
+    # Homepage picks: listings that do not ask for the buyer's password (see buyable).
     rows=''.join(f'''<a href="{path(p)}" class="hot-row" data-event="own_product_click" data-product="{p['id']}" data-channel="own">
        {logo(p['id'])}<strong>{esc(p['name'])}</strong>
        <b>{money(p['price'])}</b><small>/ {esc(p['period'])}</small>{icon('ChevronRight')}</a>'''
-       for pid in ['claude-pro','gemini-pro','youtube-premium','grok-plus'] if (p:=items.get(pid)))
+       for pid in ('claude-pro','gemini-pro','grok-plus','chatgpt-go') if (p:=items.get(pid)) and buyable(p))
     return f'''<section class="paper hot">{section("热门订阅","全部商品","/products/")}
       {rows}<p class="source-line">自营售价 · {m['own_data']['updated']}　{"部分价格有差异，见详情" if any(conflict(p) for p in m["own"]) else "以商品页为准"}</p></section>'''
 
@@ -182,6 +200,7 @@ def lead(m):
     price=money(own['price'])
     warranty=own['warranty']
     label=f'本人号 · 质保 {warranty}' if re.fullmatch(r'\d+天',warranty) else '查看服务说明'
+    buy=store_link(own,True)
     return f'''<section class="paper main-price">
        <div class="sec-head">{price_header()}{median_note(m)}</div>
        <div class="focus-data dual-price">
@@ -192,7 +211,7 @@ def lead(m):
            {change(m["history"])}</div>
          {spark(m["history"])}</div>
        <div class="mini-stats"><span>{s["count"]} 条同类报价<b>{money(s["min"])} – {money(s["max"])}</b></span>
-         {btn("对比报价","#quotes",i="")}{btn("自营详情",path(own),i="ArrowRight",event="own_product_click",pid=PLUS,channel="own")}</div>
+         {buy}{btn("对比报价","#quotes",i="")}{btn("自营详情",path(own),i="ArrowRight",event="own_product_click",pid=PLUS,channel="own")}</div>
        </section>'''
 
 
@@ -204,11 +223,13 @@ def comp(m,all_products=True):
     rows=[]
     own=next((p for p in m['own'] if p['id']==PLUS),None)
     visible=0
-    for position,q in enumerate(m['quotes']):
+    # The own quote is always shown first and marked; every other row keeps its price order.
+    # position stays the price-order index so a correction can still point at one quote.
+    for position,q in sorted(enumerate(m['quotes']),key=lambda item:not item[1]['own']):
         visible+=int(q['direct'])
         hidden='' if q['direct'] and visible<=8 else ' hidden' 
         label=seller_name(q['shop'])
-        extra=f'<span class="own-flag">自营</span>' if q['own'] else ''
+        extra='<span class="own-flag">本站自营</span>' if q['own'] else ''
         # A more recent shop check can supplement the live table, never past days.
         if (q['own'] and own and q['platform']=='16688' and q['price']==own['price']
             and own['collected_at'] >= m['asof'][:10] and own['url']==q['url']):
@@ -228,9 +249,12 @@ def comp(m,all_products=True):
         source='数卡星球' if q['own'] else 'CardNav'
         details={k:q.get(k,'') for k in ('shop','title','warranty','stock_text','url','platform','collected_at','delivery','risk','authorization','own','merchant_id','price','product_id','mode','verification')}
         details["position"]=position
+        # The dialog offers the shop link as a purchase only while the listing may be bought.
+        details["offer"]=bool(q['own'] and own and buyable(own))
         cover_class=' class="explicit-cover"' if '质保' in q['warranty'] else ''
         attrs=esc(script_data(details))
-        rows.append(f'''<tr{hidden} data-mode="{'direct' if q['direct'] else 'bare'}" data-kind="{TYPES[q['delivery']]}" data-price="{q['price']}" data-stock="{int(stock=='有货')}" data-quote="{attrs}">
+        row_class=' class="is-own"' if q['own'] else ''
+        rows.append(f'''<tr{hidden}{row_class} data-mode="{'direct' if q['direct'] else 'bare'}" data-kind="{TYPES[q['delivery']]}" data-price="{q['price']}" data-stock="{int(stock=='有货')}" data-quote="{attrs}">
         <td><div class="seller">{esc(label)}{extra}</div><span class="stock {'yes' if stock=='有货' else ''}">{esc(stock)}</span></td>
         <td class="quote-price">{money(q['price'])}</td><td>{esc(q['delivery'])}</td><td{cover_class}>{esc(q['warranty'])}</td>
         <td>{esc(source)}<span class="source-extra"> / {esc(q['platform'])}</span></td>
@@ -260,7 +284,7 @@ def comp(m,all_products=True):
 
 def shop_section(m):
     indexed={p['id']:p for p in m['own']}
-    tiles=''.join(product_tile(indexed[k]) for k in (PLUS,'claude-pro','gemini-pro','youtube-premium') if k in indexed)
+    tiles=''.join(product_tile(indexed[k]) for k in (PLUS,'claude-pro','gemini-pro','chatgpt-go') if k in indexed and buyable(indexed[k]))
     return f'''<section class="block" id="direct-express">
     {section('自营商城','查看全部','/own/', '数卡星球独立提供服务')}
     <div class="paper tiles" id="vendors">{tiles}</div><a class="after-link" href="/support/#terms">{icon("ShieldCheck")}查看自营售后范围与退款说明{icon("ChevronRight")}</a>
@@ -286,17 +310,37 @@ def home(m):
 def intro(title,desc,side=''):
     return f'<div class="intro sub"><div><h1>{esc(title)}</h1><p>{esc(desc)}</p></div>{side}</div>'
 
-def store_link(p, compact=False):
-    """Link only to the matching product. A listing is not proof of seller authorization."""
+def listed_link(p):
+    """The own goods URL while the listing is on sale; '' otherwise."""
     url=p.get('url','')
     if (p['price'] is None or p.get('stock_count')==0 or p.get('stock')=='缺货'
         or not re.fullmatch(r'https://www\.16688\.com\.cn/goods/G[0-9]+',url)):
         return ''
-    promote=(p.get('authorized') is True and p.get('verified') is True and
-             (p.get('stock_count') or 0)>0 and not p.get('credentials_required') and not conflict(p))
-    label='自营购买' if promote else '16688 自营详情'
-    style='btn' if compact or p.get('credentials_required') else 'btn primary'
-    return btn(label,url,style,'ArrowUpRight','own_product_click',p['id'],'16688')
+    return url
+
+def buyable(p):
+    """The listing may be offered for purchase: the last check saw it in stock, it does not ask
+    for the buyer's password and the latest shop price agrees with the ledger. A listing never
+    proves seller authorization, which every page states next to the link."""
+    stock=p.get('stock') or ''
+    in_stock=bool(stock) and not stock.startswith(('缺','无货','以商品页'))
+    return in_stock and bool(listed_link(p)) and not p.get('credentials_required') and not conflict(p)
+
+def store_link(p, compact=False):
+    """Link only to the matching own listing."""
+    url=listed_link(p)
+    if not url:
+        return ''
+    offer=buyable(p)
+    label=('去 16688 购买' if compact else '16688 自营购买') if offer else '16688 自营详情'
+    return btn(label,url,'btn primary' if offer else 'btn','ArrowUpRight','own_product_click',p['id'],'16688')
+
+def selling_points(p):
+    """What the shop states about its own listing. Only ledger text, never invented claims,
+    and nothing for a listing that asks for the buyer's password."""
+    if p['price'] is None or p.get('credentials_required'):
+        return []
+    return [h for h in p.get('highlights') or [] if h]+[p['conditions']]
 
 def own(m):
     cards=[]
@@ -387,16 +431,22 @@ def product(m,p):
         <div><dt>交付方式</dt><dd>{esc(p['fulfillment'])}</dd></div>
         <div><dt>库存状态</dt><dd>{esc(p['stock'])}</dd></div></dl>''' if listed else ''
     caution='<small>商品说明涉及账号密码，请勿分享登录凭据</small>' if p['credentials_required'] else ''
+    if not direct:
+        actions+=btn('自营商城','/own/','btn','ChevronRight','own_product_click','','own')
+    points=selling_points(p)
+    # The offer comes before the exclusions; the exclusions still sit right below it.
+    gain=('<div class="gain"><h3>自营提供</h3><ul>'+''.join(f'<li>{icon("Check")}{esc(h)}</li>' for h in points)+'</ul></div>') if points else ''
     body=f'''<div class="product-head named">{logo(pid)}<div><h1>{name}</h1><p>{esc(p["brand"])} · {esc(summary)}</p></div></div>
     <div class="product-grid">
     <section class="paper summary"><div class="spread"><h2>价格概览</h2>{median_note(m) if plus else ''}</div>
     <div class="values">{price_cells}</div>
     <p class="dateline">{icon("Clock3")} {esc(note)}</p>
+    {gain}<div class="cta">{caution}{actions}</div>
     <div class="tip">{icon("ShieldCheck")}<div><b>{protection if listed else '套餐选择'}</b><p>{tip}</p>{limits}</div></div>
     </section>
     <aside class="paper purchase"><div class="spread"><h2>{'适用条件' if listed else '官方订阅'}</h2>{service if listed else ''}</div>
     <p>{esc(risk) if listed else '暂无自营报价。请在官方页面确认当前套餐、账号资格和付款方式。'}{conflict(p)}</p>
-    {detail}<div class="pair">{actions}</div></aside>
+    {detail}</aside>
     </div>'''
 
     if plus:

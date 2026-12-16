@@ -1,5 +1,5 @@
 """Local-only subscription reminders and target prices."""
-from v5_site import btn, conflict, esc, icon, intro, money, script_data, shell
+from v5_site import btn, conflict, esc, icon, intro, money, script_data, shell, store_link
 
 
 RENEW = '/tools/renewal-reminder/'
@@ -48,9 +48,11 @@ def render(renew, m):
         section, action, pict, list_title = '添加订阅', '保存提醒', 'CalendarClock', '我的订阅'
         hint = '保存后可查看到期倒计时，下载 .ics 文件并导入系统日历。'
         note = '网页关闭后不会主动通知。请下载 .ics 文件，导入系统日历并开启提醒。修改或移除记录后，已导入的日历事件需自行更新。'
-        more = f'''<section class="paper vw-panel"><h2>续费前先比价</h2>
-<p>ChatGPT Plus 直充带质保中位价 <b>{money(m["summary"]["median"])}</b>（{esc(m["asof"][:10])}）。续费前核对账号归属、到期时间和质保范围。</p>
-{btn('查看严选报价', '/#quotes')}</section>'''
+        # A reader whose plan is expiring is one step from renewing: lead with the own listing.
+        plus = products.get('chatgpt-plus')
+        more = f'''<section class="paper vw-panel vw-buy"><h2>续费前先比价</h2>
+<p>自营 ChatGPT Plus <b>{money(plus["price"])}</b>（{esc(plus["conditions"])}），直充带质保中位价 <b>{money(m["summary"]["median"])}</b>（{esc(m["asof"][:10])}）。续费前核对账号归属、到期时间和质保范围。</p>
+{store_link(plus, True)}{btn('查看严选报价', '/#quotes')}</section>'''
     else:
         route, title = WATCH, '订阅降价监测'
         desc = '保存商品目标价，每次打开时对照最近一次公开报价。下方公告列出 ChatGPT Plus 每日中位价变化。'

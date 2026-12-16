@@ -19,6 +19,39 @@ def contents(markup):
     toc=''.join(f'<a href="#{k}">{label}</a>' for k,label in found)
     return markup,('<nav class="toc" aria-label="本页目录"><h2>本页目录</h2>'+toc+'</nav>' if len(found)>1 else '')
 
+def _own_strip(p,english):
+    """One line under the standfirst: the own listing for this topic and a direct link."""
+    if not p or not ui.buyable(p):
+        return ''
+    name=f'<a href="{path(p)}" data-event="own_product_click" data-channel="own" data-product="{p["id"]}">{esc(p["name"])}</a>'
+    if english:
+        text=f'<b>Shuka Planet store</b>{name}<span class="own-price">{ui.money(p["price"])}</span><span>/ month · terms in Chinese</span>'
+    else:
+        text=f'<b>自营</b>{name}<span class="own-price">{ui.money(p["price"])}</span><span>{esc(p["conditions"])}</span>'
+    return f'<p class="own-strip">{text}{ui.store_link(p,True)}</p>'
+
+def _own_card(p,english):
+    """Sidebar block for content pages: the buyable own listing, or the reason it is not offered."""
+    if p and ui.buyable(p):
+        name=f'<b><a href="{path(p)}" data-event="own_product_click" data-channel="own" data-product="{p["id"]}">{esc(p["name"])}</a></b>'
+        return (f'<div class="own-offer">{name}<span class="own-price">{ui.money(p["price"])} <small>/ '
+                f'{"month" if english else "月"}</small></span>'
+                +('' if english else f'<small>{esc(p["conditions"])}</small>')
+                +f'{ui.store_link(p,True)}{btn("Terms" if english else "服务详情",path(p),i="ChevronRight")}</div>')
+    if p:
+        if p.get('credentials_required'):
+            note=('The seller asks for your password. Never share your password or verification codes. '
+                  'Use the official channel instead.' if english else
+                  '店铺要求提供账号密码。请勿分享密码或验证码，建议使用官方渠道。')
+        else:
+            note=('The shop shows a different price or no stock. Check the 16688 page before paying.' if english
+                  else '店铺展示价与本站记录不一致或暂时无货，请以 16688 商品页为准。')
+        name=f'<b><a href="{path(p)}">{esc(p["name"])}</a></b>'
+        return f'<div class="own-offer">{name}<small>{note}</small>{btn("Read the notice" if english else "查看说明",path(p))}</div>'
+    note='This plan has no own listing yet.' if english else '这款商品暂无自营报价。'
+    label='Own store' if english else '逛自营商城'
+    return f'<div class="own-offer"><small>{note}</small>{btn(label,"/own/","btn primary",i="ArrowRight",event="own_product_click",channel="own")}</div>'
+
 def article(m,url,title,desc,markup,day,kind='指南',footer='',active='/guide/'):
     english=url.startswith('/en/')
     parent=('/en/','English') if english else ('/posts/','文章列表') if kind=='文章' else ('/guide/','排障与工具')
@@ -33,7 +66,12 @@ def article(m,url,title,desc,markup,day,kind='指南',footer='',active='/guide/'
         key=next((k for k in ('gemini','claude','youtube','grok','codex','perplexity','cursor','midjourney') if k in url+title.lower()),'chatgpt')
         related=next(p for p in m['products'] if p['id'].startswith(key))
     links=btn(related['name'],path(related),i='ArrowUpRight')+btn('订阅比价','/#quotes',i='ChevronRight')+btn('售后与退款','/support/#terms',i='ChevronRight')
-    asides=f'<aside>{toc}<div class="takeaways"><h2>相关服务</h2>{links}</div></aside>'
+    # Service and API pages explain the store; they do not sell in passing.
+    selling=url not in ('/support/','/api/schema/')
+    own={p['id']:p for p in m['own']}.get(related['id'])
+    strip=_own_strip(own,english) if selling else ''
+    card=_own_card(own,english) if selling else ''
+    asides=f'<aside>{toc}<div class="takeaways"><h2>相关服务</h2>{card}{links}</div></aside>'
     if not footer and not english and url!='/support/':
         footer='<section class="block">'+section('更多指南','全部文章','/posts/')+ui.reads()+'</section>'
     source='数卡星球编辑整理' if not tool else '数卡星球工具'
@@ -44,7 +82,7 @@ def article(m,url,title,desc,markup,day,kind='指南',footer='',active='/guide/'
         by+='　·　<a href="/support/#method">行情来源</a>'
     main=f'''<div class="reader paper"><article>
        <h1>{esc(title)}</h1><p class="by">{icon('Clock3')}{by}</p>
-       <p class="standfirst">{esc(desc)}</p>
+       <p class="standfirst">{esc(desc)}</p>{strip}
        <div class="prose tool">{markup}</div></article>{asides}</div>{footer}'''
     schema=[] if tool or url=='/support/' else [{'@type':'Article','headline':title,'description':desc,
        'mainEntityOfPage':DOMAIN+url,'dateModified':day,'author':{'@type':'Organization','name':'数卡星球','url':DOMAIN+'/support/'}}]

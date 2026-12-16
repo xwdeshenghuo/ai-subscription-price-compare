@@ -406,3 +406,34 @@ html:has(dialog[open]){overflow:hidden}
   .mini-stats{gap:9px}
   .mini-stats b{font-size:13px}
 }
+/* 2026-12-16: direct routes to the own listing. The own quote keeps the first row, the hero
+   leads with the shop button, and the median becomes a reference figure. */
+.shop-cta{display:none}
+.mini-stats{flex-wrap:wrap}
+.mini-stats .btn{min-height:44px;padding-inline:20px}
+.market-price .hero-value{font-size:clamp(20px,1.75vw,27px);color:var(--text)}
+.quotes tbody tr.is-own{background:var(--wash)}
+.quotes tbody tr.is-own:hover{background:#e5edff}
+.own-flag{background:var(--brand);color:#fff}
+.gain{margin-top:18px}
+.gain h3{font-size:15px;margin-bottom:8px}
+.gain ul{list-style:none;padding:0;margin:0}
+.gain li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.6;color:var(--text);margin:6px 0}
+.gain li .ic{color:var(--green);width:17px;height:17px;margin-top:3px;flex:none}
+.summary .cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+.summary .cta .btn{min-height:44px}
+.summary .cta small{width:100%;color:var(--warm)}
+.product-grid>.purchase{align-self:start}
+.vw-buy .btn{margin:8px 10px 0 0}
+@media(max-width:890px){.shop-cta{display:inline-flex}}
+.bar nav .narrow-only{display:none}
+/* Brand, shop button, reminder button and menu need 387 px side by side. */
+@media(max-width:389px){.actions .remind{display:none}.bar nav.open .narrow-only{display:flex}}
+@media(max-width:720px){
+  .actions .bell{display:none}
+  .summary .cta{display:none}
+  .market-price .hero-value{font-size:21px}
+  .dual-price{grid-template-columns:1.25fr 1fr}
+  .mini-stats .btn{order:-1;width:100%}
+  .gain li{font-size:13px}
+}

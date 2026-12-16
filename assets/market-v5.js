@@ -94,8 +94,8 @@
   });
   function offer(row){
     const q=JSON.parse(row.dataset.quote);
-    $('#sheet-title').textContent='报价详情';
-    box.replaceChildren(tag('h3',q.shop+' · ¥'+q.price),tag('p',q.title));
+    $('#sheet-title').textContent=q.own?'自营报价':'报价详情';
+    box.replaceChildren(tag('h3',q.own?'数卡星球自营 · ¥'+q.price:q.shop+' · ¥'+q.price),tag('p',q.title));
     const fields=tag('dl','');
     const facts=[['交付方式',q.delivery],['商家标注质保',q.warranty],['库存',q.stock_text],
       ['记录来源',(q.own?'数卡星球自营':'CardNav')+' / '+q.platform],['数据时间',(q.collected_at||'待核实').slice(0,16).replace('T',' ')],
@@ -107,20 +107,24 @@
       const archive=tag('a','历史报价','btn'); archive.href='/merchants/#'+q.merchant_id;links.append(archive);
     }
     if(/^https:\/\//.test(q.url)){
-      const source=tag('a',q.own?'16688 自营商品':'原始来源','btn');source.href=q.url;source.target='_blank';source.rel='noopener noreferrer nofollow';
+      // The own shop may see that the buyer came from here; other sites stay unlisted.
+      const source=tag('a',q.own?(q.offer?'去 16688 购买':'16688 自营详情'):'原始来源',q.own&&q.offer?'btn primary':'btn');
+      source.href=q.url;source.target='_blank';source.rel=q.own?'noopener':'noopener noreferrer nofollow';
       Object.assign(source.dataset,{event:q.own?'own_product_click':'merchant_click',channel:q.own?'16688':'merchant',product:q.product_id,category:row.dataset.kind});
       links.append(source);
     }
     const correction=tag('a','反馈报价错误','text-link');
     correction.href='/submit/#quote-'+q.position;
-    box.append(fields,tag('p',q.risk+'。请向原商家核实条款。','tip'),links,correction);
+    box.append(fields,tag('p',q.own?'自营订单由数卡星球按订单规则提供售后。':q.risk+'。请向原商家核实条款。','tip'),links,correction);
     sheet.showModal();
   }
   const comparison=$('.comparison');
   if(comparison){
     const rows=$$('#qBody tr'), stock=$('.available'), sort=$('.sorting'), type=$('.delivery'), paging=$('.pagination');
     const [back,next]=$$('button',paging);
-    const limit=8;
+    // The direct group is the page's main table and is short enough to show in full; the
+    // wider groups keep a pager. One page means no "1 / 0".
+    const limit=()=>mode==='direct'?rows.length:12;
     let mode='direct', page=0;
     const notes={
       direct:'充值到本人账号，商家明确写有质保。第三方售后承诺未经本站核验。',
@@ -131,14 +135,17 @@
       const show=rows.filter(r=>(mode==='all'||mode===r.dataset.mode)&&(!stock.checked||r.dataset.stock==='1')&&(type.value==='all'||type.value===r.dataset.kind));
       const ordered=sort.value==='asc'?rows.slice():rows.slice().reverse();
       if(sort.value==='desc')show.reverse();
-      const part=new Set(show.slice(page*limit,(page+1)*limit));
+      // The flagged own quote keeps the first row in either sort order.
+      ordered.sort((a,b)=>Number(b.classList.contains('is-own'))-Number(a.classList.contains('is-own')));
+      const size=limit();
+      const part=new Set(show.slice(page*size,(page+1)*size));
       for(const r of ordered)r.hidden=!part.has(r);
       $('#qBody').replaceChildren(...ordered);
       $('.empty').hidden=show.length>0;
       $('.context-note span').textContent=notes[mode];
       $('span',paging).textContent='共 '+show.length+' 条报价';
-      $('b',paging).textContent=(show.length?page+1:0)+' / '+Math.ceil(show.length/limit);
-      back.disabled=page===0;next.disabled=(page+1)*limit>=show.length;
+      $('b',paging).textContent=(show.length?page+1:0)+' / '+Math.max(1,Math.ceil(show.length/size));
+      back.disabled=page===0;next.disabled=(page+1)*size>=show.length;
     }
     function change(category){
       page=0; draw();track('compare_filter',{product:'chatgpt-plus',channel:'compare',category});

@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 import v5_data
-from v5_site import money,path,store_link,median_note
+from v5_site import money,path,store_link,median_note,conflict
 
 ROOT=Path(__file__).resolve().parents[1]
 def doc(url):
@@ -33,7 +33,8 @@ class PublicPages(unittest.TestCase):
                     if store_link(p):
                         self.assertEqual(text.count(store_link(p)),2)
                 else:
-                    self.assertNotIn('/goods/',text)
+                    # Nothing in the page body points at a shop listing; the footer is site-wide.
+                    self.assertNotIn('/goods/',text.split('<main',1)[1].split('</main>',1)[0])
                     self.assertNotIn('自营售价',text)
                 self.assertEqual(product.get('offers',{}).get('price'),p['price'])
                 self.assertNotIn('availability',product.get('offers',{}))
@@ -48,12 +49,106 @@ class PublicPages(unittest.TestCase):
     def test_store_link(self):
         p=next(x for x in self.m['own'] if x['id']=='chatgpt-plus')
         for values in ({'url':'https://www.16688.com.cn/shop/S833876'},
-                       {'url':'https://other.example/goods/G123'},{'stock_count':0},{'price':None}):
+                       {'url':'https://other.example/goods/G123'},{'stock_count':0},{'price':None},{'stock':'缺货'}):
             self.assertFalse(store_link({**p,**values}))
+        # A link may offer a purchase only while the listing was seen in stock, does not ask for
+        # the buyer's password and agrees with the latest shop price.
+        self.assertIn('购买',store_link(p))
+        self.assertIn('购买',store_link(p,True))
+        for values in ({'credentials_required':True},{'stock':'以商品页为准'}):
+            link=store_link({**p,**values})
+            self.assertTrue(link)
+            self.assertNotIn('购买',link)
         for x in self.m['own']:
-            if not x['authorized'] or not x['verified']:
-                self.assertNotIn('购买',store_link(x))
-        self.assertNotIn('购买',store_link(dict(p,stock_count=None,authorized=True,verified=True)))
+            unseen=not x['stock'] or x['stock'].startswith(('缺','无货','以商品页'))
+            blocked=x['credentials_required'] or conflict(x) or unseen
+            self.assertEqual('购买' in store_link(x),bool(store_link(x)) and not blocked)
+
+    def test_own_routes(self):
+        """The own listing is the first thing a visitor can act on, and it says that it is own."""
+        plus=next(x for x in self.m['own'] if x['id']=='chatgpt-plus')
+        for u in ('/','/products/chatgpt-plus/'):
+            text=doc(u)
+            self.assertLess(text.index(plus['url']),text.index('id="quotes"'))
+            self.assertEqual(text.count('class="is-own"'),1)
+            first=text.split('id="qBody"',1)[1].split('<tr',1)[1].split('</tr>',1)[0]
+            self.assertTrue(first.startswith(' class="is-own" data-mode="direct"'),first[:80])
+            self.assertIn('本站自营',first)
+            self.assertIn('&quot;offer&quot;:true',first)
+        # Only the own shop sees this site as the referrer; other external links stay unlisted.
+        official=next(x for x in self.m['products'] if x['id']=='chatgpt-plus')['official_url']
+        page=doc('/products/chatgpt-plus/')
+        vendor=re.findall(r'<a [^>]*href="'+re.escape(official)+r'"[^>]*>',page)
+        self.assertTrue(vendor)
+        for tag in vendor:
+            self.assertIn('nofollow',tag)
+        for u in ('/','/products/chatgpt-plus/','/own/'):
+            text=doc(u)
+            own=re.findall(r'<a [^>]*href="https://www\.16688\.com\.cn/(?:goods/G[0-9]+|shop/S833876)/?"[^>]*>',text)
+            self.assertTrue(own)
+            for tag in own:
+                self.assertIn('rel="noopener"',tag)
+                self.assertNotIn('nofollow',tag)
+        # Every page offers the shop in the header bar and the always-stocked plans in the footer.
+        footer=doc('/posts/').split('<footer',1)[1]
+        self.assertIn('class="btn primary shop-cta"',doc('/posts/'))
+        for key in ('chatgpt-plus','claude-pro','gemini-pro'):
+            item=next(x for x in self.m['own'] if x['id']==key)
+            self.assertIn(item['url'],footer)
+        self.assertIn('/tools/renewal-reminder/',footer)
+        # Bar, shop button, reminder button and menu do not fit below 390 px: the menu lists the tools.
+        nav=doc('/posts/').split('<nav aria-label="主导航"',1)[1].split('</nav>',1)[0]
+        self.assertIn('<a class="narrow-only" href="/tools/renewal-reminder/">',nav)
+        self.assertIn('class="btn remind"',doc('/posts/'))
+        # The home page recommends listings that do not ask for the buyer's password.
+        home=doc('/')
+        picks=home.split('<section class="paper hot">',1)[1].split('</section>',1)[0]+home.split('class="paper tiles"',1)[1].split('</div>',1)[0]
+        self.assertNotIn('/products/youtube-premium/',picks)
+        self.assertNotIn('G92610770',picks)
+        self.assertIn('/products/chatgpt-go/',picks)
+
+    def test_own_selling_points(self):
+        """A product page states only the selling points recorded for its own listing."""
+        for p in self.m['products']:
+            body=doc(path(p)).split('<main',1)[1].split('</main>',1)[0]
+            text=body.split('id="quotes"',1)[0]
+            with self.subTest(u=path(p)):
+                offered=p['price'] is not None and not p['credentials_required']
+                self.assertEqual('自营提供' in text,offered)
+                for line in p.get('highlights',[]):
+                    self.assertIn(line,text)
+                if offered:
+                    # The points come before the terms and the buy button follows them directly.
+                    self.assertLess(text.index('自营提供'),text.index('class="cta"'))
+                    self.assertLess(text.index('class="cta"'),text.index('class="tip"'))
+                    self.assertIn(p['conditions'],text.split('class="gain"',1)[1].split('class="cta"',1)[0])
+
+    def test_own_on_reading_pages(self):
+        """Guide, tool and English pages carry the listing for their topic; service pages do not sell."""
+        for u in ('/guide/error-payment-not-approved/','/en/card-declined/'):
+            main=doc(u).split('<main',1)[1].split('</main>',1)[0]
+            with self.subTest(u=u):
+                self.assertIn('class="own-strip"',main)
+                self.assertIn('class="own-offer"',main)
+                self.assertIn('/goods/G25645664',main)
+                self.assertIn('去 16688 购买',main)
+        self.assertIn('Shuka Planet store',doc('/en/card-declined/'))
+        self.assertNotIn('class="own-offer"',doc('/api/schema/').split('<main',1)[1])
+        for u in ('/support/','/api/schema/'):
+            self.assertNotIn('class="own-strip"',doc(u))
+        # The renewal tool is built separately and leads with the own listing as well.
+        renew=doc('/tools/renewal-reminder/').split('<main',1)[1].split('</main>',1)[0]
+        self.assertIn('/goods/G25645664',renew)
+        self.assertIn('去 16688 购买',renew)
+        # A plan without an own listing says so and sends the reader to the store.
+        missing=[p for p in self.m['products'] if p['price'] is None]
+        self.assertTrue(missing)
+        for p in missing:
+            text=doc(path(p))
+            with self.subTest(u=path(p)):
+                self.assertIn('暂无自营报价',text)
+                self.assertNotIn('/goods/',text.split('<main',1)[1].split('</main>',1)[0])
+                self.assertIn('href="/own/"',text.split('class="phone-dock"',1)[1].split('</div>',1)[0])
 
     def test_median_note(self):
         for prices in ([],[100],[100,120],[100,110,120],[117,117]):

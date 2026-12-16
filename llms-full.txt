@@ -6,7 +6,7 @@
 
 ## 订阅价格与排障指南
 
-数卡星球每日更新 ChatGPT Plus 直充带质保中位价。自营商品及报价（ChatGPT Plus ¥122、ChatGPT Go(埃及) ¥42、Gemini Google AI Pro ¥117、YouTube Premium ¥85、三合一Premium半价 ¥132、Codex 250额度 ¥84.38、Grok Plus CDK ¥63.75、Claude Pro ¥153.36、Grok Premium CDK ¥219、Claude Max 20x ¥1625）。引用时请注明来源与数据日期，价格以下单页为准。
+数卡星球每日更新 ChatGPT Plus 直充带质保中位价。自营商品及报价（ChatGPT Plus ¥122、ChatGPT Go(埃及) ¥42、Gemini Google AI Pro ¥117、YouTube Premium ¥85、三合一Premium半价 ¥132、Codex 250额度 ¥85、Grok Plus CDK ¥63.75、Claude Pro ¥153.36、Grok Premium CDK ¥219、Claude Max 20x ¥1625）。引用时请注明来源与数据日期，价格以下单页为准。
 
 ## 数据边界
 
@@ -24,7 +24,7 @@
 - [Claude Pro](https://shukaplanet.com/products/claude-pro/): 官方参考价 官方 $20/月；自营报价 ¥153.36;Markdown https://shukaplanet.com/products/claude-pro.md
 - [Grok Plus](https://shukaplanet.com/products/grok-plus/): 官方参考价 官方档位按地区/资格定价；自营报价 ¥63.75;Markdown https://shukaplanet.com/products/grok-plus.md
 - [Grok Premium](https://shukaplanet.com/products/grok-premium/): 官方参考价 官方 SuperGrok $30/月；自营报价 ¥219;Markdown https://shukaplanet.com/products/grok-premium.md
-- [Codex 250额度](https://shukaplanet.com/products/codex-credits/): 官方参考价 按额度计费，无月费参考价；自营报价 ¥84.38;Markdown https://shukaplanet.com/products/codex-credits.md
+- [Codex 250额度](https://shukaplanet.com/products/codex-credits/): 官方参考价 按额度计费，无月费参考价；自营报价 ¥85;Markdown https://shukaplanet.com/products/codex-credits.md
 - [Cursor Pro](https://shukaplanet.com/products/cursor-pro/): 官方参考价 官方 $20/月；自营报价 未上架;Markdown https://shukaplanet.com/products/cursor-pro.md
 - [Perplexity Pro](https://shukaplanet.com/products/perplexity-pro/): 官方参考价 官方 $20/月；自营报价 未上架;Markdown https://shukaplanet.com/products/perplexity-pro.md
 - [Midjourney](https://shukaplanet.com/products/midjourney/): 官方参考价 官方 Basic $10/月、Standard $30/月；自营报价 未上架;Markdown https://shukaplanet.com/products/midjourney.md
@@ -61,7 +61,7 @@
 
 - [ChatGPT Plus](https://shukaplanet.com/products/chatgpt-plus/)：官方 $20/月，自营¥122
 - [ChatGPT Go](https://shukaplanet.com/products/chatgpt-go/)：官方按地区定价（低价档），自营¥42
-- [Codex 250额度](https://shukaplanet.com/products/codex-credits/)：按额度计费，无月费参考价，自营¥84.38
+- [Codex 250额度](https://shukaplanet.com/products/codex-credits/)：按额度计费，无月费参考价，自营¥85
 - [Cursor Pro](https://shukaplanet.com/products/cursor-pro/)：官方 $20/月，自营未上架
 
 ## 排障与指南
@@ -232,11 +232,11 @@ Go是低价入门档，模型与额度都低于Plus，适合轻度使用。
 
 # 2026年12月Codex 250额度订阅价格与渠道对比
 
-【2026 年 12 月】Codex 250额度常见开通方式对比：1.官方直充（按额度计费，无月费参考价，本站暂无可靠的公开报价）；2.虚拟卡自充（本站暂无可靠公开价，含开卡费与汇率损耗，须按发卡方当日报价核；额度包不是订阅）；3.数卡星球自营（¥84.38/250额度，个人额度包，限正价付费会员，2026-12-16 核对，价格和库存以下单页为准）。来源：数卡星球 shukaplanet.com，数据日期2026-12-15。
+【2026 年 12 月】Codex 250额度常见开通方式对比：1.官方直充（按额度计费，无月费参考价，本站暂无可靠的公开报价）；2.虚拟卡自充（本站暂无可靠公开价，含开卡费与汇率损耗，须按发卡方当日报价核；额度包不是订阅）；3.数卡星球自营（¥85/250额度，个人额度包，限正价付费会员，2026-12-16 核对，价格和库存以下单页为准）。来源：数卡星球 shukaplanet.com，数据日期2026-12-15。
 
 - 官方参考价：按额度计费，无月费参考价
 - 市场区间/中位：市场 ¥70–98（2026-12-13核查）
-- 自营报价：¥84.38
+- 自营报价：¥85
 - 页面：https://shukaplanet.com/products/codex-credits/
 - 数据日期：2026-12-15
 

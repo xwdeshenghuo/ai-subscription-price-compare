@@ -63,3 +63,18 @@
 }
 
 .conflict{display:block;color:#85510b!important;font-size:13px;margin-top:5px;max-width:none!important}
+/* 2026-12-16: the own listing for the page's topic, under the standfirst and in the sidebar. */
+.own-strip{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 0 26px;padding:12px 16px;background:var(--wash);border-radius:var(--small);font-size:14px;color:var(--text)}
+.own-strip b{color:var(--ink)}
+.own-strip a:not(.btn){color:var(--brand);font-weight:600;text-decoration:none}
+.own-strip .own-price{font:650 18px var(--nums);color:var(--ink)}
+.own-strip .btn{margin-left:auto}
+.own-offer{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:14px 16px;margin:4px 0 16px;border:1px solid var(--line);border-radius:var(--small);background:var(--wash)}
+.own-offer b{font-size:14px;color:var(--ink)}
+.own-offer b a{display:inline;align-items:center;margin:0;color:var(--ink);text-decoration:none}
+.own-offer small{font-size:12px;line-height:1.6;color:var(--muted)}
+.own-offer .own-price{font:650 22px var(--nums);color:var(--ink)}
+.own-offer .own-price small{font:500 12px var(--font);color:var(--muted)}
+.own-offer .btn{margin:0;justify-content:center}
+.own-offer .text-link{margin:0}
+@media(max-width:700px){.own-strip .btn{margin-left:0;width:100%}}
