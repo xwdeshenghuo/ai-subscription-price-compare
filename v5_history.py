@@ -58,7 +58,7 @@ def _record(day, q):
     return {
         "date": day, "title": q["title"], "price": q["price"], "delivery": q["delivery"],
         "warranty": q["warranty"], "direct": q["direct"], "shop": q["shop"],
-        "stock_text": "待核实" if q["own"] else q["stock_text"],
+        "stock_text": "当时未记录" if q["own"] else q["stock_text"],
         "collected_at": q["collected_at"], "source": "自营台账" if q["own"] else "CardNav"
     }
 
@@ -123,6 +123,7 @@ def _profile(merchant, dates):
     observed = {r["date"] for r in records}
     marks = "".join('<i class="seen"></i>' if d in observed else '<i></i>' for d in dates)
     name = seller_name(merchant["shop"])
+    source = "数卡星球自营" if merchant["source"] == "自营台账" else merchant["source"]
     rows = []
     for r in sorted(records, key=lambda row:row["date"], reverse=True):
         title = re.sub(r"[\U0001F000-\U0001FFFF\u2600-\u27bf\ufe0f\u200d\u200b]+", "", r["title"])
@@ -133,13 +134,13 @@ def _profile(merchant, dates):
     return f'''<details class="ma-shop" id="{esc(merchant["id"])}" data-name="{esc(merchant["shop"])}"
       data-groups="{esc(' '.join(sorted({r["delivery"] for r in latest})))}">
       <summary class="ma-grid">
-        <span class="ma-name">{esc(name)}<small>{esc(merchant["source"])} · {esc(merchant["platform"])}</small></span>
+        <span class="ma-name">{esc(name)}<small>{esc(source)} · {esc(merchant["platform"])}</small></span>
         <span class="ma-type">{esc(typ)}</span>
         <span class="ma-cover">{esc(cover)}</span>
         <span class="ma-days"><span aria-hidden="true">{marks}</span>{merchant["days"]} 天</span>
         <strong>{price}</strong>{icon("ChevronDown")}
       </summary>
-      <div class="ma-detail"><p>来源 {esc(merchant["source"])} · 最近记录 {esc(stamp)} · 质保依据商品标题及台账标注，实际保障范围须向商家核实。</p>
+      <div class="ma-detail"><p>来源 {esc(source)} · 最近记录 {esc(stamp)} · 质保信息来自商品标题或自营商品说明，具体保障范围请向商家确认。</p>
       <table><thead><tr><th>记录日期</th><th>商品标题</th><th>交付类型</th><th>质保标注</th><th>库存标注</th><th>当日报价</th></tr></thead>
       <tbody>{"".join(rows)}</tbody></table></div></details>'''
 
@@ -167,7 +168,7 @@ def archive(market):
     {cards}
     <div id="ma-empty" {'hidden' if shops else ''}>{"没有匹配的商家。请更换关键词或交付方式。" if shops else "暂时没有满足收录条件的商家。"}</div>
     </section>
-    <div class="ma-note"><p>按记录天数排列。蓝色短线表示最近 {min(9,len(dates))} 个采集日中有报价的日期，灰色代表未收录。缺少记录不代表商品下架。质保依据商家标注或自营台账，本站未核验第三方履约情况。</p>
+    <div class="ma-note"><p>按记录天数排列。蓝色短线表示最近 {min(9,len(dates))} 个采集日中有报价的日期，灰色表示没有记录。缺少记录不代表商品下架。质保信息来自商家标注或自营商品说明。本站未核验第三方履约情况。</p>
     {btn("报价来源与分类", "/support/#method")}{btn("查看历史数据", "/api/history.json")}</div>
     <script>
     (() => {{

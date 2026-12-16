@@ -58,7 +58,7 @@ def render(renew, m):
         choices['market'] = dict(pid='chatgpt-plus', label='ChatGPT Plus · 直充带质保中位价',
                                  price=m['summary']['median'], unit='月', date=m['asof'][:10])
         for pid, p in store.items():
-            choices[pid] = dict(pid=pid, label=p['name'] + ' · 自营台账',
+            choices[pid] = dict(pid=pid, label=p['name'] + ' · 自营报价',
                                 price=p['price'], unit=p['period'], date=p['collected_at'],
                                 disputed=bool(conflict(p)))
         form = '''<p id="vw-current" class="vw-current"></p>
@@ -69,8 +69,8 @@ def render(renew, m):
 <button class="text-link" id="vw-calc" type="button">计算并填入目标价</button></details>
 <p id="vw-preview" aria-live="polite"></p>'''
         section, action, pict, list_title = '设置目标价', '保存关注', 'Bookmark', '我的关注'
-        hint = '保存后在这里比较最新记录和目标价。再次保存同一商品和来源会更新目标价。'
-        note = '打开或刷新页面时核对价格，不提供后台监测或实时推送。自营台账单独更新，价格与店铺有出入时暂停判断。下单前请核实质保与库存。'
+        hint = '保存后可查看最新报价与目标价的差额。再次保存相同商品和来源会更新目标价。'
+        note = '仅在打开或刷新页面时比对价格，不提供后台监测或实时推送。自营报价单独更新，如与店铺标价不一致，会暂停比对。下单前请在店铺确认价格、库存和质保范围。'
         more = bulletin(m)
     options = ''.join(f'<option value="{esc(k)}">{esc(v["label"])}</option>' for k, v in choices.items())
     body = intro(title, desc, side) + f'''

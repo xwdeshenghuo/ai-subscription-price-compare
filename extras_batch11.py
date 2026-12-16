@@ -41,13 +41,13 @@ document.querySelectorAll('input').forEach(function(i){i.addEventListener('input
 <label><input type="checkbox"> 标题写明直充到自己账号（不是成品号/拼车）</label>
 <label><input type="checkbox"> 质保时长写明（保满30天与只保首登分清）</label>
 <label><input type="checkbox"> 充不上退款规则与时限写明</label>
-<label><input type="checkbox"> 不用提供验证码/密码（要的一律不买）</label>
-<label><input type="checkbox"> 报价与今日中位价差距能解释清</label>
+<label><input type="checkbox"> 交付无需提供密码或验证码</label>
+<label><input type="checkbox"> 已核对报价与同类中位价存在差异的原因</label>
 <div class="out" id="out"></div><script>
 function c(){var n=document.querySelectorAll('input:checked').length;
 out.textContent=n>=5?'五项齐全再下单，聊天与订单截图留好。':'还差 '+(5-n)+' 项，先问客服答清再付。';}
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('change',c)});c();</script>
-<p>本站不给第三方店铺评分背书，只提供自查方法；站长自营披露见页脚。</p>""", "../../")
+<p>这份清单仅供自行核对，不代表本站对第三方商家的推荐或担保。请查看<a href="/support/#disclosure">自营关系说明</a>。</p>""", "../../")
     # 4-7 品类长尾(未上架不标价,Go为自营)
     for slug, name, note in [
         ("chatgpt-go-check", "ChatGPT Go下单前自查", "看清Go与Plus功能/限额区别，先用免费版确认够用，单独核对地区和续费条件。"),

@@ -71,17 +71,17 @@ budget.addEventListener('input',calc);pref.addEventListener('change',calc);calc(
         if it.get("price") is not None:
             plat_prices[p].append(float(it["price"]))
     rows = "".join(
-        "<tr><td>%s</td><td>%d 条</td><td>%d 条标有货</td><td>¥%s</td></tr>"
+        "<tr><td>%s</td><td>%d 条</td><td>%d 条标注有货</td><td>¥%s</td></tr>"
         % (esc(p), n, plat_stock[p],
            round(statistics.median(plat_prices[p]), 2) if plat_prices[p] else "-")
         for p, n in plat.most_common())
-    page("tools/stock-monitor/", "ChatGPT Plus 渠道库存监控：各平台在售与有货样本",
-         "按平台统计今日公开报价在售条数与标有货条数，每日更新。库存以下单页为准。数卡星球整理。",
-         tool_css + ("<p>口径：本站每日抓取的公开报价快照（%s），不是实时库存。"
-                     "「标有货」是抓取时商家页面标注，没标注不等于缺货；下单前以下单页为准。</p>"
-                     "<table><tr><th>平台</th><th>在售样本</th><th>标有货</th><th>样本中位价</th></tr>%s</table>"
+    page("tools/stock-monitor/", "ChatGPT Plus 各平台库存与报价",
+         "按平台统计今日公开报价总数和标注有货的数量，每日更新。库存以下单页为准。数卡星球整理。",
+         tool_css + ("<p>以下为 %s 采集的公开报价，库存可能随时变化。"
+                     "“标注有货”仅表示采集时商家这样标注。未标注时库存未知，购买前请在商家页面确认。</p>"
+                     "<table><tr><th>平台</th><th>报价总数</th><th>标注有货</th><th>样本中位价</th></tr>%s</table>"
                      "<p>直充带质保今日中位价 ¥%s，完整报价见<a href=\"../../#quotes\">严选报价</a>。"
-                     "缺货时别追高价裸低价，等补货或选同口径中位价附近的。整理：数卡星球。</p>"
+                     "缺货时可等待补货，或查看交付方式和质保条件相同的其他报价。整理：数卡星球。</p>"
                      % (date_str, rows, med)), "../../")
 
     # ---- #147 订阅对比海报生成器(canvas 本地生成,带水印) ----

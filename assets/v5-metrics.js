@@ -5,7 +5,7 @@
 
   const hosts = new Set(['shukaplanet.com', 'www.shukaplanet.com']);
   const products = new Set([
-    'chatgpt-go', 'chatgpt-plus', 'claude-pro', 'codex-credits', 'cursor-pro', 'gemini-pro',
+    'chatgpt-go', 'chatgpt-plus', 'claude-pro', 'claude-max', 'codex-credits', 'cursor-pro', 'gemini-pro',
     'grok-plus', 'grok-premium', 'midjourney', 'perplexity-pro', 'youtube-premium', 'bundle-premium'
   ]);
   const channels = new Set([

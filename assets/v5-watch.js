@@ -53,7 +53,7 @@
   function compare(code, target) {
     const q = Object.hasOwn(choices, code) && choices[code];
     if (!q || q.price == null) return '暂无可比报价';
-    if (q.disputed) return '店铺与台账价格不一致，待核实';
+    if (q.disputed) return '自营报价与店铺标价不一致，暂停比对';
     const diff = Math.round(target * 100) - Math.round(q.price * 100);
     return !diff ? '等于目标价' : (diff > 0 ? '低于目标价 ' : '高于目标价 ') + money(Math.abs(diff) / 100);
   }
@@ -115,7 +115,7 @@
       el('name').required = product.value === 'other';
       el('custom').hidden = !el('name').required;
     } else {
-      el('current').textContent = '最近记录　' + quote(chosen());
+      el('current').textContent = '最近报价　' + quote(chosen());
       el('ref').value = chosen().price ?? '';
       calculate();
     }
@@ -162,15 +162,15 @@
     for (const r of rows) {
       const item = node(el('list'), 'div');
       item.className = 'vw-row';
-      node(item, 'h3', r.name);
       const q = Object.hasOwn(choices, r.code) && choices[r.code];
+      node(item, 'h3', renew ? r.name : q?.label || r.name.replace(/ · 自营台账$/, ' · 自营报价'));
       const days = renew ? day(r.end) - day(localToday()) : null;
       const status = renew ? (days > 0 ? '还有 ' + days + ' 天到期' : days ? '已到期 ' + (-days) + ' 天' : '今天到期')
         : compare(r.code, r.target);
       const line = node(item, 'b', status);
       if (!renew && q?.disputed) line.className = 'vw-rise';
       node(item, 'p', renew ? r.start + ' 至 ' + r.end + ' · 实付 ' + money(r.paid)
-        : '目标 ' + money(r.target) + ' · 记录 ' + quote(q));
+        : '目标 ' + money(r.target) + ' · 报价 ' + quote(q));
       const past = renew && new Date(remind(r) + 'T09:00') <= new Date();
       if (renew) node(item, 'p', '日历提醒 ' + remind(r) + ' 09:00' + (past ? '（已过）' : ''));
       const actions = node(item, 'div');

@@ -20,8 +20,8 @@ def build_batch8(page, write, st, kept, date_str, esc, errors, tool_css):
     document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""".replace("__MED__",str(med)),"../../")
     page("guide/renewal-failed/","AI订阅续费失败排查顺序","续费扣款失败先查余额、卡过期、自动续费开关和官方账单页，别连刷。数卡星球整理。",tool_css+"""
     <p>顺序：1. 看官方账单页的失败原因原文；2. 查卡余额与有效期；3. 查自动续费/订阅开关；4. 查发卡行境外线上交易开关；5. 等几小时再试一次，连刷会加重风控。仍失败保留账单截图找官方支持，验证码不要发给任何商家。</p>""","../../")
-    page("guide/price-median-explained/","中位价怎么看：为什么不只看最低价","最低价常对应保首登或无质保；中位价才是同档直充带质保的真实坐标。数卡星球整理。",tool_css+"""
-    <p>同一套餐，保首登、保2天、保满30天是三种风险产品。把报价按交付方式和质保分组后取中位数，才是能下单的坐标；只看最低价会被无质保报价误导。本站每日按直充带质保/裸低价分组标注。</p>""","../../")
+    page("guide/price-median-explained/","中位价怎么看：为什么不只看最低价","了解中位价的计算方法，以及如何对照交付方式和质保期限比较价格。数卡星球整理。",tool_css+"""
+    <p>同一套餐，有的报价只保证首次登录，有的标注质保 2 天或 30 天。本站将直充带质保与裸低价分开显示。</p><p>将同组报价从低到高排列，取中间一个价格。若有偶数条报价，取中间两个价格的平均值。这就是中位价。下单前仍要逐项核对质保期限和保障范围。</p>""","../../")
     page("en/renewal-failed/","AI subscription renewal failed? Checklist","Check billing page reason, balance, card expiry and issuer settings before retrying. By Shuka Planet.",tool_css+"""
     <p>Read the exact failure reason on the official billing page first. Then check balance, card expiry, auto-renew setting, and issuer international online payments. Wait before retrying; repeated attempts trigger risk control. Never send verification codes to any seller.</p>
     <p>Daily tracker: <a href="../../">shukaplanet.com</a>. Disclosure: operator also sells direct top-up. Prefer official payment.</p>""","../../")

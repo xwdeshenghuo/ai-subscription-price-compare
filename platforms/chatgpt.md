@@ -1,12 +1,12 @@
-# ChatGPT平台页
+# ChatGPT 套餐价格与常见问题
 
-官方价锚：Plus $20/月、Go按地区、Pro更高档
+官方参考价：Plus $20/月、Go按地区、Pro更高档
 
-## 档位
+## 套餐
 
 - [ChatGPT Plus](https://shukaplanet.com/products/chatgpt-plus/)：官方 $20/月，自营¥122
 - [ChatGPT Go](https://shukaplanet.com/products/chatgpt-go/)：官方按地区定价（低价档），自营¥42
-- [Codex 250额度](https://shukaplanet.com/products/codex-credits/)：额度包，无官方月费锚，自营¥85.75
+- [Codex 250额度](https://shukaplanet.com/products/codex-credits/)：按额度计费，无月费参考价，自营¥84.38
 - [Cursor Pro](https://shukaplanet.com/products/cursor-pro/)：官方 $20/月，自营未上架
 
 ## 排障与指南

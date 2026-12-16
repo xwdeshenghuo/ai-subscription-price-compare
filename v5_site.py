@@ -137,12 +137,7 @@ def conflict(p):
     seen=checks['observations'].get(p['id'])
     if seen is None or p['collected_at']!=checks['ledger'] or seen==p['price']:
         return ''
-    return f'<span class="conflict">{checks["checked"]} 店铺展示 {money(seen)}，与台账不同，以店铺展示价为准。</span>'
-
-def offer_note(p):
-    if p['price'] is None:
-        return '暂无自营商品，价格与适用条件请在官方页面核对。'
-    return f'{esc(p["conditions"]).replace(",","，")}。{esc(p["terms"])}。'
+    return f'<span class="conflict">{checks["checked"]} 店铺展示 {money(seen)}，与本站报价不同，以店铺展示价为准。</span>'
 
 def product_tile(p):
     return f'''<a href="{path(p)}" data-product="{p['id']}" data-event="own_product_click" data-channel="own" class="product-tile">
@@ -157,29 +152,49 @@ def hot_list(m):
        <b>{money(p['price'])}</b><small>/ {esc(p['period'])}</small>{icon('ChevronRight')}</a>'''
        for pid in ['claude-pro','gemini-pro','youtube-premium','grok-plus'] if (p:=items.get(pid)))
     return f'''<section class="paper hot">{section("热门订阅","全部商品","/products/")}
-      {rows}<p class="source-line">自营台账 · {m['own_data']['updated']}　{"部分价格有差异，见详情" if any(conflict(p) for p in m["own"]) else "价格以原页为准"}</p></section>'''
+      {rows}<p class="source-line">自营售价 · {m['own_data']['updated']}　{"部分价格有差异，见详情" if any(conflict(p) for p in m["own"]) else "以商品页为准"}</p></section>'''
 
 def price_header():
     return f'''<a href="/products/chatgpt-plus/" class="named">{logo(PLUS)}<h2>ChatGPT Plus</h2>{icon('ArrowUpRight')}</a>'''
 
-def lead(m):
-    from v5_chart import spark,change
-    s=m['summary']
+def median_note(m):
     prices=sorted(q['price'] for q in m['quotes'] if q['direct'])
     n=len(prices)
     if n and n%2==0:
-        mid=f'中间两条 {money(prices[n//2-1])} / {money(prices[n//2])} 均值'
+        a,b=prices[n//2-1:n//2+1]
+        middle=f'第 {n//2} 和第 {n//2+1} 条报价'
+        middle+=(f'均为 {money(a)}。' if a==b else f'分别为 {money(a)} 和 {money(b)}。')
+        result=f'{middle}取两者平均值，中位价为 {money(m["summary"]["median"])}。'
     elif n:
-        mid=f'中间一条 {money(prices[n//2])}'
+        result=f'排在正中间的第 {n//2+1} 条报价为 {money(prices[n//2])}，即本次中位价。'
     else:
-        mid='暂无同类报价'
+        result='本次没有符合条件的报价。'
+    return f'''<button class="quiet formula" type="button" aria-haspopup="dialog" data-formula>{icon('CircleHelp')}中位价怎么算</button>
+      <template id="formula-body"><h3>ChatGPT Plus · 直充带质保</h3>
+      <p>将 {m['asof'][:10]} 采集的 {n} 条本人账号直充、明确标注质保的同类报价从低到高排列。{result}</p>
+      <p>报价来自 CardNav 和数卡星球自营店。裸低价单独展示。具体质保范围以各商家订单为准。</p>
+      {btn('查看价格报告','/reports/chatgpt-plus-price-report/')}</template>'''
+
+def lead(m):
+    from v5_chart import spark,change
+    s=m['summary']
+    own=next(p for p in m['products'] if p['id']==PLUS)
+    price=money(own['price'])
+    warranty=own['warranty']
+    label=f'本人号 · 质保 {warranty}' if re.fullmatch(r'\d+天',warranty) else '查看服务说明'
     return f'''<section class="paper main-price">
-       <div class="sec-head">{price_header()}<span class="source-line">CardNav · 自营台账</span></div>
-       <div class="focus-data"><div><p>直充带质保 · 中位价</p>
-       <div class="hero-value">{money(s["median"])}</div>
-       {change(m["history"])}<p class="metric-sub">{s["count"]} 条同类报价 · {mid}</p></div>{spark(m["history"])}</div>
-       <div class="mini-stats"><span>最低 <b>{money(s["min"])}</b></span><span>最高 <b>{money(s["max"])}</b></span>{btn("查看报价","#quotes",i="ArrowRight")}</div>
+       <div class="sec-head">{price_header()}{median_note(m)}</div>
+       <div class="focus-data dual-price">
+         <a class="my-price" href="{path(own)}" data-event="own_product_click" data-channel="own" data-product="{PLUS}">
+           <p>自营售价 / 月</p><div class="hero-value">{price}</div>
+           <span>{icon("ShieldCheck")}{esc(label)}</span></a>
+         <div class="market-price"><p>直充带质保中位价</p><div class="hero-value">{money(s["median"])}</div>
+           {change(m["history"])}</div>
+         {spark(m["history"])}</div>
+       <div class="mini-stats"><span>{s["count"]} 条同类报价<b>{money(s["min"])} – {money(s["max"])}</b></span>
+         {btn("对比报价","#quotes",i="")}{btn("自营详情",path(own),i="ArrowRight",event="own_product_click",pid=PLUS,channel="own")}</div>
        </section>'''
+
 
 def seller_name(text):
     clean=re.sub(r'[\U0001F000-\U0001FFFF\u2600-\u27bf\ufe0f\u200d]+', '',text).strip()
@@ -187,30 +202,37 @@ def seller_name(text):
 
 def comp(m,all_products=True):
     rows=[]
+    own=next((p for p in m['own'] if p['id']==PLUS),None)
     visible=0
     for position,q in enumerate(m['quotes']):
         visible+=int(q['direct'])
         hidden='' if q['direct'] and visible<=8 else ' hidden' 
         label=seller_name(q['shop'])
         extra=f'<span class="own-flag">自营</span>' if q['own'] else ''
+        # A more recent shop check can supplement the live table, never past days.
+        if (q['own'] and own and q['platform']=='16688' and q['price']==own['price']
+            and own['collected_at'] >= m['asof'][:10] and own['url']==q['url']):
+            q={**q, 'collected_at':own['collected_at'], 'stock_text':own['stock'],
+               'title':own['name']+' · '+own['conditions'], 'risk':own['terms'].rstrip('。')}
         day=(q.get('collected_at') or '')[5:10]
         # verified 仅表示本站逐项核验履约；采集到商家标注不等于已核验。
         if q['verified']:
             status='已核验'
         elif q['own']:
-            status=f'台账记录 · {day}'
+            status=f'自营报价 · {day}'
         elif q.get('verification')=='商家标注':
-            status=f'商家标注 · {day}采集'
+            status=f'商家标注 · {day}'
         else:
-            status=f'待核实 · {day}采集'
+            status=f'规格不明 · {day}'
         stock=q['stock_text']
-        source='自营台账' if q['own'] else 'CardNav'
+        source='数卡星球' if q['own'] else 'CardNav'
         details={k:q.get(k,'') for k in ('shop','title','warranty','stock_text','url','platform','collected_at','delivery','risk','authorization','own','merchant_id','price','product_id','mode','verification')}
         details["position"]=position
+        cover_class=' class="explicit-cover"' if '质保' in q['warranty'] else ''
         attrs=esc(script_data(details))
         rows.append(f'''<tr{hidden} data-mode="{'direct' if q['direct'] else 'bare'}" data-kind="{TYPES[q['delivery']]}" data-price="{q['price']}" data-stock="{int(stock=='有货')}" data-quote="{attrs}">
         <td><div class="seller">{esc(label)}{extra}</div><span class="stock {'yes' if stock=='有货' else ''}">{esc(stock)}</span></td>
-        <td class="quote-price">{money(q['price'])}</td><td>{esc(q['delivery'])}</td><td>{esc(q['warranty'])}</td>
+        <td class="quote-price">{money(q['price'])}</td><td>{esc(q['delivery'])}</td><td{cover_class}>{esc(q['warranty'])}</td>
         <td>{esc(source)}<span class="source-extra"> / {esc(q['platform'])}</span></td>
         <td><span class="verification">{icon('CircleCheck' if q['verified'] else 'Clock3')}{status}</span></td>
         <td><button class="details" aria-label="查看{esc(label)}报价详情">详情{icon("ChevronRight")}</button></td></tr>''')
@@ -240,7 +262,7 @@ def shop_section(m):
     indexed={p['id']:p for p in m['own']}
     tiles=''.join(product_tile(indexed[k]) for k in (PLUS,'claude-pro','gemini-pro','youtube-premium') if k in indexed)
     return f'''<section class="block" id="direct-express">
-    {section('自营商城','查看全部','/own/', '数卡星球经营 · 未声称厂商官方授权')}
+    {section('自营商城','查看全部','/own/', '数卡星球独立提供服务')}
     <div class="paper tiles" id="vendors">{tiles}</div><a class="after-link" href="/support/#terms">{icon("ShieldCheck")}查看自营售后范围与退款说明{icon("ChevronRight")}</a>
     </section>'''
 
@@ -251,49 +273,76 @@ def trends(m):
 def home(m):
     asof=m['asof'][:16].replace('T',' ')
     body=f'''<div class="intro"><div><h1>海外 AI 订阅行情</h1>
-    <p class="dateline"><i class="dot"></i>数据更新于 {asof} <span>北京时间</span></p></div>{search()}</div>
+    <p class="dateline"><i class="dot"></i>行情更新于 {asof} <span>北京时间</span></p></div>{search()}</div>
     <div class="overview" id="market">{lead(m)}{hot_list(m)}</div>
     {comp(m)}{shop_section(m)}{trends(m)}
     <section class="block" id="diag">{section('排障与选购指南','全部指南','/guide/')}{reads()}</section>
-    <section class="method" id="method">{icon('Info')}<span>行情来自 CardNav 公开报价与本站自营台账，按交付方式和质保分别归类。商家标注不等于本站核验。</span>{btn("了解数据来源","/support/#method",i="ChevronRight")}</section>
+    <section class="method" id="method">{icon('Info')}<span>行情来自 CardNav 公开报价与本站自营报价，按交付方式和质保分别归类。商家标注不等于本站核验。</span>{btn("了解数据来源","/support/#method",i="ChevronRight")}</section>
     <div id="faq" class="help-line"><a href="/faq/">常见问题</a>
+    <a href="/guide/ai-price-sites/">比价平台指南</a><a href="/reports/chatgpt-plus-price-report/">Plus 价格报告</a>
     <a href="/support/#terms">售后与退款</a><a href="/tools/expiry-reminder/">到期倒计时</a><a href="/tools/warranty-checker/">检查质保条款</a></div>'''
     return shell('/','海外 AI 订阅比价与价格走势','对比 ChatGPT Plus、Claude、Gemini 等订阅的价格，查看账号要求、质保范围和支付排障指南。',body)
 
 def intro(title,desc,side=''):
     return f'<div class="intro sub"><div><h1>{esc(title)}</h1><p>{esc(desc)}</p></div>{side}</div>'
 
+def store_link(p, compact=False):
+    """Link only to the matching product. A listing is not proof of seller authorization."""
+    url=p.get('url','')
+    if (p['price'] is None or p.get('stock_count')==0 or p.get('stock')=='缺货'
+        or not re.fullmatch(r'https://www\.16688\.com\.cn/goods/G[0-9]+',url)):
+        return ''
+    promote=(p.get('authorized') is True and p.get('verified') is True and
+             (p.get('stock_count') or 0)>0 and not p.get('credentials_required') and not conflict(p))
+    label='自营购买' if promote else '16688 自营详情'
+    style='btn' if compact or p.get('credentials_required') else 'btn primary'
+    return btn(label,url,style,'ArrowUpRight','own_product_click',p['id'],'16688')
+
 def own(m):
     cards=[]
     for p in m['own']:
         pid=p['id']
-        detail=btn('去16688购买',p['url'],'btn',i='ChevronRight',event='own_product_click',pid=pid,channel='16688') if '/goods/' in p['url'] else btn('到店铺核对',p['url'],'btn',i='ChevronRight',event='own_product_click',pid=pid,channel='16688')
+        if pid=='bundle-premium':
+            more=f'''<details class="conditions"><summary>权益与售后</summary><p>{esc(p['requirement'])}{esc(p['terms'])}{esc(p['limits'])}</p></details>'''
+            detail=''
+        else:
+            more=''
+            detail=btn('服务详情',path(p),i='ChevronRight')
+        desc=p['requirement'] if pid in (PLUS,'chatgpt-go','gemini-pro','youtube-premium') else p['conditions']
+        if pid in (PLUS,'chatgpt-go'):
+            desc=('埃及区' if pid=='chatgpt-go' else '')+'个人免费账号，无有效订阅或自动续费'
         cards.append(f'''<article class="paper listing" id="{pid}">
         <div class="named">{logo(pid)}<h2>{esc(p["name"])}</h2></div>
         <div class="listing-value">{money(p["price"])} <small>/ {esc(p['period'])}</small></div>
-        <p>{esc(p["conditions"]).replace(",","，")}{conflict(p)}</p>
-        <dl><div><dt>交付类型</dt><dd>{esc(p['delivery'])}</dd></div><div><dt>标注质保</dt><dd>{esc(p['warranty'])}</dd></div>
-        <div><dt>台账库存</dt><dd>{esc(p['stock'])}</dd></div></dl>
-        <div class="spread"><span>{icon("Clock3")}授权{esc(p['authorization'])}</span>{detail}</div></article>''')
+        <p>{esc(desc)}{conflict(p)}</p>
+        <dl><div><dt>交付方式</dt><dd>{esc(p['fulfillment'])}</dd></div><div><dt>售后保障</dt><dd>{esc(p['warranty'])}</dd></div>
+        <div><dt>库存状态</dt><dd>{esc(p['stock'])}</dd></div></dl>{more}
+        <div class="spread">{detail}{store_link(p,True)}</div></article>''')
     after=btn('售后与退款','/support/#terms','btn','ArrowRight','support_click')
-    body=intro('自营商城',f'数卡星球经营 · 台账更新于 {m["own_data"]["updated"]} · 仅展示记录，价格及库存以原页为准。',after)
+    body=intro('自营商城',f'由数卡星球独立提供服务 · {m["own_data"]["updated"]} 核对 · 价格与库存以 16688 商品页为准',after)
     body+=f'''<div class="shop-filter"><div class="seg">
      <button aria-pressed="true" data-show="all">全部 {len(cards)}</button>
      <button aria-pressed="false" data-show="plans">订阅服务</button><button aria-pressed="false" data-show="credits">额度包</button></div>
      {btn("利益披露","/support/#disclosure",i="ChevronRight")}</div>
      <div class="listings">{''.join(cards)}</div>
-     <p class="method">{icon('Info')}请在原商品页核对资格、库存和售后范围。页面未确认的条件需向店铺单独核实。</p>'''
-    return shell('/own/','自营商城','数卡星球经营的订阅与额度商品，逐项展示台账价格、条件、库存和质保说明。',body,'/own/')
+     <p class="method">{icon('Info')}自营订单由数卡星球提供售后。下单前请在商品页核对账号资格、保障范围和退款规则。</p>'''
+    return shell('/own/','自营商城','查看数卡星球自营订阅与额度商品的价格、适用账号、交付方式和售后范围。',body,'/own/')
 
-# Editorial guidance complements, but never replaces, the dated product ledger.
 GUIDANCE={
-    'chatgpt-go':('确认账号所在地区和可选套餐，开通后核对档位名称与有效期。','Go 与 Plus 的可用功能和额度可能不同，请在账号的订阅页面确认。','如何确认地区是否适用？','以账号内显示的可选档位为准。地区不匹配时请咨询官方支持。'),
-    'gemini-pro':('核对交付渠道及接收权益的 Google 账号，开通后在订阅设置中查看有效期。','请先区分个人订阅、家庭组席位和具有资格限制的套餐，确认权益归属。','质保覆盖哪些问题？','请按商品页标明的期限和范围核实掉订处理方式。未注明的退款与补发规则需另行确认。'),
-    'youtube-premium':('自营台账标注人工发货，具体交付步骤和等待时间请在原交易页确认。','核对账号地区及个人或家庭方案。家庭组席位的管理权限由组织者掌握。','在哪里确认到账？','登录原账号，在购买记录或会员管理页核对套餐与到期日。'),
-    'claude-pro':('先查看本人账号的身份核验状态，再按原订单说明核对兑换结果。','台账要求账号已通过 KYC 身份核验，且不含封号保障。请勿将登录密码或验证码交给他人。','未完成身份核验时能否使用？','这条自营记录明确要求已通过身份核验。其他渠道的要求请单独核实。'),
-    'grok-plus':('先确认账号已具备该优惠资格，再核对订单中的兑换方式与生效日期。','该自营档位有半价资格限制。请先在账号订阅页查看可用方案。','如何判断资格？','以账号内的实际优惠提示为准。无法确认时请联系平台支持。'),
-    'grok-premium':('按原交易页说明核对兑换方式、接收账号与到期日期。','请区分不同档位的适用条件，确认质保覆盖事项。','必须具有半价资格吗？','本条自营记录写明非半价账号可用。下单前仍需核对账号与商品规格。'),
-    'codex-credits':('按原订单说明核对兑换账号，兑换后检查可用额度的变化。','额度与月度订阅分别计费。台账明确标注 Free 账号不可用。','兑换后会开通 Plus 吗？','该商品只记录额度，未包含开通 Plus 订阅的承诺。')
+    'chatgpt-plus':('使用个人免费账号自助兑换。在订阅设置中核对套餐名称与到期日。','已扣款但会员未生效怎么办？','保留订单号和脱敏后的账单截图，在原订单页联系客服核查，避免重复付款。'),
+    'chatgpt-go':('核对账号所在地区和可选套餐，兑换后检查档位名称和有效期。','如何确认地区是否适用？','这款商品仅限埃及区。以账号内显示的可选套餐为准。'),
+    'gemini-pro':('核对接收权益的 Google 账号，在订阅设置中查看有效期。','已有订阅能直接叠加吗？','这款 iOS 月卡要求无有效订阅。原订阅导致未到账不在保障范围内。'),
+    'youtube-premium':('请使用本人账号在 YouTube 内查看可选方案，保护登录凭据。','在哪里确认到账？','登录原账号，在购买记录或会员管理页核对套餐与到期日。'),
+    'claude-pro':('核对本人账号的身份验证状态，兑换后查看权益和有效期。','未完成身份验证时能否使用？','店铺要求已通过身份验证。未完成时请先与店铺确认适用条件。'),
+    'claude-max':('开通前检查账号订阅、账单和组织状态，开通后查看套餐与到期日。','资格不符可以退款吗？','店铺说明因账号不符合开通条件导致未到账，不予退款。'),
+    'grok-plus':('确认账号具备半价资格，再按商品说明核对兑换结果。','如何判断半价资格？','以账号内的实际优惠提示为准。无法确认时请联系平台支持。'),
+    'grok-premium':('核对美区兑换码、接收账号与到期日期。','必须具有半价资格吗？','这款 Premium 的商品说明未写明半价资格要求，请与店铺核对账号适用性。'),
+    'codex-credits':('先检查会员状态与地区，兑换后核对可用额度的变化。','兑换后会开通 Plus 吗？','该商品仅增加个人使用额度，不含 Plus 订阅。')
+}
+REFERENCES={
+    'cursor-pro':'请确认套餐在个人 Cursor 账号上开通。API 用量另行计费，不能直接与 Pro 月费比较。',
+    'perplexity-pro':'确认 Pro 权益是否包含所需的积分，并核对积分重置时间和订阅周期。',
+    'midjourney':'比较 Basic 与 Standard 时，请一并核对快速生成时长和续费周期。'
 }
 
 def product(m,p):
@@ -301,46 +350,55 @@ def product(m,p):
     plus=pid==PLUS
     route=path(p)
     name=esc(p['name'])
-    _,_,_,anchor,_,_,steps,risk,faq=INFO.get(pid,(pid,p['name'],'','按档位',None,None,'高客单商品，下单前向店铺核对资格、交付与售后。','价格高，先核对账号资格与质保范围再付款。',[('为什么先核对？','直达链接与售后范围未逐项核实前，不主动推广购买。')]))
-    if plus:
-        risk='成品号需要换号。仅保首次登录的商品未必涵盖后续订阅失效。请勿把验证码或密码交给商家。'
-        steps='本人账号直充。先确认订单对应的账号和套餐，完成后在订阅设置中核对档位及到期日。'
-        faq=[('如何确认已经开通？','登录原账号，在设置中核对套餐名称与到期日。若订单显示成功但权益未更新，请先联系原店铺，避免重复付款。'),('为什么有些报价更低？','成品号、共享账号和需要特定资格的商品适用条件不同。比较时还要看是否只保证首次登录，以及订阅失效后由谁负责。')]
-    elif pid in GUIDANCE:
-        steps,risk,question,answer=GUIDANCE[pid]
+    listed=p['price'] is not None
+    if pid in GUIDANCE:
+        steps,question,answer=GUIDANCE[pid]
         faq=[(question,answer)]
     else:
-        steps='在官方页面核对套餐授予的权限、计费周期和续费设置，付款后请保留订单凭据。'
-        risk={
-            'cursor-pro':'请确认套餐是在个人 Cursor 账号上开通，另行售卖的 API 用量不能直接对比 Pro 月费。',
-            'perplexity-pro':'确认 Pro 权益是否包含所需的积分，并核对积分重置时间及订阅周期。',
-            'claude-max':'高客单，先核对资格与售后。','midjourney':'比较 Basic 与 Standard 时，请一并核对快速生成时长和续费周期。共享席位需另查账号权限。'
-        }[pid]
-        faq=[('为什么看不到自营价格？','当前自营台账没有该商品记录，暂无可核对的报价与交付条件。')]
-    price=money(p['price'])
-    advisory=offer_note(p)+conflict(p)
-    period=esc(p['period'])
-    summary=('额度包' if p['delivery']=='额度包' else '月度订阅')
-    summary+=' · '+(p['delivery'] if p['delivery'] not in ('待核实商品','额度包') else ('交付待核实' if p['price'] is not None else '官方参考'))
-    if p['delivery']=='额度包': summary=period+' · 按量计费'
-    direct=btn('16688自营购买',p['url'],'btn primary','ArrowUpRight','own_product_click',pid,'16688') if p.get('url') and '/goods/' in p['url'] else (btn('到店铺核对',p['url'],'btn primary','ArrowUpRight','own_product_click',pid,'16688') if p.get('url') else '')
-    own_link=btn('查看官方渠道',p['official_url'],'btn','ArrowUpRight','official_click',pid,'official')
+        steps='在官方页面核对套餐权限、计费周期和续费设置，付款后请保留订单凭据。'
+        faq=[('有自营商品吗？','目前没有这款商品的自营报价，可通过官方渠道查看可选套餐。')]
+    if plus:
+        faq.append(('为什么有些报价更低？','成品号交付另一个账号，共享账号由多人使用，部分低价商品只保首次登录。请按账号归属和售后范围比较。'))
+    risk=p['requirement'] if listed else REFERENCES.get(pid,steps)
+    summary='个人额度包' if p['delivery']=='额度包' else ('月度订阅 · '+p['delivery'] if listed else '套餐与价格参考')
+    if pid=='claude-max': summary='月度订阅 · 20x'
+    direct=store_link(p)
+    official=btn('官方渠道',p['official_url'],'btn' if direct and not p['credentials_required'] else 'btn primary','ArrowUpRight','official_click',pid,'official')
+    actions=(official+direct if p['credentials_required'] else direct+official)
+    service=btn('售后说明','/support/#terms','text-link','ChevronRight','support_click',pid)
+    price_cells=''
+    if listed:
+        unit='每月' if p['period']=='月' else '每 '+p['period']
+        price_cells+=f'''<div class="our-value"><span>自营售价</span><strong>{money(p['price'])}</strong><small>{esc(unit)}</small></div>'''
+    if plus:
+        price_cells+=f'''<div><span>直充带质保中位价</span><strong>{money(m['summary']['median'])}</strong><small>{m['summary']['count']} 条同类报价</small></div>'''
+    usd=p['official_price']
+    hint='美元 / 月 · 美区' if pid=='youtube-premium' else '美元 / 月'
+    price_cells+=f'''<div><span>官方参考价</span><strong>{'$'+number(usd) if usd is not None else '按档位'}</strong><small>{hint if usd is not None else '见官方定价页'}</small></div>'''
+    note=f'自营核价 {p["collected_at"]}' if listed else '官方价格以当地结算页为准'
+    if plus: note+=' · 行情 '+m['asof'][5:16].replace('T',' ')
+    protection='售后保障' if p['warranty']!='未注明' else '服务范围'
+    tip=esc(p['terms']) if listed else esc(risk)
+    if pid in (PLUS,'chatgpt-go') and p['warranty']=='30天':
+        protection='30 天订阅保障'
+        tip=tip.replace('开通后 30 天内，','保障从开通当天算起。')
+    limits=f'''<details class="conditions"><summary>{'原有订阅、退款与开票' if plus else '更多适用条件与售后规则'}</summary><p>{esc(p["limits"])}</p></details>''' if p['limits'] else ''
+    detail=f'''<dl><div><dt>服务商</dt><dd><a href="/support/#disclosure">数卡星球自营{icon('CircleHelp')}</a></dd></div>
+        <div><dt>交付方式</dt><dd>{esc(p['fulfillment'])}</dd></div>
+        <div><dt>库存状态</dt><dd>{esc(p['stock'])}</dd></div></dl>''' if listed else ''
+    caution='<small>商品说明涉及账号密码，请勿分享登录凭据</small>' if p['credentials_required'] else ''
     body=f'''<div class="product-head named">{logo(pid)}<div><h1>{name}</h1><p>{esc(p["brand"])} · {esc(summary)}</p></div></div>
     <div class="product-grid">
-    <section class="paper summary"><h2>价格概览</h2>
-    <div class="values">
-      <div><span>官方参考价</span><strong>{('$'+number(p['official_price'])) if p['official_price'] is not None else '按档位'}</strong><small>{esc(anchor) if p["official_price"] is None else ("美元 / 月 · 美区" if pid=="youtube-premium" else "美元 / 月")}</small></div>
-      <div><span>自营台账价</span><strong>{price}</strong><small>{esc(p['collected_at']) or '暂无台账'}</small></div>
-      <div><span>直充带质保中位价</span><strong>{money(m["summary"]["median"]) if plus and m["summary"]["count"] else '暂无样本'}</strong><small>{(str(m["summary"]["count"])+" 条同类报价") if plus else "不与其他套餐混算"}</small></div></div>
-    <p class="dateline">{icon("Clock3")} {m['asof'][:16].replace('T',' ')+' · CardNav 与自营台账' if plus else "来源为站内商品资料与自营台账，官方价格请以当地页面为准"}</p>
-    <div class="tip">{icon("ShieldCheck")}<div><b>购买前留意</b><p>{esc(risk)}</p></div></div>
+    <section class="paper summary"><div class="spread"><h2>价格概览</h2>{median_note(m) if plus else ''}</div>
+    <div class="values">{price_cells}</div>
+    <p class="dateline">{icon("Clock3")} {esc(note)}</p>
+    <div class="tip">{icon("ShieldCheck")}<div><b>{protection if listed else '套餐选择'}</b><p>{tip}</p>{limits}</div></div>
     </section>
-    <aside class="paper purchase"><h2>购买条件</h2><p>{advisory}</p>
-    <dl><div><dt>交付方式</dt><dd>{esc(p['delivery'])}</dd></div>
-    <div><dt>台账库存</dt><dd>{esc(p['stock'])}</dd></div>
-    <div><dt>授权性质</dt><dd>{esc(p['authorization'])}</dd></div></dl>
-    <div class="pair">{direct}{own_link}{btn('售后说明','/support/#terms','btn','','support_click',pid)}</div></aside>
+    <aside class="paper purchase"><div class="spread"><h2>{'适用条件' if listed else '官方订阅'}</h2>{service if listed else ''}</div>
+    <p>{esc(risk) if listed else '暂无自营报价。请在官方页面确认当前套餐、账号资格和付款方式。'}{conflict(p)}</p>
+    {detail}<div class="pair">{actions}</div></aside>
     </div>'''
+
     if plus:
         body+=comp(m,False)+trends(m)
     else:
@@ -351,7 +409,7 @@ def product(m,p):
     {faq_block}<details><summary>谁负责处理售后？</summary><p>对应商家按订单处理。本站仅受理自营订单，具体范围见 <a href="/support/#terms">售后说明</a>。</p></details></section>
     <aside class="paper alternatives"><h2>相关订阅</h2>{related}</aside></div>
     <section class="block">{section('相关指南','全部指南','/guide/')}{reads()}</section>
-    <div class="phone-dock">{direct}{btn('查看报价' if plus else '核对售后','#quotes' if plus else '/support/#terms','btn','')}</div>'''
+    <div class="phone-dock">{caution}{actions}</div>'''
     schema={'@type':'Product','name':p['name'],'brand':{'@type':'Brand','name':p['brand']},
             'description':steps,'url':DOMAIN+route,'image':DOMAIN+'/assets/og-card.png'}
     if p['price'] is not None:

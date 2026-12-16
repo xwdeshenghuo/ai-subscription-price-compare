@@ -1,8 +1,8 @@
-# Grok平台页
+# Grok 套餐价格与常见问题
 
-官方价锚：SuperGrok $30/月，半价资格档另计
+官方参考价：SuperGrok $30/月，半价资格档另计
 
-## 档位
+## 套餐
 
 - [Grok Plus](https://shukaplanet.com/products/grok-plus/)：官方档位按地区/资格定价，自营¥63.75
 - [Grok Premium](https://shukaplanet.com/products/grok-premium/)：官方 SuperGrok $30/月，自营¥219

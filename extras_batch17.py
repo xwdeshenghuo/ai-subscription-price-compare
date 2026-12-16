@@ -41,12 +41,12 @@ document.querySelectorAll('input').forEach(function(i){i.addEventListener('input
         ("krea-check", "Krea AI下单前自查", "看清档位、生成额度/商用授权、到期清零与续费方式。"),
         ("freepik-check", "Freepik下单前自查", "看清档位、下载额度、商用授权范围与续费方式。"),
         ("canva-check", "Canva下单前自查", "看清是个人版还是团队席位、进谁的团队、素材授权与到期处理。"),
-        ("spotify-check", "Spotify下单前自查", "看清个人/家庭/合租口径、地区、掉订阅处理与续费方式。"),
+        ("spotify-check", "Spotify下单前自查", "看清个人、家庭或合租方案的区别、地区、掉订阅处理与续费方式。"),
     ]:
         page("guide/%s/" % slug, name, "%s：档位、额度、地区、质保、退款逐项核对。数卡星球整理。" % name,
              tool_css + """
 <p>%s</p>
-<label><input type="checkbox"> 档位/额度口径和时长写明</label>
+<label><input type="checkbox"> 已确认套餐、额度计算方式和有效期</label>
 <label><input type="checkbox"> 地区与账号地区一致</label>
 <label><input type="checkbox"> 直充到自己账号，质保时长写明</label>
 <label><input type="checkbox"> 失败退款与掉订阅处理写明</label>

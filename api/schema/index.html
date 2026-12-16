@@ -23,11 +23,11 @@
 <main id="main" class="wrap"><nav aria-label="面包屑" class="trail"><a href="/">首页</a><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a href="/guide/">排障与工具</a><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span aria-current="page">公开行情接口与数据字典</span></nav><div class="reader paper"><article>
        <h1>公开行情接口与数据字典</h1><p class="by"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg>更新于 2026-12-15　·　数卡星球工具　·　<a href="/support/#method">行情来源</a></p>
        <p class="standfirst">按日读取价格、交付方式、适用条件与样本统计。所有接口只读，不含经营或订单数据。</p>
-       <div class="prose tool"><h2 id="section-1">公开接口</h2><p>使用 HTTPS GET 直接读取，无需密钥。最近一次市场采集于 2026-12-15T22:23:35+08:00。数据随构建更新，请按采集时间缓存，引用时标明数卡星球及采样日期。</p>
+       <div class="prose tool"><h2 id="section-1">公开接口</h2><p>使用 HTTPS GET 直接读取，无需密钥。最近一次市场采集于 2026-12-15T22:23:35+08:00。数据随网站更新，请按采集时间缓存，引用时标明数卡星球及采集日期。</p>
     <table><thead><tr><th>文件</th><th>内容和范围</th></tr></thead><tbody><tr><td><a href="/api/catalog.json">catalog.json</a></td><td>商品清单。商品、参考价格、库存记录和适用限制。额度商品与订阅分开，未上架的自营价格为 null。</td></tr><tr><td><a href="/api/median.json">median.json</a></td><td>当日行情。直充带质保、裸低价和成品号的样本量与中位价。成品号与裸低价存在交集，不应相加。</td></tr><tr><td><a href="/api/history.json">history.json</a></td><td>历史走势。真实采集日和不同交付类型的样本数、低价、中位价与高价。无报价时不插值。</td></tr><tr><td><a href="/api/prices.json">prices.json</a></td><td>采集明细。items 包含初筛后的报价。复算直充带质保中位价时，仅取 included 和 direct 同为 true 的记录。</td></tr><tr><td><a href="/api/latest.json">latest.json</a></td><td>兼容快照。保留既有商品索引与自营清单，对应 /.well-known/price-radar.json。</td></tr></tbody></table>
     <h2 id="section-2">商品字段</h2>
-    <p><code>catalog.json</code> 的 products 为数组，id 是稳定标识，page 指向介绍页。brand 和 name 为品牌和商品名。price 为人民币自营台账价，official_price 为美元参考价，period 是计价周期或额度。未记录的数值为 null。官方参考价、不同周期与市场报价不能直接混算。</p>
-    <p>delivery 为交付类型，conditions 记录购买条件。warranty 和 terms 分别是标注的质保期限及范围。stock 是库存描述，stock_count 为台账数量，null 代表未知。shop 与 url 指向记录来源，official_url 是厂商页面。source 与 collected_at 说明来源和记录日期。</p>
+    <p><code>catalog.json</code> 的 products 为数组，id 是稳定标识，page 指向介绍页。brand 和 name 为品牌和商品名。price 为数卡星球自营报价（人民币），official_price 为美元参考价，period 是计价周期或额度。未记录的数值为 null。官方参考价、不同周期与市场报价不能直接混算。</p>
+    <p>delivery 为交付类型，conditions 记录购买条件。warranty 和 terms 分别是标注的质保期限及范围。stock 是库存描述，stock_count 为最近记录的库存数量，null 代表未知。shop 与 url 指向记录来源，official_url 是厂商页面。source 与 collected_at 说明来源和记录日期。</p>
     <p>verification 与 authorization 说明核验和授权状态。verified、authorized 为布尔值，false 表示没有确认，不应推断为已核验或获授权。</p>
     <h2 id="section-3">如何读取历史数据</h2>
     <pre><code>const res = await fetch('/api/history.json')

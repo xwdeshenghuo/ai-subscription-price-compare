@@ -44,19 +44,19 @@ function fmt(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'
 function c(){var v=document.getElementById('d').value;if(!v){out.textContent='先选到账日。';return}
 var s=new Date(v+'T00:00:00'),n=+document.getElementById('n').value||0,e=new Date(s);e.setDate(e.getDate()+n);
 var left=Math.ceil((e-new Date())/86400000);
-out.innerHTML='质保约到 <b>'+fmt(e)+'</b>'+(left>=0?'，还剩约 <b>'+left+'</b> 天。':'，已过约 <b>'+(-left)+'</b> 天。')+'掉订阅先截图订阅状态与订单，再联系商家；起算口径以下单页/客服确认为准。';}
+out.innerHTML='质保约到 <b>'+fmt(e)+'</b>'+(left>=0?'，还剩约 <b>'+left+'</b> 天。':'，已过约 <b>'+(-left)+'</b> 天。')+'订阅中断后，请先保存订阅状态与订单截图，再联系商家。质保起算时间以订单条款或客服确认为准。';}
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""", "../../")
     # 4-7 品类长尾(未上架不标价)
     for slug, name, note in [
-        ("codex-check", "Codex下单前自查", "看清是订阅内含额度还是单独额度包、点数/时长口径与到期规则。"),
+        ("codex-check", "Codex下单前自查", "看清是订阅内含额度还是单独额度包、点数/时长计算方式与到期规则。"),
         ("suno-check", "Suno下单前自查", "看清档位、生成额度、商用授权范围与续费方式。"),
-        ("runway-check", "Runway下单前自查", "看清档位、积分额度、视频时长口径与商用规则。"),
+        ("runway-check", "Runway下单前自查", "看清档位、积分额度、视频时长计算方式与商用规则。"),
         ("notion-ai-check", "Notion AI下单前自查", "看清是工作区席位还是个人档、地区与续费方式，别买来路不明的共享席位。"),
     ]:
         page("guide/%s/" % slug, name, "%s：档位、额度、地区、质保、退款逐项核对。数卡星球整理。" % name,
              tool_css + """
 <p>%s</p>
-<label><input type="checkbox"> 档位/额度口径和时长写明</label>
+<label><input type="checkbox"> 已确认套餐、额度计算方式和有效期</label>
 <label><input type="checkbox"> 地区与账号地区一致</label>
 <label><input type="checkbox"> 直充到自己账号，质保时长写明</label>
 <label><input type="checkbox"> 失败退款与掉订阅处理写明</label>

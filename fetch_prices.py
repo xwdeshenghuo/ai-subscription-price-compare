@@ -203,11 +203,18 @@ def load_tracker(path=None):
         if any(q["price"] != plus["price"] for q in tracker["items"] if q["platform"] == "16688"):
             raise ValueError("ChatGPT Plus 台账与自营清单价格冲突，未更新采集文件。")
         current = OWN_SHOPS[0]
+        # The public description is editable. Drive the next capture from the
+        # structured warranty field, never infer coverage from marketing copy.
+        title = "Plus 1个月|本人账号直充"
+        if "warranty_label" not in plus:
+            title = "Plus 1个月|" + plus["note"]  # pre-v5.1 catalogs
+        elif re.fullmatch(r"\d+(?:天|小时|个月)", plus["warranty_label"] or ""):
+            title += "，质保" + plus["warranty_label"]
         records.append({"rank": None, "shop": catalog["shop"], "shop_url": current["shop_url"],
-                        "title": "Plus 1个月|" + plus["note"], "variant": current["variant"],
+                        "title": title, "variant": current["variant"],
                         "price": plus["price"], "currency": "CNY", "stock": "", "verified_live": False,
                         "score": None, "score_type": "shop", "platform": "16688", "source": "tracker",
-                        "url": plus["url"], "refreshed": catalog["updated"]})
+                        "url": plus["url"], "refreshed": plus.get("updated", catalog["updated"])})
     return {"items": records, "date": "", "catalog_date": catalog["updated"]}
 
 

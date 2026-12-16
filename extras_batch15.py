@@ -39,15 +39,15 @@ out.innerHTML='今日直充带质保中位价 ¥'+MED+'。你的报价 '+(d>0?'�
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""".replace("__MED__", str(med)), "../../")
     # 4-7 品类长尾(未上架不标价)
     for slug, name, note in [
-        ("pika-check", "Pika下单前自查", "看清档位、视频额度/秒数口径、商用规则与到期清零、续费方式。"),
-        ("luma-check", "Luma AI下单前自查", "看清档位、Dream Machine额度口径、商用规则与续费方式。"),
-        ("ideogram-check", "Ideogram下单前自查", "看清档位、生成额度口径、商用授权与续费方式。"),
-        ("recraft-check", "Recraft下单前自查", "看清档位、积分/额度口径、商用授权与到期规则。"),
+        ("pika-check", "Pika下单前自查", "看清档位、视频额度/秒数计算方式、商用规则与到期清零、续费方式。"),
+        ("luma-check", "Luma AI下单前自查", "看清档位、Dream Machine额度计算方式、商用规则与续费方式。"),
+        ("ideogram-check", "Ideogram下单前自查", "看清档位、生成额度计算方式、商用授权与续费方式。"),
+        ("recraft-check", "Recraft下单前自查", "看清档位、积分/额度计算方式、商用授权与到期规则。"),
     ]:
         page("guide/%s/" % slug, name, "%s：档位、额度、地区、质保、退款逐项核对。数卡星球整理。" % name,
              tool_css + """
 <p>%s</p>
-<label><input type="checkbox"> 档位/额度口径和时长写明</label>
+<label><input type="checkbox"> 已确认套餐、额度计算方式和有效期</label>
 <label><input type="checkbox"> 地区与账号地区一致</label>
 <label><input type="checkbox"> 直充到自己账号，质保时长写明</label>
 <label><input type="checkbox"> 失败退款与掉订阅处理写明</label>

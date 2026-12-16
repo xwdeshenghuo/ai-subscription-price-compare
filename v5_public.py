@@ -40,11 +40,11 @@ def export(model,root=HERE):
 
 def docs(m):
     rows=''.join(f'<tr><td><a href="/api/{k}.json">{k}.json</a></td><td>{name}。{text}</td></tr>' for k,(name,text) in ROUTES.items())
-    return f'''<h2>公开接口</h2><p>使用 HTTPS GET 直接读取，无需密钥。最近一次市场采集于 {esc(m["asof"])}。数据随构建更新，请按采集时间缓存，引用时标明数卡星球及采样日期。</p>
+    return f'''<h2>公开接口</h2><p>使用 HTTPS GET 直接读取，无需密钥。最近一次市场采集于 {esc(m["asof"])}。数据随网站更新，请按采集时间缓存，引用时标明数卡星球及采集日期。</p>
     <table><thead><tr><th>文件</th><th>内容和范围</th></tr></thead><tbody>{rows}</tbody></table>
     <h2>商品字段</h2>
-    <p><code>catalog.json</code> 的 products 为数组，id 是稳定标识，page 指向介绍页。brand 和 name 为品牌和商品名。price 为人民币自营台账价，official_price 为美元参考价，period 是计价周期或额度。未记录的数值为 null。官方参考价、不同周期与市场报价不能直接混算。</p>
-    <p>delivery 为交付类型，conditions 记录购买条件。warranty 和 terms 分别是标注的质保期限及范围。stock 是库存描述，stock_count 为台账数量，null 代表未知。shop 与 url 指向记录来源，official_url 是厂商页面。source 与 collected_at 说明来源和记录日期。</p>
+    <p><code>catalog.json</code> 的 products 为数组，id 是稳定标识，page 指向介绍页。brand 和 name 为品牌和商品名。price 为数卡星球自营报价（人民币），official_price 为美元参考价，period 是计价周期或额度。未记录的数值为 null。官方参考价、不同周期与市场报价不能直接混算。</p>
+    <p>delivery 为交付类型，conditions 记录购买条件。warranty 和 terms 分别是标注的质保期限及范围。stock 是库存描述，stock_count 为最近记录的库存数量，null 代表未知。shop 与 url 指向记录来源，official_url 是厂商页面。source 与 collected_at 说明来源和记录日期。</p>
     <p>verification 与 authorization 说明核验和授权状态。verified、authorized 为布尔值，false 表示没有确认，不应推断为已核验或获授权。</p>
     <h2>如何读取历史数据</h2>
     <pre><code>const res = await fetch('/api/history.json')
@@ -61,7 +61,7 @@ def correction(m):
         link=urlsplit(q['url'])
         src=link._replace(query='',fragment='').geturl() if link.scheme=='https' else ''
         items.append([q['shop'],q['title'],q['price'],src,q['collected_at']])
-    introtext='发现价格、库存或交付条件有误，可以先整理公开证据，再通过频道公布的联系方式交给站长复核。'
+    introtext='发现价格、库存或交付条件有误，可以在这里整理公开资料，再通过频道公布的联系方式发给数卡星球核对。'
     fields=f'''<div class="reader paper"><article><h1>商家与报价纠错</h1>
     <p class="standfirst">{introtext}</p>
     <div class="prose"><form id="correction" autocomplete="off">

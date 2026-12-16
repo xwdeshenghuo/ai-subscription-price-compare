@@ -158,6 +158,13 @@ class Sources(unittest.TestCase):
                 tracker = fetch_prices.load_tracker()
             self.assertTrue(tracker["items"])
             for row in tracker["items"]:
+                if row["platform"]=="16688":
+                    item=next(p for p in model.load()["own"] if p["id"]=="chatgpt-plus")
+                    self.assertEqual(model.classify(row)["warranty"], item["warranty"])
+                    self.assertEqual(row["refreshed"], item["collected_at"])
+                    self.assertEqual(row["price"], item["price"])
+                    if item["warranty"]=="30天":
+                        self.assertTrue(model.classify(row)["direct"])
                 self.assertEqual(row["stock"], "")
                 self.assertFalse(row["verified_live"])
 

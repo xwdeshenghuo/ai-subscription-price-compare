@@ -15,7 +15,7 @@ def build_batch14(page, write, st, kept, date_str, esc, errors, tool_css):
 <div class="out" id="out"></div><script>
 function c(){var b=+document.getElementById('b').value||0,m=Math.max(1,+document.getElementById('m').value||1);
 var n=Math.floor(b/m),left=b-n*m;
-out.innerHTML='按此月价能订满约 <b>'+n+'</b> 个月，还剩约 <b>¥'+left.toFixed(0)+'</b>。价格会变，续费前对照当日报价；高客单年付先核质保与退款，别为凑预算一次买太久。';}
+out.innerHTML='按此月价能订满约 <b>'+n+'</b> 个月，还剩约 <b>¥'+left.toFixed(0)+'</b>。续费前请查看当日报价。如需年付，请先确认质保与退款条件，再按实际需要选择期限。';}
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""", "../../")
     # 2 工具:用几次回本
     page("tools/usage-breakeven/", "AI订阅回本计算器：每月用几次才划算",
@@ -42,15 +42,15 @@ out.innerHTML=(d===0?'价格没变。':(d>0?'涨了约 <b>¥'+d.toFixed(0)+'</b>
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""", "../../")
     # 4-7 品类长尾(未上架不标价)
     for slug, name, note in [
-        ("descript-check", "Descript下单前自查", "看清档位、媒体时长/额度口径、导出与商用规则、续费方式。"),
-        ("heygen-check", "HeyGen下单前自查", "看清档位、视频额度/分钟口径、数字人规则与商用授权、续费方式。"),
-        ("leonardo-check", "Leonardo AI下单前自查", "看清档位、Token/积分口径、商用授权与到期清零规则。"),
-        ("firefly-check", "Adobe Firefly下单前自查", "看清档位、生成额度口径、商用规则与Adobe账号地区、续费方式。"),
+        ("descript-check", "Descript下单前自查", "看清档位、媒体时长/额度计算方式、导出与商用规则、续费方式。"),
+        ("heygen-check", "HeyGen下单前自查", "看清档位、视频额度/分钟计算方式、数字人规则与商用授权、续费方式。"),
+        ("leonardo-check", "Leonardo AI下单前自查", "看清档位、Token/积分计算方式、商用授权与到期清零规则。"),
+        ("firefly-check", "Adobe Firefly下单前自查", "看清档位、生成额度计算方式、商用规则与Adobe账号地区、续费方式。"),
     ]:
         page("guide/%s/" % slug, name, "%s：档位、额度、地区、质保、退款逐项核对。数卡星球整理。" % name,
              tool_css + """
 <p>%s</p>
-<label><input type="checkbox"> 档位/额度口径和时长写明</label>
+<label><input type="checkbox"> 已确认套餐、额度计算方式和有效期</label>
 <label><input type="checkbox"> 地区与账号地区一致</label>
 <label><input type="checkbox"> 直充到自己账号，质保时长写明</label>
 <label><input type="checkbox"> 失败退款与掉订阅处理写明</label>

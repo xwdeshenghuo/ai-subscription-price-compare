@@ -71,7 +71,7 @@ def build_extras(data, kept, date_str, blog_shell, esc, normalize_category, mode
     price = plus["price"]
     go = catalog["chatgpt-go"]
     youtube = catalog["youtube-premium"]["price"]
-    disclosure = ("自营 Plus ¥%s，%s（台账日期 %s）" %
+    disclosure = ("自营 Plus ¥%s，%s（报价日期 %s）" %
                   (price, esc(plus["conditions"]), plus["collected_at"])) if price else "暂无自营报价"
     st = _stats(kept, normalize_category, mode_of)
     urls = []
@@ -133,16 +133,16 @@ document.querySelectorAll('select').forEach(function(i){i.addEventListener('chan
 
     # ---- #138 订阅年化成本计算器 ----
     page("tools/annual-cost/", "AI 订阅年化成本计算器：一年到底花多少",
-         "把 ChatGPT、Claude、Gemini、YouTube 等订阅月费加总，算月支出与年支出，看看哪些该砍。数卡星球整理，只算账不收集输入。",
+         "汇总 ChatGPT、Claude、Gemini、YouTube 等订阅的月费和年费。只在本机计算，不收集输入内容。",
          TOOL_CSS + """
-<p>Plus 和 YouTube 的示例月费取自 %s 自营台账。请按自己的实际月费调整，不使用的项目可填 0。</p>
+<p>Plus 和 YouTube 的预填月费来自数卡星球 %s 的自营报价。请按自己的实际月费调整，不使用的项目可填 0。</p>
 <label>ChatGPT Plus（元/月）</label><input class="m" type="number" min="0" step="0.01" value="%s">
 <label>ChatGPT Go（元/月）</label><input class="m" type="number" value="0">
 <label>Gemini（元/月）</label><input class="m" type="number" value="0">
 <label>YouTube Premium（元/月）</label><input class="m" type="number" min="0" step="0.01" value="%s">
 <label>Claude / Cursor / 其他（元/月）</label><input class="m" type="number" value="0">
 <div class="out" id="out"></div>
-<p>省钱顺序：先砍一个月没打开过的；再把年付/家庭组资格问清；最后比渠道价——今日直充带质保中位价 ¥%s，见<a href="../../#quotes">严选报价</a>。</p>
+<p>可先检查近期未使用的订阅，再确认年付和家庭组资格。ChatGPT Plus 今日直充带质保中位价 ¥%s，见<a href="../../#quotes">严选报价</a>。</p>
 <script>
 function calc(){var s=0;document.querySelectorAll('.m').forEach(function(i){s+=+i.value||0});
 out.innerHTML='月支出 <b>¥'+s.toFixed(2)+'</b>，年支出 <b>¥'+(s*12).toFixed(2)+'</b>';}
@@ -174,7 +174,7 @@ a.download='renewal.ics';a.click();out.textContent='已生成 renewal.ics，导�
     # ---- #89 FAQ 问答页 + FAQPage 结构化数据 ----
     faqs = [
         ("ChatGPT Plus 绑卡被拒怎么办？",
-         "先分清是发卡行拒绝、3DS 验证没过、账单地址不一致还是地区不支持：换一张支持境外线上支付的卡、核对账单地址与卡面信息、不要短时间反复重试。详细排查见本站排障文章。实在付不了，可选直充到自己账号的渠道，下单前看清质保写法。"),
+         "先分清是发卡行拒绝、3DS 验证没过、账单地址不一致还是地区不支持：换一张支持境外线上支付的卡、核对账单地址与卡面信息、不要短时间反复重试。详细排查见本站排障文章。若考虑第三方直充，请先确认账号归属和质保范围。"),
         ("直充和成品号有什么区别？",
          "直充是把订阅充到你自己的账号，账号和记录都是你的；成品号是商家给的现成账号，便宜但改密、找回、封号风险自担。今日报价中位价对照见本站「直充和成品号怎么选」工具页。"),
         ("半价 Plus 是真的吗？",
@@ -182,9 +182,9 @@ a.download='renewal.ics';a.click();out.textContent='已生成 renewal.ics，导�
         ("质保包括哪些情况？",
          "先问订阅失效能否补充或退款，再核对封号等例外条件。具体以订单条款为准。本站未核实第三方承诺。"),
         ("数卡星球是官方吗？",
-         "不是。本站是独立第三方比价与排障站点，与 OpenAI、Google、Anthropic 等厂商无隶属关系。标注「站长自营」的商品由本站维护者经营，其余为第三方公开报价。"),
+         "数卡星球是独立的比价与排障网站，与 OpenAI、Google、Anthropic 等厂商无隶属关系。标注「自营」的商品由数卡星球经营，其余为第三方公开报价。"),
         ("价格多久更新一次？",
-         "报价每日自动抓取更新，页面标注数据时间；价格、库存与质保以商家实际下单页为准。公开数据可下载 CSV/JSON，引用请注明来源数卡星球 shukaplanet.com。"),
+         "本站每日采集公开报价，页面注明采集时间。价格、库存与质保以商家实际下单页为准。公开数据可下载 CSV/JSON，引用请注明来源数卡星球 shukaplanet.com。"),
         ("订阅到期忘了续怎么办？",
          "用本站续费日历工具生成 ICS 导入手机日历，到期前提醒；或关注 TG 频道 @wzrjjl 每日行情日报。续费前对照当日中位价，别按旧价下单。"),
     ]
@@ -194,15 +194,15 @@ a.download='renewal.ics';a.click();out.textContent='已生成 renewal.ics，导�
                                          "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
                         ensure_ascii=False)
     page("faq/", "AI 订阅常见问题：绑卡被拒、直充与成品号、半价与质保",
-         "ChatGPT Plus 绑卡被拒、直充和成品号区别、半价资格、质保范围等高频问题一次说清。数卡星球整理，只写核实过的口径。",
+         "ChatGPT Plus 绑卡被拒、直充和成品号区别、半价资格、质保范围等高频问题一次说清。",
          faq_html + '<p>更多排障步骤见<a href="../posts/">排障文章</a>，今日报价见<a href="../#quotes">严选报价</a>。</p>'
          '<script type="application/ld+json">' + faq_ld + "</script>", "../")
 
     # ---- #125 Plus / Pro / Go 区别 ----
     page("guide/plus-pro-go/", "ChatGPT Plus、Pro、Go 怎么选：档位区别与今日行情",
-         "Go 是低价入门档、Plus 是主力档、Pro 是高用量档。结合站长自营在售价与今日直充带质保中位价，帮你按用量选档不花冤枉钱。",
+         "比较 Go、Plus 和 Pro 的适用场景，并查看自营报价与 Plus 直充带质保中位价。",
          """<table><tr><th>档位</th><th>适合谁</th><th>参考价</th></tr>
-<tr><td>Go</td><td>轻度使用、先试水</td><td>自营台账 ¥%s/月，%s</td></tr>
+<tr><td>Go</td><td>轻度使用或初次体验</td><td>自营报价 ¥%s/月，%s</td></tr>
 <tr><td>Plus</td><td>每天都用、主力档</td><td>%s。直充带质保中位价 ¥%s（%d 条，%s）</td></tr>
 <tr><td>Pro</td><td>重度用量、额度敏感</td><td>官方高价档，渠道价差大，下单前逐字核对交付与质保</td></tr></table>
 <p>选档原则：先按用量选档，再比渠道价；不要为了便宜买错档，也不要轻度使用上高价档。已有有效订阅的账号一般不能叠加覆盖充值，等到期再续。完整报价见<a href="../../#quotes">严选报价</a>，年化成本用<a href="../../tools/annual-cost/">年化成本计算器</a>算。</p>"""
@@ -232,9 +232,9 @@ a.download='renewal.ics';a.click();out.textContent='已生成 renewal.ics，导�
 
     # ---- #74 避坑手册(可打印页) ----
     page("handbook/", "AI 订阅避坑手册：买前、付款、质保、续费清单",
-         "一页清单：选档、比价口径、半价资格、质保写法、绑卡排查、到期续费。数卡星球整理，可打印收藏。",
+         "从套餐选择、报价对比到优惠资格、质保范围、付款排查和到期续费，逐项确认。数卡星球整理，可打印收藏。",
          """<h2>买前</h2><ul><li>先按用量选档（Go/Plus/Pro），再比渠道价。</li>
-<li>只比同口径：直充带质保 vs 成品号/裸低价不是一回事。</li>
+<li>比较相同套餐、交付方式和质保条件的价格。成品号和其他裸低价应与直充带质保分开看。</li>
 <li>半价先问资格：能不能充、失败退不退、多久退。</li></ul>
 <h2>付款</h2><ul><li>绑卡被拒先查发卡行境外支付、3DS、账单地址，别连刷。</li>
 <li>实际扣款含税费与货币转换费，用成本计算器先算。</li></ul>
@@ -257,7 +257,7 @@ a.download='renewal.ics';a.click();out.textContent='已生成 renewal.ics，导�
 <h2>申诉与凭证</h2><ul>
 <li>保留订阅付款凭证、账号邮箱、订阅开通时间，走官方支持渠道申诉。</li>
 <li>不要买所谓「解封服务」，也不要把账号密码验证码发给任何人。</li>
-<li>质保口径要分清：多数渠道质保只保掉订阅，封号通常不在质保内，下单前逐字看详情。</li></ul>
+<li>订阅中断和账号受限的处理方式可能不同，请分别查看商家的质保条款。</li></ul>
 <p>本站报价以 ChatGPT Plus 为主（今日直充带质保中位价 ¥%s，%s），见<a href="../../#quotes">严选报价</a>；选购口径见<a href="../../faq/">FAQ</a>。</p>"""
          % (st["warr_med"], date_str), "../../")
 
@@ -277,7 +277,7 @@ a.download='renewal.ics';a.click();out.textContent='已生成 renewal.ics，导�
 
     # ---- #128 Cursor/Perplexity/Midjourney 订阅注意 ----
     page("guide/other-ai-subscriptions/", "Cursor、Perplexity、Midjourney 订阅怎么买：付款与交付注意",
-         "除 ChatGPT 外，Cursor、Perplexity、Midjourney 订阅的官方付款、渠道交付与质保核对清单。数卡星球整理，不编造本站没有的报价。",
+         "除 ChatGPT 外，Cursor、Perplexity、Midjourney 订阅的官方付款、渠道交付与质保核对清单。",
          """<p>本站每日报价以 ChatGPT Plus 为主，这三个产品本站暂无自营现货，不编参考价。下面是通用核对清单，适用于任何渠道报价。</p>
 <h2>逐项核对</h2><ul>
 <li>交付方式：充到自己账号、兑换码、还是成品号/共享席位，三者价格不可直接比。</li>
@@ -315,7 +315,7 @@ document.querySelectorAll('input').forEach(function(i){i.addEventListener('input
 var tips={visa:'先确认开通境外线上支付与 3DS，账单地址按银行预留填；被拒查<a href="../../guide/error-codes/">报错词典</a>。',
 unionpay:'银联在多数海外 AI 官网不被直接接受，别反复重试触发风控；可考虑直充到自己账号的渠道。',
 debit:'借记卡常因预授权与境外线上支付限制被拒；先问发卡行是否支持境外线上交易。',
-none:'没有可用卡时，选直充到自己账号、写明质保的渠道；只比同口径报价，别买成品号充数。'};
+none:'没有可用银行卡时，可查看官方支持的其他支付方式。若考虑第三方直充，请确认充值到自己的账号，并核对质保范围。'};
 function show(){out.innerHTML=tips[kind.value]+' 今日直充带质保中位价见<a href="../../#quotes">严选报价</a>。';}
 kind.addEventListener('change',show);show();
 </script>""", "../../")
@@ -363,7 +363,7 @@ document.querySelectorAll('.ck').forEach(function(i){i.addEventListener('change'
                          % (_day, _st["warr_n"], _st["warr_med"] or "—", _st["warr_lo"] or "—", _st["warr_hi"] or "—"))
     page("guide/price-history/", "ChatGPT Plus 直充价格历史与中位价指数",
          "数卡星球每日快照归档的直充带质保中位价历史，数据随每日抓取增长，可引用注明来源。",
-         TOOL_CSS + "<p>下表来自本站每日报价快照（data/snapshots），口径：分类为直充且商家标题写明质保。引用请注明来源与日期。</p>"
+         TOOL_CSS + "<p>下表来自本站每日报价记录（data/snapshots），只统计分类为直充且商家标题写明质保的报价。引用请注明来源与日期。</p>"
          "<table><tr><th>日期</th><th>样本</th><th>中位价</th><th>区间</th></tr>"
          + ("".join(hist_rows) or "<tr><td colspan=4>暂无快照</td></tr>")
          + "</table><p>今日完整报价见<a href=\"../../#quotes\">严选报价</a>；原始数据：<a href=\"../../prices.csv\">CSV</a> · <a href=\"../../api/prices.json\">JSON API</a>。</p>",

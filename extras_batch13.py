@@ -29,7 +29,7 @@ document.querySelectorAll('input').forEach(function(i){i.addEventListener('input
 function c(){var y=+document.getElementById('y').value||0,m=+document.getElementById('m').value||0;
 if(!y||!m){out.textContent='填年付和月付价。';return}
 var save=m*12-y,be=Math.ceil(y/m);
-out.innerHTML='年付折合每月约 <b>¥'+(y/12).toFixed(2)+'</b>，比月付一年'+(save>=0?'省约 <b>¥'+save.toFixed(0)+'</b>':'贵约 <b>¥'+(-save).toFixed(0)+'</b>')+'；连续用满约 <b>'+be+'</b> 个月才回本。用不满就别年付，高客单年付先核质保与退款。';}
+out.innerHTML='年付折合每月约 <b>¥'+(y/12).toFixed(2)+'</b>，比月付一年'+(save>=0?'省约 <b>¥'+save.toFixed(0)+'</b>':'贵约 <b>¥'+(-save).toFixed(0)+'</b>')+'；连续用满约 <b>'+be+'</b> 个月才回本。若使用时间较短，可优先考虑月付。选择年付前请确认质保与退款条件。';}
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""", "../../")
     # 3 工具:多人分摊人均
     page("tools/per-person-cost/", "AI订阅人均成本计算器：几个人分摊划算",
@@ -44,15 +44,15 @@ out.innerHTML='人均约 <b>¥'+(p/n/m).toFixed(2)+'/月</b>。注意：多人�
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""", "../../")
     # 4-7 品类长尾(未上架不标价)
     for slug, name, note in [
-        ("windsurf-check", "Windsurf下单前自查", "看清档位、积分/额度口径、续费方式与地区。"),
+        ("windsurf-check", "Windsurf下单前自查", "看清档位、积分/额度计算方式、续费方式与地区。"),
         ("elevenlabs-check", "ElevenLabs下单前自查", "看清字符额度、商用授权、声音克隆规则与续费方式。"),
-        ("kling-check", "可灵Kling下单前自查", "看清档位、灵感值/积分口径、商用规则与到期清零规则。"),
+        ("kling-check", "可灵Kling下单前自查", "看清档位、灵感值/积分计算方式、商用规则与到期清零规则。"),
         ("gamma-check", "Gamma下单前自查", "看清档位、AI额度、导出与商用规则、续费方式。"),
     ]:
         page("guide/%s/" % slug, name, "%s：档位、额度、地区、质保、退款逐项核对。数卡星球整理。" % name,
              tool_css + """
 <p>%s</p>
-<label><input type="checkbox"> 档位/额度口径和时长写明</label>
+<label><input type="checkbox"> 已确认套餐、额度计算方式和有效期</label>
 <label><input type="checkbox"> 地区与账号地区一致</label>
 <label><input type="checkbox"> 直充到自己账号，质保时长写明</label>
 <label><input type="checkbox"> 失败退款与掉订阅处理写明</label>

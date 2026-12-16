@@ -1,8 +1,8 @@
-# Claude平台页
+# Claude 套餐价格与常见问题
 
-官方价锚：Pro $20/月，Max更高档
+官方参考价：Pro $20/月，Max更高档
 
-## 档位
+## 套餐
 
 - [Claude Pro](https://shukaplanet.com/products/claude-pro/)：官方 $20/月，自营¥153.36
 

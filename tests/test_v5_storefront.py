@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 import v5_data
-from v5_site import money,path
+from v5_site import money,path,store_link,median_note
 
 ROOT=Path(__file__).resolve().parents[1]
 def doc(url):
@@ -24,7 +24,15 @@ class PublicPages(unittest.TestCase):
                 text=doc(u)
                 graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text)[1])['@graph']
                 product=next(n for n in graph if n['@type']=='Product')
-                self.assertIn('<span>自营台账价</span><strong>'+money(p['price'])+'</strong>',text)
+                if p['price'] is not None:
+                    self.assertIn('<span>自营售价</span><strong>'+money(p['price'])+'</strong>',text)
+                    self.assertIn(p['requirement'],text)
+                    self.assertIn(p['terms'],text)
+                    if store_link(p):
+                        self.assertEqual(text.count(store_link(p)),2)
+                else:
+                    self.assertNotIn('/goods/',text)
+                    self.assertNotIn('自营售价',text)
                 self.assertEqual(product.get('offers',{}).get('price'),p['price'])
                 self.assertNotIn('availability',product.get('offers',{}))
                 if not p['authorized']:
@@ -34,6 +42,31 @@ class PublicPages(unittest.TestCase):
             tile=doc('/own/').split('id="'+p['id']+'"',1)[1].split('</article>')[0]
             self.assertIn(money(p['price']),tile)
             self.assertIn(p['warranty'],tile)
+
+    def test_store_link(self):
+        p=next(x for x in self.m['own'] if x['id']=='chatgpt-plus')
+        for values in ({'url':'https://www.16688.com.cn/shop/S833876'},
+                       {'url':'https://other.example/goods/G123'},{'stock_count':0},{'price':None}):
+            self.assertFalse(store_link({**p,**values}))
+        for x in self.m['own']:
+            if not x['authorized'] or not x['verified']:
+                self.assertNotIn('购买',store_link(x))
+        self.assertNotIn('购买',store_link(dict(p,stock_count=None,authorized=True,verified=True)))
+
+    def test_median_note(self):
+        for prices in ([],[100],[100,120],[100,110,120],[117,117]):
+            quotes=[{'price':x,'direct':True} for x in prices]
+            note=median_note(dict(quotes=quotes,asof='2026-12-15',summary=v5_data.summarize(quotes)))
+            if prices:
+                self.assertIn(money(v5_data.median(prices)),note)
+            else:
+                self.assertIn('没有符合条件',note)
+        top=doc('/products/chatgpt-plus/').split('id="quotes"',1)[0]
+        for phrase in ('成品号需要换号','仅保首次','购买前留意','站长','台账','质保30天。质保30天'):
+            self.assertNotIn(phrase,top)
+        for u in ('/','/products/chatgpt-plus/'):
+            self.assertIn('data-formula',doc(u))
+            self.assertIn('自营售价',doc(u))
 
     def test_market(self):
         for u in ['/','/products/chatgpt-plus/']:

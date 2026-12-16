@@ -28,11 +28,11 @@ s.onchange=show;show();
 cp.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(location.href);cp.textContent='已复制';};
 </script>""".replace("__MED__",str(med)).replace("__DATE__",date_str),"../../")
     # 订阅台账模板页 (Gemini新#30/#31 WPS/腾讯文档模板承接)
-    page("tools/subscription-ledger/","AI订阅台账模板：到期日与月费一表管清",
-         "免费下载 CSV 台账模板（WPS/Excel/腾讯文档可打开），记录订阅、到期日、月费。数卡星球整理。",
+    page("tools/subscription-ledger/","AI 订阅清单模板，记录月费与到期日",
+         "免费下载 CSV 订阅清单模板（WPS/Excel/腾讯文档可打开），记录订阅、到期日、月费。数卡星球整理。",
          tool_css+"""
-<p>个人和小团队最容易漏的是到期日。下载模板填上你的订阅，到期前对照当日中位价再续。</p>
-<button id="dl">下载台账模板 CSV</button>
+<p>下载模板后，填写订阅名称、月费和到期日。续费前可对照同类商品的最新报价。</p>
+<button id="dl">下载订阅清单 CSV</button>
 <div class="out">今日直充带质保中位价 ¥__MED__（__DATE__）。整理：数卡星球。</div>
 <script>
 dl.onclick=function(){var csv='订阅名称,账号邮箱,开通日,到期日,月费(元),渠道,质保到期,备注\\nChatGPT Plus,,,,,,,示例行可删\\n';

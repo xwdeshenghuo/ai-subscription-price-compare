@@ -20,7 +20,7 @@ DIRECT, FINISHED, SHARED, CONDITIONAL, CREDITS, UNKNOWN = (
 )
 GROUPS = (DIRECT, FINISHED, SHARED, CONDITIONAL, CREDITS, UNKNOWN)
 PENDING = "商家标注，授权未核实"
-OWN_AUTH = "站长自营，未声称厂商官方授权"
+OWN_AUTH = "数卡星球独立提供服务，厂商授权未核实"
 # The plan descriptors and USD reference prices stay in the existing catalog.
 # Only own_products.json supplies the audited CNY prices and quantities.
 BRANDS = {
@@ -113,11 +113,11 @@ def classify(item):
     cover = warranty(t)
     comparable = (delivery == DIRECT and cover not in ("未注明", "无质保", "1天", "24小时")
                   and "不退不换" not in t)
-    evidence = "自营台账" if own else "商品标题及规格"
+    evidence = "数卡星球自营" if own else "商品标题及规格"
     return {"delivery": delivery, "warranty": cover, "direct": comparable, "evidence": evidence,
             "mode": "直充带质保" if comparable else "裸低价", "risk": RISKS[delivery],
             "verification": "站内台账" if own else "待核实" if delivery == UNKNOWN else "商家标注",
-            "verified": False, "authorization": PENDING, "authorized": False}
+            "verified": False, "authorization": OWN_AUTH if own else PENDING, "authorized": False}
 
 
 def median(values):
@@ -144,14 +144,16 @@ def _catalog(own):
         r = by_name.get(own_name, {})
         n = r.get("stock")
         conditions = r.get("note", "暂无自营报价，适用条件以官方页面为准")
-        stock = ("以16688页为准" if n is None else "缺货" if not n else f"余 {n} 件") if r else "未上架"
+        stock = (r.get("stock_label", "以商品页为准") if n is None else "缺货" if not n else f"余 {n} 件") if r else "未上架"
         p = dict(id=key, name=name, brand=brand, official_url=official,
                  official_price=GEO_OFFICIAL.get(key, [None])[0],
                  price=r.get("price"), period="250 额度" if key == "codex-credits" else "月",
-                 delivery=category if r else UNKNOWN, warranty=warranty(conditions),
-                 terms=("只保掉订，封号不保" if "只保掉订" in conditions else "质保30天，范围以商品页为准" if "质保30天" in conditions or "质保订阅30天" in conditions else "质保一个月，范围以商品页为准" if "质保一个月" in conditions else "人工发货，以16688商品页条款为准" if "人工发货" in conditions else "额度包非订阅，Free号不可用" if "额度包" in conditions else "埃及区商品，下单前确认地区资格" if "埃及区" in conditions else "以16688商品页条款为准"),
+                 delivery=category if r else UNKNOWN, warranty=r.get("warranty_label",warranty(conditions)),
+                 terms=r.get("coverage","具体保障范围请查看商品说明。"),
+                 requirement=r.get("requirement",conditions), fulfillment=r.get("fulfillment",category),
+                 limits=r.get("limits",""), credentials_required=r.get("credentials_required",False),
                  conditions=conditions, stock=stock, stock_count=n, shop=own["shop"] if r else "",
-                 url=r.get("url", ""), source="自营台账" if r else "站内参考",
+                 url=r.get("url", ""), source="数卡星球自营" if r else "站内参考",
                  collected_at=r.get("updated",own["updated"]) if r else "", verification="站内台账" if r else "待核实",
                  authorization=OWN_AUTH if r else "暂无自营商品", authorized=False, verified=False)
         if key != "bundle-premium":
@@ -264,7 +266,7 @@ def _figures(m):
         "stats": {**common, "direct_warranty": {"count": main["count"], "median_cny": main["median"],
                   "min_cny": main["min"], "max_cny": main["max"]},
                   "own_plus_cny": recorded["Plus"], "own_warranty_days": warranty_days,
-                  "note": "直充带质保按商家标题、规格和自营台账判断，不代表已核验第三方承诺。"},
+                  "note": "直充带质保按商家标题、规格和自营商品说明判断，不代表已核验第三方承诺。"},
         "median": {**common, **bands, "direct_warranty": {**bands["direct_warranty"],
                    "lo": main["min"], "hi": main["max"]},
                    "own_disclosed": {**recorded, "warranty_days": warranty_days}},

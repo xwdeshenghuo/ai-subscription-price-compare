@@ -36,17 +36,17 @@ a.download='renewal-reminder.ics';a.click();out.textContent='已生成，导入�
 
     # ---- #85 友情链接/互链申请页(只列自有资产,不编造合作方) ----
     page("links/", "友情链接与互链申请｜数卡星球",
-         "数卡星球自有入口与同类站长互链申请说明：只互链真实运营的 AI 工具/订阅相关站点，不刷链不买链。",
+         "查看数卡星球的官方渠道、公开数据和友情链接申请条件。",
          tool_css + """
-<h2>本站自有入口</h2>
+<h2>数卡星球与公开数据</h2>
 <ul>
 <li><a href="../">数卡星球官网</a>：AI 订阅比价与排障，数据每日更新</li>
 <li><a href="https://t.me/wzrjjl">TG 频道 @wzrjjl</a>：每日行情日报</li>
-<li><a href="https://xwdeshenghuo.github.io/ai-subscription-buying-guide/">旧指南站</a>（已收录，导流新站）</li>
+<li><a href="https://xwdeshenghuo.github.io/ai-subscription-buying-guide/">旧版订阅指南</a></li>
 <li><a href="../api/prices.json">公开查价 API</a> / <a href="../prices.csv">价格 CSV</a> / <a href="../feed.xml">RSS</a>：引用请署名「数卡星球」</li>
 </ul>
 <h2>互链申请</h2>
-<p>同类 AI 工具导航、订阅排障、开发者工具站可申请互链：站点须真实运营、内容与 AI 工具相关、无违规导流。把你的站名、网址、一句话简介发到 TG 频道置顶帖下或店内客服，核实后上链；本站不买链、不刷链、不互链采集站。整理：数卡星球。</p>
+<p>正常运营的 AI 工具导航、订阅排障和开发者工具网站可申请互链。内容须与 AI 工具相关，且无违规导流。请将网站名称、网址和一句话简介发至 Telegram 频道置顶帖下或店内客服，经核实后添加。本站不接受付费链接、刷链或采集站互链。整理：数卡星球。</p>
 """, "../")
 
     # ---- #106 SEO 长尾枢纽页(内链矩阵) ----

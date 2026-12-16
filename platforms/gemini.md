@@ -1,8 +1,8 @@
-# Gemini平台页
+# Gemini 套餐价格与常见问题
 
-官方价锚：Google AI Pro $19.99/月
+官方参考价：Google AI Pro $19.99/月
 
-## 档位
+## 套餐
 
 - [Gemini Google AI Pro](https://shukaplanet.com/products/gemini-pro/)：官方 $19.99/月，自营¥117
 - [YouTube Premium](https://shukaplanet.com/products/youtube-premium/)：官方美区 $13.99/月（各区不同），自营¥85

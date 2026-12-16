@@ -35,7 +35,7 @@
 var tips={visa:'先确认开通境外线上支付与 3DS，账单地址按银行预留填；被拒查<a href="../../guide/error-codes/">报错词典</a>。',
 unionpay:'银联在多数海外 AI 官网不被直接接受，别反复重试触发风控；可考虑直充到自己账号的渠道。',
 debit:'借记卡常因预授权与境外线上支付限制被拒；先问发卡行是否支持境外线上交易。',
-none:'没有可用卡时，选直充到自己账号、写明质保的渠道；只比同口径报价，别买成品号充数。'};
+none:'没有可用银行卡时，可查看官方支持的其他支付方式。若考虑第三方直充，请确认充值到自己的账号，并核对质保范围。'};
 function show(){out.innerHTML=tips[kind.value]+' 今日直充带质保中位价见<a href="../../#quotes">严选报价</a>。';}
 kind.addEventListener('change',show);show();
 </script>

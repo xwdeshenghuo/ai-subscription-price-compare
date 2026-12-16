@@ -18,23 +18,23 @@ out.innerHTML='价差 <b>¥'+d.toFixed(2)+'</b>。'+(d>15?'明显高于中位，
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""".replace("__MED__", str(med)), "../../")
     # 2 工具:月预算
     page("tools/subscription-budget/", "AI订阅月预算分配器",
-         "填月预算和各订阅月费，看还剩多少、该砍哪个。数卡星球整理，本地计算。",
+         "填写月预算和各项订阅的月费，查看剩余预算。数卡星球整理，本地计算。",
          tool_css + """
 <label>月预算（元）</label><input id="b" type="number" value="200">
 <label>Plus月费</label><input class="m" type="number" data-price-field="chatgpt-plus" value="">
 <label>其他订阅合计月费</label><input class="m" type="number" value="0">
 <div class="out" id="out"></div><script>
 function c(){var s=0;document.querySelectorAll('.m').forEach(function(i){s+=+i.value||0});var r=(+b.value||0)-s;
-out.innerHTML='已用 <b>¥'+s.toFixed(2)+'</b>，剩余 <b>¥'+r.toFixed(2)+'</b>。'+(r<0?'超预算，先砍一个月没打开过的。':'在预算内，续费前对照当日中位价。');}
+out.innerHTML='已用 <b>¥'+s.toFixed(2)+'</b>，剩余 <b>¥'+r.toFixed(2)+'</b>。'+(r<0?'已超预算，可先查看过去一个月未使用的订阅。':'在预算内，续费前对照当日中位价。');}
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""", "../../")
     # 3 工具:退款核对
     page("tools/refund-checklist/", "AI订阅退款/售后核对清单",
          "下单前把失败退款、掉订阅、封号边界逐项问清再付。数卡星球整理。",
          tool_css + """
-<label><input type="checkbox"> 充不上是否全额退、多久退</label>
-<label><input type="checkbox"> 质保期内掉订阅补还是退</label>
-<label><input type="checkbox"> 封号在不在售后范围（通常不在）</label>
-<label><input type="checkbox"> 交付要不要验证码（要验证码的不要买）</label>
+<label><input type="checkbox"> 已确认充值失败能否全额退款及退款时限</label>
+<label><input type="checkbox"> 已确认质保期内订阅中断后的补开或退款条件</label>
+<label><input type="checkbox"> 已确认账号封禁是否在保障范围内</label>
+<label><input type="checkbox"> 无需提供验证码。请勿向商家提供验证码</label>
 <div class="out" id="out"></div><script>
 function c(){var n=document.querySelectorAll('input:checked').length;
 out.textContent=n>=4?'四项问清再下单，聊天记录留好。':'还差 '+(4-n)+' 项没问清，先问客服再付。';}

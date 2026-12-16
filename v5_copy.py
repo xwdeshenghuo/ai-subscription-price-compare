@@ -49,10 +49,16 @@ def _record(p, english):
     date = escape(p["collected_at"])
     amount = _amount(p["price"])
     if english:
-        return (f"<p>{name} · Operator listing ¥{amount} as of {date}. "
-                "Confirm account eligibility and written coverage before paying.</p>")
-    return (f'<p><a href="/products/{p["id"]}/">{name}</a> 自营参考价 ¥{amount}'
-            f'（{date}）。{escape(p["conditions"])}。保障范围以具体条款为准。</p>')
+        notice = ("The seller asks for your password. Never share your password or "
+                  "verification codes. Use the official channel instead."
+                  if p.get("credentials_required") else
+                  "Confirm account eligibility and written coverage before paying.")
+        return (f"<p>{name} · Shuka Planet store price ¥{amount} as of {date}. "
+                f'{notice} <a href="/products/{p["id"]}/">Terms in Chinese</a>.</p>')
+    details = [p.get("requirement") or p["conditions"], p.get("terms"), p.get("limits")]
+    terms = "".join(escape(t.rstrip("。")) + "。" for t in details if t)
+    return (f'<p><a href="/products/{p["id"]}/">{name}</a> 自营报价 ¥{amount}'
+            f'（{date}）。{terms}</p>')
 
 
 def _platform(route, body, catalog):
@@ -85,7 +91,7 @@ def _platform(route, body, catalog):
                       reference, body).replace("官方价锚", "官方参考价")
     body = re.sub(r'(<tr>\s*<td><a href="/products/([a-z0-9-]+)/">[^<]*</a></td>)'
                   r'\s*<td>[^<]*</td>\s*<td>[^<]*</td></tr>', row, body)
-    body = re.sub(r"<p>[^<]*官方价锚：[^<]*</p>", "<p>按档位查看官方参考月费和自营报价。地区、税费和使用条件请在对应商品页核对。</p>", body)
+    body = re.sub(r"<p>[^<]*官方(?:价锚|参考价)：[^<]*</p>", "<p>表中美元金额为官方参考月费，人民币金额为数卡星球自营报价。购买前请核对地区、税费和账号要求，自营价格与适用条件以下单页为准。</p>", body)
     return body.replace("官方价锚", "官方参考价").replace("站长自营价", "自营参考价")
 
 

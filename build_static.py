@@ -657,8 +657,18 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     all_urls += extra_urls
     all_urls.append((SITE_URL+"merchants/", date_str, "daily", "0.8"))
     all_urls.append((SITE_URL+"support/", date_str, "monthly", "0.7"))
+    # Include every rendered product, even when it has no legacy landing page.
+    from v5_site import path as product_route
+    for product in market["products"]:
+        updated = max(date_str, product["collected_at"][:10])
+        all_urls.append((SITE_URL.rstrip("/") + product_route(product), updated, "daily", "0.8"))
     _seen={}
     for _u in all_urls: _seen[_u[0]]=_u  # sitemap去重:覆盖页只留一条
+    for key in ("", "own/", "support/", "products/"):
+        href=SITE_URL+key
+        if href in _seen:
+            item=_seen[href]
+            _seen[href]=(href, max(item[1],market["own_data"]["updated"]), *item[2:])
     all_urls=list(_seen.values())
     from v5_pages import publish
     export(market)

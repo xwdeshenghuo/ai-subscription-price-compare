@@ -65,7 +65,11 @@
     }
     input.addEventListener('focus',load);
     input.addEventListener('input',load);
-    input.addEventListener('keydown',e=>{if(e.key==='ArrowDown' && !list.hidden){e.preventDefault();$('a',list)?.focus()}});
+    input.addEventListener('keydown',e=>{
+      if(e.isComposing)return;
+      if(e.key==='Escape'){e.preventDefault();list.hidden=true;input.blur();return}
+      if(e.key==='ArrowDown' && !list.hidden){e.preventDefault();$('a',list)?.focus()}
+    });
     form.addEventListener('submit',e=>{e.preventDefault();show();$('a',list)?.click()});
     form.addEventListener('focusout',e=>{if(!form.contains(e.relatedTarget))list.hidden=true});
   }
@@ -82,13 +86,19 @@
   $('[data-close]').onclick=()=>sheet.close();
   sheet.addEventListener('click',e=>{
     if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.x||e.clientX>r.right||e.clientY<r.y||e.clientY>r.bottom)sheet.close()}});
+  const formula=$('[data-formula]');
+  if(formula)formula.addEventListener('click',()=>{
+    $('#sheet-title').textContent='中位价怎么算';
+    box.replaceChildren($('#formula-body').content.cloneNode(true));
+    sheet.showModal();
+  });
   function offer(row){
     const q=JSON.parse(row.dataset.quote);
     $('#sheet-title').textContent='报价详情';
     box.replaceChildren(tag('h3',q.shop+' · ¥'+q.price),tag('p',q.title));
     const fields=tag('dl','');
     const facts=[['交付方式',q.delivery],['商家标注质保',q.warranty],['库存',q.stock_text],
-      ['记录来源',(q.own?'自营台账':'CardNav')+' / '+q.platform],['数据时间',(q.collected_at||'待核实').slice(0,16).replace('T',' ')],
+      ['记录来源',(q.own?'数卡星球自营':'CardNav')+' / '+q.platform],['数据时间',(q.collected_at||'待核实').slice(0,16).replace('T',' ')],
       ['商品授权',q.authorization]];
     for (const [key,val] of facts){const d=tag('div','');d.append(tag('dt',key),tag('dd',val));fields.append(d)}
     const links=tag('div','','pair');
@@ -97,8 +107,8 @@
       const archive=tag('a','历史报价','btn'); archive.href='/merchants/#'+q.merchant_id;links.append(archive);
     }
     if(/^https:\/\//.test(q.url)){
-      const source=tag('a','原始来源','btn');source.href=q.url;source.target='_blank';source.rel='noopener noreferrer nofollow';
-      Object.assign(source.dataset,{event:q.own?'own_product_click':'merchant_click',channel:q.own?'own':'merchant',product:q.product_id,category:row.dataset.kind});
+      const source=tag('a',q.own?'16688 自营商品':'原始来源','btn');source.href=q.url;source.target='_blank';source.rel='noopener noreferrer nofollow';
+      Object.assign(source.dataset,{event:q.own?'own_product_click':'merchant_click',channel:q.own?'16688':'merchant',product:q.product_id,category:row.dataset.kind});
       links.append(source);
     }
     const correction=tag('a','反馈报价错误','text-link');
@@ -114,7 +124,7 @@
     let mode='direct', page=0;
     const notes={
       direct:'充值到本人账号，商家明确写有质保。第三方售后承诺未经本站核验。',
-      bare:'含成品、共享、资格商品及信息不足的报价，部分仍标注质保，不与本人直充混算。',
+      bare:'成品号需要换号，仅保首次登录的商品可能不保后续掉订。本组也含共享、资格受限或规格不明的报价。',
       all:'所有交付类型按价格排序，低价可能需要换号或满足特定条件。'
     };
     function draw(){

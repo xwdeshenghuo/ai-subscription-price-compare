@@ -2905,12 +2905,12 @@
    "delivery": "本人账号直充",
    "warranty": "30天",
    "direct": true,
-   "evidence": "自营台账",
+   "evidence": "数卡星球自营",
    "mode": "直充带质保",
    "risk": "确认充值账号和订阅生效时间",
    "verification": "站内台账",
    "verified": false,
-   "authorization": "商家标注，授权未核实",
+   "authorization": "数卡星球独立提供服务，厂商授权未核实",
    "authorized": false,
    "included": true
   }
