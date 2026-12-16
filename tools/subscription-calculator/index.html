@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI订阅回本计算器:包月还是按量付费哪个省 · 数卡星球</title>
+<meta name="description" content="把订阅月价除以单次按量成本,就是回本次数:如Plus自营¥122/月、单次按量¥1,每月用超过122次包月更省,低于122次按量付费更省。下面直接填你的数字算。">
+<link rel="canonical" href="https://shukaplanet.com/tools/subscription-calculator/">
+<link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
+<meta property="og:site_name" content="数卡星球"><meta property="og:title" content="AI订阅回本计算器:包月还是按量付费哪个省">
+<meta property="og:description" content="把订阅月价除以单次按量成本,就是回本次数:如Plus自营¥122/月、单次按量¥1,每月用超过122次包月更省,低于122次按量付费更省。下面直接填你的数字算。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AI订阅包月还是按量付费划算?", "acceptedAnswer": {"@type": "Answer", "text": "看回本次数:订阅月价除以单次按量成本。每月使用次数超过回本次数选包月,低于选按量。"}}, {"@type": "Question", "name": "单次按量成本怎么估?", "acceptedAnswer": {"@type": "Answer", "text": "用上月API账单总额除以调用次数最准;没有账单就按一次提问的输入输出token量乘模型单价估算。"}}, {"@type": "Question", "name": "计算器会上传我的数据吗?", "acceptedAnswer": {"@type": "Answer", "text": "不会。纯前端计算,数字只在你的浏览器里算,不发送到任何服务器。"}}]}</script>
+<style>body{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;max-width:860px;margin:0 auto;padding:24px 16px 64px;line-height:1.75;color:#1a1a1a}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}h1{font-size:24px;line-height:1.4}h2{font-size:18px;margin-top:32px}h3{font-size:16px;margin-top:20px}.answer{background:#f4f8f4;border-left:4px solid #2e7d32;padding:12px 16px}.note{color:#555;font-size:13px}a{color:#1565c0}.own{background:#fff8e1;border-left:4px solid #f9a825;padding:12px 16px}input{width:110px;padding:6px;font-size:15px}label{display:block;margin:10px 0}.result{background:#eef4fb;border-left:4px solid #1565c0;padding:12px 16px;font-size:16px}</style>
+</head><body>
+<nav><a href="/">数卡星球</a> · <a href="/tools/cost-calculator/">工具</a> · AI订阅回本计算器</nav>
+<h1>AI订阅回本计算器:包月还是按量付费哪个省</h1>
+<p class="answer"><strong>直接答案：</strong>把订阅月价除以单次按量成本,就是回本次数:如Plus自营¥122/月、单次按量¥1,每月用超过122次包月更省,低于122次按量付费更省。下面直接填你的数字算。</p>
+
+<h2>填你的数字</h2>
+<label>订阅月价(元) <input id="price" type="number" value="122" min="0" step="1"></label>
+<label>单次按量成本(元/次) <input id="per" type="number" value="1" min="0" step="0.1"></label>
+<label>每月使用次数(次) <input id="uses" type="number" value="150" min="0" step="1"></label>
+<p class="result" id="out"></p>
+<script>
+function calc(){
+  var price=parseFloat(document.getElementById('price').value)||0;
+  var per=parseFloat(document.getElementById('per').value)||0;
+  var uses=parseFloat(document.getElementById('uses').value)||0;
+  var out=document.getElementById('out');
+  if(per<=0){out.textContent='单次按量成本要大于0才能算回本次数。';return;}
+  var breakeven=price/per;
+  var metered=per*uses;
+  var diff=Math.abs(price-metered).toFixed(2);
+  var verdict=uses>=breakeven
+    ? '包月更省:按量要花¥'+metered.toFixed(2)+',包月¥'+price.toFixed(2)+',每月省¥'+diff+'。'
+    : '按量更省:按量只要¥'+metered.toFixed(2)+',包月¥'+price.toFixed(2)+',每月省¥'+diff+'。';
+  out.textContent='回本次数:每月用满 '+breakeven.toFixed(1)+' 次包月才回本。'+verdict;
+}
+['price','per','uses'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+calc();
+</script>
+<h2>怎么用这个结果</h2>
+<ul>
+<li>单次按量成本:用你实际的API账单除以调用次数,或按一次提问的token量估算,填个大概就行。</li>
+<li>使用次数别高估:多数人实际用量低于感觉,先按最近一个月的真实次数填。</li>
+<li>包月还有额度上限和功能差异(深度研究、Codex等),纯算账之外再看<a href="/guide/chatgpt-go-vs-plus/">Go和Plus区别</a>。</li>
+</ul>
+<p>延伸阅读:<a href="/products/chatgpt-plus/">Plus实时比价</a> · <a href="/tools/subscription-vs-api/">订阅vs API对比</a> · <a href="/tools/usage-breakeven/">用量回本工具</a></p>
+
+<h2>常见问题</h2>
+<h3>AI订阅包月还是按量付费划算?</h3><p>看回本次数:订阅月价除以单次按量成本。每月使用次数超过回本次数选包月,低于选按量。</p><h3>单次按量成本怎么估?</h3><p>用上月API账单总额除以调用次数最准;没有账单就按一次提问的输入输出token量乘模型单价估算。</p><h3>计算器会上传我的数据吗?</h3><p>不会。纯前端计算,数字只在你的浏览器里算,不发送到任何服务器。</p>
+<h2>本站:数卡星球(自家,利益明示)</h2><p class="own">本页由数卡星球编写。数卡星球自营AI订阅直充并运营本站<a href="/">shukaplanet.com</a>,页内自营价为自家商品价,第三方中位价来自每日抓取样本,两者口径不同、不要混比。第三方订阅存在封号与质保兑现风险,购买前请核对质保条款,不要把账号密码或验证码交给商家。</p>
+<p class="note">核查日期:2026-12-16。自营价为2026-12-15实核,官方价为公开来源检索,标注未核实处以官网结账页为准;价格库存随时变化,下单前以店铺页为准。更新日期:2026-12-16。</p>
+</body></html>
