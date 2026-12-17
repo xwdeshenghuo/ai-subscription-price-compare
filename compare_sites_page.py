@@ -71,6 +71,8 @@ def build_hub(date_str):
       <li><strong>关注本人账号直充和质保</strong>，可在数卡星球对照<a href="/products/chatgpt-plus/">ChatGPT Plus 同类报价</a>。</li>
       </ul>
       <p>下单前请核对账号归属、质保期限和售后条款。以原店铺的实时库存和结算金额为准。</p>
+      <h2>相关工具</h2>
+      <p>找 Telegram 中文频道/群组，可看本站姊妹站的<a href="https://telegram-jisou-guide.pages.dev/bot-ranking.html" rel="noopener" target="_blank">5 个中文搜索机器人实测排行榜</a>（2026-12-16 同账号 10 词实测，含速度与广告侵入对比）。搜索结果混杂，下单/加群前自行核实。</p>
       <h2>常见问题</h2>{faq}
       <h2>利益披露</h2>
       <p>数卡星球撰写本指南，同时经营 AI 订阅自营店，与表中各站有同行关系。我们从自营成交和续费中获得收入。本站每日从 CardNav 采集 ChatGPT Plus 报价，并入自营台账后再筛选。样本覆盖有限，直充带质保与裸低价分开统计，详见<a href="/reports/chatgpt-plus-price-report/">报价数据报告</a>。</p>
