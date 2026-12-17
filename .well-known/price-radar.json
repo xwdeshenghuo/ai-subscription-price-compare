@@ -1,12 +1,12 @@
 {
  "schema": "https://shukaplanet.com/api/price-radar-schema.json",
  "source": "数卡星球 shukaplanet.com",
- "generated_at": "2026-12-15",
+ "generated_at": "2026-12-17",
  "data_boundary": "市场报价来自当日严选样本，交付与质保依据商家标注，未逐项核实。自营价格按清单逐项记录，其他市场价带为历史参考。库存及条款请向原商家核对。本站与各厂商无隶属关系。",
  "own_shop": {
   "name": "数卡星球(16688店)",
   "url": "https://www.16688.com.cn/shop/S833876",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "products": [
    {
     "name": "ChatGPT Plus",
@@ -14,7 +14,7 @@
     "price": 122,
     "stock": null,
     "url": "https://www.16688.com.cn/goods/G25645664",
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "requirement": "需使用个人免费账号，无有效订阅或自动续费，且没有零元、试用或异常低价开通记录。",
     "fulfillment": "自动发卡 · 自助兑换",
     "warranty_label": "30天",
@@ -34,7 +34,7 @@
     "price": 42,
     "stock": null,
     "url": "https://www.16688.com.cn/goods/G89409004",
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "requirement": "仅限埃及区。需使用个人免费账号，无有效订阅或自动续费，且没有零元、试用或异常低价开通记录。",
     "fulfillment": "自动发卡 · 自助兑换",
     "warranty_label": "30天",
@@ -54,7 +54,7 @@
     "price": 117,
     "stock": null,
     "url": "https://www.16688.com.cn/goods/G83576458",
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "requirement": "需使用当前没有订阅的 Google 账号。",
     "fulfillment": "自动发货 · iOS 渠道",
     "warranty_label": "30天",
@@ -68,7 +68,7 @@
     "price": 85,
     "stock": null,
     "url": "https://www.16688.com.cn/goods/G92610770",
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "requirement": "商品说明要求提供账号密码。请勿分享密码或验证码，建议使用官方渠道。",
     "fulfillment": "人工充值",
     "warranty_label": "1个月",
@@ -83,7 +83,7 @@
     "price": 132,
     "stock": null,
     "url": "https://www.16688.com.cn/goods/G49405026",
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "requirement": "需有半价资格并处于 Free 状态。Cursor 与 Grok 共享额度，不含独立 Cursor Pro 订阅。",
     "fulfillment": "人工发货 · 自助兑换",
     "warranty_label": "订阅期内",
@@ -102,7 +102,7 @@
     "price": 85,
     "stock": null,
     "url": "https://www.16688.com.cn/goods/G19654044",
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "requirement": "限埃及、菲律宾、智利、美国的正价付费会员。免费账号不可用，额度不能用于 API。",
     "fulfillment": "自动充值",
     "warranty_label": "未注明",
@@ -121,7 +121,7 @@
     "price": 63.75,
     "stock": null,
     "url": "https://www.16688.com.cn/goods/G81283801",
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "requirement": "需有美区半价资格，且无有效会员。该档不含 Bot。",
     "fulfillment": "自动发码 · 自助兑换",
     "warranty_label": "30天",
@@ -139,7 +139,7 @@
     "price": 153.36,
     "stock": null,
     "url": "https://www.16688.com.cn/goods/G78356231",
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "requirement": "使用本人账号，需已通过身份验证（KYC）。",
     "fulfillment": "自动发卡 · 自助兑换",
     "warranty_label": "掉订保障",
@@ -160,7 +160,7 @@
     "price": 219,
     "stock": null,
     "url": "https://www.16688.com.cn/goods/G44681835",
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "requirement": "适用于美区账号，不可覆盖已有会员。",
     "fulfillment": "自动发码 · 自助兑换",
     "warranty_label": "30天",
@@ -178,7 +178,7 @@
     "price": 1625,
     "stock": null,
     "url": "https://www.16688.com.cn/goods/G20020624",
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "requirement": "需无有效订阅、账单欠费或退款记录，且组织 ID 未被封禁。因资格不符导致未到账，店铺不退款。",
     "fulfillment": "自动发货",
     "warranty_label": "订阅期内",
@@ -193,13 +193,13 @@
   ]
  },
  "chatgpt_plus_market": {
-  "direct_warranty_count": 12,
-  "direct_warranty_median_cny": 117.0,
+  "direct_warranty_count": 13,
+  "direct_warranty_median_cny": 122.0,
   "direct_warranty_range_cny": [
-   108.0,
-   127.0
+   111.0,
+   140.0
   ],
-  "date": "2026-12-15"
+  "date": "2026-12-17"
  },
  "products": [
   {
@@ -207,7 +207,7 @@
    "name": "ChatGPT Plus",
    "platform": "chatgpt",
    "official_anchor": "官方 $20/月",
-   "market": "直充带质保 12 条，中位价 ¥117，区间 ¥108–127",
+   "market": "直充带质保 13 条，中位价 ¥122，区间 ¥111–140",
    "own_price_cny": 122,
    "standard_answer": "本人账号直充，30 天订阅保障。价格及库存以下单时为准。",
    "url": "https://shukaplanet.com/products/chatgpt-plus/",

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-17",
  "source": "shukaplanet.com",
  "before_paying": [
   "plan and billing period stated",
@@ -10,14 +10,14 @@
   "never send verification codes or passwords to any seller",
   "prefer official payment when available"
  ],
- "today_direct_warranty_median_cny": 117.0,
+ "today_direct_warranty_median_cny": 122.0,
  "operator_own_disclosed": {
   "plus_cny": 122,
   "go_cny": 42,
   "gemini_cny": 117,
   "youtube_cny": 85,
   "warranty_days": 30,
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "note": "Warranty days refer only to Plus. Check stock and terms with each seller."
  }
 }

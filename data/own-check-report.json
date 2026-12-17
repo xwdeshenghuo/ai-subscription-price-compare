@@ -1,15 +1,13 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-17",
   "count": 10,
+  "checked": "2026-12-17 逐件打开16688直达页只读核查:10件全部在售,页面售价与own_products.json全部一致(Plus122/Go42/Gemini117/YouTube85/三合一132/Codex85/GrokPlus63.75/ClaudePro153.36/GrokPremium219/Max20x1625),无价格同步项。16688加载不稳定,多件首次显示不存在/网络失败,刷新后正常,判加载问题非下架。",
   "issues": [
-    "ChatGPT Go(埃及): 无直达链接（店铺首页），暂停购买推广",
-    "ChatGPT Go(埃及): 质保未注明，需人工核对",
-    "Gemini Google AI Pro: 无直达链接（店铺首页），暂停购买推广",
-    "YouTube Premium: 无直达链接（店铺首页），暂停购买推广",
-    "三合一Premium半价: 质保未注明，需人工核对",
-    "Codex 250额度: 质保未注明，需人工核对",
-    "Claude Pro: 质保未注明，需人工核对",
-    "Claude Max 20x: 无直达链接（店铺首页），暂停购买推广",
-    "Claude Max 20x: 质保未注明，需人工核对"
+    "待人工复核-Plus开票费:商品页称开票另加40元,own_products.json limits写国内电子发票另收50元,未擅自改站上口径",
+    "待人工复核-Grok Premium CDK资格:商品页称仅限有半价资格账号、无半价资格退卡密扣5元、30天掉订可补/退;own_products.json未写半价资格限制且写未明确补开退款方式,未擅自改售后承诺",
+    "待人工复核-Grok Plus CDK:商品页称30天掉订可补/退、无半价资格退卡扣5元;own_products.json写未明确补开退款方式",
+    "待人工复核-Gemini:商品页称官方退款扣20%服务费;own_products.json写未列明补开或退款方式",
+    "待人工复核-YouTube Premium:商品页标题写质保一个月;own_products.json note未写质保",
+    "own_check.py误报:脚本以note含'质保'二字判定,现note多为'30天订阅保障'等表述,10件全报质保未注明,属脚本关键词过窄,非商品异常"
   ]
 }
