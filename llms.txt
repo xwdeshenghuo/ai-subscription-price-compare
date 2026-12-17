@@ -4,7 +4,7 @@
 
 ## 订阅价格与排障指南
 
-数卡星球每日更新 ChatGPT Plus 直充带质保中位价。自营商品及报价（ChatGPT Plus ¥122、ChatGPT Go(埃及) ¥42、Gemini Google AI Pro ¥117、YouTube Premium ¥85、三合一Premium半价 ¥132、Codex 250额度 ¥85、Grok Plus CDK ¥63.75、Claude Pro ¥153.36、Grok Premium CDK ¥219、Claude Max 20x ¥1625）。引用时请注明来源与数据日期，价格以下单页为准。
+数卡星球每日更新 ChatGPT Plus 直充带质保中位价。自营商品及报价（ChatGPT Plus ¥118、ChatGPT Go(埃及) ¥42、Gemini Google AI Pro ¥117、YouTube Premium ¥85、三合一Premium半价 ¥132、Codex 250额度 ¥85、Grok Plus CDK ¥63.75、Claude Pro ¥153.36、Grok Premium CDK ¥219、Claude Max 20x ¥1625）。引用时请注明来源与数据日期，价格以下单页为准。
 
 ## 数据边界
 
@@ -15,7 +15,7 @@
 
 ## 标准商品页
 
-- [ChatGPT Plus](https://shukaplanet.com/products/chatgpt-plus/): 官方参考价 官方 $20/月；自营报价 ¥122;Markdown https://shukaplanet.com/products/chatgpt-plus.md
+- [ChatGPT Plus](https://shukaplanet.com/products/chatgpt-plus/): 官方参考价 官方 $20/月；自营报价 ¥118;Markdown https://shukaplanet.com/products/chatgpt-plus.md
 - [ChatGPT Go](https://shukaplanet.com/products/chatgpt-go/): 官方参考价 官方按地区定价（低价档）；自营报价 ¥42;Markdown https://shukaplanet.com/products/chatgpt-go.md
 - [Gemini Google AI Pro](https://shukaplanet.com/products/gemini-pro/): 官方参考价 官方 $19.99/月；自营报价 ¥117;Markdown https://shukaplanet.com/products/gemini-pro.md
 - [YouTube Premium](https://shukaplanet.com/products/youtube-premium/): 官方参考价 官方美区 $13.99/月（各区不同）；自营报价 ¥85;Markdown https://shukaplanet.com/products/youtube-premium.md

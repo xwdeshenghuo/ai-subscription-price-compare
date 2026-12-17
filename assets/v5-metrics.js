@@ -30,8 +30,10 @@
     ['search_query', ['search', 'all']]
   ]);
 
-  // Only a public static canonical path can identify a source page. Never read
-  // location.search, form values, button text, email, user IDs or order data.
+  // Only a public static canonical path can identify a source page. From the
+  // query string we read ONLY allowlisted utm_source/utm_campaign values
+  // (fixed enums below, never free text); form values, button text, email,
+  // user IDs and order data are never read.
   function sourcePage() {
     const link = document.querySelector('link[rel="canonical"]');
     if (!link) return '/';
@@ -43,6 +45,51 @@
     return '/';
   }
   const page = sourcePage();
+  // Source tracking: which of our own placements brought this visit.
+  // Allowlist only; anything else is dropped. Persisted for the session so
+  // a later product click still carries the entry source.
+  const utmSources = new Set([
+    'telegram', 'zhihu', 'bilibili', 'xiaohongshu', 'toutiao', 'github',
+    'ruanyf', 'content', 'dataset', 'tool', 'guide', 'search', 'direct'
+  ]);
+  // Placements we do not control (e.g. a weekly's link to us) carry no UTM.
+  // Derive the entry source from the referrer host, allowlist only, so a
+  // later product click still says which placement brought the visit.
+  const referrerSources = new Map([
+    ['github.com', 'github'],
+    ['www.ruanyifeng.com', 'ruanyf'],
+    ['ruanyifeng.com', 'ruanyf']
+  ]);
+  const utmCampaigns = new Set([
+    'daily_price', 'brand_search', 'price_report', 'error_dict',
+    'renewal', 'asset_sample', 'checklist', 'weekly'
+  ]);
+  function entrySource() {
+    try {
+      const q = new URLSearchParams(location.search);
+      const src = q.get('utm_source');
+      const camp = q.get('utm_campaign');
+      const found = {};
+      if (utmSources.has(src)) found.src = src;
+      if (utmCampaigns.has(camp)) found.campaign = camp;
+      if (!found.src && document.referrer) {
+        try {
+          const fromReferrer = referrerSources.get(new URL(document.referrer).hostname);
+          if (fromReferrer) found.src = fromReferrer;
+        } catch (_) { /* A bad referrer must not affect the UI. */ }
+      }
+      if (found.src) {
+        try { sessionStorage.setItem('shuka_src', JSON.stringify(found)); } catch (_) {}
+        return found;
+      }
+      const saved = JSON.parse(sessionStorage.getItem('shuka_src') || '{}');
+      const kept = {};
+      if (utmSources.has(saved.src)) kept.src = saved.src;
+      if (utmCampaigns.has(saved.campaign)) kept.campaign = saved.campaign;
+      return kept;
+    } catch (_) { return {}; }
+  }
+  const entry = entrySource();
   function productFrom(path) {
     const match = /^\/products\/([a-z0-9-]+)\/?$/.exec(path);
     return match && products.has(match[1]) ? match[1] : '';
@@ -58,6 +105,8 @@
       category: categories.has(props.category) ? props.category : category
     };
     if (product) record.product = product;
+    if (entry.src) record.src = entry.src;
+    if (entry.campaign) record.campaign = entry.campaign;
     return record;
   }
 

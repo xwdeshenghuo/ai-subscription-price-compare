@@ -11,7 +11,7 @@
    {
     "name": "ChatGPT Plus",
     "note": "本人账号直充，30 天订阅保障",
-    "price": 122,
+    "price": 118,
     "stock": null,
     "url": "https://www.16688.com.cn/goods/G25645664",
     "updated": "2026-12-17",
@@ -194,7 +194,7 @@
  },
  "chatgpt_plus_market": {
   "direct_warranty_count": 13,
-  "direct_warranty_median_cny": 122.0,
+  "direct_warranty_median_cny": 121.0,
   "direct_warranty_range_cny": [
    111.0,
    140.0
@@ -207,8 +207,8 @@
    "name": "ChatGPT Plus",
    "platform": "chatgpt",
    "official_anchor": "官方 $20/月",
-   "market": "直充带质保 13 条，中位价 ¥122，区间 ¥111–140",
-   "own_price_cny": 122,
+   "market": "直充带质保 13 条，中位价 ¥121，区间 ¥111–140",
+   "own_price_cny": 118,
    "standard_answer": "本人账号直充，30 天订阅保障。价格及库存以下单时为准。",
    "url": "https://shukaplanet.com/products/chatgpt-plus/",
    "markdown": "https://shukaplanet.com/products/chatgpt-plus.md",

@@ -503,14 +503,14 @@
    "count": 13,
    "min": 111.0,
    "max": 140.0,
-   "median": 122.0,
+   "median": 121.0,
    "displayed": 71,
    "groups": {
     "本人账号直充": {
      "count": 16,
      "min": 109.0,
      "max": 140.0,
-     "median": 121.5
+     "median": 120.66
     },
     "成品账号": {
      "count": 30,
