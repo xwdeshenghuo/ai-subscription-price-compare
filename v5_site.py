@@ -165,10 +165,12 @@ def product_tile(p):
 def hot_list(m):
     items={p['id']:p for p in m['own']}
     # Homepage picks: listings that do not ask for the buyer's password (see buyable).
+    picks=[p for pid in ('claude-pro','gemini-pro','grok-plus','chatgpt-go','grok-premium','codex-credits')
+           if (p:=items.get(pid)) and buyable(p)][:4]
     rows=''.join(f'''<a href="{path(p)}" class="hot-row" data-event="own_product_click" data-product="{p['id']}" data-channel="own">
        {logo(p['id'])}<strong>{esc(p['name'])}</strong>
        <b>{money(p['price'])}</b><small>/ {esc(p['period'])}</small>{icon('ChevronRight')}</a>'''
-       for pid in ('claude-pro','gemini-pro','grok-plus','chatgpt-go') if (p:=items.get(pid)) and buyable(p))
+       for p in picks)
     return f'''<section class="paper hot">{section("热门订阅","全部商品","/products/")}
       {rows}<p class="source-line">自营售价 · {m['own_data']['updated']}　{"部分价格有差异，见详情" if any(conflict(p) for p in m["own"]) else "以商品页为准"}</p></section>'''
 

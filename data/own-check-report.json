@@ -1,13 +1,16 @@
 {
-  "date": "2026-12-17",
-  "count": 10,
-  "checked": "2026-12-17 逐件打开16688直达页只读核查:10件全部在售,页面售价与own_products.json全部一致(Plus122/Go42/Gemini117/YouTube85/三合一132/Codex85/GrokPlus63.75/ClaudePro153.36/GrokPremium219/Max20x1625),无价格同步项。16688加载不稳定,多件首次显示不存在/网络失败,刷新后正常,判加载问题非下架。",
+  "date": "2026-12-18",
+  "count": 8,
   "issues": [
-    "待人工复核-Plus开票费:商品页称开票另加40元,own_products.json limits写国内电子发票另收50元,未擅自改站上口径",
-    "待人工复核-Grok Premium CDK资格:商品页称仅限有半价资格账号、无半价资格退卡密扣5元、30天掉订可补/退;own_products.json未写半价资格限制且写未明确补开退款方式,未擅自改售后承诺",
-    "待人工复核-Grok Plus CDK:商品页称30天掉订可补/退、无半价资格退卡扣5元;own_products.json写未明确补开退款方式",
-    "待人工复核-Gemini:商品页称官方退款扣20%服务费;own_products.json写未列明补开或退款方式",
-    "待人工复核-YouTube Premium:商品页标题写质保一个月;own_products.json note未写质保",
-    "own_check.py误报:脚本以note含'质保'二字判定,现note多为'30天订阅保障'等表述,10件全报质保未注明,属脚本关键词过窄,非商品异常"
-  ]
+    "待人工复核-下架:ChatGPT Go(埃及) https://www.16688.com.cn/goods/G89409004 原价¥42,2026-12-18两次核查均显示商品不存在或已下架,已撤下站上在售清单",
+    "待人工复核-下架:Claude Max 20x https://www.16688.com.cn/goods/G20020624 原价¥1625,2026-12-18两次核查均显示商品不存在或已下架,已撤下站上在售清单",
+    "待人工复核-Claude Pro质保:商品页称质保30天掉订补/退;own_products.json warranty_label写掉订保障且limits称未注明固定保障天数,未擅自改售后承诺",
+    "待人工复核-Gemini资格:商品页称仅美区/日本等部分地区账号可充、封号/降级不保;own_products.json requirement仅写无订阅账号,未擅自改资格口径",
+    "待人工复核-Codex 250额度:商品页称人工充值、支持美国/欧洲/日本/韩国/台湾等地区;own_products.json fulfillment写自动充值、requirement限埃及/菲律宾/智利/美国,未擅自改口径;质保仍未注明",
+    "待人工复核-Grok Premium CDK资格:商品页称会员不可覆盖/叠加、30天掉订补/退(2026-12-17页另称仅限半价资格、无资格退卡扣5元);own_products.json未写半价资格且写未明确补开退款方式,未擅自改售后承诺",
+    "待人工复核-Grok Plus CDK:商品页称30天掉订补/退;own_products.json写未明确补开退款方式",
+    "待人工复核-Plus开票费:2026-12-17商品页称开票另加40元,own_products.json limits写国内电子发票另收50元,2026-12-18标题称开票快未核到金额,未擅自改站上口径",
+    "待人工复核-YouTube Premium:商品页标题写质保一个月;own_products.json note未写质保(warranty_label为1个月)"
+  ],
+  "checked": "2026-12-18 逐件打开16688直达页只读核查(未登录):原10件中8件在售且页面售价与own_products.json一致(Plus118/Gemini117/YouTube85/三合一132/Codex85/GrokPlus63.75/ClaudePro153.36/GrokPremium219),无价格同步项;ChatGPT Go(埃及)¥42 G89409004 与 Claude Max 20x¥1625 G20020624 两次打开+刷新均显示商品不存在或已下架、无购买按钮,已从在售清单own_products.json撤下以免站上继续推广死链,待人工确认是下架/换SKU后恢复或替换,未擅自上架新品。全部商品页未公开库存件数,stock保持null,仅同步页面库存标签(多件库存很多、Codex库存一般)。"
 }

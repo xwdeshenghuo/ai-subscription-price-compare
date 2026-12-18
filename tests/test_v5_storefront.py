@@ -105,7 +105,13 @@ class PublicPages(unittest.TestCase):
         picks=home.split('<section class="paper hot">',1)[1].split('</section>',1)[0]+home.split('class="paper tiles"',1)[1].split('</div>',1)[0]
         self.assertNotIn('/products/youtube-premium/',picks)
         self.assertNotIn('G92610770',picks)
-        self.assertIn('/products/chatgpt-go/',picks)
+        # Hot picks are buyable own listings only; a delisted plan (e.g. Go
+        # on 2026-12-18) drops out and the next buyable plan fills its slot.
+        hot=home.split('<section class="paper hot">',1)[1].split('</section>',1)[0]
+        self.assertEqual(hot.count('class="hot-row"'),4)
+        for item in self.m['own']:
+            if not item['price'] or item['credentials_required']:
+                self.assertNotIn(f"/products/{item['id']}/",hot)
 
     def test_own_selling_points(self):
         """A product page states only the selling points recorded for its own listing."""

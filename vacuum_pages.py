@@ -44,12 +44,15 @@ def facts(m):
     own = {p["id"]: p for p in m["own"]}
     price = lambda pid: ui.money(own[pid]["price"])
     rounded = lambda pid: int(round(own[pid]["price"]))
-    plus, go = own["chatgpt-plus"]["price"], own["chatgpt-go"]["price"]
+    plus = own["chatgpt-plus"]["price"]
+    go = own.get("chatgpt-go", {}).get("price")
     return {
-        "plus": price("chatgpt-plus"), "go": price("chatgpt-go"), "gemini": price("gemini-pro"),
+        "plus": price("chatgpt-plus"),
+        "go": price("chatgpt-go") if go is not None else "暂无自营在售",
+        "go_available": go is not None, "gemini": price("gemini-pro"),
         "claude": price("claude-pro"), "youtube": price("youtube-premium"),
         "grok": price("grok-plus") + "/" + price("grok-premium"),
-        "plus_n": ui.number(plus), "diff": int(round(plus - go)),
+        "plus_n": ui.number(plus), "diff": int(round(plus - go)) if go is not None else None,
         "preset": json.dumps([["ChatGPT Plus", rounded("chatgpt-plus"), 12],
                               ["Gemini AI Pro", rounded("gemini-pro"), 6],
                               ["YouTube Premium", rounded("youtube-premium"), 12],
@@ -82,15 +85,24 @@ def page_go_vs_plus(m, f, date_str):
     path = "guide/chatgpt-go-vs-plus/"
     plus, go, med = f["plus"], f["go"], f["median"]
     diff, count, asof, checked = f["diff"], f["count"], f["asof"], f["checked"]
-    title = f"ChatGPT Go和Plus区别:差{diff}块,到底差在哪"
-    answer = (f"轻度聊天选Go(自营{go}/月,埃及区),每天干活选Plus(自营{plus}/月,市场直充带质保中位{med});"
-              "官方美区价Go $8/月、Plus $20/月。Go可能有广告且无高级推理与完整Codex,Plus是无广告主力档。")
+    if f["go_available"]:
+        title = f"ChatGPT Go和Plus区别:差{diff}块,到底差在哪"
+        answer = (f"轻度聊天选Go(自营{go}/月,埃及区),每天干活选Plus(自营{plus}/月,市场直充带质保中位{med});"
+                  "官方美区价Go $8/月、Plus $20/月。Go可能有广告且无高级推理与完整Codex,Plus是无广告主力档。")
+        go_row, go_pick = go+"/月(埃及区)", f"选Go,{go}/月够用,别为用不上的额度多花{diff}块。"
+        go_region = "本站Go为埃及区商品,下单前看清地区标注与发货说明,地区不符有清退风险。"
+    else:
+        title = "ChatGPT Go和Plus区别:到底差在哪"
+        answer = (f"本站自营Go暂无在售;每天干活选Plus(自营{plus}/月,市场直充带质保中位{med})。"
+                  "官方美区价Go $8/月、Plus $20/月。Go可能有广告且无高级推理与完整Codex,Plus是无广告主力档。")
+        go_row, go_pick = "暂无自营在售", "可先用免费版,或看官方Go订阅页;本站自营Go暂无在售,不要按旧价找链接下单。"
+        go_region = "Go有地区限制,下单前看清地区标注与发货说明,地区不符有清退风险。"
     body = f"""
 <p class="note">价格口径:自营价{checked}实核;直充带质保中位{med}为{asof}站内{count}条样本口径;官方价公开来源2026-11-25至12-12核对,以官网结账页为准。</p>
 <h2>Go和Plus对比表</h2>
 {table(["项目", "ChatGPT Go", "ChatGPT Plus"], [
     ["官方美区价", "$8/月", "$20/月"],
-    ["本站自营价", go+"/月(埃及区)", plus+"/月(直充自己号,质保30天)"],
+    ["本站自营价", go_row, plus+"/月(直充自己号,质保30天)"],
     ["市场参照", "渠道价差大,下单前看地区标注", "直充带质保中位"+med+"("+str(count)+"条样本)"],
     ["广告", "可能有广告(公开来源说法)", "无广告"],
     ["模型与推理", "免费版加强档,无高级推理模型", "高级推理模型、深度研究"],
@@ -99,9 +111,9 @@ def page_go_vs_plus(m, f, date_str):
 ])}
 <h2>怎么选</h2>
 <ul>
-<li><strong>每周用不到3次:</strong>选Go,{go}/月够用,别为用不上的额度多花{diff}块。</li>
+<li><strong>每周用不到3次:</strong>{go_pick}</li>
 <li><strong>每天干活:</strong>选Plus,高级推理、深度研究、完整Codex和无广告,差价买的是生产力。</li>
-<li><strong>注意地区:</strong>本站Go为埃及区商品,下单前看清地区标注与发货说明,地区不符有清退风险。</li>
+<li><strong>注意地区:</strong>{go_region}</li>
 </ul>
 <p>延伸阅读:<a href="/guide/plus-pro-go/">Plus/Pro/Go三档怎么选</a> · <a href="/products/chatgpt-plus/">Plus实时比价</a> · <a href="/products/chatgpt-go/">Go实时比价</a> · <a href="/tools/subscription-calculator/">订阅回本计算器</a></p>
 """
@@ -218,7 +230,7 @@ def page_payment_failed(m, f, date_str):
 <li>不要把账号密码、验证码交给任何声称能帮你付款的人。</li>
 </ul>
 <h2>实在付不了的替代</h2>
-<p>官方路径走不通时,可考虑直充自己号(本站自营Plus {plus}/月,质保30天)或先用Go({go}/月,埃及区)过渡;这是自营商品,利益关系明示,下单前核对质保条款。</p>
+<p>官方路径走不通时,可考虑直充自己号(本站自营Plus {plus}/月,质保30天){f"或先用Go({go}/月,埃及区)过渡" if f["go_available"] else "(本站自营Go暂无在售)"};这是自营商品,利益关系明示,下单前核对质保条款。</p>
 <p>延伸阅读:<a href="/products/chatgpt-plus/">Plus实时比价</a> · <a href="/guide/chatgpt-go-vs-plus/">Go和Plus区别</a> · <a href="/guide/error-codes/">报错代码总表</a></p>
 """
     faq = [
@@ -244,7 +256,7 @@ def page_alipay_wechat(m, f, date_str):
 <h2>官方 vs 渠道支付方式对比</h2>
 {table(["产品", "官方支付宝/微信", "渠道店支付宝/微信", "本站自营价"], [
     ["ChatGPT Plus", "不支持(公开口径)", "支持,以店铺结账页为准", plus+"/月,直充自己号质保30天"],
-    ["ChatGPT Go", "不支持(公开口径)", "支持,以店铺结账页为准", go+"/月,埃及区"],
+    ["ChatGPT Go", "不支持(公开口径)", "支持,以店铺结账页为准", (go+"/月,埃及区") if f["go_available"] else "暂无自营在售"],
     ["Gemini Google AI Pro", "不支持(公开口径)", "支持,以店铺结账页为准", gemini+"/月,iOS渠道质保30天"],
     ["Claude Pro", "未核实(有公开说法称支持银联,以官网为准)", "支持,以店铺结账页为准", claude+"/月,卡密充本人号须过KYC"],
     ["YouTube Premium", "不支持(公开口径)", "支持,以店铺结账页为准", youtube+"/月,人工充值需账号密码,不建议"],

@@ -1,23 +1,23 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "source": "shukaplanet.com",
  "direct_warranty": {
   "n": 13,
-  "median_cny": 121.0,
+  "median_cny": 124.9,
   "lo": 111.0,
-  "hi": 140.0
+  "hi": 150.0
  },
  "bare": {
-  "n": 58,
-  "median_cny": 107.14
+  "n": 62,
+  "median_cny": 107.5
  },
  "finished_account": {
-  "n": 30,
-  "median_cny": 77.03
+  "n": 31,
+  "median_cny": 75.0
  },
  "own_disclosed": {
   "Plus": 118,
-  "Go": 42,
+  "Go": null,
   "Gemini": 117,
   "YouTube": 85,
   "warranty_days": 30

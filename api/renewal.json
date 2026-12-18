@@ -1,5 +1,5 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "source": "shukaplanet.com",
  "before_renewing": [
   "confirm auto-renew switch state on the official subscription page",
@@ -9,14 +9,14 @@
   "keep order id and subscription-status screenshot for warranty claims",
   "never send verification codes or passwords to any seller"
  ],
- "today_direct_warranty_median_cny": 121.0,
+ "today_direct_warranty_median_cny": 124.9,
  "operator_own_disclosed": {
   "plus_cny": 118,
-  "go_cny": 42,
+  "go_cny": null,
   "gemini_cny": 117,
   "youtube_cny": 85,
   "warranty_days": 30,
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "note": "Warranty days refer only to Plus. Check stock and terms with each seller."
  }
 }

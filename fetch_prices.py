@@ -196,8 +196,12 @@ def load_tracker(path=None):
         tracker = {"date": "", "items": []}
     catalog = json.loads(Path(__file__).with_name("own_products.json").read_text(encoding="utf-8"))
     plus = next((p for p in catalog["products"] if p["name"] == "ChatGPT Plus"), None)
-    # bijia-tracker stopped 2026-12-09: its old 链动 prices are no longer merged.
-    # The ledger is only used above to cross-check the 16688 Plus price.
+    # bijia-tracker stopped 2026-12-09: neither its old 链动 prices nor its
+    # stale 16688 price may override or block the audited catalog. Only a
+    # ledger newer than that stop date is used to cross-check the Plus price.
+    if tracker["date"] and tracker["date"] <= "2026-12-09":
+        print(f"台账停在 {tracker['date']}，旧价不再并入也不再校验自营清单。")
+        tracker = {"date": "", "items": []}
     records = []
     if plus:
         if any(q["price"] != plus["price"] for q in tracker["items"] if q["platform"] == "16688"):

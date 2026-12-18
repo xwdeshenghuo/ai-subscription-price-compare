@@ -152,6 +152,17 @@ class Sources(unittest.TestCase):
             records = fetch_prices.parse_tracker(p)["items"]
             self.assertEqual([(q["title"], q["price"]) for q in records], [("Plus 菲区", 129.5)])
 
+    def test_stopped_tracker_does_not_block_catalog_price(self):
+        # bijia-tracker stopped 2026-12-09; its stale Plus price must not
+        # conflict with a later audited catalog price change.
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory) / "ledger.md"
+            p.write_text("## 实查更新 2026-12-09\n16688 ChatGPT Plus ¥122\n链动 Plus 菲区 ¥128",
+                         encoding="utf-8")
+            tracker = fetch_prices.load_tracker(str(p))
+            plus = next(p for p in model.load()["own"] if p["id"] == "chatgpt-plus")
+            self.assertEqual([q["price"] for q in tracker["items"]], [plus["price"]])
+
     def test_tracker_does_not_claim_stock_when_missing(self):
         with tempfile.TemporaryDirectory() as directory:
             with patch.object(fetch_prices, "DEFAULT_TRACKER", Path(directory) / "absent"):
