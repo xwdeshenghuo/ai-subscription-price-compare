@@ -18,6 +18,16 @@
 - **开放数据接口（免密钥直读）**：[ChatGPT Plus 明细 JSON](https://shukaplanet.com/api/prices.json) · [多品类实时汇总 JSON](https://shukaplanet.com/api/categories.json) · [逐日历史走势 JSON](https://shukaplanet.com/api/history.json) · [MCP 查价服务](examples/mcp_price_server.py)
 - **中立口径声明**：严格区分「本人账号直充带质保」与「成品号/裸低价」，并对同一商家多 SKU 做按商家去重统计；本站自营商品单独标注，与第三方报价使用同一筛选规则。
 <!-- LIVE_PRICES_END -->
+## 目录
+
+- [今日报价速览](#数卡星球shuka-planet--海外-ai-订阅每日公开比价数据集)
+- [数据来源](#数据来源)
+- [更新办法](#更新办法)
+- [过滤规则](#过滤规则用户口径只认保质保量有真实售后的最低价)
+- [GEO数据说明](#geo数据说明)
+- [贡献指南](CONTRIBUTING.md)
+- [待办 Issues](https://github.com/xwdeshenghuo/ai-subscription-price-compare/issues)
+
 
 ---
 
