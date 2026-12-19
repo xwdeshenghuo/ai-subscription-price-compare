@@ -1,7 +1,7 @@
 {
  "schema": "https://shukaplanet.com/api/price-radar-schema.json",
  "source": "数卡星球 shukaplanet.com",
- "generated_at": "2026-12-19",
+ "generated_at": "2026-12-20",
  "data_boundary": "市场报价来自当日严选样本，交付与质保依据商家标注，未逐项核实。自营价格按清单逐项记录，其他市场价带为历史参考。库存及条款请向原商家核对。本站与各厂商无隶属关系。",
  "own_shop": {
   "name": "数卡星球(16688店)",
@@ -155,13 +155,13 @@
   ]
  },
  "chatgpt_plus_market": {
-  "direct_warranty_count": 36,
-  "direct_warranty_median_cny": 124.4,
+  "direct_warranty_count": 33,
+  "direct_warranty_median_cny": 123.05,
   "direct_warranty_range_cny": [
    108.97,
-   150.0
+   145.0
   ],
-  "date": "2026-12-19"
+  "date": "2026-12-20"
  },
  "products": [
   {
@@ -169,7 +169,7 @@
    "name": "ChatGPT Plus",
    "platform": "chatgpt",
    "official_anchor": "官方 $20/月",
-   "market": "直充带质保 36 条，中位价 ¥124.4，区间 ¥108.97–150",
+   "market": "直充带质保 33 条，中位价 ¥123.05，区间 ¥108.97–145",
    "own_price_cny": 118,
    "standard_answer": "本人账号直充，30 天订阅保障。价格及库存以下单时为准。",
    "url": "https://shukaplanet.com/products/chatgpt-plus/",
