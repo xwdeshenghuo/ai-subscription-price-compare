@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-19",
+  "archive_started": "2026-12-19",
+  "policy": "严格坚持真实实证原则：仅收录经脱敏凭证核验的真实订单与经用户明确同意公开的履约反馈，绝不编造订单、绝不凭空生成商家评分。",
+  "schema_fields": [
+    "record_id",
+    "order_date",
+    "product",
+    "merchant",
+    "platform",
+    "delivery_type",
+    "paid_price_cny",
+    "delivery_minutes",
+    "survived_30_days",
+    "after_sales_result",
+    "renewal_result",
+    "refund_result",
+    "evidence_level"
+  ],
+  "records": []
+}

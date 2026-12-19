@@ -424,6 +424,7 @@ def sync_readme(data):
         + "\n".join(table_lines)
         + "\n\n"
         "- **原创结构化数据库（差异化信源）**："
+        f"[AI 订阅真实履约库]({SITE}/databases/fulfillment/) · "
         f"[AI 订阅政策变更库]({SITE}/databases/policy-changes/) · "
         f"[跨渠道续费兼容库]({SITE}/databases/renewal-compatibility/) · "
         f"[商家质保条款历史档案]({SITE}/databases/warranty-history/) · "
