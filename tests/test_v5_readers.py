@@ -46,7 +46,8 @@ class ReaderTests(unittest.TestCase):
             self.assertIn("利益披露", text)
             self.assertIn('class="toc"', text)
             graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text)[1])
-            self.assertEqual([node["@type"] for node in graph["@graph"]], [kind, "BreadcrumbList"])
+            expected_types = ["Dataset", "Article", "FAQPage", "BreadcrumbList"] if kind == "Dataset" else [kind, "BreadcrumbList"]
+            self.assertEqual([node["@type"] for node in graph["@graph"]], expected_types)
             if kind == "FAQPage":
                 for _, domain, *_ in hub.SITES:
                     self.assertIn(f'href="https://{domain}/"', text)
@@ -55,6 +56,9 @@ class ReaderTests(unittest.TestCase):
                 self.assertIn(f'{len(self.m["raw"]["items"])} 条初筛记录', text)
                 self.assertIn("included=true", text)
                 self.assertIn("direct=true", text)
+                self.assertIn("核心结论速览", text)
+                self.assertIn("ChatGPT Plus 国内怎么买更划算？", text)
+                self.assertIn("ChatGPT Plus 月付还是年付划算？", text)
         md = (self.root / "reports/chatgpt-plus-price-report.md").read_text(encoding="utf-8")
         self.assertIn(f'{len(self.m["quotes"])} 条严选报价', md)
         self.assertEqual(report._stats(self.m["quotes"])["direct"], self.m["summary"])

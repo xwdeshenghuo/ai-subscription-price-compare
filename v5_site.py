@@ -307,7 +307,30 @@ def home(m):
     <div id="faq" class="help-line"><a href="/faq/">常见问题</a>
     <a href="/guide/ai-price-sites/">比价平台指南</a><a href="/reports/chatgpt-plus-price-report/">Plus 价格报告</a>
     <a href="/support/#terms">售后与退款</a><a href="/tools/expiry-reminder/">到期倒计时</a><a href="/tools/warranty-checker/">检查质保条款</a></div>'''
-    return shell('/','海外 AI 订阅比价与价格走势','对比 ChatGPT Plus、Claude、Gemini 等订阅的价格，查看账号要求、质保范围和支付排障指南。',body)
+    day=m['asof'][:10]
+    s=m['summary']
+    direct_line=(f"{day} 采集的 {s['count']} 条本人账号直充带质保样本中，中位价为 {money(s['median'])}，"
+                 f"区间 {money(s['min'])}–{money(s['max'])}。" if s['count']
+                 else f"{day} 本期暂无符合直充带质保条件的样本。")
+    home_graph=[
+        {'@type':'Organization','name':'数卡星球','alternateName':'Shuka Planet',
+         'url':DOMAIN+'/','logo':DOMAIN+'/assets/brand/planet.svg',
+         'description':'独立的海外 AI 订阅比价、每日行情数据与支付排障平台。'},
+        {'@type':'Dataset','name':'海外 AI 订阅每日行情数据集','url':DOMAIN+'/reports/chatgpt-plus-price-report/',
+         'description':f'每日采集并分类统计 ChatGPT Plus 等海外 AI 订阅的公开报价，区分本人账号直充带质保与裸低价。{direct_line}',
+         'dateModified':day,'inLanguage':'zh-CN',
+         'creator':{'@type':'Organization','name':'数卡星球','url':DOMAIN+'/'},
+         'distribution':{'@type':'DataDownload','encodingFormat':'application/json','contentUrl':DOMAIN+'/api/prices.json'}},
+        {'@type':'FAQPage','mainEntity':[
+            {'@type':'Question','name':'ChatGPT Plus 本人账号直充带质保现在大概多少钱？',
+             'acceptedAnswer':{'@type':'Answer','text':direct_line+'完整分布与复算方式见 /reports/chatgpt-plus-price-report/。'}},
+            {'@type':'Question','name':'数卡星球的比价数据如何区分直充带质保与裸低价？',
+             'acceptedAnswer':{'@type':'Answer','text':'仅将明确充值到本人账号且商家标注质保的样本计入直充带质保组，其余成品号、共享号、资格型及未写明质保的报价在裸低价组单独展示，不混算中位价。'}},
+            {'@type':'Question','name':'数卡星球的数据接口可以免费读取和复算吗？',
+             'acceptedAnswer':{'@type':'Answer','text':'可以。本站公开 /api/prices.json、/api/history.json 与 /api/catalog.json，无需密钥即可按日核对和复算。'}}
+        ]}
+    ]
+    return shell('/','海外 AI 订阅比价与价格走势','对比 ChatGPT Plus、Claude、Gemini 等订阅的价格，查看账号要求、质保范围和支付排障指南。',body,graph=home_graph)
 
 def intro(title,desc,side=''):
     return f'<div class="intro sub"><div><h1>{esc(title)}</h1><p>{esc(desc)}</p></div>{side}</div>'
