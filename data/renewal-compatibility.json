@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-19",
+  "methodology": "整理主流 AI 会员在不同计费渠道（Web / iOS App Store / Google Play / 第三方直充）之间切换、升级、取消与续费的兼容规则。每条规则标注官方依据，未核实场景不作猜测。",
+  "matrix": [
+    {
+      "id": "gpt-ios-to-web",
+      "product": "ChatGPT Plus / Pro",
+      "scenario": "Apple App Store（iOS）订阅未到期，想切换为网页版（Web）订阅",
+      "status": "不可直接切换（易重复扣费）",
+      "risk_level": "高",
+      "action": "先在 iPhone「设置 → Apple 账户 → 订阅」取消 ChatGPT 自动续费，等待当前计费周期完全到期降回免费版后，再在 chatgpt.com 网页端重新订阅。",
+      "remaining_benefits": "取消自动续费后，已付费周期内权益保持有效，直到到期日。",
+      "refund_channel": "iOS 扣费退款须通过 reportaproblem.apple.com 向 Apple 申请，OpenAI 无法直接退苹果内购款。",
+      "source_url": "https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "id": "gpt-play-to-web",
+      "product": "ChatGPT Plus / Pro",
+      "scenario": "Google Play（Android）订阅未到期，想切换为网页版或 iOS",
+      "status": "不可直接切换（易重复扣费）",
+      "risk_level": "高",
+      "action": "先在 Google Play「付款和订阅 → 订阅」取消 ChatGPT，待周期结束后再在新平台开通。仅卸载手机 App 不会停止扣费。",
+      "remaining_benefits": "取消后保留至当期账单结束。",
+      "refund_channel": "通过 Google Play 标准退款通道申请。",
+      "source_url": "https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "id": "gpt-tier-change",
+      "product": "ChatGPT Go / Plus / Pro",
+      "scenario": "同一网页计费渠道下，Go / Plus / Pro 升降级",
+      "status": "同渠道可变更（降级周期末生效）",
+      "risk_level": "中",
+      "action": "在 chatgpt.com「Settings → Billing / Account」变更档位。降级通常在当前账单周期结束时生效，官方不提供中途按日比例退款。",
+      "remaining_benefits": "降级前已付的高档权益通常维持到本周期末。",
+      "refund_channel": "网页直付账单问题通过 help.openai.com 联系 OpenAI 支持。",
+      "source_url": "https://chatgpt.com/pricing/",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "id": "gpt-active-to-third-party",
+      "product": "ChatGPT Plus",
+      "scenario": "账号仍有有效 Plus 或自动续费，准备买第三方本人号直充",
+      "status": "多数渠道不支持叠加覆盖",
+      "risk_level": "高",
+      "action": "先关闭原渠道自动续费并等待会员彻底到期变回免费账号，再购买本人号直充；未到期强行兑换极易失败或触发售后免责。",
+      "remaining_benefits": "取消自动续费不影响当期剩余天数。",
+      "refund_channel": "第三方订单按原下单店铺条款核查。",
+      "source_url": "https://shukaplanet.com/products/chatgpt-plus/",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "id": "claude-ios-to-web",
+      "product": "Claude Pro",
+      "scenario": "Apple App Store（iOS）与网页版（claude.ai）之间切换计费",
+      "status": "不可直接迁移（计费完全隔离）",
+      "risk_level": "高",
+      "action": "先在原购买平台取消订阅（iOS 在系统订阅页取消，Web 在 claude.ai Settings → Billing 取消），等周期结束降回 Free 后再在目标平台重新开通。",
+      "remaining_benefits": "取消后 Pro 权益保留至当前计费周期最后一天。",
+      "refund_channel": "iOS 走 Apple Support，Web 走 Anthropic 支持。",
+      "source_url": "https://claude.com/pricing",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "id": "gemini-cross-platform",
+      "product": "Gemini Google AI Pro（Google One）",
+      "scenario": "Web（one.google.com）、Apple App Store 与 Google Play 之间切换",
+      "status": "不可直接切换（绑定原计费平台）",
+      "risk_level": "高",
+      "action": "在原购买平台取消会员并等待当前计费周期完全到期，再于目标平台重新订阅；尤其购买第三方 iOS 月卡前必须确认当前无有效订阅，否则无法叠加。",
+      "remaining_benefits": "取消后存储空间与 AI 权益维持至本周期末。",
+      "refund_channel": "按原扣费渠道（Apple / Google Play / Google One Web）分别处理。",
+      "source_url": "https://one.google.com/about/google-ai-plans/",
+      "checked_at": "2026-12-19"
+    }
+  ]
+}

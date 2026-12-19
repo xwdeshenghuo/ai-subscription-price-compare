@@ -306,6 +306,8 @@ def home(m):
     <section class="method" id="method">{icon('Info')}<span>行情来自 CardNav 公开报价与本站自营报价，按交付方式和质保分别归类。商家标注不等于本站核验。</span>{btn("了解数据来源","/support/#method",i="ChevronRight")}</section>
     <div id="faq" class="help-line"><a href="/faq/">常见问题</a>
     <a href="/guide/chatgpt-buy-guide/">买号与代充避坑</a>
+    <a href="/databases/policy-changes/">政策变更库</a><a href="/databases/renewal-compatibility/">续费兼容库</a>
+    <a href="/databases/warranty-history/">质保条款档案</a>
     <a href="/guide/ai-price-sites/">比价平台指南</a><a href="/reports/chatgpt-plus-price-report/">Plus 价格报告</a>
     <a href="/support/#terms">售后与退款</a><a href="/tools/expiry-reminder/">到期倒计时</a><a href="/tools/warranty-checker/">检查质保条款</a></div>'''
     day=m['asof'][:10]

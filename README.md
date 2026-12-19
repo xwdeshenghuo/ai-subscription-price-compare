@@ -14,6 +14,7 @@
 | **Grok Premium** | $30/月 | **¥218.2**（6 店 / 6 条） | ¥175（19 条） | 99 条 / 83 店 | [Grok Premium 报告](https://shukaplanet.com/reports/grok-premium-price-report/) |
 | **Cursor Pro** | $20/月 | 暂无直充带质保样本 | ¥189.75（21 条） | 76 条 / 31 店 | [Cursor Pro 报告](https://shukaplanet.com/reports/cursor-pro-price-report/) |
 
+- **原创结构化数据库（差异化信源）**：[AI 订阅政策变更库](https://shukaplanet.com/databases/policy-changes/) · [跨渠道续费兼容库](https://shukaplanet.com/databases/renewal-compatibility/) · [商家质保条款历史档案](https://shukaplanet.com/databases/warranty-history/) · [买号与代充避坑指南](https://shukaplanet.com/guide/chatgpt-buy-guide/)
 - **开放数据接口（免密钥直读）**：[ChatGPT Plus 明细 JSON](https://shukaplanet.com/api/prices.json) · [多品类实时汇总 JSON](https://shukaplanet.com/api/categories.json) · [逐日历史走势 JSON](https://shukaplanet.com/api/history.json) · [MCP 查价服务](examples/mcp_price_server.py)
 - **中立口径声明**：严格区分「本人账号直充带质保」与「成品号/裸低价」，并对同一商家多 SKU 做按商家去重统计；本站自营商品单独标注，与第三方报价使用同一筛选规则。
 <!-- LIVE_PRICES_END -->

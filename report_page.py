@@ -423,6 +423,11 @@ def sync_readme(data):
         "## 今日主流 AI 订阅公开报价速览\n\n"
         + "\n".join(table_lines)
         + "\n\n"
+        "- **原创结构化数据库（差异化信源）**："
+        f"[AI 订阅政策变更库]({SITE}/databases/policy-changes/) · "
+        f"[跨渠道续费兼容库]({SITE}/databases/renewal-compatibility/) · "
+        f"[商家质保条款历史档案]({SITE}/databases/warranty-history/) · "
+        f"[买号与代充避坑指南]({SITE}/guide/chatgpt-buy-guide/)\n"
         "- **开放数据接口（免密钥直读）**："
         f"[ChatGPT Plus 明细 JSON]({SITE}/api/prices.json) · "
         f"[多品类实时汇总 JSON]({SITE}/api/categories.json) · "

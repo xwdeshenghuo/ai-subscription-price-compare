@@ -692,6 +692,13 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     if _buy_guide_url and _buy_guide_url[0] not in {u[0] for u in all_urls}:
         all_urls.append(_buy_guide_url)
     try:
+        from db_pages import build_databases
+        for _du in build_databases(data, date_str):
+            if _du[0] not in {u[0] for u in all_urls}:
+                all_urls.append(_du)
+    except Exception as _e:  # 原创数据库页失败不拖垮每日构建
+        print("数据库页生成失败(已跳过): %s" % _e)
+    try:
         from compare_sites_page import build_hub
         _hub_url = build_hub(date_str)
     except Exception as _e:  # 枢纽页失败不拖垮每日构建
