@@ -350,11 +350,107 @@ def intel_section(m):
     )
 
 
+def wizard_section(m):
+    """Interactive 30-second AI subscription decision & anti-scam advisor embedded on homepage."""
+    import v5_data as _v5d
+    rows = m['quotes']
+    direct_shop = _v5d.summarize_by_shop([r for r in rows if r['direct']])
+    finished = _v5d.summarize(r for r in rows if r['delivery'] == _v5d.FINISHED)
+    cats = _v5d.load_categories()
+    own_map = {p['id']: p for p in m['own']}
+    payload = {
+        'chatgpt-plus': {
+            'name': 'ChatGPT Plus', 'official': '$20/月（约 ¥145）',
+            'direct': money(direct_shop['median']) if direct_shop['shops'] else '参考报告',
+            'direct_shops': direct_shop['shops'],
+            'finished': money(finished['median']) if finished['count'] else '—',
+            'own': money(own_map['chatgpt-plus']['price']) if 'chatgpt-plus' in own_map else '',
+            'pitfall': '低于 ¥100 的“标称直充”多为成品号或只保首登；已有有效订阅未到期时无法叠加覆盖，切勿把账号密码或验证码交给商家。',
+            'report': '/reports/chatgpt-plus-price-report/', 'product': '/products/chatgpt-plus/'
+        }
+    }
+    pitfalls = {
+        'claude-pro': 'Anthropic 风控极严：充值后建议先在 Claude 网页版正常使用几天再用 Claude Code，且 Web 与 iOS 计费隔离不可直接迁移。',
+        'gemini-pro': '购买 iOS 月卡或切换渠道前，必须确认 Google 账号当前无有效订阅，否则无法叠加且常在售后免责范围内。',
+        'grok-plus': 'Grok Plus 存在半价资格限制，下单前务必先在账号内确认是否具备优惠资格。',
+        'grok-premium': '核对兑换码适用地区（如美区）与接收账号状态，保留完整兑换录屏。',
+        'cursor-pro': '注意区分 Cursor Pro 包月订阅与按量 API 额度，避免被低价共享号导致代码隐私泄露。'
+    }
+    products = {p['id']: p for p in m['products']}
+    for pid, cm in cats.items():
+        if not cm.get('count'):
+            continue
+        p = products.get(pid, {})
+        usd = p.get('official_price')
+        ds = cm['direct_by_shop']
+        f_stat = cm['finished']
+        payload[pid] = {
+            'name': cm['name'],
+            'official': f'${usd:g}/月' if usd is not None else '见官方定价页',
+            'direct': money(ds['median']) if ds.get('shops') else '暂无直充带质保样本',
+            'direct_shops': ds.get('shops', 0),
+            'finished': money(f_stat['median']) if f_stat.get('count') else '—',
+            'own': money(own_map[pid]['price']) if pid in own_map else '',
+            'pitfall': pitfalls.get(pid, '下单前请核对账号归属、质保天数与赔付边界，切勿交出密码或验证码。'),
+            'report': f'/reports/{pid}-price-report/', 'product': f'/products/{pid}/'
+        }
+    opts = ''.join(f'<option value="{k}">{esc(v["name"])}</option>' for k, v in payload.items())
+    return f'''<section class="block" id="advisor">
+      {section("30 秒选型与避坑诊断", "完整避坑指南", "/guide/chatgpt-buy-guide/", "点 3 下，结合今日 744 条实时行情直接出方案")}
+      <div class="paper grid-box" style="padding:20px 22px">
+        <div class="filter" style="padding:0 0 14px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)">1. 想买哪个订阅？
+            <select id="adv-plan" aria-label="选择AI订阅">{opts}</select></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)">2. 有无外币卡 / 美区苹果内购？
+            <select id="adv-card" aria-label="支付条件"><option value="no">没有，需要国内方式开通</option><option value="yes">有可用外币卡或官方内购</option></select></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)">3. 你最看重什么？
+            <select id="adv-goal" aria-label="核心诉求"><option value="safe">保留自己原号 + 30天稳妥质保</option><option value="cheap">短期测试 / 预算越低越好</option><option value="switch">老会员到期换渠道续费</option></select></label>
+        </div>
+        <div id="adv-out" style="margin-top:14px;line-height:1.7;font-size:14px"></div>
+      </div>
+      <script>
+      (function(){{
+        var DATA={script_data(payload)};
+        var pEl=document.getElementById('adv-plan'),cEl=document.getElementById('adv-card'),gEl=document.getElementById('adv-goal'),out=document.getElementById('adv-out');
+        if(!pEl||!out) return;
+        function render(){{
+          var d=DATA[pEl.value]||DATA['chatgpt-plus'],card=cEl.value,goal=gEl.value;
+          var rec='',priceNote='';
+          if(goal==='switch'){{
+            rec='先在原计费平台（iOS 设置 / Google Play / 官网 Billing）取消自动续费，等当前周期完全到期降回免费版后再开通，防止重复扣费或无法叠加。';
+            priceNote='官方参考价 '+d.official+' ｜ 本人号直充去重中位 '+d.direct;
+          }}else if(card==='yes'&&goal!=='cheap'){{
+            rec='优先直接走官方渠道直购（'+d.official+'），账号最安全、零第三方履约风险；若遇到绑卡被拒或 3DS 失败，先查本站故障案例库再决定是否换渠道。';
+            priceNote='官方参考价 '+d.official+' ｜ 第三方直充去重中位 '+d.direct;
+          }}else if(goal==='cheap'){{
+            rec='若仅短期体验且不存重要记录，成品号今日中位价约 '+d.finished+'；但成品号非本人原号，存在找回与连坐风险，主力工作仍建议本人号直充（去重中位 '+d.direct+'）。';
+            priceNote='成品号中位 '+d.finished+' ｜ 直充带质保去重中位 '+d.direct;
+          }}else{{
+            rec='推荐走「本人账号直充带质保」路线：今日独立商家去重中位价 '+d.direct+(d.direct_shops?'（'+d.direct_shops+' 家店样本）':'')+(d.own?'，数卡星球自营参考价 '+d.own:'')+'。下单前核对 30 天质保条款，切勿交出密码。';
+            priceNote='直充带质保去重中位 '+d.direct+' ｜ 官方参考价 '+d.official;
+          }}
+          out.innerHTML='<p style="margin:0 0 8px"><strong>推荐方案（'+d.name+'）：</strong>'+rec+'</p>'
+            +'<p style="margin:0 0 8px;color:var(--muted)"><strong>今日价带参考：</strong>'+priceNote+'</p>'
+            +'<p style="margin:0 0 12px;color:#b45309"><strong>必看避坑提醒：</strong>'+d.pitfall+'</p>'
+            +'<div style="display:flex;flex-wrap:wrap;gap:12px">'
+            +'<a class="text-link" href="'+d.report+'">看 '+d.name+' 完整报价报告 →</a>'
+            +'<a class="text-link" href="'+d.product+'">查看购买条件与条款 →</a>'
+            +'<a class="text-link" href="/databases/renewal-compatibility/">查跨渠道续费兼容 →</a>'
+            +'<a class="text-link" href="/databases/error-cases/">查报错排障案例库 →</a></div>';
+        }}
+        pEl.addEventListener('change',render);cEl.addEventListener('change',render);gEl.addEventListener('change',render);
+        render();
+      }})();
+      </script>
+    </section>'''
+
+
 def home(m):
     asof=m['asof'][:16].replace('T',' ')
     body=f'''<div class="intro"><div><h1>海外 AI 订阅行情</h1>
     <p class="dateline"><i class="dot"></i>行情更新于 {asof} <span>北京时间</span></p></div>{search()}</div>
     <div class="overview" id="market">{lead(m)}{hot_list(m)}</div>
+    {wizard_section(m)}
     {intel_section(m)}
     {comp(m)}{shop_section(m)}{trends(m)}
     <section class="block" id="diag">{section('排障与选购指南','全部指南','/guide/')}{reads()}</section>
