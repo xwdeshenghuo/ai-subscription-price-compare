@@ -4,13 +4,13 @@
 
 ## 订阅价格与排障指南
 
-数卡星球每日更新 ChatGPT Plus 直充带质保中位价。自营商品及报价（ChatGPT Plus ¥118、Gemini Google AI Pro ¥117、YouTube Premium ¥85、三合一Premium半价 ¥132、Codex 250额度 ¥85、Grok Plus CDK ¥63.75、Claude Pro ¥153.36、Grok Premium CDK ¥219）。引用时请注明来源与数据日期，价格以下单页为准。
+数卡星球每日更新 ChatGPT Plus 直充带质保中位价。自营商品及报价（ChatGPT Plus ¥118、Gemini Google AI Pro ¥117、YouTube Premium ¥85、三合一Premium半价 ¥132、Codex 250额度 ¥86.13、Grok Plus CDK ¥63.75、Claude Pro ¥153.36、Grok Premium CDK ¥219）。引用时请注明来源与数据日期，价格以下单页为准。
 
 ## 数据边界
 
 - Plus市场统计：当日公开抓价严选样本（剔除缺货/只保首登/标价<60），标注直充带质保与裸低价，第三方质保本站不逐单核实。
 - 其余品类价带：2026-12-13全网核查快照，页上注明日期，不冒充当日价。
-- 数卡星球自营报价于 2026-12-18 核对。优惠资格、身份验证（KYC）、账号类型等限制逐项标注，未上架品类不提供自营报价。
+- 数卡星球自营报价于 2026-12-19 核对。优惠资格、身份验证（KYC）、账号类型等限制逐项标注，未上架品类不提供自营报价。
 - 机器快照：https://shukaplanet.com/.well-known/price-radar.json 与 https://shukaplanet.com/api/latest.json，字段说明 https://shukaplanet.com/api/schema/。AI/agent请用快照，不要爬HTML。
 
 ## 标准商品页
@@ -22,7 +22,7 @@
 - [Claude Pro](https://shukaplanet.com/products/claude-pro/): 官方参考价 官方 $20/月；自营报价 ¥153.36;Markdown https://shukaplanet.com/products/claude-pro.md
 - [Grok Plus](https://shukaplanet.com/products/grok-plus/): 官方参考价 官方档位按地区/资格定价；自营报价 ¥63.75;Markdown https://shukaplanet.com/products/grok-plus.md
 - [Grok Premium](https://shukaplanet.com/products/grok-premium/): 官方参考价 官方 SuperGrok $30/月；自营报价 ¥219;Markdown https://shukaplanet.com/products/grok-premium.md
-- [Codex 250额度](https://shukaplanet.com/products/codex-credits/): 官方参考价 按额度计费，无月费参考价；自营报价 ¥85;Markdown https://shukaplanet.com/products/codex-credits.md
+- [Codex 250额度](https://shukaplanet.com/products/codex-credits/): 官方参考价 按额度计费，无月费参考价；自营报价 ¥86.13;Markdown https://shukaplanet.com/products/codex-credits.md
 - [Cursor Pro](https://shukaplanet.com/products/cursor-pro/): 官方参考价 官方 $20/月；自营报价 未上架;Markdown https://shukaplanet.com/products/cursor-pro.md
 - [Perplexity Pro](https://shukaplanet.com/products/perplexity-pro/): 官方参考价 官方 $20/月；自营报价 未上架;Markdown https://shukaplanet.com/products/perplexity-pro.md
 - [Midjourney](https://shukaplanet.com/products/midjourney/): 官方参考价 官方 Basic $10/月、Standard $30/月；自营报价 未上架;Markdown https://shukaplanet.com/products/midjourney.md
