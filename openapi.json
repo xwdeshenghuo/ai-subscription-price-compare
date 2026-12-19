@@ -126,6 +126,114 @@
     }
    }
   },
+  "/api/categories.json": {
+   "get": {
+    "summary": "多品类实时行情",
+    "description": "Claude Pro、Gemini Pro、Grok Plus、Grok Premium、Cursor Pro 每日公开报价汇总与按商家去重中位价。",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/policy-changes.json": {
+   "get": {
+    "summary": "政策变更数据库",
+    "description": "OpenAI、Anthropic、Google 等官方套餐档位、权益边界、降级与跨平台规则记录（含官方来源链接）。",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/renewal-compatibility.json": {
+   "get": {
+    "summary": "续费兼容数据库",
+    "description": "Web、Apple App Store、Google Play 与第三方直充之间的跨渠道切换与防重复扣费矩阵。",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/warranty-history.json": {
+   "get": {
+    "summary": "商家质保条款历史档案",
+    "description": "每日自动归档公开质保期限与交付表述并追踪条款变动。",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/fulfillment.json": {
+   "get": {
+    "summary": "真实履约数据库",
+    "description": "仅收录经核验的真实成交价、到账耗时、30 天存活与售后结果，绝不编造商家评分。",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/error-cases.json": {
+   "get": {
+    "summary": "故障案例数据库",
+    "description": "高频支付与订阅报错原文、触发条件、可能原因与验证解法。",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/latest.json": {
    "get": {
     "summary": "兼容快照",

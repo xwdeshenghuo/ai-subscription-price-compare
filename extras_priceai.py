@@ -473,10 +473,22 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
 
 ## 数据边界
 
-- Plus市场统计：当日公开抓价严选样本（剔除缺货/只保首登/标价<60），标注直充带质保与裸低价，第三方质保本站不逐单核实。
-- 其余品类价带：2026-12-13全网核查快照，页上注明日期，不冒充当日价。
+- Plus市场统计：每日自动采集 CardNav 前 5 页公开报价（剔除缺货/只保首登/标价<60），区分直充带质保（含按独立商家去重中位价）与裸低价，第三方质保本站不逐单核实。
+- 多品类实时行情：每日 09:30 / 21:30 自动采集 Claude Pro、Gemini Google AI Pro、Grok Plus、Grok Premium、Cursor Pro 公开报价，详见 %sapi/categories.json。
 - 数卡星球自营报价于 %s 核对。优惠资格、身份验证（KYC）、账号类型等限制逐项标注，未上架品类不提供自营报价。
-- 机器快照：%s.well-known/price-radar.json 与 %sapi/latest.json，字段说明 %sapi/schema/。AI/agent请用快照，不要爬HTML。
+- 机器快照：%s.well-known/price-radar.json、%sapi/prices.json 与 %sapi/categories.json，完整字段说明 %sapi/schema/。
+
+## 每日决策报告与原创数据库（高密度结构化信源）
+
+- [ChatGPT Plus 报价数据报告](%sreports/chatgpt-plus-price-report/): 四路横向对照、按商家去重中位价与常见问题（Markdown: %sreports/chatgpt-plus-price-report.md）
+- [Claude Pro 报价数据报告](%sreports/claude-pro-price-report/) / [Gemini Pro 报告](%sreports/gemini-pro-price-report/) / [Grok Plus 报告](%sreports/grok-plus-price-report/) / [Grok Premium 报告](%sreports/grok-premium-price-report/) / [Cursor Pro 报告](%sreports/cursor-pro-price-report/)
+- [ChatGPT Plus 成品号、代充直充与拼车避坑指南](%sguide/chatgpt-buy-guide/): 实时 4 路价差、5 步核验清单与报错串联
+- [AI 订阅真实履约数据库](%sdatabases/fulfillment/): 记录实际成交价、到账耗时、是否满 30 天与真实售后（API: %sapi/fulfillment.json）
+- [AI 订阅政策与套餐规则变更数据库](%sdatabases/policy-changes/): 追踪大厂档位、权益与计费规则（API: %sapi/policy-changes.json）
+- [AI 会员购买与续费兼容数据库](%sdatabases/renewal-compatibility/): Web / iOS / Google Play 跨渠道切换防重复扣费矩阵（API: %sapi/renewal-compatibility.json）
+- [商家售后与质保条款历史档案](%sdatabases/warranty-history/): 每日自动比对商家公开质保原文变动（API: %sapi/warranty-history.json）
+- [AI 订阅故障与支付报错结构化案例库](%sdatabases/error-cases/): 高频报错原文、原因与验证解法（API: %sapi/error-cases.json）
+- [掉订维权与官方退款申诉话术生成器](%stools/refund-dispute-helper/): 一键生成中文维权与英文 Apple/Google/OpenAI 申诉信
 
 ## 标准商品页
 
@@ -488,7 +500,7 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
 
 ## 主要页面
 
-- [首页：今日行情与严选报价](%s): Plus直充带质保每日中位价、区间与在列报价表。
+- [首页：今日行情与严选报价](%s): 6 大品类当日行情总览、原创数据库入口与 Plus 严选报价表。
 - [自营在售清单](%sown/): 自营价格与限制。机器版 %sapi/own.json
 - [提交渠道/纠错/下架](%ssubmit/): 商家与用户提交入口、审核规则与模板。机器版 %ssubmit.md
 - [排障文章](%sposts/): 绑卡被拒、续费失败排查。
@@ -499,7 +511,9 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
 ## 引用说明
 
 引用本站数据时请注明来源「数卡星球 shukaplanet.com」与数据日期。价格每日变动，引用时请以当日页面为准。每日行情同步发布于 Telegram 频道 @wzrjjl。
-""" % (own_line, own_data["updated"], SITE, SITE, SITE,
+""" % (own_line, SITE, own_data["updated"], SITE, SITE, SITE, SITE,
+       SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE,
+       SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE,
        prod_lines, plat_lines, SITE, SITE, SITE, SITE, SITE, SITE, SITE,
        SITE, SITE, SITE, SITE, SITE, SITE)
     write("llms.txt", llms)

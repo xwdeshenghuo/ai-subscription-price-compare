@@ -8,6 +8,12 @@ ROUTES={
     'median':('当日行情','直充带质保、裸低价和成品号的样本量与中位价。成品号与裸低价存在交集，不应相加。'),
     'history':('历史走势','真实采集日和不同交付类型的样本数、低价、中位价与高价。无报价时不插值。'),
     'prices':('采集明细','items 包含初筛后的报价。复算直充带质保中位价时，仅取 included 和 direct 同为 true 的记录。'),
+    'categories':('多品类实时行情','Claude Pro、Gemini Pro、Grok Plus、Grok Premium、Cursor Pro 每日公开报价汇总与按商家去重中位价。'),
+    'policy-changes':('政策变更数据库','OpenAI、Anthropic、Google 等官方套餐档位、权益边界、降级与跨平台规则记录（含官方来源链接）。'),
+    'renewal-compatibility':('续费兼容数据库','Web、Apple App Store、Google Play 与第三方直充之间的跨渠道切换与防重复扣费矩阵。'),
+    'warranty-history':('商家质保条款历史档案','每日自动归档公开质保期限与交付表述并追踪条款变动。'),
+    'fulfillment':('真实履约数据库','仅收录经核验的真实成交价、到账耗时、30 天存活与售后结果，绝不编造商家评分。'),
+    'error-cases':('故障案例数据库','高频支付与订阅报错原文、触发条件、可能原因与验证解法。'),
     'latest':('兼容快照','保留既有商品索引与自营清单，对应 /.well-known/price-radar.json。'),
 }
 

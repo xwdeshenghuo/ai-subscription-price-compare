@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-19",
+  "methodology": "收录海外 AI 订阅付款、绑卡、续费与地区限制的高频真实报错原文，明确区分官方帮助中心依据与站内实测总结，不编造未核实的成功率数字。",
+  "cases": [
+    {
+      "id": "card-declined",
+      "error_text": "Your card has been declined",
+      "platforms": "ChatGPT / Claude / Cursor / Midjourney",
+      "trigger": "首次绑卡或续费扣款时直接被拒",
+      "causes": "发卡行风控拦截境外线上消费、卡内余额/外币额度不足、账单地址与发卡地区不一致、或短时间多次重试触发 Stripe 风控。",
+      "resolution": "1) 确认卡片已开启境外/线上无卡交易且余额含 3% 汇率缓冲；2) 核对账单邮编与发卡地一致；3) 暂停连续重试至少 24 小时后再换合规支付方式。",
+      "verification_level": "官方支付通道通用规则 + 站内实测总结",
+      "guide_url": "/posts/2026-12-10-chatgpt-card-declined/"
+    },
+    {
+      "id": "payment-not-approved",
+      "error_text": "Payment was not approved / Unable to process payment",
+      "platforms": "ChatGPT Plus / Pro",
+      "trigger": "Stripe 结算页点击 Subscribe 后提示付款未获批准",
+      "causes": "代理节点 IP 风险评分过高、支付卡 BIN 被风控、浏览器指纹或历史失败尝试过多导致网关直接拒付。",
+      "resolution": "1) 检查当前网络节点与账号常用地区是否一致；2) 清理浏览器缓存或更换纯净网络环境；3) 避免在同一小时内反复点击提交；4) 必要时改用 Apple App Store / Google Play 官方应用内购。",
+      "verification_level": "站内实测总结",
+      "guide_url": "/guide/error-payment-not-approved/"
+    },
+    {
+      "id": "auth-required",
+      "error_text": "We are unable to authenticate your payment method",
+      "platforms": "ChatGPT / Claude / Cursor",
+      "trigger": "3DS（3-D Secure）验证弹窗未弹出、超时或验证失败",
+      "causes": "浏览器拦截弹窗、银行 App 未收到或未及时确认 3DS 短信/推送验证码、或虚拟卡不支持 3DS 验证。",
+      "resolution": "1) 关闭浏览器广告拦截与弹窗拦截；2) 确认发卡行支持 3DS 并保持手机信号畅通；3) 若发卡行不支持 3DS，更换支持 3DS 的卡片或改走官方应用商店结算。",
+      "verification_level": "官方支付验证机制",
+      "guide_url": "/guide/error-authentication-required/"
+    },
+    {
+      "id": "billing-address-mismatch",
+      "error_text": "Your card's zip code / billing address failed validation",
+      "platforms": "ChatGPT / Claude / Perplexity",
+      "trigger": "AVS（地址验证系统）校验未通过",
+      "causes": "填写的账单地址、邮编与发卡行登记信息不符，或误填免税州地址与实际发卡地冲突。",
+      "resolution": "严格按发卡行账单上的真实英文地址与邮编填写；美区免税州地址仅适用于支持任意 AVS 的卡段，切勿随意乱填。",
+      "verification_level": "官方 AVS 校验规则",
+      "guide_url": "/guide/error-billing-address-mismatch/"
+    },
+    {
+      "id": "region-not-supported",
+      "error_text": "Service is not available in your country / Region not supported",
+      "platforms": "ChatGPT / Claude / Gemini / Grok",
+      "trigger": "打开定价页或提交订阅时提示地区不支持",
+      "causes": "当前出口 IP 位于不支持地区、Google 账号付款资料地区受限、或商品本身限定特定地区（如埃及区 Go / 美区兑换码）。",
+      "resolution": "核对账号所在地区与付款资料归属地是否一致；购买地区限定型商品前先在账号内确认可选套餐。",
+      "verification_level": "官方地区政策",
+      "guide_url": "/guide/error-region-not-supported/"
+    },
+    {
+      "id": "subscription-already-active",
+      "error_text": "Subscription already active / Cannot apply offer to active plan",
+      "platforms": "ChatGPT Plus / Gemini Google AI Pro / Claude Pro",
+      "trigger": "账号仍有有效会员或未到期订阅时尝试重新开通、切平台或使用兑换码/第三方直充",
+      "causes": "官方计费渠道隔离且多数直充/兑换码不支持在有效期内叠加覆盖。",
+      "resolution": "先在原购买平台（Web / Apple App Store / Google Play）取消自动续费，等待当前计费周期完全到期降回免费版后再重新开通。",
+      "verification_level": "官方帮助中心确认规则",
+      "guide_url": "/databases/renewal-compatibility/"
+    },
+    {
+      "id": "renewal-failed",
+      "error_text": "Automatic renewal failed / Payment method removed",
+      "platforms": "ChatGPT Plus / Claude Pro",
+      "trigger": "次月自动扣款失败导致会员降回免费版",
+      "causes": "原绑卡余额不足、卡片过期/被冻结、或发卡行拦截二次周期扣款。",
+      "resolution": "先在原计费平台核对账单状态，避免重复在另一平台开通造成双重扣费；确认降回免费后再更新付款方式或重新订阅。",
+      "verification_level": "官方帮助中心依据 + 站内实测总结",
+      "guide_url": "/posts/2026-12-10-chatgpt-plus-renewal-failed/"
+    },
+    {
+      "id": "too-many-attempts",
+      "error_text": "Too many attempts / Please try again later",
+      "platforms": "ChatGPT / Claude / Stripe 通用",
+      "trigger": "短时间内连续多次试卡或换卡提交付款",
+      "causes": "触发风控频率限制（Rate Limit），账号或卡段进入临时冷却期。",
+      "resolution": "立即停止继续试卡，等待 24–48 小时冷却后再操作；切勿在同一会话内连续更换多张卡测试，否则易导致账号支付能力受限。",
+      "verification_level": "官方支付网关风控机制",
+      "guide_url": "/guide/error-too-many-attempts/"
+    }
+  ]
+}

@@ -563,13 +563,90 @@ def build_dispute_helper(date_str, root=BASE):
     return SITE + "/" + route, date_str, "monthly", "0.85"
 
 
+def build_error_cases_db(date_str, root=BASE):
+    """Build the AI Subscription Structured Error Cases Database (/databases/error-cases/)."""
+    root = Path(root)
+    src = root / "data/error-cases.json"
+    if not src.is_file():
+        return None
+    db = json.loads(src.read_text(encoding="utf-8"))
+    _copy_to_api("data/error-cases.json", "api/error-cases.json", root)
+    cases = db.get("cases", [])
+    updated = db.get("updated_at") or date_str
+    route = "databases/error-cases/"
+    title = "AI 订阅故障与支付报错结构化案例库"
+    answer = (
+        f"截至 {updated}，本库结构化收录 {len(cases)} 类海外 AI 订阅高频支付与续费报错原文"
+        "（覆盖 Your card has been declined、Payment was not approved、3DS 验证失败、跨平台重复订阅冲突等），"
+        "按「报错原文 → 触发条件 → 可能原因 → 验证解法 → 依据级别」整理，方便直接检索排障。"
+    )
+    rows_html = "".join(
+        f'<tr><td><code>{esc(c["error_text"])}</code><br><small>{esc(c["platforms"])}</small></td>'
+        f'<td>{esc(c["trigger"])}</td>'
+        f'<td>{esc(c["causes"])}</td>'
+        f'<td>{esc(c["resolution"])}<br><small>依据：{esc(c["verification_level"])}</small></td>'
+        f'<td><a class="text-link" href="{esc(c["guide_url"])}">详版步骤</a></td></tr>'
+        for c in cases
+    )
+    faq_items = [
+        ("付款提示 Your card has been declined 和 Payment was not approved 区别是什么？",
+         "Your card has been declined 多为发卡行直接拒付（余额/跨境开关/账单地址不符）；Payment was not approved 则常见于支付网关（Stripe）风控拦截（代理 IP 风险、卡段风控或短时间重试过多）。"),
+        ("短时间试卡失败太多次提示 Too many attempts 怎么办？",
+         "必须立即停止继续试卡，至少冷却 24–48 小时；在风控冷却期内连续更换多张卡片反而容易导致账号支付能力被长期限制。"),
+        ("如何通过 JSON 接口读取这些报错排障数据？",
+         f"完整结构化案例库开放于 {SITE}/api/error-cases.json，免密钥直接 GET 读取。"),
+    ]
+    faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq_items)
+    body = f'''<h2>高频支付与订阅报错对照总表（共 {len(cases)} 类 · 更新于 {updated}）</h2>
+      <p>{esc(db.get("methodology", ""))}</p>
+      <table><thead><tr><th>报错原文 / 适用平台</th><th>触发条件</th><th>可能原因</th><th>验证解法与依据</th><th>详版</th></tr></thead>
+      <tbody>{rows_html}</tbody></table>
+      <h2>开放接口与维权工具</h2>
+      <p>如果已发生扣款异常、重复扣费或掉订阅，可直接使用 <a href="/tools/refund-dispute-helper/">掉订维权与官方退款申诉话术生成器</a>。机器可读数据见 <a href="/api/error-cases.json">/api/error-cases.json</a> 与 <a href="/databases/error-cases.md">Markdown 摘要</a>。</p>
+      <h2>常见问题</h2>
+      {faq_html}'''
+    graph = [
+        {
+            "@type": "Dataset", "name": title, "description": answer,
+            "url": SITE + "/" + route, "dateModified": updated, "inLanguage": "zh-CN",
+            "creator": {"@type": "Organization", "name": "数卡星球", "url": SITE + "/"},
+            "distribution": {"@type": "DataDownload", "encodingFormat": "application/json",
+                             "contentUrl": SITE + "/api/error-cases.json"}
+        },
+        {
+            "@type": "Article", "headline": title, "description": answer,
+            "mainEntityOfPage": SITE + "/" + route, "dateModified": updated, "inLanguage": "zh-CN",
+            "author": {"@type": "Organization", "name": "数卡星球", "url": SITE + "/support/"}
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_items]
+        },
+    ]
+    publish_reader(
+        root, "/" + route, title, answer, f"更新于 {updated}　·　数卡星球原创数据库",
+        body, active="/guide/", parent=("/guide/", "排障与工具"),
+        crumb="故障案例数据库", graph=graph, search=(title, "数据库"),
+        related=[("维权与退款申诉话术", "/tools/refund-dispute-helper/"),
+                 ("续费兼容数据库", "/databases/renewal-compatibility/"),
+                 ("买号与代充避坑指南", "/guide/chatgpt-buy-guide/")]
+    )
+    md_lines = [f"# {title}\n\n{answer}\n\n## 报错对照（{updated}）\n"]
+    for c in cases:
+        md_lines.append(f"- **`{c['error_text']}`**（{c['platforms']}）：{c['resolution']}")
+    md_lines.append(f"\n[JSON 接口]({SITE}/api/error-cases.json) · [数卡星球]({SITE}/{route})\n")
+    (root / (route.rstrip("/") + ".md")).write_text("\n".join(md_lines), encoding="utf-8", newline="\n")
+    return SITE + "/" + route, updated, "weekly", "0.9"
+
+
 def build_databases(data, date_str, root=BASE):
     out = []
     for fn in (lambda: build_policy_db(date_str, root),
                lambda: build_renewal_db(date_str, root),
                lambda: record_and_build_warranty_history(data, date_str, root),
                lambda: build_fulfillment_db(date_str, root),
-               lambda: build_dispute_helper(date_str, root)):
+               lambda: build_dispute_helper(date_str, root),
+               lambda: build_error_cases_db(date_str, root)):
         res = fn()
         if res:
             out.append(res)
