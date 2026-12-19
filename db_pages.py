@@ -447,12 +447,129 @@ def build_fulfillment_db(date_str, root=BASE):
     return SITE + "/" + route, updated, "daily", "0.9"
 
 
+def build_dispute_helper(date_str, root=BASE):
+    """Build a free high-intent tool: Subscription Drop Dispute & Official Refund Appeal Generator,
+    which naturally funnels verified real fulfillment records into /databases/fulfillment/."""
+    root = Path(root)
+    route = "tools/refund-dispute-helper/"
+    title = "AI 订阅掉订维权与官方退款申诉话术生成器"
+    answer = (
+        "遇到 ChatGPT Plus / Claude Pro / Gemini 掉订阅、未到账或 Apple/Google Play 重复扣费时，"
+        "填写订单基本情况即可在本地一键生成「中文商家维权沟通模板」与「英文官方退款申诉信」，"
+        "同时可选生成脱敏履约记录，共同沉淀 AI 订阅真实履约数据库。"
+    )
+    tool_html = '''<form id="dispute-form" autocomplete="off">
+      <label for="d-product">涉及产品</label>
+      <select id="d-product"><option>ChatGPT Plus</option><option>Claude Pro</option><option>Gemini Google AI Pro</option><option>Grok Plus / Premium</option><option>Cursor Pro</option></select>
+      <label for="d-channel">扣费 / 购买渠道</label>
+      <select id="d-channel"><option value="merchant">第三方店铺 / 卡网代充</option><option value="apple">Apple App Store（苹果内购重复扣费）</option><option value="google">Google Play（安卓重复扣费）</option><option value="web">厂商官网网页直付（OpenAI / Anthropic / Google）</option></select>
+      <label for="d-merchant">店铺或渠道名称（官方渠道可填 Apple / OpenAI）</label>
+      <input id="d-merchant" required maxlength="100" placeholder="例：XX店铺（链动小铺）或 Apple App Store">
+      <label for="d-price">实际支付金额（元或美元）</label>
+      <input id="d-price" required maxlength="40" placeholder="例：118元 或 $20">
+      <label for="d-days">购买后第几天出现异常</label>
+      <input id="d-days" type="number" min="0" max="365" value="7">
+      <label for="d-issue">异常类型</label>
+      <select id="d-issue"><option>账号可登录，但会员提前掉回免费版</option><option>付款后一直未到账</option><option>跨平台切换导致重复扣费</option><option>质保期内商家推诿/拒绝按条款补发</option></select>
+      <label><input type="checkbox" id="d-share" checked> 同时生成一条不含个人隐私的脱敏 JSON，用于共建数卡星球真实履约库</label>
+      <p><small>隐私说明：请勿输入账号密码、邮箱原文、完整订单号或银行卡号。所有文本均在你的浏览器本地生成。</small></p>
+      <button type="button" id="d-go" class="btn primary">一键生成维权 / 申诉话术</button>
+      <div id="d-res" hidden style="margin-top:14px">
+        <label for="d-msg">沟通 / 申诉正文（可直接复制发送）</label>
+        <textarea id="d-msg" readonly rows="10"></textarea>
+        <div id="d-json-wrap" hidden style="margin-top:10px">
+          <label for="d-json">脱敏履约记录（可选复制发给 @wzrjjl 核验入库，帮助后来人避坑）</label>
+          <textarea id="d-json" readonly rows="6"></textarea>
+        </div>
+      </div>
+    </form>
+    <script>
+    (function(){
+      var btn=document.getElementById('d-go'); if(!btn) return;
+      btn.addEventListener('click',function(){
+        var prod=document.getElementById('d-product').value;
+        var ch=document.getElementById('d-channel').value;
+        var shop=document.getElementById('d-merchant').value.trim()||'对应渠道';
+        var price=document.getElementById('d-price').value.trim()||'实付金额';
+        var days=document.getElementById('d-days').value||'若干';
+        var issue=document.getElementById('d-issue').value;
+        var text='';
+        if(ch==='merchant'){
+          text='你好，我在贵店（'+shop+'）购买了 '+prod+'（实付 '+price+'），订单号：[请填入订单号]。\\n'
+            +'目前在开通第 '+days+' 天出现异常：'+issue+'。\\n'
+            +'我已核对账号可正常登录（附脱敏订阅设置页与账单截图），该情况属于商品页标明的质保/履约保障范围。\\n'
+            +'请按原订单条款协助核查并安排补发或按剩余天数退款，谢谢。';
+        }else if(ch==='apple'){
+          text='Subject: Refund Request for Duplicate / Unintended '+prod+' Subscription Charge\\n\\n'
+            +'Hello Apple Support,\\n'
+            +'I was billed '+price+' via Apple App Store for '+prod+' ('+issue+'). '
+            +'I have already canceled the duplicate subscription in iOS Settings to prevent future renewals. '
+            +'Could you please review my receipt [Order ID] and process a refund? Thank you.\\n\\n'
+            +'（提交入口：https://reportaproblem.apple.com ）';
+        }else{
+          text='Subject: Billing & Refund Assistance for '+prod+' ('+shop+')\\n\\n'
+            +'Hello Support Team,\\n'
+            +'I am writing regarding a billing issue with my '+prod+' subscription (paid '+price+', day '+days+'): '+issue+'. '
+            +'I have attached my masked receipt/invoice and confirmed my subscription status. '
+            +'Please help check my account billing record and advise on refund or restoration. Thank you.';
+        }
+        document.getElementById('d-msg').value=text;
+        var showShare=document.getElementById('d-share').checked;
+        if(showShare){
+          var rec={order_date:new Date().toISOString().slice(0,10),product:prod,merchant:shop,paid_price:price,day_of_issue:Number(days),issue:issue,consent_public:true};
+          document.getElementById('d-json').value=JSON.stringify(rec,null,2);
+          document.getElementById('d-json-wrap').hidden=false;
+        }else{
+          document.getElementById('d-json-wrap').hidden=true;
+        }
+        document.getElementById('d-res').hidden=false;
+      });
+    })();
+    </script>'''
+    faq_items = [
+        ("ChatGPT Plus 掉订阅后，怎么沟通更容易拿到质保补发或退款？",
+         "准备三份脱敏材料：① 原平台订单号；② ChatGPT 订阅设置页降回免费版的截图；③ 购买时商品页标注质保条款的截图。先礼貌按原订单条款沟通，避免情绪化争吵，若遇推诿可直接向原交易平台申请介入。"),
+        ("苹果 App Store 重复扣费，找 OpenAI 还是找苹果退？",
+         "必须找苹果退。Apple App Store 负责全部 iOS 内购计费与退款，OpenAI / Anthropic 无法直接退苹果内购款，请直接访问 reportaproblem.apple.com 提交退款申请。"),
+    ]
+    faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq_items)
+    body = f'''<h2>在线生成维权与退款申诉话术</h2>
+      <p>{esc(answer)}</p>
+      {tool_html}
+      <h2>常见问题</h2>
+      {faq_html}
+      <h2>关联资源</h2>
+      <p><a href="/databases/renewal-compatibility/">跨渠道续费兼容数据库</a> · <a href="/databases/fulfillment/">AI 订阅真实履约数据库</a> · <a href="/guide/chatgpt-buy-guide/">买号与代充避坑指南</a></p>'''
+    graph = [
+        {
+            "@type": "WebApplication", "name": title, "description": answer,
+            "url": SITE + "/" + route, "applicationCategory": "UtilityApplication",
+            "operatingSystem": "All", "inLanguage": "zh-CN",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_items]
+        },
+    ]
+    publish_reader(
+        root, "/" + route, title, answer, f"更新于 {date_str}　·　数卡星球免费工具",
+        body, active="/guide/", parent=("/guide/", "排障与工具"),
+        crumb="掉订维权与退款话术", graph=graph, search=(title, "工具"),
+        related=[("真实履约数据库", "/databases/fulfillment/"),
+                 ("续费兼容数据库", "/databases/renewal-compatibility/"),
+                 ("买号与代充避坑指南", "/guide/chatgpt-buy-guide/")]
+    )
+    return SITE + "/" + route, date_str, "monthly", "0.85"
+
+
 def build_databases(data, date_str, root=BASE):
     out = []
     for fn in (lambda: build_policy_db(date_str, root),
                lambda: build_renewal_db(date_str, root),
                lambda: record_and_build_warranty_history(data, date_str, root),
-               lambda: build_fulfillment_db(date_str, root)):
+               lambda: build_fulfillment_db(date_str, root),
+               lambda: build_dispute_helper(date_str, root)):
         res = fn()
         if res:
             out.append(res)
