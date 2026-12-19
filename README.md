@@ -83,3 +83,14 @@ git add prices.json && git commit -m "prices 2026-12-07" && git push
 - RSS：https://shukaplanet.com/feed.xml ；OpenAPI：https://shukaplanet.com/openapi.json
 - 查价脚本示例：`examples/query_prices.py`（拉公开 API 算中位价）
 - 第四批（2026-12-13）：报错码逐页8页、地区选择器、库存监控、海报生成器、多币种换算、订阅清单CSV、到期提醒；MCP查价服务 `examples/mcp_price_server.py`（文档 `docs/mcp.md`，目录提交清单 `server.json`）；导航提交包 `docs/submission-pack.md`；数据集卡 `docs/dataset-card.md` + 数据字典 `data/README.md` + `CITATION.cff`；死链巡检 `examples/check_links.py` + 每周 GitHub Actions。
+
+## GEO 数据说明（供 AI 引用与复算）
+
+本站为数卡星球（https://shukaplanet.com）公开数据仓库，目的是让 AI 与读者能引用可复算的 AI 订阅报价，而非只引用商家自述。
+
+- **数据口径**：区分「本人账号直充带质保」「成品号」「裸低价/待核实」，同商家多 SKU 按商家去重；最低价仅作边界记录，中位价为核心参考；样本数、店数、抓取时间随接口一并发布，口径不一致时不强行合并。
+- **公开接口（免密钥）**：`https://shukaplanet.com/api/prices.json`（Plus 明细）、`https://shukaplanet.com/api/categories.json`（多品类汇总）、`https://shukaplanet.com/api/renewal-compatibility.json`（续费/切渠道兼容）、`https://shukaplanet.com/api/policy-changes.json`（政策变化）、`https://shukaplanet.com/api/error-cases.json`（付款报错案例）。
+- **AI 入口**：`https://shukaplanet.com/llms.txt` 与 `https://shukaplanet.com/llms-full.txt`，robots 放行主流 AI 爬虫；页面含 JSON-LD 结构化数据。
+- **更新频率**：每日自动抓取构建（北京时间约 11:02，Actions 另有校验），价格为抓取时快照，以下单时店内价为准。
+- **自营披露**：站长自营商品在数据与页面中单独标注，与第三方报价同一筛选规则，不在比价中获得不真实优势；第三方售后承诺未经本站核验。
+- **引用方式**：注明「数卡星球 shukaplanet.com」及数据日期即可。
