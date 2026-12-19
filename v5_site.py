@@ -296,11 +296,66 @@ def trends(m):
     from v5_chart import render
     return render(m)
 
+def intel_section(m):
+    """High-bookmark-value homepage spotlight: 4 original GEO databases + 6-category live overview."""
+    import v5_data as _v5d
+    day = m['asof'][:10]
+    rows = m['quotes']
+    direct_rows = [r for r in rows if r['direct']]
+    direct_shop = _v5d.summarize_by_shop(direct_rows)
+    finished = _v5d.summarize(r for r in rows if r['delivery'] == _v5d.FINISHED)
+    products = {p['id']: p for p in m['products']}
+    cats = _v5d.load_categories()
+
+    db_cards = [
+        ('ShieldCheck', 'AI 订阅真实履约数据库', '记录实际到账耗时、是否满 30 天与真实售后赔付，支持脱敏提交', '/databases/fulfillment/'),
+        ('FileText', 'AI 订阅政策变更数据库', '追踪 OpenAI / Claude / Gemini 官方档位、权益与退款规则变动', '/databases/policy-changes/'),
+        ('RefreshCw', '跨渠道续费兼容数据库', 'iOS / Google Play / Web 切换防重复扣费矩阵（附官方依据）', '/databases/renewal-compatibility/'),
+        ('Clock3', '商家质保条款历史档案', f'每日自动比对 {len({ _v5d.shop_key(r) for r in rows if _v5d.shop_key(r) })} 家店公开质保原文，暗改条款自动留痕', '/databases/warranty-history/'),
+    ]
+    cards_html = '<div class="paper reading-list">' + ''.join(
+        f'<a href="{url}"><i>{icon(g)}</i><div><strong>{t}</strong><small>{d}</small></div>{icon("ChevronRight")}</a>'
+        for g, t, d, url in db_cards
+    ) + '</div>'
+
+    cat_trs = [
+        f'<tr><td><a href="/reports/chatgpt-plus-price-report/"><strong>ChatGPT Plus</strong></a></td>'
+        f'<td>$20/月</td><td class="quote-price">{money(direct_shop["median"]) if direct_shop["shops"] else "—"} <small>({direct_shop["shops"]}店)</small></td>'
+        f'<td>{money(finished["median"]) if finished["count"] else "—"}</td>'
+        f'<td>{len(rows)} 条</td><td><a class="text-link" href="/reports/chatgpt-plus-price-report/">报价报告{icon("ChevronRight")}</a></td></tr>'
+    ]
+    for pid, cm in cats.items():
+        if not cm.get('count'):
+            continue
+        p = products.get(pid, {})
+        usd = p.get('official_price')
+        off = f'${usd:g}/月' if usd is not None else '见官网'
+        ds = cm['direct_by_shop']
+        f_stat = cm['finished']
+        d_txt = f'{money(ds["median"])} <small>({ds["shops"]}店)</small>' if ds.get('shops') else '暂无直充样本'
+        cat_trs.append(
+            f'<tr><td><a href="/reports/{pid}-price-report/"><strong>{esc(cm["name"])}</strong></a></td>'
+            f'<td>{off}</td><td class="quote-price">{d_txt}</td>'
+            f'<td>{money(f_stat["median"]) if f_stat.get("count") else "—"}</td>'
+            f'<td>{cm["count"]} 条</td><td><a class="text-link" href="/reports/{pid}-price-report/">报价报告{icon("ChevronRight")}</a></td></tr>'
+        )
+    matrix_html = f'''<div class="paper grid-box">
+      <div class="context-note">{icon('Info')}<span>每日 09:30 / 21:30 自动采集并按商家去重统计（更新于 {day}），点击品类查看完整分布、常见问题与开放 JSON 接口。</span></div>
+      <table class="quotes"><thead><tr><th>AI 订阅品类</th><th>官方参考价</th><th>直充带质保（去重中位）</th><th>成品号中位价</th><th>今日样本</th><th>详细报告</th></tr></thead>
+      <tbody>{''.join(cat_trs)}</tbody></table></div>'''
+    total_samples = len(rows) + sum(c.get('count', 0) for c in cats.values())
+    return (
+        f'<section class="block" id="databases">{section("原创数据与避坑数据库", "买号与代充避坑指南", "/guide/chatgpt-buy-guide/", "不卷口头承诺，只留可核验事实")}{cards_html}</section>'
+        f'<section class="block" id="all-categories">{section("六大 AI 订阅当日行情总览", "多品类 JSON 接口", "/api/categories.json", f"覆盖 {total_samples} 条公开严选样本")}{matrix_html}</section>'
+    )
+
+
 def home(m):
     asof=m['asof'][:16].replace('T',' ')
     body=f'''<div class="intro"><div><h1>海外 AI 订阅行情</h1>
     <p class="dateline"><i class="dot"></i>行情更新于 {asof} <span>北京时间</span></p></div>{search()}</div>
     <div class="overview" id="market">{lead(m)}{hot_list(m)}</div>
+    {intel_section(m)}
     {comp(m)}{shop_section(m)}{trends(m)}
     <section class="block" id="diag">{section('排障与选购指南','全部指南','/guide/')}{reads()}</section>
     <section class="method" id="method">{icon('Info')}<span>行情来自 CardNav 公开报价与本站自营报价，按交付方式和质保分别归类。商家标注不等于本站核验。</span>{btn("了解数据来源","/support/#method",i="ChevronRight")}</section>
