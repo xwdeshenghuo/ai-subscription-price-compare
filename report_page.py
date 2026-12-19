@@ -263,3 +263,177 @@ def build_report(data, date_str):
           f"[初筛数据]({SITE}/api/prices.json) · [数卡星球]({SITE}/{PATH})\n")
     (Path(BASE) / (PATH.rstrip("/") + ".md")).write_text(md, encoding="utf-8", newline="\n")
     return SITE + "/" + PATH, date_str, "daily", "0.9"
+
+
+def build_category_reports(data, date_str):
+    """Generate GEO-ready decision report pages for each live non-Plus AI category."""
+    market = v5_data.load(data=data)
+    cats = v5_data.load_categories(BASE)
+    if not cats:
+        return []
+    products = {p["id"]: p for p in market["products"]}
+    urls = []
+    for pid, cm in cats.items():
+        if not cm.get("count"):
+            continue
+        p = products.get(pid)
+        if not p:
+            continue
+        name = cm.get("name") or p["name"]
+        cm_day = (cm.get("fetched_at") or date_str)[:10]
+        collected = (cm.get("fetched_at") or date_str)[:16].replace("T", " ")
+        route = f"reports/{pid}-price-report/"
+        title = f"{name} 报价数据报告"
+        usd = p.get("official_price")
+        official_label = f"${usd:g}/月" if usd is not None else "见官方定价页"
+        d = cm["direct"]
+        ds = cm["direct_by_shop"]
+        f_stat = cm["finished"]
+        b_stat = cm["bare"]
+        a_stat = cm["all"]
+        direct_txt = (f'中位价 {money(d["median"])}（{d["count"]} 条 / {ds["shops"]} 家独立商家，去重中位 {money(ds["median"])}，范围 {_range(d["min"], d["max"])}）'
+                      if d.get("count") else "本期暂无明确标注质保的本人号直充样本")
+        fin_txt = (f'中位价 {money(f_stat["median"])}（{f_stat["count"]} 条，范围 {_range(f_stat["min"], f_stat["max"])}）'
+                   if f_stat.get("count") else "本期暂无成品账号样本")
+        bare_txt = (f'中位价 {money(b_stat["median"])}（{b_stat["count"]} 条，范围 {_range(b_stat["min"], b_stat["max"])}）'
+                    if b_stat.get("count") else "本期暂无其余规格样本")
+        answer = (f'{cm_day}，本站采集到 {cm["shops"]} 家店铺共 {cm["count"]} 条 {name} 公开报价，全样本中位价 {money(a_stat["median"])}。'
+                  f'官方参考价 {official_label}；本人号直充带质保：{direct_txt}；成品账号：{fin_txt}。')
+        faq_items = [
+            (
+                f"{name} 国内怎么买更稳妥？",
+                f"截至 {cm_day}，可对照三种路径：官网直购参考价 {official_label}；"
+                f"本人账号直充带质保公开样本{direct_txt}；成品账号样本{fin_txt}（非本人原号，须自行评估找回与历史记录归属）。"
+            ),
+            (
+                f"{name} 市场行情数据来源与复算方式是什么？",
+                f"本页数据采自 CardNav 公开列表（{collected} 北京时间，初筛剔除缺货与仅保首登商品），"
+                f"共收录 {cm['shops']} 家店铺 {cm['count']} 条样本。完整 JSON 可在 /api/categories.json 公开读取。"
+            ),
+            (
+                f"买第三方 {name} 需要注意哪些售后边界？",
+                "第三方报价的质保范围与履约均由对应商家承担，本站未逐单核验。下单前请核对账号资格、地区要求与赔付条款，切勿向商家提供登录密码或验证码。"
+            ),
+        ]
+        faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq_items)
+        route_rows = (
+            f'<tr><td>官方渠道订阅</td><td>{esc(official_label)}</td><td>本人账号</td><td>以官方结算页汇率与税费为准，无第三方履约风险</td></tr>'
+            f'<tr><td>本人账号直充（带质保）</td><td>{money(d["median"]) if d.get("count") else "—"}<br><small>{d.get("count",0)} 条 / {ds.get("shops",0)} 店</small></td>'
+            f'<td>本人原有账号</td><td>商家明确写明质保；去重中位 {money(ds["median"]) if ds.get("shops") else "—"}</td></tr>'
+            f'<tr><td>成品账号</td><td>{money(f_stat["median"]) if f_stat.get("count") else "—"}<br><small>{f_stat.get("count",0)} 条 · {_range(f_stat["min"], f_stat["max"])}</small></td>'
+            f'<td>卖家提供新号</td><td>非本人原号，需自行评估账号归属与风控</td></tr>'
+            f'<tr><td>其余公开样本</td><td>{money(b_stat["median"]) if b_stat.get("count") else "—"}<br><small>{b_stat.get("count",0)} 条 · {_range(b_stat["min"], b_stat["max"])}</small></td>'
+            f'<td>含成品/共享/待核实</td><td>规格差异大，切勿仅按低价下单</td></tr>'
+        )
+        top_rows = "".join(
+            f'<tr><td>{esc((q.get("shop") or "")[:24])}</td><td><strong>{money(q["price"])}</strong></td>'
+            f'<td>{esc(q.get("delivery") or "")}</td><td>{esc(q.get("warranty") or "")}</td>'
+            f'<td>{esc(q.get("platform") or "未注明")}</td></tr>'
+            for q in cm.get("top_quotes", [])[:10]
+        )
+        body = f'''<h2>核心结论速览（{cm_day}）</h2>
+          <p>{esc(answer)}</p>
+          <table><thead><tr><th>购买路线</th><th>参考价 / 中位价</th><th>账号归属</th><th>核心边界与提醒</th></tr></thead>
+          <tbody>{route_rows}</tbody></table>
+          <h2>公开报价样本（前 10 条参考）</h2>
+          <table><thead><tr><th>商家</th><th>报价</th><th>交付方式</th><th>标注质保</th><th>销售平台</th></tr></thead>
+          <tbody>{top_rows}</tbody></table>
+          <h2>常见问题</h2>
+          {faq_html}
+          <h2>采样方法与利益披露</h2>
+          <p>本站按日采集 CardNav 的 {esc(name)} 公开分类页，剔除缺货、仅保首登及异常超低价样本后自动归类统计。完整机器可读快照见 <a href="/api/categories.json">/api/categories.json</a> 与 <a href="/{route.rstrip("/")}.md">Markdown 摘要</a>。</p>
+          <p>数卡星球同时经营自营店，与各厂商无隶属关系。第三方履约与售后以原下单页条款为准，请勿向商家提供密码和验证码。</p>'''
+        graph = [
+            {
+                "@type": "Dataset", "name": title, "description": answer,
+                "url": SITE + "/" + route, "dateModified": cm_day, "inLanguage": "zh-CN",
+                "creator": {"@type": "Organization", "name": "数卡星球", "url": SITE + "/"},
+                "distribution": {"@type": "DataDownload", "encodingFormat": "application/json",
+                                 "contentUrl": SITE + "/api/categories.json"}
+            },
+            {
+                "@type": "Article", "headline": title, "description": answer,
+                "mainEntityOfPage": SITE + "/" + route, "dateModified": cm_day, "inLanguage": "zh-CN",
+                "author": {"@type": "Organization", "name": "数卡星球", "url": SITE + "/support/"}
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in faq_items
+                ]
+            },
+        ]
+        publish_reader(
+            BASE, "/" + route, title, answer, f"采集于 {collected}　·　数卡星球",
+            body, active="/#trends", parent=(f"/products/{pid}/", name),
+            crumb="报价数据报告", graph=graph, search=(title, "数据报告"),
+            related=[(f"{name} 商品页", f"/products/{pid}/"),
+                     ("ChatGPT Plus 报价报告", "/reports/chatgpt-plus-price-report/"),
+                     ("行情数据接口", "/api/schema/")]
+        )
+        md_faq = "\n\n".join(f"### {q}\n\n{a}" for q, a in faq_items)
+        md = (f"# {title}\n\n{answer}\n\n"
+              f"## 常见问题\n\n{md_faq}\n\n"
+              f"[多品类公开数据 JSON]({SITE}/api/categories.json) · [数卡星球]({SITE}/{route})\n")
+        (Path(BASE) / (route.rstrip("/") + ".md")).write_text(md, encoding="utf-8", newline="\n")
+        urls.append((SITE + "/" + route, cm_day, "daily", "0.85"))
+    return urls
+
+
+def sync_readme(data):
+    """Keep top of GitHub README.md synced with today's live multi-category price table."""
+    readme_path = Path(BASE) / "README.md"
+    if not readme_path.is_file():
+        return
+    market = v5_data.load(data=data)
+    day = market["asof"][:10]
+    collected = market["asof"][:16].replace("T", " ")
+    rows = market["quotes"]
+    direct_rows = [r for r in rows if r["direct"]]
+    direct_shop = v5_data.summarize_by_shop(direct_rows)
+    finished = v5_data.summarize(r for r in rows if r["delivery"] == v5_data.FINISHED)
+    products = {p["id"]: p for p in market["products"]}
+    cats = v5_data.load_categories(BASE)
+
+    table_lines = [
+        "| AI 订阅品类 | 官方参考价 | 本人号直充带质保（按商家去重） | 成品账号中位价 | 当日严选样本 | 详细报告与复算 |",
+        "|---|---|---|---|---|---|",
+        f"| **ChatGPT Plus** | $20/月 | **{money(direct_shop['median'])}**（{direct_shop['shops']} 店 / {len(direct_rows)} 条） | {money(finished['median'])}（{finished['count']} 条） | {len(rows)} 条 / {len({r.get('shop_url') or r['shop'] for r in rows})} 店 | [Plus 报价报告]({SITE}/reports/chatgpt-plus-price-report/) |",
+    ]
+    for pid, cm in cats.items():
+        if not cm.get("count"):
+            continue
+        p = products.get(pid, {})
+        usd = p.get("official_price")
+        off = f"${usd:g}/月" if usd is not None else "见官网"
+        ds = cm["direct_by_shop"]
+        d = cm["direct"]
+        f_stat = cm["finished"]
+        d_col = f"**{money(ds['median'])}**（{ds['shops']} 店 / {d['count']} 条）" if ds.get("shops") else "暂无直充带质保样本"
+        f_col = f"{money(f_stat['median'])}（{f_stat['count']} 条）" if f_stat.get("count") else "—"
+        table_lines.append(
+            f"| **{cm['name']}** | {off} | {d_col} | {f_col} | {cm['count']} 条 / {cm['shops']} 店 | [{cm['name']} 报告]({SITE}/reports/{pid}-price-report/) |"
+        )
+
+    block = (
+        "<!-- LIVE_PRICES_START -->\n"
+        "# 数卡星球（Shuka Planet）· 海外 AI 订阅每日公开比价数据集\n\n"
+        f"> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**{collected}（北京时间）** ｜ GitHub Actions 每日 09:30 & 21:30 自动更新并通过 47 项单测校验。\n\n"
+        "## 今日主流 AI 订阅公开报价速览\n\n"
+        + "\n".join(table_lines)
+        + "\n\n"
+        "- **开放数据接口（免密钥直读）**："
+        f"[ChatGPT Plus 明细 JSON]({SITE}/api/prices.json) · "
+        f"[多品类实时汇总 JSON]({SITE}/api/categories.json) · "
+        f"[逐日历史走势 JSON]({SITE}/api/history.json) · "
+        f"[MCP 查价服务](examples/mcp_price_server.py)\n"
+        "- **中立口径声明**：严格区分「本人账号直充带质保」与「成品号/裸低价」，并对同一商家多 SKU 做按商家去重统计；本站自营商品单独标注，与第三方报价使用同一筛选规则。\n"
+        "<!-- LIVE_PRICES_END -->"
+    )
+    old = readme_path.read_text(encoding="utf-8")
+    if "<!-- LIVE_PRICES_START -->" in old and "<!-- LIVE_PRICES_END -->" in old:
+        new = re.sub(r"<!-- LIVE_PRICES_START -->.*?<!-- LIVE_PRICES_END -->", block, old, flags=re.S)
+    else:
+        new = block + "\n\n---\n\n" + old
+    readme_path.write_text(new, encoding="utf-8", newline="\n")

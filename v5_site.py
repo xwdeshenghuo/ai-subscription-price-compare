@@ -502,7 +502,7 @@ def product(m,p):
             fin_txt=(f'中位价 {money(cm_f["median"])}（{cm_f["count"]} 条，区间 {money(cm_f["min"])}–{money(cm_f["max"])}）'
                      if cm_f.get('count') else '本期暂无成品账号样本')
             body+=f'''<section class="block" id="market-snapshot">
-              <div class="sec-head"><h2>公开市场报价快照（{cm_day}）</h2><span>CardNav 采集 · {cat_market["count"]} 条严选 / {cat_market["shops"]} 家店铺</span></div>
+              <div class="sec-head"><h2>公开市场报价快照（{cm_day}）</h2><span>CardNav 采集 · {cat_market["count"]} 条严选 / {cat_market["shops"]} 家店铺</span>{btn("查看完整报价报告",f"/reports/{pid}-price-report/",i="ChevronRight")}</div>
               <div class="paper grid-box">
               <div class="context-note">{icon('Info')}<span>{name} 公开样本统计（{cm_day}）：本人账号直充带质保 {direct_txt}；成品账号 {fin_txt}。第三方售后承诺未经本站逐项核验，实际以下单页为准。</span></div>
               <table class="quotes"><thead><tr><th>商家</th><th>报价（元）</th><th>交付方式</th><th>标注质保</th><th>数据来源</th></tr></thead>

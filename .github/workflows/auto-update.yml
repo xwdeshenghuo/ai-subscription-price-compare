@@ -67,6 +67,11 @@ jobs:
               "urlList": [
                   "https://shukaplanet.com/",
                   "https://shukaplanet.com/reports/chatgpt-plus-price-report/",
+                  "https://shukaplanet.com/reports/claude-pro-price-report/",
+                  "https://shukaplanet.com/reports/gemini-pro-price-report/",
+                  "https://shukaplanet.com/reports/grok-plus-price-report/",
+                  "https://shukaplanet.com/reports/grok-premium-price-report/",
+                  "https://shukaplanet.com/reports/cursor-pro-price-report/",
                   "https://shukaplanet.com/products/chatgpt-plus/",
                   "https://shukaplanet.com/products/claude-pro/",
                   "https://shukaplanet.com/products/gemini-pro/",
