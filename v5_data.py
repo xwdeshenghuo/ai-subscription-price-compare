@@ -127,10 +127,47 @@ def median(values):
     return float(n.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
 
+def shop_key(row):
+    """Normalize merchant identity so 'SHITAI' and 'SHIT AI' collapse into one shop."""
+    name = _clean(row.get("shop") or "")
+    if name:
+        return re.sub(r"[【】\[\]()（）|｜·\-_:：,，.。/\\]", "", name)
+    return (row.get("shop_url") or "").strip().lower()
+
+
+def dedup_by_shop(quotes):
+    """Keep the lowest-priced quote per unique merchant to neutralize multi-SKU flooding."""
+    best = {}
+    for q in quotes:
+        k = shop_key(q)
+        if not k:
+            continue
+        if k not in best or q["price"] < best[k]["price"]:
+            best[k] = q
+    return sorted(best.values(), key=lambda q: q["price"])
+
+
 def summarize(quotes):
     values = [q["price"] for q in quotes]
     return {"count": len(values), "min": min(values, default=None), "max": max(values, default=None),
             "median": median(values)}
+
+
+def summarize_by_shop(quotes):
+    deduped = dedup_by_shop(quotes)
+    s = summarize(deduped)
+    return {"shops": s["count"], "min": s["min"], "max": s["max"], "median": s["median"]}
+
+
+def load_categories(root=None):
+    """Load optional live multi-category market snapshot if present."""
+    path = Path(root or BASE) / "data/multi-category-prices.json"
+    if not path.is_file():
+        return {}
+    try:
+        return read(path).get("categories", {})
+    except Exception:
+        return {}
 
 
 def _catalog(own):
@@ -168,7 +205,7 @@ def _catalog(own):
 def _quote(row, asof):
     from build_static import parse_stock
     own = row.get("source") == "tracker"
-    return {**row, **classify(row), "own": own, "product_id": "chatgpt-plus",
+    return {**row, **classify(row), "own": own, "product_id": row.get("product_id") or "chatgpt-plus",
             "collected_at": row.get("refreshed") if own else asof,
             "stock_text": parse_stock(str(row.get("stock") or ""))[1]}
 

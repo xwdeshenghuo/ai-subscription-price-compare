@@ -480,10 +480,38 @@ def product(m,p):
     {detail}</aside>
     </div>'''
 
+    cat_market=None
     if plus:
         body+=comp(m,False)+trends(m)
     else:
-        body+='<p class="method">'+icon('Info')+'还没有足够的同类第三方报价，暂不展示价格走势。'+btn('查看其他商品','/products/')+'</p>'
+        import v5_data as _v5d
+        cat_market=_v5d.load_categories().get(pid)
+        if cat_market and cat_market.get('count'):
+            cm_day=cat_market['fetched_at'][:10]
+            cm_d=cat_market['direct']
+            cm_ds=cat_market['direct_by_shop']
+            cm_f=cat_market['finished']
+            cm_rows=''.join(
+                f'<tr><td>{esc(seller_name(q["shop"]))}</td><td class="quote-price">{money(q["price"])}</td>'
+                f'<td>{esc(q["delivery"])}</td><td>{esc(q["warranty"])}</td>'
+                f'<td>CardNav / {esc(q.get("platform") or "未注明")}</td></tr>'
+                for q in cat_market.get('top_quotes',[])[:8]
+            )
+            direct_txt=(f'中位价 {money(cm_d["median"])}（{cm_d["count"]} 条 / {cm_ds["shops"]} 家独立商家，去重中位 {money(cm_ds["median"])}，区间 {money(cm_d["min"])}–{money(cm_d["max"])}）'
+                        if cm_d.get('count') else '本期暂无明确标注质保的本人号直充样本')
+            fin_txt=(f'中位价 {money(cm_f["median"])}（{cm_f["count"]} 条，区间 {money(cm_f["min"])}–{money(cm_f["max"])}）'
+                     if cm_f.get('count') else '本期暂无成品账号样本')
+            body+=f'''<section class="block" id="market-snapshot">
+              <div class="sec-head"><h2>公开市场报价快照（{cm_day}）</h2><span>CardNav 采集 · {cat_market["count"]} 条严选 / {cat_market["shops"]} 家店铺</span></div>
+              <div class="paper grid-box">
+              <div class="context-note">{icon('Info')}<span>{name} 公开样本统计（{cm_day}）：本人账号直充带质保 {direct_txt}；成品账号 {fin_txt}。第三方售后承诺未经本站逐项核验，实际以下单页为准。</span></div>
+              <table class="quotes"><thead><tr><th>商家</th><th>报价（元）</th><th>交付方式</th><th>标注质保</th><th>数据来源</th></tr></thead>
+              <tbody>{cm_rows}</tbody></table>
+              </div></section>'''
+            faq.append((f'{p["name"]} 国内市场报价大概多少钱？',
+                        f'截至 {cm_day}，本站采集到 {cat_market["shops"]} 家店铺共 {cat_market["count"]} 条 {p["name"]} 公开报价。本人账号直充带质保：{direct_txt}；成品账号：{fin_txt}。完整公开数据见 /api/categories.json。'))
+        else:
+            body+='<p class="method">'+icon('Info')+'还没有足够的同类第三方报价，暂不展示价格走势。'+btn('查看其他商品','/products/')+'</p>'
     related=''.join(f'<a href="{path(r)}">{logo(r["id"])}{esc(r["name"])}{icon("ChevronRight")}</a>' for r in [a for a in m['products'] if a['id']!=pid and a["id"] in (PLUS,"claude-pro","gemini-pro","youtube-premium")][:3])
     faq_block=''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in faq)
     body+=f'''<div class="block product-grid"><section class="paper info"><h2>交付与售后</h2><p>{esc(steps)} 异常时请保留订单与到账记录，联系原交易渠道核查。</p>
@@ -496,7 +524,12 @@ def product(m,p):
     if p['price'] is not None:
         schema['offers']={'@type':'Offer','price':p['price'],'priceCurrency':'CNY','url':DOMAIN+route,
                           'seller':{'@type':'Organization','name':'数卡星球'}}
-    return shell(route,p['name']+' 价格与购买条件',steps+' '+risk,body,'/#quotes',[('/products/','订阅比价')],p['name'],[schema])
+    schemas=[schema]
+    if faq:
+        schemas.append({'@type':'FAQPage','mainEntity':[
+            {'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in faq
+        ]})
+    return shell(route,p['name']+' 价格与购买条件',steps+' '+risk,body,'/#quotes',[('/products/','订阅比价')],p['name'],schemas)
 
 def put(route,content,root=HERE):
     file=root/route.strip('/')/'index.html'

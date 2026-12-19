@@ -298,7 +298,7 @@ def whitelist_filter(items, date_str, return_stats=False):
         for it in kept:
             key = "%s|%s" % (it.get("shop") or "", it.get("title") or "")
             m = hist.get(key, {})
-            if all(m.get(d) == "unknown" for d in last3):
+            if not is_own(it) and all(m.get(d) == "unknown" for d in last3):
                 log.append("  [红线2-3天未知] %s | %s" % (it.get("shop"), (it.get("title") or "")[:40]))
                 continue
             kept2.append(it)

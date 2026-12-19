@@ -29,6 +29,13 @@ from datetime import datetime, timezone, timedelta
 
 CARDNAV_BASE = "https://cardnav.xyz/market/category/gpt-plus"
 CARDNAV_HOST = "https://cardnav.xyz"
+EXTRA_CATEGORIES = [
+    ("claude-pro", "claude-pro", "Claude Pro", 30.0),
+    ("gemini-pro", "gemini-pro", "Gemini Google AI Pro", 20.0),
+    ("grok-plus", "grok-plus", "Grok Plus", 20.0),
+    ("grok-premium", "grok-premium", "Grok Premium", 30.0),
+    ("cursor-pro", "cursor-pro", "Cursor Pro", 30.0),
+]
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                     "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"}
 CST = timezone(timedelta(hours=8))
@@ -227,10 +234,16 @@ def main():
     ap.add_argument("--tracker", help="人工台账路径，默认台账不存在时仅使用自营清单")
     ap.add_argument("--no-build", action="store_true", help="只采集供检查，不写静态页面")
     ap.add_argument("--out", default="prices.json")
-    ap.add_argument("--pages", type=int, default=2)
+    ap.add_argument("--pages", type=int, default=5)
+    ap.add_argument("--categories-only", action="store_true", help="仅采集非 Plus 多品类公开报价到 data/multi-category-prices.json")
+    ap.add_argument("--with-categories", action="store_true", help="采集 Plus 后同步采集其他主流品类")
     ap.add_argument("--health-dir", help="站外采集报告目录，默认在仓库同级 .shuka-health")
     ap.add_argument("--check", action="store_true", help="仅检查上次采集是否已超过 36 小时")
     args = ap.parse_args()
+
+    if args.categories_only:
+        collect_categories()
+        return
 
     if args.pages < 1:
         ap.error("--pages 至少为 1")
@@ -272,14 +285,15 @@ def collect(args, stats, folder):
         if page < args.pages:
             time.sleep(2)
 
-    # 去重(按商品链接)
+    # 去重(按商品链接+规格+标题，避免同页不同规格或低于地板价的日卡误触发冲突)
     seen, uniq = {}, []
     for it in crawled:
-        if it["url"] in seen:
-            if seen[it["url"]] != it["price"]:
-                raise ValueError("同一商品链接出现不同报价，未更新采集文件。")
+        key = (it["url"], it.get("variant") or "", it.get("title") or "")
+        if key in seen:
+            if seen[key] != it["price"]:
+                raise ValueError("同一商品链接与规格出现不同报价，未更新采集文件。")
             continue
-        seen[it["url"]] = it["price"]
+        seen[key] = it["price"]
         uniq.append(it)
 
     dropped = {"out_of_stock": 0, "first_login_only": 0, "price_below_60": 0}
@@ -339,8 +353,64 @@ def collect(args, stats, folder):
         raise ValueError("过滤后无公开报价，未更新采集文件。")
     target = Path(args.out).resolve()
     health.check(data, target, args.pages, stats)
+    if args.with_categories:
+        collect_categories()
     health.commit_snapshot(data, target, folder, not args.no_build, stats)
     print(f"crawled={len(uniq)} dropped={dropped} merged_own={merged} listed={len(kept)}")
+
+
+def collect_categories(out_path=None):
+    """Fetch live public market quotes for non-Plus AI subscriptions from CardNav."""
+    import v5_data
+    now = datetime.now(CST).isoformat(timespec="seconds")
+    base_dir = Path(__file__).resolve().parent
+    categories = {}
+    for pid, slug, name, floor in EXTRA_CATEGORIES:
+        url = f"{CARDNAV_HOST}/market/category/{slug}"
+        rows = parse_rows(fetch(url))
+        seen, kept = {}, []
+        for it in rows:
+            if it["url"] in seen:
+                continue
+            seen[it["url"]] = it["price"]
+            if it["stock"] == "缺货" or FIRST_LOGIN_WORD in it["title"] or it["price"] < floor:
+                continue
+            classified = v5_data.classify(it)
+            kept.append({**it, **classified, "product_id": pid})
+        kept.sort(key=lambda r: r["price"])
+        direct = [r for r in kept if r["direct"]]
+        finished = [r for r in kept if r["delivery"] == v5_data.FINISHED]
+        bare = [r for r in kept if not r["direct"]]
+        categories[pid] = {
+            "id": pid,
+            "name": name,
+            "source_url": url,
+            "fetched_at": now,
+            "crawled": len(rows),
+            "count": len(kept),
+            "shops": len({v5_data.shop_key(r) for r in kept if v5_data.shop_key(r)}),
+            "all": v5_data.summarize(kept),
+            "direct": v5_data.summarize(direct),
+            "direct_by_shop": v5_data.summarize_by_shop(direct),
+            "finished": v5_data.summarize(finished),
+            "bare": v5_data.summarize(bare),
+            "top_quotes": [
+                {k: r.get(k) for k in ("shop", "title", "price", "delivery", "warranty", "mode", "platform", "stock", "url")}
+                for r in (direct[:5] + [x for x in kept if x not in direct[:5]])[:10]
+            ],
+        }
+        time.sleep(1)
+    payload = {"version": 1, "fetched_at": now, "source": "CardNav", "categories": categories}
+    text = json.dumps(payload, ensure_ascii=False, indent=1) + "\n"
+    dest = Path(out_path) if out_path else (base_dir / "data/multi-category-prices.json")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(text, encoding="utf-8")
+    api_dest = base_dir / "api/categories.json"
+    api_dest.parent.mkdir(parents=True, exist_ok=True)
+    api_dest.write_text(text, encoding="utf-8")
+    summary = ", ".join(f"{k}:{v['count']}条/{v['shops']}店" for k, v in categories.items())
+    print(f"multi-category updated: {summary}")
+    return payload
 
 
 if __name__ == "__main__":

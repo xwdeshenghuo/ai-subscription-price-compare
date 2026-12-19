@@ -107,8 +107,12 @@ def build_report(data, date_str):
     answer = (f'{date_str}，{lead}共收录 {s["shops"]} 家店铺的 {n} 条严选报价。'
               f'其中低于 ¥80 的占 {s["lt80"]}，低于 ¥100 的占 {s["lt100"]}。' if n
               else f"{date_str}，本期暂无符合严选条件的报价。")
+    direct_rows = [r for r in rows if r["direct"]]
+    direct_shop = v5_data.summarize_by_shop(direct_rows)
+    direct_shop_rows = v5_data.dedup_by_shop(direct_rows)
     distribution = (
-        _distribution("直充带质保", current, [r for r in rows if r["direct"]])
+        _distribution("直充带质保（全部 SKU）", current, direct_rows)
+        + _distribution("直充带质保（按商家去重）", {"count": direct_shop["shops"], **{k: direct_shop[k] for k in ("min", "max", "median")}}, direct_shop_rows)
         + _distribution("裸低价", s["bare"], [r for r in rows if not r["direct"]])
         + _distribution("全部严选", s["all"], rows)
     )
@@ -199,7 +203,7 @@ def build_report(data, date_str):
       <h2>本期报价分布</h2>
       <table><thead><tr><th>报价组</th><th>中位价</th><th>四分位区间</th></tr></thead>
       <tbody>{distribution}</tbody></table>
-      <p>四分位区间表示中间一半报价的范围，下一行列出该组最低价和最高价。年卡、多月套餐等不同规格会拉大价差。</p>
+      <p>四分位区间表示中间一半报价的范围，下一行列出该组最低价和最高价。年卡、多月套餐等不同规格会拉大价差。为防止单一商家铺设多个同质 SKU 拉偏中位价，上表同时列出「按商家去重」口径（每个独立商家仅计入其最低 1 条直充带质保报价，本期共 {direct_shop["shops"]} 家独立商家，去重中位价 {money(direct_shop["median"]) if direct_shop["shops"] else "—"}）。</p>
       <p>直充带质保组要求明确充到本人账号且标注质保。其余报价合称「裸低价」，包含成品账号、资格型商品及交付待核实等情况。这个分组不保证价格更低，也不能据此断定没有质保。</p>
       <h2>按交付类型</h2>
       <table><thead><tr><th>交付方式</th><th>报价数</th><th>占比</th></tr></thead><tbody>{delivery}</tbody></table>

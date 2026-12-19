@@ -1,6 +1,6 @@
 {
  "product_id": "chatgpt-plus",
- "asof": "2026-12-18T11:18:26+08:00",
+ "asof": "2026-12-19T10:47:50+08:00",
  "currency": "CNY",
  "method": "按采集日和同日严选规则重算。主统计仅含直充且标注质保的报价。groups 按交付类型分组，未核实的商品单列。空组价格为 null，缺失日期不插值。",
  "history": [
@@ -233,7 +233,7 @@
    "min": 106.0,
    "max": 150.0,
    "median": 118.95,
-   "displayed": 71,
+   "displayed": 74,
    "groups": {
     "本人账号直充": {
      "count": 12,
@@ -242,7 +242,7 @@
      "median": 118.95
     },
     "成品账号": {
-     "count": 33,
+     "count": 34,
      "min": 63.0,
      "max": 140.0,
      "median": 78.0
@@ -254,10 +254,10 @@
      "median": 75.0
     },
     "资格型商品": {
-     "count": 0,
-     "min": null,
-     "max": null,
-     "median": null
+     "count": 1,
+     "min": 71.0,
+     "max": 71.0,
+     "median": 71.0
     },
     "额度包": {
      "count": 0,
@@ -266,17 +266,17 @@
      "median": null
     },
     "待核实商品": {
-     "count": 25,
+     "count": 26,
      "min": 107.0,
      "max": 1550.0,
-     "median": 118.0
+     "median": 118.5
     }
    },
    "bare": {
-    "count": 59,
+    "count": 62,
     "min": 63.0,
     "max": 1550.0,
-    "median": 105.0
+    "median": 104.5
    }
   },
   {
@@ -288,7 +288,7 @@
    "min": 106.7,
    "max": 150.0,
    "median": 118.95,
-   "displayed": 79,
+   "displayed": 82,
    "groups": {
     "本人账号直充": {
      "count": 18,
@@ -297,10 +297,10 @@
      "median": 118.95
     },
     "成品账号": {
-     "count": 27,
+     "count": 28,
      "min": 60.0,
      "max": 250.0,
-     "median": 78.0
+     "median": 78.5
     },
     "共享账号": {
      "count": 1,
@@ -309,10 +309,10 @@
      "median": 75.0
     },
     "资格型商品": {
-     "count": 1,
+     "count": 2,
      "min": 64.9,
-     "max": 64.9,
-     "median": 64.9
+     "max": 71.0,
+     "median": 67.95
     },
     "额度包": {
      "count": 0,
@@ -321,17 +321,17 @@
      "median": null
     },
     "待核实商品": {
-     "count": 32,
+     "count": 33,
      "min": 66.0,
      "max": 150.0,
-     "median": 118.5
+     "median": 119.0
     }
    },
    "bare": {
-    "count": 61,
+    "count": 64,
     "min": 60.0,
     "max": 250.0,
-    "median": 108.0
+    "median": 107.75
    }
   },
   {
@@ -342,7 +342,7 @@
    "min": 106.0,
    "max": 134.9,
    "median": 118.0,
-   "displayed": 67,
+   "displayed": 70,
    "groups": {
     "本人账号直充": {
      "count": 12,
@@ -351,10 +351,10 @@
      "median": 118.0
     },
     "成品账号": {
-     "count": 26,
+     "count": 27,
      "min": 60.0,
      "max": 135.0,
-     "median": 76.5
+     "median": 77.0
     },
     "共享账号": {
      "count": 1,
@@ -363,10 +363,10 @@
      "median": 68.0
     },
     "资格型商品": {
-     "count": 1,
+     "count": 2,
      "min": 67.5,
-     "max": 67.5,
-     "median": 67.5
+     "max": 71.0,
+     "median": 69.25
     },
     "额度包": {
      "count": 0,
@@ -375,17 +375,17 @@
      "median": null
     },
     "待核实商品": {
-     "count": 27,
+     "count": 28,
      "min": 105.2,
      "max": 150.0,
-     "median": 119.97
+     "median": 119.99
     }
    },
    "bare": {
-    "count": 55,
+    "count": 58,
     "min": 60.0,
     "max": 150.0,
-    "median": 110.0
+    "median": 109.0
    }
   },
   {
@@ -396,7 +396,7 @@
    "min": 107.38,
    "max": 135.0,
    "median": 117.0,
-   "displayed": 72,
+   "displayed": 75,
    "groups": {
     "本人账号直充": {
      "count": 13,
@@ -405,7 +405,7 @@
      "median": 117.0
     },
     "成品账号": {
-     "count": 26,
+     "count": 27,
      "min": 60.0,
      "max": 115.0,
      "median": 73.0
@@ -417,10 +417,10 @@
      "median": 68.0
     },
     "资格型商品": {
-     "count": 1,
-     "min": 73.0,
+     "count": 2,
+     "min": 71.0,
      "max": 73.0,
-     "median": 73.0
+     "median": 72.0
     },
     "额度包": {
      "count": 0,
@@ -429,17 +429,17 @@
      "median": null
     },
     "待核实商品": {
-     "count": 31,
+     "count": 32,
      "min": 105.2,
      "max": 150.0,
-     "median": 119.0
+     "median": 119.45
     }
    },
    "bare": {
-    "count": 59,
+    "count": 62,
     "min": 60.0,
     "max": 150.0,
-    "median": 107.0
+    "median": 106.1
    }
   },
   {
@@ -552,7 +552,7 @@
   },
   {
    "date": "2026-12-18",
-   "source": "/prices.json",
+   "source": "/data/snapshots/2026-12-18.json",
    "asof": "2026-12-18T11:18:26+08:00",
    "count": 13,
    "min": 111.0,
@@ -602,6 +602,60 @@
     "min": 60.0,
     "max": 1395.0,
     "median": 107.5
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "source": "/prices.json",
+   "asof": "2026-12-19T10:47:50+08:00",
+   "count": 36,
+   "min": 108.97,
+   "max": 150.0,
+   "median": 124.4,
+   "displayed": 301,
+   "groups": {
+    "本人账号直充": {
+     "count": 49,
+     "min": 106.9,
+     "max": 167.0,
+     "median": 124.9
+    },
+    "成品账号": {
+     "count": 92,
+     "min": 60.0,
+     "max": 168.0,
+     "median": 80.3
+    },
+    "共享账号": {
+     "count": 1,
+     "min": 79.0,
+     "max": 79.0,
+     "median": 79.0
+    },
+    "资格型商品": {
+     "count": 3,
+     "min": 60.0,
+     "max": 69.99,
+     "median": 60.0
+    },
+    "额度包": {
+     "count": 0,
+     "min": null,
+     "max": null,
+     "median": null
+    },
+    "待核实商品": {
+     "count": 156,
+     "min": 75.0,
+     "max": 9999.0,
+     "median": 125.0
+    }
+   },
+   "bare": {
+    "count": 265,
+    "min": 60.0,
+    "max": 9999.0,
+    "median": 118.0
    }
   }
  ]
