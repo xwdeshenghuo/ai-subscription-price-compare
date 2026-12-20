@@ -131,6 +131,13 @@ def build_report(data, date_str):
                 f'（{own["collected_at"]}）。' if own else "")
     disclosure = (f"数卡星球经营自营店，成交和续费可能为本站带来收入。{own_line}"
                   f"本期严选样本包含 {own_count} 条自营报价，和第三方报价使用同一筛选规则，每条报价权重相同。")
+    posted_price = (f'数卡星球自营台账于 {own["collected_at"][:10]} 记录为 {money(own["price"])}，实付以订单页为准。'
+                    if own and own.get("collected_at") and own.get("price") is not None else "本期未取得带日期的自营台账价。")
+    quoted = (f'{date_str}，{current["count"]} 条标注本人号直充且带质保的挂牌中位价为 {money(current["median"])}；'
+              f'按 {direct_shop["shops"]} 个商家去重为 {money(direct_shop["median"])}。'
+              if current["count"] and direct_shop["shops"] else ("本期没有符合此标注口径的挂牌。" if n else "本期暂无符合此标注口径的挂牌。"))
+    opening = ("给自己的账号充 ChatGPT Plus 一个月，这个价贵吗？仅凭挂牌价还不能判断。"
+               + posted_price + quoted + "这些挂牌未经逐笔核验，不等于可购买的同规格 30 天价格或成交价。")
     pages = re.search(r"默认排序前\s*(\d+)\s*页", " ".join(data["meta"].get("sources", [])))
     scope = f"默认排序的前 {pages[1]} 页" if pages else "的公开报价"
     methods = (f"本站每日采集 CardNav 的 ChatGPT Plus 分类{scope}。采集时剔除缺货、标题含「首登」及低于 ¥60 的商品，"
@@ -222,17 +229,17 @@ def build_report(data, date_str):
       <p>交付和质保依据商品标题、规格与自营台账判断，无法确认的商品标为待核实。本站未逐一验证第三方履约情况，实际支付金额、库存和保障范围以下单时的商家条款为准。</p>
       <p>查看<a href="/api/prices.json">初筛数据 JSON</a> 时，选择 <code>included=true</code> 可复算本报告的严选范围，再选 <code>direct=true</code> 可复算直充带质保组。也可下载<a href="/prices.csv">初筛数据 CSV</a>、<a href="/api/history.json">逐日历史与快照来源</a>或<a href="/reports/chatgpt-plus-price-report.md">报告摘要</a>。引用时请注明数卡星球及采集日期。</p>
       <h2>利益披露</h2><p>{esc(disclosure)}</p>
-      <p>第三方订阅有账号受限或售后承诺无法兑现的风险。核对<a href="/products/chatgpt-plus/">具体报价与质保条款</a>时，请勿向商家提供密码和验证码。</p>'''
+      <p>第三方订阅有账号受限或售后承诺无法兑现的风险。核对<a href="/products/chatgpt-plus/" data-event="article_to_product" data-product="chatgpt-plus" data-channel="site" data-category="trend">具体报价与质保条款</a>时，请勿向商家提供密码和验证码。</p>'''
     graph = [
         {
-            "@type": "Dataset", "name": title, "description": answer,
+            "@type": "Dataset", "name": title, "description": opening,
             "url": SITE + "/" + PATH, "dateModified": date_str, "inLanguage": "zh-CN",
             "creator": {"@type": "Organization", "name": "数卡星球", "url": SITE + "/"},
             "distribution": {"@type": "DataDownload", "encodingFormat": "application/json",
                              "contentUrl": SITE + "/api/prices.json"}
         },
         {
-            "@type": "Article", "headline": title, "description": answer,
+            "@type": "Article", "headline": title, "description": opening,
             "mainEntityOfPage": SITE + "/" + PATH, "dateModified": date_str,
             "inLanguage": "zh-CN",
             "author": {"@type": "Organization", "name": "数卡星球", "url": SITE + "/support/"}
@@ -245,7 +252,7 @@ def build_report(data, date_str):
             ]
         },
     ]
-    publish_reader(BASE, "/" + PATH, title, answer, f"采集于 {collected}　·　数卡星球",
+    publish_reader(BASE, "/" + PATH, title, opening, f"采集于 {collected}　·　数卡星球",
                    body, active="/#trends", parent=("/products/chatgpt-plus/", "ChatGPT Plus"),
                    crumb="报价数据报告", graph=graph, search=(title, "数据报告"),
                    related=[("ChatGPT Plus 报价", "/products/chatgpt-plus/"),
