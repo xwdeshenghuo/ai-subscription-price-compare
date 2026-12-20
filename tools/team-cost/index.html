@@ -27,7 +27,7 @@
        <div class="prose tool">
 
     <label for="n">人数</label><input id="n" type="number" value="5" min="1">
-    <label for="p">每人月费（元，默认今日中位价）</label><input id="p" type="number" value="123.05" step="0.01">
+    <label for="p">每人月费（元，默认今日中位价）</label><input id="p" type="number" value="124.9" step="0.01">
     <div class="out" id="out"></div><script>
     function c(){var m=(+n.value||0)*(+p.value||0);out.innerHTML='每月约 <b>¥'+m.toFixed(2)+'</b>，每年约 <b>¥'+(m*12).toFixed(2)+'</b>。';}
     document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>
