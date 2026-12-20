@@ -1,13 +1,13 @@
 {
  "version": 1,
- "fetched_at": "2026-12-20T14:46:52+08:00",
+ "fetched_at": "2026-12-20T17:39:16+08:00",
  "source": "CardNav",
  "categories": {
   "claude-pro": {
    "id": "claude-pro",
    "name": "Claude Pro",
    "source_url": "https://cardnav.xyz/market/category/claude-pro",
-   "fetched_at": "2026-12-20T14:46:52+08:00",
+   "fetched_at": "2026-12-20T17:39:16+08:00",
    "crawled": 100,
    "count": 96,
    "shops": 87,
@@ -31,7 +31,7 @@
    },
    "finished": {
     "count": 55,
-    "min": 160.0,
+    "min": 170.5,
     "max": 800.0,
     "median": 313.5
    },
@@ -158,7 +158,7 @@
    "id": "gemini-pro",
    "name": "Gemini Google AI Pro",
    "source_url": "https://cardnav.xyz/market/category/gemini-pro",
-   "fetched_at": "2026-12-20T14:46:52+08:00",
+   "fetched_at": "2026-12-20T17:39:16+08:00",
    "crawled": 99,
    "count": 76,
    "shops": 71,
@@ -184,7 +184,7 @@
     "count": 34,
     "min": 25.0,
     "max": 236.25,
-    "median": 54.5
+    "median": 60.0
    },
    "bare": {
     "count": 75,
@@ -309,7 +309,7 @@
    "id": "grok-plus",
    "name": "Grok Plus",
    "source_url": "https://cardnav.xyz/market/category/grok-plus",
-   "fetched_at": "2026-12-20T14:46:52+08:00",
+   "fetched_at": "2026-12-20T17:39:16+08:00",
    "crawled": 100,
    "count": 96,
    "shops": 95,
@@ -460,13 +460,13 @@
    "id": "grok-premium",
    "name": "Grok Premium",
    "source_url": "https://cardnav.xyz/market/category/grok-premium",
-   "fetched_at": "2026-12-20T14:46:52+08:00",
+   "fetched_at": "2026-12-20T17:39:16+08:00",
    "crawled": 99,
    "count": 99,
-   "shops": 82,
+   "shops": 81,
    "all": {
     "count": 99,
-    "min": 34.88,
+    "min": 35.0,
     "max": 2271.0,
     "median": 225.0
    },
@@ -484,13 +484,13 @@
    },
    "finished": {
     "count": 19,
-    "min": 34.88,
+    "min": 35.0,
     "max": 343.75,
     "median": 141.77
    },
    "bare": {
     "count": 92,
-    "min": 34.88,
+    "min": 35.0,
     "max": 2271.0,
     "median": 226.25
    },
@@ -551,17 +551,6 @@
      "url": "https://wzyp.cn/item/l7y3i7"
     },
     {
-     "shop": "麦当蟹AI",
-     "title": "可生成视频 G.rok Premium+Cursor Premium+G.rok bot 独享成品号半月14天 $30/档 原SuperG.rok 质保12小时",
-     "price": 34.88,
-     "delivery": "成品账号",
-     "warranty": "12小时",
-     "mode": "裸低价",
-     "platform": "16688",
-     "stock": "",
-     "url": "https://www.16688.com.cn/goods/G28474642"
-    },
-    {
      "shop": "梦景AI小铺",
      "title": "可生成视频 G.rok Premium+Cursor Premium+G.rok bot 独享成品号半月14天 $30/档 原SuperG.rok 质保12小时",
      "price": 35.0,
@@ -604,6 +593,17 @@
      "platform": "16688",
      "stock": "",
      "url": "https://www.16688.com.cn/goods/G36094756"
+    },
+    {
+     "shop": "麦当蟹AI",
+     "title": "可生成视频 G.rok Premium+Cursor Premium+G.rok bot 独享成品号半月14天 $30/档 原SuperG.rok 质保12小时",
+     "price": 37.96,
+     "delivery": "成品账号",
+     "warranty": "12小时",
+     "mode": "裸低价",
+     "platform": "16688",
+     "stock": "",
+     "url": "https://www.16688.com.cn/goods/G28474642"
     }
    ]
   },
@@ -611,7 +611,7 @@
    "id": "cursor-pro",
    "name": "Cursor Pro",
    "source_url": "https://cardnav.xyz/market/category/cursor-pro",
-   "fetched_at": "2026-12-20T14:46:52+08:00",
+   "fetched_at": "2026-12-20T17:39:16+08:00",
    "crawled": 78,
    "count": 76,
    "shops": 30,
