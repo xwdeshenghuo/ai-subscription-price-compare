@@ -1,21 +1,21 @@
 {
  "version": 1,
- "fetched_at": "2026-12-21T11:12:52+08:00",
+ "fetched_at": "2026-12-21T15:32:40+08:00",
  "source": "CardNav",
  "categories": {
   "claude-pro": {
    "id": "claude-pro",
    "name": "Claude Pro",
    "source_url": "https://cardnav.xyz/market/category/claude-pro",
-   "fetched_at": "2026-12-21T11:12:52+08:00",
+   "fetched_at": "2026-12-21T15:32:40+08:00",
    "crawled": 100,
    "count": 94,
-   "shops": 84,
+   "shops": 81,
    "all": {
     "count": 94,
     "min": 120.0,
     "max": 1122.0,
-    "median": 273.9
+    "median": 280.0
    },
    "direct": {
     "count": 2,
@@ -30,16 +30,16 @@
     "median": 165.5
    },
    "finished": {
-    "count": 60,
+    "count": 64,
     "min": 152.0,
     "max": 1122.0,
-    "median": 314.75
+    "median": 315.94
    },
    "bare": {
     "count": 92,
     "min": 120.0,
     "max": 1122.0,
-    "median": 275.0
+    "median": 280.0
    },
    "top_quotes": [
     {
@@ -158,15 +158,15 @@
    "id": "gemini-pro",
    "name": "Gemini Google AI Pro",
    "source_url": "https://cardnav.xyz/market/category/gemini-pro",
-   "fetched_at": "2026-12-21T11:12:52+08:00",
+   "fetched_at": "2026-12-21T15:32:40+08:00",
    "crawled": 100,
-   "count": 76,
-   "shops": 69,
+   "count": 77,
+   "shops": 70,
    "all": {
-    "count": 76,
+    "count": 77,
     "min": 20.0,
     "max": 389.99,
-    "median": 116.5
+    "median": 115.0
    },
    "direct": {
     "count": 0,
@@ -181,16 +181,16 @@
     "median": null
    },
    "finished": {
-    "count": 31,
-    "min": 36.0,
+    "count": 33,
+    "min": 35.75,
     "max": 236.25,
     "median": 51.6
    },
    "bare": {
-    "count": 76,
+    "count": 77,
     "min": 20.0,
     "max": 389.99,
-    "median": 116.5
+    "median": 115.0
    },
    "top_quotes": [
     {
@@ -216,6 +216,17 @@
      "url": "https://www.16688.com.cn/goods/G81589171"
     },
     {
+     "shop": "数字人生",
+     "title": "谷歌Gemini pro 成品号哈基米成品账号 不可用反重力 【随机邮箱-带2fa】包可用网页【官方活动有掉订阅可能介意勿拍】",
+     "price": 35.75,
+     "delivery": "成品账号",
+     "warranty": "未注明",
+     "mode": "裸低价",
+     "platform": "16688",
+     "stock": "",
+     "url": "https://www.16688.com.cn/goods/G41251889"
+    },
+    {
      "shop": "极光AI严选现货",
      "title": "谷歌Gemini Pro 3个月成品号|网页版/App|支持Helium/Neon/Gemini4.0/4模型|2FA",
      "price": 36.0,
@@ -225,17 +236,6 @@
      "platform": "链动小铺",
      "stock": "",
      "url": "https://wzyp.cn/item/fsfhnp"
-    },
-    {
-     "shop": "数字人生",
-     "title": "谷歌Gemini pro 成品号哈基米成品账号 不可用反重力 【随机邮箱-带2fa】包可用网页【官方活动有掉订阅可能介意勿拍】",
-     "price": 36.19,
-     "delivery": "成品账号",
-     "warranty": "未注明",
-     "mode": "裸低价",
-     "platform": "16688",
-     "stock": "",
-     "url": "https://www.16688.com.cn/goods/G41251889"
     },
     {
      "shop": "叶叶AI",
@@ -271,6 +271,17 @@
      "url": "https://wzyp.cn/item/3jtgyp"
     },
     {
+     "shop": "混口饭吃",
+     "title": "Gemini Pro会员成品号2-3个月  谷歌google one会员成品号~【无质保~不支持反重力】",
+     "price": 41.34,
+     "delivery": "成品账号",
+     "warranty": "无质保",
+     "mode": "裸低价",
+     "platform": "链动小铺",
+     "stock": "",
+     "url": "https://wzyp.cn/item/rkz85g"
+    },
+    {
      "shop": "低价AI会员订阅，帮您省钱",
      "title": "Gemini Pro 3个月成品号 网页版",
      "price": 41.5,
@@ -291,17 +302,6 @@
      "platform": "自建站",
      "stock": "有货",
      "url": "https://store.junyang.cc/products/ld-vh3md0"
-    },
-    {
-     "shop": "超级棒棒糖小铺",
-     "title": "Gemini Pro会员成品号2-3个月  谷歌google one会员成品号~【无质保~不支持反重力】",
-     "price": 42.9,
-     "delivery": "成品账号",
-     "warranty": "无质保",
-     "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "",
-     "url": "https://wzyp.cn/item/zx7b3e"
     }
    ]
   },
@@ -309,39 +309,39 @@
    "id": "grok-plus",
    "name": "Grok Plus",
    "source_url": "https://cardnav.xyz/market/category/grok-plus",
-   "fetched_at": "2026-12-21T11:12:52+08:00",
+   "fetched_at": "2026-12-21T15:32:40+08:00",
    "crawled": 100,
    "count": 96,
    "shops": 91,
    "all": {
     "count": 96,
     "min": 25.0,
-    "max": 754.0,
-    "median": 67.35
+    "max": 660.0,
+    "median": 67.5
    },
    "direct": {
-    "count": 3,
+    "count": 4,
     "min": 56.0,
     "max": 68.0,
-    "median": 56.0
+    "median": 61.45
    },
    "direct_by_shop": {
-    "shops": 3,
+    "shops": 4,
     "min": 56.0,
     "max": 68.0,
-    "median": 56.0
+    "median": 61.45
    },
    "finished": {
-    "count": 18,
+    "count": 19,
     "min": 25.0,
     "max": 85.1,
-    "median": 76.75
+    "median": 77.0
    },
    "bare": {
-    "count": 93,
+    "count": 92,
     "min": 25.0,
-    "max": 754.0,
-    "median": 67.5
+    "max": 660.0,
+    "median": 67.67
    },
    "top_quotes": [
     {
@@ -365,6 +365,17 @@
      "platform": "云猫寄售",
      "stock": "",
      "url": "https://catfk.com/item/nkxh4f"
+    },
+    {
+     "shop": "梦幻小铺",
+     "title": "gro·X·Cursor 三合一 Plus 月卡 正价代充【充自己的号·自助卡密·质保订阅】",
+     "price": 66.9,
+     "delivery": "本人账号直充",
+     "warranty": "有质保，期限未明",
+     "mode": "直充带质保",
+     "platform": "链动小铺",
+     "stock": "",
+     "url": "https://wzyp.cn/item/6b2gx9"
     },
     {
      "shop": "Ai星球",
@@ -442,17 +453,6 @@
      "platform": "链动小铺",
      "stock": "",
      "url": "https://wzyp.cn/item/83y0nl"
-    },
-    {
-     "shop": "Alexander",
-     "title": "Gr0k Plus 稳定特殊渠道月卡独享成品号1（1~3个月，稳定度100%，不支持Gr0k Bot、X，质保24小时）",
-     "price": 32.88,
-     "delivery": "成品账号",
-     "warranty": "24小时",
-     "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "",
-     "url": "https://wzyp.cn/item/5sd68w"
     }
    ]
   },
@@ -460,10 +460,10 @@
    "id": "grok-premium",
    "name": "Grok Premium",
    "source_url": "https://cardnav.xyz/market/category/grok-premium",
-   "fetched_at": "2026-12-21T11:12:52+08:00",
+   "fetched_at": "2026-12-21T15:32:40+08:00",
    "crawled": 99,
    "count": 99,
-   "shops": 82,
+   "shops": 83,
    "all": {
     "count": 99,
     "min": 35.91,
@@ -483,10 +483,10 @@
     "median": 230.0
    },
    "finished": {
-    "count": 22,
+    "count": 20,
     "min": 35.91,
-    "max": 343.75,
-    "median": 62.5
+    "max": 302.5,
+    "median": 57.44
    },
    "bare": {
     "count": 94,
@@ -611,15 +611,15 @@
    "id": "cursor-pro",
    "name": "Cursor Pro",
    "source_url": "https://cardnav.xyz/market/category/cursor-pro",
-   "fetched_at": "2026-12-21T11:12:52+08:00",
-   "crawled": 70,
-   "count": 67,
-   "shops": 28,
+   "fetched_at": "2026-12-21T15:32:40+08:00",
+   "crawled": 65,
+   "count": 62,
+   "shops": 26,
    "all": {
-    "count": 67,
+    "count": 62,
     "min": 55.0,
     "max": 399.9,
-    "median": 125.35
+    "median": 123.65
    },
    "direct": {
     "count": 0,
@@ -634,16 +634,16 @@
     "median": null
    },
    "finished": {
-    "count": 21,
+    "count": 16,
     "min": 170.0,
     "max": 399.9,
-    "median": 189.75
+    "median": 187.38
    },
    "bare": {
-    "count": 67,
+    "count": 62,
     "min": 55.0,
     "max": 399.9,
-    "median": 125.35
+    "median": 123.65
    },
    "top_quotes": [
     {
