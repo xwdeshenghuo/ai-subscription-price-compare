@@ -1,6 +1,6 @@
 {
  "product_id": "chatgpt-plus",
- "asof": "2026-12-21T01:54:50+08:00",
+ "asof": "2026-12-21T11:12:52+08:00",
  "currency": "CNY",
  "method": "按采集日和同日严选规则重算。主统计仅含直充且标注质保的报价。groups 按交付类型分组，未核实的商品单列。空组价格为 null，缺失日期不插值。",
  "history": [
@@ -715,24 +715,24 @@
   {
    "date": "2026-12-21",
    "source": "/prices.json",
-   "asof": "2026-12-21T01:54:50+08:00",
-   "count": 11,
-   "min": 117.18,
-   "max": 142.8,
-   "median": 127.0,
-   "displayed": 124,
+   "asof": "2026-12-21T11:12:52+08:00",
+   "count": 10,
+   "min": 111.28,
+   "max": 151.2,
+   "median": 126.9,
+   "displayed": 146,
    "groups": {
     "本人账号直充": {
-     "count": 15,
-     "min": 108.0,
+     "count": 14,
+     "min": 106.5,
      "max": 167.0,
-     "median": 125.0
+     "median": 125.9
     },
     "成品账号": {
-     "count": 38,
-     "min": 60.77,
+     "count": 57,
+     "min": 61.26,
      "max": 319.0,
-     "median": 84.0
+     "median": 77.0
     },
     "共享账号": {
      "count": 0,
@@ -741,10 +741,10 @@
      "median": null
     },
     "资格型商品": {
-     "count": 3,
+     "count": 5,
      "min": 60.0,
      "max": 69.0,
-     "median": 65.0
+     "median": 67.0
     },
     "额度包": {
      "count": 0,
@@ -753,17 +753,17 @@
      "median": null
     },
     "待核实商品": {
-     "count": 68,
+     "count": 70,
      "min": 102.0,
-     "max": 9999.0,
+     "max": 1740.0,
      "median": 122.5
     }
    },
    "bare": {
-    "count": 113,
+    "count": 136,
     "min": 60.0,
-    "max": 9999.0,
-    "median": 118.0
+    "max": 1740.0,
+    "median": 111.5
    }
   }
  ]

@@ -26,7 +26,7 @@
        <p class="standfirst">美元、欧元、英镑、日元、港币订阅价换算人民币，与今日直充中位价对照。</p><p class="own-strip"><b>自营</b><a href="/products/chatgpt-plus/" data-event="own_product_click" data-channel="own" data-product="chatgpt-plus">ChatGPT Plus</a><span class="own-price">¥118</span><span>本人账号直充，30 天订阅保障</span><a class="btn primary" href="https://www.16688.com.cn/goods/G25645664" target="_blank" rel="noopener" data-event="own_product_click" data-product="chatgpt-plus" data-channel="16688">去 16688 购买<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
        <div class="prose tool">
 
-<p>把海外订阅的当地货币价换算成人民币，再和今日直充带质保中位价 ¥127.0 对照。汇率请按你银行的实际扣款汇率填，预填值只是示例、不是实时汇率。</p>
+<p>把海外订阅的当地货币价换算成人民币，再和今日直充带质保中位价 ¥126.9 对照。汇率请按你银行的实际扣款汇率填，预填值只是示例、不是实时汇率。</p>
 <label for="amt">订阅价格（当地货币）</label><input id="amt" type="number" value="20" step="0.01">
 <label for="cur">币种</label><select id="cur">
 <option value="7.20">美元 USD（示例汇率 7.20）</option>
@@ -38,7 +38,7 @@
 <label for="tax">税率（百分比，不确定填 0）</label><input id="tax" type="number" value="0" step="0.1">
 <div class="out" id="out"></div>
 <script>
-var MED=127.0;
+var MED=126.9;
 function calc(){var a=+amt.value||0,f=+fx.value||0,t=+tax.value||0;
 var cny=a*f*(1+t/100),diff=cny-MED;
 if(MED===null){out.textContent='换算约 ¥'+cny.toFixed(2)+' / 月，暂无可比样本。';return;}

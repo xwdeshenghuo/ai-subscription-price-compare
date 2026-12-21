@@ -1,8 +1,7 @@
 """From the repository root: python -m unittest discover -s tests -p test_v5_analytics.py"""
 from pathlib import Path
 import unittest
-from urllib.parse import urlsplit
-import xml.etree.ElementTree as ET
+import json
 
 import analytics
 
@@ -47,9 +46,8 @@ class AnalyticsInjection(unittest.TestCase):
 
     def test_checked_in_pages_in_memory(self):
         root = Path(analytics.BASE)
-        sitemap = ET.parse(root / "sitemap.xml")
-        pages = [root / urlsplit(n.text).path.lstrip("/") / "index.html"
-                 for n in sitemap.findall(".//{*}loc")]
+        index = json.loads((root / "assets/search-v5.json").read_text(encoding="utf-8"))
+        pages = [root / row[1].lstrip("/") / "index.html" for row in index]
         self.assertGreater(len(pages), 100)
         for path in pages:
             with self.subTest(page=path.relative_to(root)):

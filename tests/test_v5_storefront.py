@@ -229,8 +229,51 @@ class PublicPages(unittest.TestCase):
     def test_all_routes(self):
         urls=[node.text for node in ET.parse(ROOT/'sitemap.xml').findall('.//{*}loc')]
         index=json.loads((ROOT/'assets/search-v5.json').read_text(encoding='utf8'))
-        self.assertEqual(set(urlsplit(u).path for u in urls),set(item[1] for item in index))
-        for u in urls:
+        # The curated sitemap is a subset. Check the complete published tree separately.
+        origin = "https://shukaplanet.com"
+        featured = {
+            "/",
+            "/databases/error-cases/",
+            "/databases/renewal-compatibility/",
+            "/en/",
+            "/faq/",
+            "/guide/ai-price-sites/",
+            "/guide/ai-subscription-alipay-wechat/",
+            "/guide/chatgpt-buy-guide/",
+            "/guide/chatgpt-payment-failed/",
+            "/guide/error-card-declined/",
+            "/guide/plus-pro-go/",
+            "/guide/renewal-failed/",
+            "/own/",
+            "/posts/2026-12-10-chatgpt-card-declined/",
+            "/posts/2026-12-10-chatgpt-plus-renewal-failed/",
+            "/products/",
+            "/products/chatgpt-go/",
+            "/products/chatgpt-plus/",
+            "/products/claude-pro/",
+            "/products/cursor-pro/",
+            "/products/gemini-pro/",
+            "/products/youtube-premium/",
+            "/reports/chatgpt-plus-price-report/",
+            "/reports/claude-pro-price-report/",
+            "/reports/gemini-pro-price-report/",
+            "/tools/annual-ai-bill/",
+            "/tools/cost-calculator/",
+            "/tools/refund-dispute-helper/",
+        }
+        self.assertEqual(len(urls), 28)
+        self.assertEqual(set(urls), {origin + route for route in featured})
+        routes = {item[1] for item in index}
+        self.assertEqual(len(routes), len(index))
+        published = {
+            "/" + page.relative_to(ROOT).as_posix()[:-len("index.html")]
+            for page in ROOT.rglob("index.html")
+            if page.relative_to(ROOT).parts[0] not in {"examples", "node_modules", ".git", ".venv"}
+        }
+        self.assertEqual(routes, published)
+        self.assertTrue(featured <= routes)
+        for route in sorted(routes):
+            u = origin + route
             text=doc(urlsplit(u).path)
             with self.subTest(u=u):
                 self.assertEqual(text.count('<h1>'),1)
