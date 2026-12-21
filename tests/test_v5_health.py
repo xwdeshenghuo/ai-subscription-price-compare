@@ -82,6 +82,10 @@ class Collection(unittest.TestCase):
         self.assertEqual(list(self.logs.iterdir()), [])
 
     def test_failing_cli_returns_nonzero_and_keeps_previous_file(self):
+        # LibreOffice on Windows can expose its runtime directory as sys.executable.
+        if (sys.platform == "win32" and Path(sys.executable).is_dir()
+                and "libreoffice" in sys.executable.lower()):
+            self.skipTest("LibreOffice exposes a directory instead of a Python executable")
         env = dict(os.environ, SHUKA_HEALTH_DIR=str(self.logs))
         bad = self.site / "invalid.json"
         bad.write_bytes(b"not-json-PRIVATE")
