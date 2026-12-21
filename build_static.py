@@ -713,6 +713,9 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
                 all_urls.append(_u)
     except Exception as _e:  # 真空页失败不拖垮每日构建
         print("真空页生成失败(已跳过): %s" % _e)
+    # sitemap收缩(2026-12-21):新域信任期只提交强页,其余页照常构建靠内链发现
+    _strong={SITE_URL+_p for _p in ['', 'en/', 'own/', 'products/', 'products/chatgpt-plus/', 'products/claude-pro/', 'products/gemini-pro/', 'products/chatgpt-go/', 'products/youtube-premium/', 'products/cursor-pro/', 'reports/chatgpt-plus-price-report/', 'reports/claude-pro-price-report/', 'reports/gemini-pro-price-report/', 'guide/chatgpt-buy-guide/', 'guide/chatgpt-payment-failed/', 'guide/error-card-declined/', 'guide/renewal-failed/', 'guide/plus-pro-go/', 'guide/ai-subscription-alipay-wechat/', 'guide/ai-price-sites/', 'databases/error-cases/', 'databases/renewal-compatibility/', 'tools/cost-calculator/', 'tools/annual-ai-bill/', 'tools/refund-dispute-helper/', 'faq/', 'posts/2026-12-10-chatgpt-card-declined/', 'posts/2026-12-10-chatgpt-plus-renewal-failed/']}
+    all_urls=[_u for _u in all_urls if _u[0] in _strong]
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                + "".join('  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq>'
