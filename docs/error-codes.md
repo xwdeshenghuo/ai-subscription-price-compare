@@ -11,3 +11,4 @@
 - `Too many attempts`：重试太频繁触发风控。停一段时间再试，期间不要换着卡连刷。
 - `Payment method not supported`：支付方式不被接受。换支持境外线上支付的卡，或走直充渠道。
 - `Payment was not approved（付款未获批准）`：只说明付款没完成，看不出是谁拒的。先查银行有没有记录，再查地区、卡片信息、3DS 验证和试用资格，详解见本站「付款未获批准」排障页。
+- `Too many subscriptions associated with this card or device / Device limit reached`：ChatGPT 自己的卡/设备限制，不是银行拒付。同一张卡关联太多订阅或同一设备用太多付费账号会触发；别为了腾名额先取消原订阅，取消后可能买不回来，详解见本站同名排障页。
