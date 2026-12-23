@@ -28,7 +28,7 @@ out.innerHTML='闲置浪费约 <b>¥'+(m*d/30).toFixed(0)+'/月</b>，一年约 
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""", "../../")
     # 3 工具:换渠道省多少
     page("tools/switch-savings/", "换渠道省钱计算器：现价换到报价一年省多少",
-         "填现价和新报价，算每月与一年差额。数卡星球整理。",
+         "填现在每月付的价格和新渠道报价，算每月与一年能省多少；换渠道前先核同档位、同质保、是否直充自己账号。数卡星球整理，本地计算。",
          tool_css + """
 <label>现在每月付（元）</label><input id="a" type="number" value="150" min="0">
 <label>新报价（元/月）</label><input id="b" type="number" data-price-field="chatgpt-plus" value="" min="0">

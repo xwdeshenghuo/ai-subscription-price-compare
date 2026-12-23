@@ -77,5 +77,5 @@ def history_page(m):
     <section class="paper full-chart prose"><h2>直充带质保 · 每日明细</h2>
     <table><thead><tr><th>日期</th><th>条数</th><th>中位价</th><th>最低至最高</th></tr></thead><tbody>{rows}</tbody></table>
     <p>数据来自每日公开采集快照与版本库中的历史报价。历史筛选规则统一为现行规则，数值可能与当时公布的结果有差异。</p>
-    <p><a href="/support/#method">分类规则</a>　<a href="/prices.csv">今日 CSV</a>　<a href="/api/history.json">历史 JSON</a>　<a href="/#quotes">比较当前报价</a></p></section>'''
+    <p><a href="/support/#method">分类规则</a>　<a href="/prices.csv">今日 CSV</a>　<a href="/api/history.json">历史 JSON</a>　<a href="/archive/price-timeseries/">价格时间序列档案</a>　<a href="/#quotes">比较当前报价</a></p></section>'''
     return ui.shell('/guide/price-history/',heading,desc,body,'/#trends',[('/guide/','排障与工具')])

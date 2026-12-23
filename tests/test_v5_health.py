@@ -30,9 +30,12 @@ class Collection(unittest.TestCase):
 
     def test_timeout_omits_private_values(self):
         token = "PRIVATE-API-KEY"
+        # 双源全挂才算采集失败:CardNav 超时后还有 PriceAI 兜底,必须一并 mock,
+        # 否则测试会真跑兜底并重建全站,污染仓库并让后续用例误报。
         with patch.object(fetch, "fetch", side_effect=TimeoutError(token)), \
+             patch.object(fetch, "fetch_priceai_products", side_effect=TimeoutError(token)), \
              patch.object(sys, "argv", ["fetch_prices.py", "--out", str(self.target),
-                                         "--health-dir", str(self.logs)]):
+                                         "--health-dir", str(self.logs), "--no-build"]):
             with self.assertRaises(TimeoutError):
                 fetch.main()
         self.assertEqual(data.read(self.logs / "latest.json")["code"], "FETCH_FAILED")

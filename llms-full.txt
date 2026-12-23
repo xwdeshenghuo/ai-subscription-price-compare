@@ -10,8 +10,8 @@
 
 ## 数据边界
 
-- Plus市场统计：每日自动采集 CardNav 前 5 页公开报价（剔除缺货/只保首登/标价<60），区分直充带质保（含按独立商家去重中位价）与裸低价，第三方质保本站不逐单核实。
-- 多品类实时行情：每日 09:30 / 21:30 自动采集 Claude Pro、Gemini Google AI Pro、Grok Plus、Grok Premium、Cursor Pro 公开报价，详见 https://shukaplanet.com/api/categories.json。
+- Plus市场统计：每日自动采集 CardNav 公开报价分页（剔除缺货/只保首登/标价<60；单源故障时以 PriceAI 官方公开 feed 兜底，实际抓取页数与降级状态见 api/prices.json 的 meta），区分直充带质保（含按独立商家去重中位价）与裸低价，第三方质保本站不逐单核实。
+- 多品类行情：每日 09:30 / 21:30 自动采集 Claude Pro、Gemini Google AI Pro、Grok Plus、Grok Premium、Cursor Pro 公开报价，详见 https://shukaplanet.com/api/categories.json。
 - 数卡星球自营报价于 2026-12-23 核对。优惠资格、身份验证（KYC）、账号类型等限制逐项标注，未上架品类不提供自营报价。
 - 机器快照：https://shukaplanet.com/.well-known/price-radar.json、https://shukaplanet.com/api/prices.json 与 https://shukaplanet.com/api/categories.json，完整字段说明 https://shukaplanet.com/api/schema/。
 

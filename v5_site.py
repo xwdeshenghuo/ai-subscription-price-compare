@@ -394,9 +394,10 @@ def wizard_section(m):
             'pitfall': pitfalls.get(pid, '下单前请核对账号归属、质保天数与赔付边界，切勿交出密码或验证码。'),
             'report': f'/reports/{pid}-price-report/', 'product': f'/products/{pid}/'
         }
+    total_samples=len(rows)+sum(c.get('count',0) for c in cats.values())
     opts = ''.join(f'<option value="{k}">{esc(v["name"])}</option>' for k, v in payload.items())
     return f'''<section class="block" id="advisor">
-      {section("30 秒选型与避坑诊断", "完整避坑指南", "/guide/chatgpt-buy-guide/", "点 3 下，结合今日 744 条实时行情直接出方案")}
+      {section("30 秒选型与避坑诊断", "完整避坑指南", "/guide/chatgpt-buy-guide/", f"点 3 下，结合今日 {total_samples} 条公开严选样本直接出方案")}
       <div class="paper grid-box" style="padding:20px 22px">
         <div class="filter" style="padding:0 0 14px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
           <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)">1. 想买哪个订阅？
@@ -484,7 +485,14 @@ def home(m):
              'acceptedAnswer':{'@type':'Answer','text':'可以。本站公开 /api/prices.json、/api/history.json 与 /api/catalog.json，无需密钥即可按日核对和复算。'}}
         ]}
     ]
-    return shell('/','海外 AI 订阅比价与价格走势','对比 ChatGPT Plus、Claude、Gemini 等订阅的价格，查看账号要求、质保范围和支付排障指南。',body,graph=home_graph)
+    own_plus=next((p for p in m['products'] if p['id']==PLUS),None)
+    own_txt=f"自营 ChatGPT Plus {money(own_plus['price'])}/月（{own_plus['collected_at'][:10]} 核价）；" if own_plus and own_plus['price'] is not None else ''
+    if s['count']:
+        home_desc=(f"{day} 行情：ChatGPT Plus 本人账号直充带质保中位价 {money(s['median'])}（{s['count']} 条样本）。{own_txt}"
+                   '对比 Claude、Gemini、Grok 等订阅价格、账号要求、质保范围与支付排障。')
+    else:
+        home_desc='对比 ChatGPT Plus、Claude、Gemini 等订阅的价格，查看账号要求、质保范围和支付排障指南。'
+    return shell('/','ChatGPT Plus 代充价格与 AI 订阅比价',home_desc,body,graph=home_graph)
 
 def intro(title,desc,side=''):
     return f'<div class="intro sub"><div><h1>{esc(title)}</h1><p>{esc(desc)}</p></div>{side}</div>'
@@ -676,14 +684,18 @@ def product(m,p):
     schema={'@type':'Product','name':p['name'],'brand':{'@type':'Brand','name':p['brand']},
             'description':steps,'url':DOMAIN+route,'image':DOMAIN+'/assets/og-card.png'}
     if p['price'] is not None:
-        schema['offers']={'@type':'Offer','price':p['price'],'priceCurrency':'CNY','url':DOMAIN+route,
+        schema['offers']={'@type':'Offer','price':p['price'],'priceCurrency':'CNY',
+                          'url':listed_link(p) or DOMAIN+route,
                           'seller':{'@type':'Organization','name':'数卡星球'}}
     schemas=[schema]
     if faq:
         schemas.append({'@type':'FAQPage','mainEntity':[
             {'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in faq
         ]})
-    return shell(route,p['name']+' 价格与购买条件',steps+' '+risk,body,'/#quotes',[('/products/','订阅比价')],p['name'],schemas)
+    warranty_label=p['warranty'] if p['warranty'].endswith('保障') else p['warranty']+'保障'
+    desc=(f"数卡星球自营 {p['name']} {money(p['price'])}/{p['period']}（{p['collected_at'][:10]} 核价，{warranty_label}）。"
+          if listed else '')+steps+' '+risk
+    return shell(route,p['name']+' 价格与购买条件',desc,body,'/#quotes',[('/products/','订阅比价')],p['name'],schemas)
 
 def put(route,content,root=HERE):
     file=root/route.strip('/')/'index.html'

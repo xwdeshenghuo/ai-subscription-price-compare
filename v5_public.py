@@ -59,7 +59,7 @@ const {{ history }} = await res.json()
 console.table(history.map(({{date, count, median}}) =&gt;
   ({{date, count, median}})))</code></pre>
     <p>history 按 date 升序。asof 是带时区的采集时间，source 指向该期原始数据。count、min、median、max 默认指直充带质保组。groups 以交付类型为键，bare 记录其余样本。价格单位为人民币元，低于展示门槛或被规则排除的报价不参与统计。</p>
-    <h2>格式与来源</h2><p><a href="/openapi.json">OpenAPI</a>　<a href="/api/price-radar-schema.json">兼容快照定义</a>　<a href="/prices.csv">原始 CSV</a>　<a href="/support/#method">分类依据</a>　<a href="/submit/">反馈错误</a></p>'''
+    <h2>格式与来源</h2><p><a href="/openapi.json">OpenAPI</a>　<a href="/api/price-radar-schema.json">兼容快照定义</a>　<a href="/prices.csv">原始 CSV</a>　<a href="/embed/">嵌入式价格组件</a>　<a href="/archive/price-timeseries/">价格时间序列档案</a>　<a href="/support/#method">分类依据</a>　<a href="/submit/">反馈错误</a></p>'''
 
 def correction(m):
     items=[]

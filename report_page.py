@@ -10,7 +10,7 @@ import statistics
 import v5_data
 from v5_history import _sources
 from v5_pages import contents
-from v5_site import DOMAIN as SITE, HERE as BASE, btn, esc, icon, money, put, shell
+from v5_site import DOMAIN as SITE, HERE as BASE, btn, esc, icon, money, put, shell, store_link
 
 PATH = "reports/chatgpt-plus-price-report/"
 
@@ -199,6 +199,13 @@ def build_report(data, date_str):
         f'<tr><td>裸低价 / 其他规格</td><td>{money(s["bare"]["median"]) if s["bare"]["count"] else "—"}<br><small>{s["bare"]["count"]} 条 · {_range(s["bare"]["min"], s["bare"]["max"])}</small></td>'
         f'<td>含成品、共享、待核实</td><td>包含未标质保、资格型或多月规格，切勿仅凭低价下单</td></tr>'
     )
+    own_cta = ''
+    if own and own.get("price") is not None:
+        own_cta = (f'<p class="method">{icon("ShieldCheck")}<span>数卡星球自营 ChatGPT Plus {money(own["price"])}/月'
+                   f'（{own["collected_at"][:10]} 核价，本人账号直充，{esc(own["warranty"] if own["warranty"].endswith("保障") else own["warranty"]+"保障")}；下单前核对账号资格与退款规则）。</span>'
+                   + store_link(own, True)
+                   + btn("查看购买条件", "/products/chatgpt-plus/", i="ChevronRight",
+                         event="article_to_product", pid="chatgpt-plus", channel="site") + '</p>')
     body = f'''<h2>核心结论速览（{date_str}）</h2>
       <p>面向“国内怎么买最便宜”“本人号直充带质保多少钱”“月付还是年付划算”三类高频问题，以下是基于 {date_str} 公开采样（{s["shops"]} 家店铺、{n} 条严选报价）的直接对照：</p>
       <table><thead><tr><th>购买路线</th><th>参考价 / 中位价</th><th>账号归属</th><th>核心边界与提醒</th></tr></thead>
@@ -207,6 +214,7 @@ def build_report(data, date_str):
         <li><strong>怎么买更稳妥</strong>：有外币卡优先官方渠道（{esc(official_label)}）；若需在本人原号上开通并保留聊天记录，可参考「本人账号直充带质保」价带（{esc(direct_summary)}）；低于 ¥80 的低价样本占比 {s["lt80"]}，多属成品号、资格型或未标质保规格，切勿与直充带质保直接混比。</li>
         <li><strong>月付还是年付</strong>：官方个人版 Plus 以按月计费为主；第三方年卡或多月套餐虽拉高了全样本上限，但预付周期长、商家长期履约风险难以核验，普通用户通常按月订阅更易控风险。</li>
       </ul>
+      {own_cta}
       <h2>本期报价分布</h2>
       <table><thead><tr><th>报价组</th><th>中位价</th><th>四分位区间</th></tr></thead>
       <tbody>{distribution}</tbody></table>
@@ -338,10 +346,25 @@ def build_category_reports(data, date_str):
             f'<td>{esc(q.get("platform") or "未注明")}</td></tr>'
             for q in cm.get("top_quotes", [])[:10]
         )
+        own_p = next((x for x in market["own"] if x["id"] == pid), None)
+        if own_p and own_p.get("price") is not None:
+            cat_cta = (f'<p class="method">{icon("ShieldCheck")}<span>数卡星球自营 {esc(name)} {money(own_p["price"])}/{esc(own_p["period"])}'
+                       f'（{own_p["collected_at"][:10]} 核价，{esc(own_p["warranty"] if own_p["warranty"].endswith("保障") else own_p["warranty"]+"保障")}；下单前核对账号资格与退款规则）。</span>'
+                       + store_link(own_p, True)
+                       + btn("查看购买条件", f"/products/{pid}/", i="ChevronRight",
+                             event="article_to_product", pid=pid, channel="site") + '</p>')
+        else:
+            cat_cta = (f'<p class="method">{icon("Info")}<span>数卡星球暂无 {esc(name)} 自营报价；'
+                       f'可先看商品页的官方渠道与购买条件，或到自营商城看其他订阅。</span>'
+                       + btn("查看购买条件", f"/products/{pid}/", i="ChevronRight",
+                             event="article_to_product", pid=pid, channel="site")
+                       + btn("自营商城", "/own/", i="ChevronRight",
+                             event="own_product_click", channel="own") + '</p>')
         body = f'''<h2>核心结论速览（{cm_day}）</h2>
           <p>{esc(answer)}</p>
           <table><thead><tr><th>购买路线</th><th>参考价 / 中位价</th><th>账号归属</th><th>核心边界与提醒</th></tr></thead>
           <tbody>{route_rows}</tbody></table>
+          {cat_cta}
           <h2>公开报价样本（前 10 条参考）</h2>
           <table><thead><tr><th>商家</th><th>报价</th><th>交付方式</th><th>标注质保</th><th>销售平台</th></tr></thead>
           <tbody>{top_rows}</tbody></table>
@@ -426,7 +449,7 @@ def sync_readme(data):
     block = (
         "<!-- LIVE_PRICES_START -->\n"
         "# 数卡星球（Shuka Planet）· 海外 AI 订阅每日公开比价数据集\n\n"
-        f"> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**{collected}（北京时间）** ｜ GitHub Actions 每日 09:30 & 21:30 自动更新并通过 47 项单测校验。\n\n"
+        f"> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**{collected}（北京时间）** ｜ GitHub Actions 每日 09:30 & 21:30 自动更新并通过单元测试校验。\n\n"
         "## 今日主流 AI 订阅公开报价速览\n\n"
         + "\n".join(table_lines)
         + "\n\n"

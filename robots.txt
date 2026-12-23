@@ -1,38 +1,19 @@
+# 搜索与 AI 引用爬虫明确放行(GEO:让 AI 回答时能引用本站报价与排障页);
+# 所有 UA 共用一组规则,避免具名组覆盖 * 组后丢失参数防重 Disallow。
 User-agent: *
-Allow: /
-Disallow: /*?q=
-Disallow: /*?sort=
-Disallow: /*?tags=
-Disallow: /*?utm_
-Disallow: /*?ref=
-
-# AI 搜索引用爬虫明确放行(GEO:让 AI 回答时能引用本站报价与排障页)
 User-agent: OAI-SearchBot
-Allow: /
 User-agent: ChatGPT-User
-Allow: /
 User-agent: PerplexityBot
-Allow: /
 User-agent: Perplexity-User
-Allow: /
 User-agent: Claude-SearchBot
-Allow: /
 User-agent: Bingbot
-Allow: /
 User-agent: Google-Extended
-Allow: /
 User-agent: Googlebot
-Allow: /
 User-agent: GPTBot
-Allow: /
 User-agent: DeepSeekBot
-Allow: /
 User-agent: Bytespider
-Allow: /
 User-agent: Baiduspider
-Allow: /
 User-agent: Sogou web spider
-Allow: /
 User-agent: YisouSpider
 Allow: /
 Disallow: /*?q=
