@@ -52,11 +52,11 @@
     },
     {
       "name": "三合一Premium半价",
-      "note": "限有半价资格的免费账号，不可叠加",
+      "note": "含Grok Bot+Cursor+X，限有半价资格的免费账号，不可叠加",
       "price": 132,
       "stock": null,
       "url": "https://www.16688.com.cn/goods/G49405026",
-      "updated": "2026-12-21",
+      "updated": "2026-12-23",
       "requirement": "需有半价资格并处于 Free 状态。Cursor 与 Grok 共享额度，不含独立 Cursor Pro 订阅。",
       "fulfillment": "人工发货 · 自助兑换",
       "warranty_label": "订阅期内",
@@ -72,16 +72,16 @@
     {
       "name": "Codex 250额度",
       "note": "个人额度包，限正价付费会员",
-      "price": 85.38,
+      "price": 84.38,
       "stock": null,
       "url": "https://www.16688.com.cn/goods/G19654044",
-      "updated": "2026-12-21",
+      "updated": "2026-12-23",
       "requirement": "限埃及、菲律宾、智利、美国的正价付费会员。免费账号不可用，额度不能用于 API。",
       "fulfillment": "自动充值",
       "warranty_label": "未注明",
       "coverage": "店铺未注明固定质保天数。账号封禁不在保障范围内。",
       "limits": "仅增加个人使用额度，不含会员订阅。",
-      "stock_label": "库存一般",
+      "stock_label": "库存低",
       "highlights": [
         "24 小时全自动充值，充到个人账号的 Codex 额度点数",
         "5 小时或周限额用完后，自动切换使用点数",
@@ -148,5 +148,5 @@
   ],
   "shop": "数卡星球(16688店)",
   "shop_url": "https://www.16688.com.cn/shop/S833876",
-  "updated": "2026-12-21"
+  "updated": "2026-12-23"
 }
