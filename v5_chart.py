@@ -33,9 +33,14 @@ def spark(series):
         if not runs or ordinal(p)-ordinal(runs[-1][-1])>1:
             runs.append([])
         runs[-1].append(p)
-    for run in runs:
+    for i,run in enumerate(runs):
         line='M'+' L'.join(f'{x(p):.2f} {y(p):.2f}' for p in run)
-        shape+=f'<path d="{line} V135 H{x(run[0]):.2f} Z" fill="url(#spark-fill)"/><path d="{line}" stroke="#2063ee" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" stroke-width="2.6" fill="none"/>'
+        if len(run)>1:
+            shape+=f'<path d="{line} V135 H{x(run[0]):.2f} Z" fill="url(#spark-fill)"/>'
+        shape+=f'<path d="{line}" stroke="#2063ee" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" stroke-width="2.6" fill="none"/>'
+        if i:
+            prev=runs[i-1][-1]
+            shape+=f'<path d="M{x(prev):.2f} {y(prev):.2f} L{x(run[0]):.2f} {y(run[0]):.2f}" stroke="#2063ee" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" stroke-width="2" fill="none" opacity=".55"><title>中间日期无采集样本</title></path>'
         for p in run:
             shape+=f'<circle cx="{x(p):.2f}" cy="{y(p):.2f}" r="4.5" stroke="white" stroke-width="2" fill="#2063ee"><title>{p["date"]} · {ui.money(p["median"])}</title></circle>'
     tip=points[-1]

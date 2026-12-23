@@ -64,12 +64,16 @@
       if(!chunks.length||stamp(q)-stamp(chunks.at(-1).at(-1))!==1)chunks.push([]);
       chunks.at(-1).push(q);
     }
-    for(const run of chunks){
+    chunks.forEach((run,i)=>{
       const line='M'+run.map(q=>x(q)+' '+y(q)).join('L');
-      plot.append(svg('path',{d:line+'V'+baseline+'H'+x(run[0])+'Z',fill:'url(#wash-blue)'}),
-        svg('path',{d:line,stroke:'#2063ee','stroke-linecap':'round','stroke-linejoin':'round','stroke-width':2.6,fill:'none'}));
+      if(run.length>1)plot.append(svg('path',{d:line+'V'+baseline+'H'+x(run[0])+'Z',fill:'url(#wash-blue)'}));
+      plot.append(svg('path',{d:line,stroke:'#2063ee','stroke-linecap':'round','stroke-linejoin':'round','stroke-width':2.6,fill:'none'}));
+      if(i){
+        const prev=chunks[i-1].at(-1);
+        plot.append(svg('path',{d:'M'+x(prev)+' '+y(prev)+'L'+x(run[0])+' '+y(run[0]),stroke:'#2063ee','stroke-dasharray':'3 4','stroke-width':2,fill:'none',opacity:.55}));
+      }
       for(const q of run)plot.append(svg('circle',{cx:x(q),cy:y(q),r:series.length>25?2:4,fill:'#2063ee',stroke:'white','stroke-width':1.5}));
-    }
+    });
     plot.append(svg('line',{class:'vertical',y1:8,y2:baseline,stroke:'#749bf4','stroke-dasharray':'4 4'}),
       svg('circle',{class:'marker',r:6,fill:'#2063ee',stroke:'white','stroke-width':2}));
     chart.append(plot);inspect(series.length-1);
