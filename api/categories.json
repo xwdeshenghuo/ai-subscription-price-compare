@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-23T09:52:53+08:00",
+ "fetched_at": "2026-12-23T15:31:50+08:00",
  "source": "CardNav（单品类失败时 PriceAI feed 兜底，见各品类 source）",
  "categories": {
   "claude-pro": {
@@ -8,7 +8,7 @@
    "name": "Claude Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/claude-pro",
-   "fetched_at": "2026-12-23T09:52:53+08:00",
+   "fetched_at": "2026-12-23T15:31:50+08:00",
    "crawled": 100,
    "count": 91,
    "shops": 81,
@@ -34,7 +34,7 @@
     "count": 66,
     "min": 152.0,
     "max": 1122.0,
-    "median": 307.5
+    "median": 310.5
    },
    "bare": {
     "count": 89,
@@ -160,15 +160,15 @@
    "name": "Gemini Google AI Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gemini-pro",
-   "fetched_at": "2026-12-23T09:52:53+08:00",
+   "fetched_at": "2026-12-23T15:31:50+08:00",
    "crawled": 100,
-   "count": 80,
-   "shops": 76,
+   "count": 76,
+   "shops": 72,
    "all": {
-    "count": 80,
+    "count": 76,
     "min": 20.0,
     "max": 1680.0,
-    "median": 108.95
+    "median": 117.6
    },
    "direct": {
     "count": 4,
@@ -183,16 +183,16 @@
     "median": 142.5
    },
    "finished": {
-    "count": 33,
+    "count": 32,
     "min": 30.0,
     "max": 262.8,
-    "median": 86.5
+    "median": 83.25
    },
    "bare": {
-    "count": 76,
+    "count": 72,
     "min": 20.0,
     "max": 1680.0,
-    "median": 107.45
+    "median": 116.2
    },
    "top_quotes": [
     {
@@ -312,15 +312,15 @@
    "name": "Grok Plus",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/grok-plus",
-   "fetched_at": "2026-12-23T09:52:53+08:00",
+   "fetched_at": "2026-12-23T15:31:50+08:00",
    "crawled": 100,
    "count": 96,
-   "shops": 93,
+   "shops": 92,
    "all": {
     "count": 96,
     "min": 25.0,
-    "max": 600.0,
-    "median": 63.0
+    "max": 654.9,
+    "median": 64.0
    },
    "direct": {
     "count": 1,
@@ -335,16 +335,16 @@
     "median": 56.0
    },
    "finished": {
-    "count": 18,
+    "count": 15,
     "min": 25.0,
     "max": 85.1,
-    "median": 61.21
+    "median": 76.49
    },
    "bare": {
     "count": 95,
     "min": 25.0,
-    "max": 600.0,
-    "median": 63.0
+    "max": 654.9,
+    "median": 65.0
    },
    "top_quotes": [
     {
@@ -414,39 +414,6 @@
      "url": "https://xiyueai.cc/item/33"
     },
     {
-     "shop": "AI猪的店铺",
-     "title": "grok 一个月 plus 官充成品账号",
-     "price": 44.0,
-     "delivery": "成品账号",
-     "warranty": "未注明",
-     "mode": "裸低价",
-     "platform": "自建站",
-     "stock": "有货",
-     "url": "https://aizzx.me/item/1089"
-    },
-    {
-     "shop": "Token6 AI 账号批发",
-     "title": "grok 一个月 plus 官充成品账号",
-     "price": 44.0,
-     "delivery": "成品账号",
-     "warranty": "未注明",
-     "mode": "裸低价",
-     "platform": "自建站",
-     "stock": "有货",
-     "url": "https://token6.us/item/1089"
-    },
-    {
-     "shop": "星河AI会员 · xingheplus.com｜ChatGPT Plus / Claude / Gemini 会员代充",
-     "title": "grok 一个月 plus 官充成品账号",
-     "price": 44.0,
-     "delivery": "成品账号",
-     "warranty": "未注明",
-     "mode": "裸低价",
-     "platform": "自建站",
-     "stock": "有货",
-     "url": "https://xingheplus.com/item/1089"
-    },
-    {
      "shop": "秋九一卡网",
      "title": "Grok Plus 卡充CDK 一个月（质保订阅） · 默认规格",
      "price": 50.0,
@@ -456,6 +423,39 @@
      "platform": "自建站",
      "stock": "",
      "url": "https://autnine.com/products/grok-plus"
+    },
+    {
+     "shop": "BaicaiShop",
+     "title": "Grok Plus · 默认规格",
+     "price": 50.0,
+     "delivery": "待核实商品",
+     "warranty": "未注明",
+     "mode": "裸低价",
+     "platform": "自建站",
+     "stock": "",
+     "url": "https://shop.baicai.club/products/grok-plus"
+    },
+    {
+     "shop": "Aisou智充",
+     "title": "Grok·X·Cursor 三合一订阅 Plus 月卡",
+     "price": 50.0,
+     "delivery": "待核实商品",
+     "warranty": "未注明",
+     "mode": "裸低价",
+     "platform": "自建站",
+     "stock": "",
+     "url": "https://aisou.pro/item/14"
+    },
+    {
+     "shop": "小久",
+     "title": "【卡冲官方充值】美区 Grok Plus CDK · en-US:Grok Plus US-region CDK / ru-RU:Grok Plus CDK, регион США / tr-TR:Grok Plus ABD bölgesi CDK / vi-VN:Grok Plus CDK khu vực Mỹ / zh-CN:美区 Grok Plus CDK / zh-TW:美國區 Grok Plus CDK",
+     "price": 51.0,
+     "delivery": "待核实商品",
+     "warranty": "未注明",
+     "mode": "裸低价",
+     "platform": "自建站",
+     "stock": "",
+     "url": "https://98-xj.com/products/grok2"
     }
    ]
   },
@@ -464,7 +464,7 @@
    "name": "Grok Premium",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/grok-premium",
-   "fetched_at": "2026-12-23T09:52:53+08:00",
+   "fetched_at": "2026-12-23T15:31:50+08:00",
    "crawled": 99,
    "count": 99,
    "shops": 81,
@@ -487,10 +487,10 @@
     "median": 230.0
    },
    "finished": {
-    "count": 9,
+    "count": 8,
     "min": 60.0,
     "max": 302.5,
-    "median": 184.99
+    "median": 180.0
    },
    "bare": {
     "count": 94,
@@ -616,12 +616,12 @@
    "name": "Cursor Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/cursor-pro",
-   "fetched_at": "2026-12-23T09:52:53+08:00",
-   "crawled": 58,
-   "count": 54,
-   "shops": 22,
+   "fetched_at": "2026-12-23T15:31:50+08:00",
+   "crawled": 55,
+   "count": 51,
+   "shops": 21,
    "all": {
-    "count": 54,
+    "count": 51,
     "min": 55.0,
     "max": 399.9,
     "median": 119.9
@@ -642,10 +642,10 @@
     "count": 11,
     "min": 170.0,
     "max": 399.9,
-    "median": 189.75
+    "median": 192.5
    },
    "bare": {
-    "count": 54,
+    "count": 51,
     "min": 55.0,
     "max": 399.9,
     "median": 119.9
@@ -718,17 +718,6 @@
      "url": "https://wzyp.cn/item/kzvdk8"
     },
     {
-     "shop": "天地一家大Ai盟",
-     "title": "Cursor Pro 2600 积分 1 个月全保",
-     "price": 90.2,
-     "delivery": "额度包",
-     "warranty": "未注明",
-     "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "",
-     "url": "https://wzyp.cn/item/gjmev6"
-    },
-    {
      "shop": "何春秋的仙窍",
      "title": "Cursor Pro 2600 积分 1 个月全保",
      "price": 90.2,
@@ -760,6 +749,17 @@
      "platform": "链动小铺",
      "stock": "",
      "url": "https://wzyp.cn/item/sdptaf"
+    },
+    {
+     "shop": "Ai二向箔",
+     "title": "Cursor Pro 2600积分｜API卡密 1个月｜质保30天 #035",
+     "price": 94.3,
+     "delivery": "额度包",
+     "warranty": "30天",
+     "mode": "裸低价",
+     "platform": "链动小铺",
+     "stock": "",
+     "url": "https://wzyp.cn/item/aqgfb3"
     }
    ]
   }
