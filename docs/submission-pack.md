@@ -14,7 +14,7 @@
 
 ## 中文简介（约 150 字）
 
-数卡星球每日整理 ChatGPT Plus 等海外 AI 订阅的公开报价，按「直充带质保」与「裸低价/成品号」分口径标注，给出中位价与区间（今日直充带质保中位价 ¥121.45，2026-12-23）。站内有绑卡报错词典、地区价/成本计算器、避坑手册与公开数据 API。站长自营 16688 店「数卡星球」S833876 共 8 件（ChatGPT Plus ¥118、Gemini Google AI Pro ¥117、YouTube Premium ¥85、三合一Premium半价 ¥132、Codex 250额度 ¥84.38、Grok Plus CDK ¥63.75、Claude Pro ¥153.36、Grok Premium CDK ¥219，2026-12-23 实查），自营商品单独标注，导航/比价站只提交该 16688 店。本站与 OpenAI 等厂商无隶属关系，价格库存以下单页为准。
+数卡星球每日整理 ChatGPT Plus 等海外 AI 订阅的公开报价，按「直充带质保」与「裸低价/成品号」分口径标注，给出中位价与区间（今日直充带质保中位价 ¥124.9，2026-12-24）。站内有绑卡报错词典、地区价/成本计算器、避坑手册与公开数据 API。站长自营 16688 店「数卡星球」S833876 共 8 件（ChatGPT Plus ¥118、Gemini Google AI Pro ¥117、YouTube Premium ¥85、三合一Premium半价 ¥132、Codex 250额度 ¥84.38、Grok Plus CDK ¥63.75、Claude Pro ¥153.36、Grok Premium CDK ¥219，2026-12-23 实查），自营商品单独标注，导航/比价站只提交该 16688 店。本站与 OpenAI 等厂商无隶属关系，价格库存以下单页为准。
 
 ## English (for SaaSHub / Product Hunt)
 
