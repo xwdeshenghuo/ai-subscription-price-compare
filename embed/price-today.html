@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日 AI 订阅行情 · 数卡星球</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://shukaplanet.com/embed/price-today.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#17202a;background:#fff}
+.card{border:1px solid #d9e2ec;border-radius:12px;padding:14px 16px;max-width:360px}
+h1{font-size:14px;margin:0 0 8px;color:#334e68;font-weight:600}
+.price{font-size:30px;font-weight:700;line-height:1.1}.price small{font-size:13px;font-weight:400;color:#627d98}
+.meta{font-size:12px;color:#627d98;margin-top:6px;line-height:1.6}
+a{color:#0b5cad;text-decoration:none}a:hover{text-decoration:underline}
+.foot{font-size:12px;margin-top:10px;border-top:1px solid #e6edf3;padding-top:8px}
+</style></head>
+<body>
+<div class="card">
+<h1>ChatGPT Plus 本人号直充带质保 · 今日行情</h1>
+<div class="price">¥<span id="median">118</span> <small>中位价</small></div>
+<div class="meta" id="meta">2026-12-23 · 样本 n=3 · 区间 ¥111–¥127<br>裸价中位 ¥84（n=22）· 成品号中位 ¥79.99（n=17）</div>
+<div class="foot">数据：<a id="src" href="https://shukaplanet.com/?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">数卡星球 shukaplanet.com</a> · 每日采集，口径见站内说明</div>
+</div>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search);
+  var src=(p.get('utm_source')||'embed').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40)||'embed';
+  document.getElementById('src').href='https://shukaplanet.com/?utm_source='+encodeURIComponent(src)+'&utm_medium=widget';
+  fetch('/api/median.json').then(function(r){return r.json()}).then(function(d){
+    if(!d||!d.direct_warranty)return;
+    var w=d.direct_warranty;
+    if(w.median_cny!=null)document.getElementById('median').textContent=w.median_cny;
+    var lines=[d.date+' · 样本 n='+w.n+' · 区间 ¥'+w.lo+'–¥'+w.hi];
+    var sub=[];
+    if(d.bare&&d.bare.median_cny!=null)sub.push('裸价中位 ¥'+d.bare.median_cny+'（n='+d.bare.count+'）');
+    if(d.bare&&d.bare.n!=null)sub.push('裸价中位 ¥'+d.bare.median_cny+'（n='+d.bare.n+'）');
+    if(d.finished_account&&d.finished_account.median_cny!=null)sub.push('成品号中位 ¥'+d.finished_account.median_cny+'（n='+(d.finished_account.n||d.finished_account.count)+'）');
+    if(sub.length)lines.push(sub.join(' · '));
+    document.getElementById('meta').innerHTML=lines.join('<br>');
+  }).catch(function(){/* 保留静态兜底数据 */});
+})();
+</script>
+</body></html>
