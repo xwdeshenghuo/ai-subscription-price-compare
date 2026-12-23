@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-23T15:31:50+08:00",
+ "fetched_at": "2026-12-23T22:05:33+08:00",
  "source": "CardNav（单品类失败时 PriceAI feed 兜底，见各品类 source）",
  "categories": {
   "claude-pro": {
@@ -8,7 +8,7 @@
    "name": "Claude Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/claude-pro",
-   "fetched_at": "2026-12-23T15:31:50+08:00",
+   "fetched_at": "2026-12-23T22:05:33+08:00",
    "crawled": 100,
    "count": 91,
    "shops": 81,
@@ -16,7 +16,7 @@
     "count": 91,
     "min": 128.0,
     "max": 1122.0,
-    "median": 287.3
+    "median": 288.0
    },
    "direct": {
     "count": 2,
@@ -34,7 +34,7 @@
     "count": 66,
     "min": 152.0,
     "max": 1122.0,
-    "median": 310.5
+    "median": 311.5
    },
    "bare": {
     "count": 89,
@@ -51,7 +51,7 @@
      "warranty": "有质保，期限未明",
      "mode": "直充带质保",
      "platform": "云猫寄售",
-     "stock": "",
+     "stock": "40",
      "url": "https://catfk.com/item/vt41hc"
     },
     {
@@ -73,7 +73,7 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "自建站",
-     "stock": "",
+     "stock": "23",
      "url": "https://aisou.pro/item/45"
     },
     {
@@ -106,7 +106,7 @@
      "warranty": "30天",
      "mode": "裸低价",
      "platform": "16688",
-     "stock": "",
+     "stock": "20",
      "url": "https://www.16688.com.cn/goods/G43609172"
     },
     {
@@ -117,7 +117,7 @@
      "warranty": "无质保",
      "mode": "裸低价",
      "platform": "自建站",
-     "stock": "",
+     "stock": "1",
      "url": "https://www.ai-member.icu/item/40"
     },
     {
@@ -128,7 +128,7 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "",
+     "stock": "6",
      "url": "https://wzyp.cn/item/s764ir"
     },
     {
@@ -160,39 +160,39 @@
    "name": "Gemini Google AI Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gemini-pro",
-   "fetched_at": "2026-12-23T15:31:50+08:00",
+   "fetched_at": "2026-12-23T22:05:33+08:00",
    "crawled": 100,
-   "count": 76,
-   "shops": 72,
+   "count": 78,
+   "shops": 74,
    "all": {
-    "count": 76,
+    "count": 78,
     "min": 20.0,
     "max": 1680.0,
-    "median": 117.6
+    "median": 119.9
    },
    "direct": {
-    "count": 4,
+    "count": 5,
     "min": 107.8,
     "max": 151.8,
-    "median": 142.5
+    "median": 138.0
    },
    "direct_by_shop": {
-    "shops": 4,
+    "shops": 5,
     "min": 107.8,
     "max": 151.8,
-    "median": 142.5
+    "median": 138.0
    },
    "finished": {
     "count": 32,
     "min": 30.0,
     "max": 262.8,
-    "median": 83.25
+    "median": 88.4
    },
    "bare": {
-    "count": 72,
+    "count": 73,
     "min": 20.0,
     "max": 1680.0,
-    "median": 116.2
+    "median": 119.0
    },
    "top_quotes": [
     {
@@ -203,7 +203,7 @@
      "warranty": "30天",
      "mode": "直充带质保",
      "platform": "卡密小店",
-     "stock": "",
+     "stock": "26",
      "url": "https://www.kmdian.com/item/KM24768845"
     },
     {
@@ -214,8 +214,19 @@
      "warranty": "30天",
      "mode": "直充带质保",
      "platform": "自建站",
-     "stock": "",
+     "stock": "3",
      "url": "https://flyai.qzz.io/products/gemini-google-ai-pro-1m"
+    },
+    {
+     "shop": "主流Ai铺",
+     "title": "Gemini Pro 充自己账号（质保订阅）",
+     "price": 138.0,
+     "delivery": "本人账号直充",
+     "warranty": "有质保，期限未明",
+     "mode": "直充带质保",
+     "platform": "链动小铺",
+     "stock": "9",
+     "url": "https://wzyp.cn/item/kd20ig"
     },
     {
      "shop": "稳问AI  --AI 大玩家（AI真源头，招代理）",
@@ -225,7 +236,7 @@
      "warranty": "有质保，期限未明",
      "mode": "直充带质保",
      "platform": "链动小铺",
-     "stock": "",
+     "stock": "10",
      "url": "https://wzyp.cn/item/5v65i7"
     },
     {
@@ -236,7 +247,7 @@
      "warranty": "30天",
      "mode": "直充带质保",
      "platform": "链动小铺",
-     "stock": "",
+     "stock": "19",
      "url": "https://wzyp.cn/item/bqp0r9"
     },
     {
@@ -247,7 +258,7 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "自建站",
-     "stock": "",
+     "stock": "6",
      "url": "https://rentokenai.com/item/61"
     },
     {
@@ -280,19 +291,8 @@
      "warranty": "无质保",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "",
+     "stock": "54",
      "url": "https://wzyp.cn/item/4t81o7"
-    },
-    {
-     "shop": "低价AI会员订阅，帮您省钱",
-     "title": "Gemini Pro 3个月成品号 网页版",
-     "price": 41.5,
-     "delivery": "成品账号",
-     "warranty": "未注明",
-     "mode": "裸低价",
-     "platform": "16688",
-     "stock": "",
-     "url": "https://www.16688.com.cn/goods/G23977549"
     },
     {
      "shop": "君羊卡网",
@@ -312,14 +312,14 @@
    "name": "Grok Plus",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/grok-plus",
-   "fetched_at": "2026-12-23T15:31:50+08:00",
+   "fetched_at": "2026-12-23T22:05:33+08:00",
    "crawled": 100,
    "count": 96,
-   "shops": 92,
+   "shops": 93,
    "all": {
     "count": 96,
     "min": 25.0,
-    "max": 654.9,
+    "max": 600.0,
     "median": 64.0
    },
    "direct": {
@@ -343,7 +343,7 @@
    "bare": {
     "count": 95,
     "min": 25.0,
-    "max": 654.9,
+    "max": 600.0,
     "median": 65.0
    },
    "top_quotes": [
@@ -355,7 +355,7 @@
      "warranty": "1个月",
      "mode": "直充带质保",
      "platform": "云猫寄售",
-     "stock": "",
+     "stock": "226",
      "url": "https://catfk.com/item/nkxh4f"
     },
     {
@@ -377,7 +377,7 @@
      "warranty": "24小时",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "",
+     "stock": "41",
      "url": "https://wzyp.cn/item/83y0nl"
     },
     {
@@ -388,7 +388,7 @@
      "warranty": "24小时",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "",
+     "stock": "38",
      "url": "https://wzyp.cn/item/7zan3j"
     },
     {
@@ -399,7 +399,7 @@
      "warranty": "24小时",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "",
+     "stock": "41",
      "url": "https://wzyp.cn/item/tyod0w"
     },
     {
@@ -410,7 +410,7 @@
      "warranty": "5天",
      "mode": "裸低价",
      "platform": "自建站",
-     "stock": "",
+     "stock": "99",
      "url": "https://xiyueai.cc/item/33"
     },
     {
@@ -421,7 +421,7 @@
      "warranty": "有质保，期限未明",
      "mode": "裸低价",
      "platform": "自建站",
-     "stock": "",
+     "stock": "33",
      "url": "https://autnine.com/products/grok-plus"
     },
     {
@@ -432,7 +432,7 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "自建站",
-     "stock": "",
+     "stock": "9",
      "url": "https://shop.baicai.club/products/grok-plus"
     },
     {
@@ -443,7 +443,7 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "自建站",
-     "stock": "",
+     "stock": "87",
      "url": "https://aisou.pro/item/14"
     },
     {
@@ -454,7 +454,7 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "自建站",
-     "stock": "",
+     "stock": "249",
      "url": "https://98-xj.com/products/grok2"
     }
    ]
@@ -464,7 +464,7 @@
    "name": "Grok Premium",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/grok-premium",
-   "fetched_at": "2026-12-23T15:31:50+08:00",
+   "fetched_at": "2026-12-23T22:05:33+08:00",
    "crawled": 99,
    "count": 99,
    "shops": 81,
@@ -507,7 +507,7 @@
      "warranty": "1个月",
      "mode": "直充带质保",
      "platform": "链动小铺",
-     "stock": "",
+     "stock": "983",
      "url": "https://wzyp.cn/item/nab725"
     },
     {
@@ -518,7 +518,7 @@
      "warranty": "1个月",
      "mode": "直充带质保",
      "platform": "云猫寄售",
-     "stock": "",
+     "stock": "82",
      "url": "https://catfk.com/item/hij0ij"
     },
     {
@@ -529,7 +529,7 @@
      "warranty": "1个月",
      "mode": "直充带质保",
      "platform": "链动小铺",
-     "stock": "",
+     "stock": "983",
      "url": "https://wzyp.cn/item/l7y3i7"
     },
     {
@@ -540,7 +540,7 @@
      "warranty": "30天",
      "mode": "直充带质保",
      "platform": "链动小铺",
-     "stock": "",
+     "stock": "18",
      "url": "https://wzyp.cn/item/cal9xf"
     },
     {
@@ -551,7 +551,7 @@
      "warranty": "30天",
      "mode": "直充带质保",
      "platform": "链动小铺",
-     "stock": "",
+     "stock": "18",
      "url": "https://wzyp.cn/item/ixz6q1"
     },
     {
@@ -562,7 +562,7 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "云猫寄售",
-     "stock": "",
+     "stock": "20",
      "url": "https://catfk.com/item/ywzn7p"
     },
     {
@@ -573,7 +573,7 @@
      "warranty": "有质保，期限未明",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "",
+     "stock": "12",
      "url": "https://wzyp.cn/item/cjpz55"
     },
     {
@@ -595,7 +595,7 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "自建站",
-     "stock": "",
+     "stock": "30",
      "url": "https://aisou.pro/item/89"
     },
     {
@@ -606,7 +606,7 @@
      "warranty": "30天",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "",
+     "stock": "53",
      "url": "https://wzyp.cn/item/pn1bx6"
     }
    ]
@@ -616,8 +616,8 @@
    "name": "Cursor Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/cursor-pro",
-   "fetched_at": "2026-12-23T15:31:50+08:00",
-   "crawled": 55,
+   "fetched_at": "2026-12-23T22:05:33+08:00",
+   "crawled": 56,
    "count": 51,
    "shops": 21,
    "all": {
@@ -659,7 +659,7 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "",
+     "stock": "7",
      "url": "https://wzyp.cn/item/8ste9z"
     },
     {
@@ -670,7 +670,7 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "",
+     "stock": "7",
      "url": "https://wzyp.cn/item/crvmmc"
     },
     {
@@ -681,7 +681,7 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "",
+     "stock": "7",
      "url": "https://wzyp.cn/item/unjlft"
     },
     {

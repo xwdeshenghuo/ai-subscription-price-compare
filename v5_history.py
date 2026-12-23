@@ -101,10 +101,20 @@ def enrich(market, *, base=BASE, root=BASE):
             linked.add(shop_id)
     merchants.sort(key=lambda merchant: (-merchant["days"], merchant["shop"].casefold()))
     market.update(history=history, merchants=merchants)
+    # 缺失日期明确标注(采集失败日),不插值不编造。
+    from datetime import timedelta
+    have = {h["date"] for h in history}
+    missing, day = [], date.fromisoformat(history[0]["date"])
+    while day <= date.fromisoformat(history[-1]["date"]):
+        if day.isoformat() not in have:
+            missing.append(day.isoformat())
+        day += timedelta(days=1)
     _write_json(Path(root) / "api/history.json", {
         "product_id": "chatgpt-plus", "asof": market["asof"], "currency": "CNY",
         "method": "按采集日和同日严选规则重算。主统计仅含直充且标注质保的报价。"
                   "groups 按交付类型分组，未核实的商品单列。空组价格为 null，缺失日期不插值。",
+        "missing_dates": missing,
+        "missing_note": "以下日期采集失败、无快照,数据缺失未补造:" + "、".join(missing) if missing else "",
         "history": history
     })
     return market

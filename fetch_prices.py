@@ -176,8 +176,10 @@ def parse_rows(page_html):
             r"<span class=\"flat-category-label\"[^>]*>(.*?)</span>", r)
         m_price = re.search(
             r"flat-price-cell[^>]*>(¥[\d.,]+)</td>", r)
+        # 2026-12-23 源站库存徽标改版:有货时显示数字库存量(如 >79</span>),
+        # 旧版显示 有货/缺货 文案。两种都认,否则库存全空被严选红线2误踢。
         m_stock = re.search(
-            r"stock-badge-(?:in-stock|out-of-stock)\">(有货|缺货)</span>", r)
+            r"stock-badge-(in-stock|out-of-stock)\"[^>]*>([^<]*)</span>", r)
         m_score = re.search(r"data-score\" title=\"([\d.]+)\"", r)
         m_plat = re.search(
             r"shop-platform-label-text\">(.*?)</span>", r)
@@ -201,7 +203,9 @@ def parse_rows(page_html):
             "variant": html.unescape(m_cat.group(1)).strip() if m_cat else "",
             "price": price,
             "currency": "CNY",
-            "stock": m_stock.group(1) if m_stock else "",
+            "stock": (m_stock.group(2).strip() or
+                      ("有货" if m_stock.group(1) == "in-stock" else "缺货"))
+                     if m_stock else "",
             "score": round(float(m_score.group(1)), 2) if m_score else None,
             "score_type": "product",
             "platform": html.unescape(m_plat.group(1)).strip() if m_plat else "",
@@ -399,7 +403,7 @@ def collect(args, stats, folder):
     dropped = {"out_of_stock": 0, "first_login_only": 0, "price_below_60": 0}
     kept = []
     for it in uniq:
-        if it["stock"] == "缺货":
+        if it["stock"] == "缺货" or it["stock"] == "0":
             dropped["out_of_stock"] += 1
             continue
         if FIRST_LOGIN_WORD in it["title"]:

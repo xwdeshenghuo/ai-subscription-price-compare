@@ -28,7 +28,7 @@
 
 <label for="p">你看到的报价（元）</label><input id="p" type="number" value="106" min="0">
 <div class="out" id="out"></div><script>
-var MED=118.0;
+var MED=121.45;
 function c(){var p=+document.getElementById('p').value||0,d=MED-p;
 out.innerHTML='今日直充带质保中位价 ¥'+MED+'。你的报价 '+(d>0?'比中位低约 <b>¥'+d.toFixed(0)+'</b>，先核是不是同档位、同质保再下单。':d<0?'比中位高约 <b>¥'+(-d).toFixed(0)+'</b>，可以再对照几家同档报价。':'正好等于中位价。')+'裸低价和直充带质保不是一回事，别只看数字低。';}
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>

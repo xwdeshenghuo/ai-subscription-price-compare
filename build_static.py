@@ -216,11 +216,14 @@ def load_blacklist():
 
 def record_stock_history(items, date_str):
     """把今日库存快照追加进 stock_history.jsonl,供红线 2(连续 3 天库存未知)以后执行。
-    按 date_str 幂等:同一天已有记录则不再重复追加。"""
+    同日重跑以最新采集为准替换当日记录(修复解析故障后旧未知记录不得残留)。"""
     p = os.path.join(BASE, "stock_history.jsonl")
-    existing = load_stock_history()
-    if any(date_str in m for m in existing.values()):
-        return 0
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            kept_lines = [ln for ln in f if ln.strip()
+                          and json.loads(ln).get("date") != date_str]
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            f.writelines(kept_lines)
     lines = []
     for it in items:
         key = "%s|%s" % (it.get("shop") or "", it.get("title") or "")
@@ -298,7 +301,9 @@ def whitelist_filter(items, date_str, return_stats=False):
         for it in kept:
             key = "%s|%s" % (it.get("shop") or "", it.get("title") or "")
             m = hist.get(key, {})
-            if not is_own(it) and all(m.get(d) == "unknown" for d in last3):
+            # 今日库存已确知有货的不踢:历史未知可能源于解析故障,不是商家问题
+            cur_sk, _ = parse_stock(it.get("stock"))
+            if not is_own(it) and cur_sk == "unknown" and all(m.get(d) == "unknown" for d in last3):
                 log.append("  [红线2-3天未知] %s | %s" % (it.get("shop"), (it.get("title") or "")[:40]))
                 continue
             kept2.append(it)
@@ -656,6 +661,8 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     all_urls += [(u["url"], u["lastmod"], "weekly", "0.8") for u in blog_urls]
     all_urls += extra_urls
     all_urls.append((SITE_URL+"merchants/", date_str, "daily", "0.8"))
+    all_urls.append((SITE_URL+"embed/", date_str, "weekly", "0.6"))
+    all_urls.append((SITE_URL+"archive/price-timeseries/", date_str, "daily", "0.7"))
     all_urls.append((SITE_URL+"support/", date_str, "monthly", "0.7"))
     # Include every rendered product, even when it has no legacy landing page.
     from v5_site import path as product_route

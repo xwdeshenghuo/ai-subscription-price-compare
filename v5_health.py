@@ -66,6 +66,11 @@ def check(data, target, pages, stats):
     stats.update(stage="validation", unique=data["meta"]["crawled"], listed=len(data["items"]))
     if stats["unique"] < 70 * pages:
         raise Alert("PARTIAL_OR_REPEATED_PAGES")
+    # 源站改版会让字段解析大面积落空(如2026-12-23库存徽标改数字):
+    # 库存未知占比过高必须告警,不能静默靠严选规则把样本踢小。
+    cardnav = [q for q in data["items"] if q.get("source") == "cardnav"]
+    if cardnav and sum(1 for q in cardnav if not str(q.get("stock") or "").strip()) > len(cardnav) * 0.3:
+        stats["warnings"].append("STOCK_FIELD_MOSTLY_EMPTY")
     market = load(data=data)
     current = market["summary"]
     stats.update(displayed=len(market["quotes"]), comparable=current["count"])

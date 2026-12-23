@@ -64,3 +64,16 @@ class Fallback(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StockBadgeNumeric(unittest.TestCase):
+    def test_numeric_stock_count_parsed(self):
+        # 2026-12-23 源站改版:库存徽标显示数字量而非有货文案
+        html = ("<table><tr><th>表头</th></tr>"
+                + row(1).replace(">有货</span>", ">79</span>")
+                + row(2).replace("stock-badge-in-stock\">有货",
+                                 "stock-badge-out-of-stock\">缺货")
+                + "</table>")
+        items = fetch.parse_rows(html)
+        self.assertEqual(items[0]["stock"], "79")
+        self.assertEqual(items[1]["stock"], "缺货")

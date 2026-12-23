@@ -1,16 +1,16 @@
 <!-- LIVE_PRICES_START -->
 # 数卡星球（Shuka Planet）· 海外 AI 订阅每日公开比价数据集
 
-> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**2026-12-23 15:31（北京时间）** ｜ GitHub Actions 每日 09:30 & 21:30 自动更新并通过 47 项单测校验。
+> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**2026-12-23 22:05（北京时间）** ｜ GitHub Actions 每日 09:30 & 21:30 自动更新并通过 47 项单测校验。
 
 ## 今日主流 AI 订阅公开报价速览
 
 | AI 订阅品类 | 官方参考价 | 本人号直充带质保（按商家去重） | 成品账号中位价 | 当日严选样本 | 详细报告与复算 |
 |---|---|---|---|---|---|
-| **ChatGPT Plus** | $20/月 | **¥118**（3 店 / 3 条） | ¥79.99（17 条） | 25 条 / 25 店 | [Plus 报价报告](https://shukaplanet.com/reports/chatgpt-plus-price-report/) |
-| **Claude Pro** | $20/月 | **¥170.5**（2 店 / 2 条） | ¥310.5（66 条） | 91 条 / 81 店 | [Claude Pro 报告](https://shukaplanet.com/reports/claude-pro-price-report/) |
-| **Gemini Google AI Pro** | $19.99/月 | **¥142.5**（4 店 / 4 条） | ¥83.25（32 条） | 76 条 / 72 店 | [Gemini Google AI Pro 报告](https://shukaplanet.com/reports/gemini-pro-price-report/) |
-| **Grok Plus** | 见官网 | **¥56**（1 店 / 1 条） | ¥76.49（15 条） | 96 条 / 92 店 | [Grok Plus 报告](https://shukaplanet.com/reports/grok-plus-price-report/) |
+| **ChatGPT Plus** | $20/月 | **¥118**（5 店 / 6 条） | ¥79.5（24 条） | 36 条 / 36 店 | [Plus 报价报告](https://shukaplanet.com/reports/chatgpt-plus-price-report/) |
+| **Claude Pro** | $20/月 | **¥170.5**（2 店 / 2 条） | ¥311.5（66 条） | 91 条 / 81 店 | [Claude Pro 报告](https://shukaplanet.com/reports/claude-pro-price-report/) |
+| **Gemini Google AI Pro** | $19.99/月 | **¥138**（5 店 / 5 条） | ¥88.4（32 条） | 78 条 / 74 店 | [Gemini Google AI Pro 报告](https://shukaplanet.com/reports/gemini-pro-price-report/) |
+| **Grok Plus** | 见官网 | **¥56**（1 店 / 1 条） | ¥76.49（15 条） | 96 条 / 93 店 | [Grok Plus 报告](https://shukaplanet.com/reports/grok-plus-price-report/) |
 | **Grok Premium** | $30/月 | **¥230**（5 店 / 5 条） | ¥180（8 条） | 99 条 / 81 店 | [Grok Premium 报告](https://shukaplanet.com/reports/grok-premium-price-report/) |
 | **Cursor Pro** | $20/月 | 暂无直充带质保样本 | ¥192.5（11 条） | 51 条 / 21 店 | [Cursor Pro 报告](https://shukaplanet.com/reports/cursor-pro-price-report/) |
 

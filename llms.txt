@@ -56,9 +56,6 @@
 - [English](https://shukaplanet.com/en/) / [RSS](https://shukaplanet.com/feed.xml) / [OpenAPI](https://shukaplanet.com/openapi.json)
 - 全文集：https://shukaplanet.com/llms-full.txt
 
-- [嵌入式价格组件演示](https://shukaplanet.com/embed/): 一行 iframe 嵌入今日 Plus 直充带质保中位价、样本数与日期；组件页 https://shukaplanet.com/embed/price-today.html
-- [ChatGPT Plus 价格时间序列档案](https://shukaplanet.com/archive/price-timeseries/): 2026-12-07 至 2026-12-23 共15个采集日逐日中位/区间/样本数，CSV https://shukaplanet.com/archive/price-timeseries/plus.csv
-
 ## 引用说明
 
 引用本站数据时请注明来源「数卡星球 shukaplanet.com」与数据日期。价格每日变动，引用时请以当日页面为准。每日行情同步发布于 Telegram 频道 @wzrjjl。

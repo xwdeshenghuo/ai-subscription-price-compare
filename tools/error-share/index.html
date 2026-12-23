@@ -29,7 +29,7 @@
 <p>选你的报错，页面会生成可分享链接（网址带 #issue= 参数），发到微信群/TG群，朋友打开就是对应排查。</p>
 <label for="s">报错类型</label><select id="s"><option value="declined">卡被拒 card declined</option><option value="region">地区不支持</option><option value="renew">续费失败</option><option value="attempts">尝试次数过多</option></select>
 <div class="out" id="out"></div><button id="cp">复制分享链接</button>
-<p>今日直充带质保中位价 ¥118.0（2026-12-23）。</p>
+<p>今日直充带质保中位价 ¥121.45（2026-12-23）。</p>
 <script>
 var T={declined:'先查发卡行境外/线上交易开关与3DS，账单地址用真实地址，别连刷。',region:'确认账号地区与官方支持地区、支付方式是否匹配。',renew:'查卡余额、自动续费开关、卡是否过期，再看官方账单页。',attempts:'停手等几小时到一天再试，连刷会加重风控。'};
 function show(){var k=(location.hash.match(/issue=([a-z]+)/)||[])[1]||s.value;s.value=T[k]?k:'declined';out.textContent=T[s.value];history.replaceState(null,'','#issue='+s.value);}

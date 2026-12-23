@@ -180,6 +180,12 @@ def publish(m,urls,posts,out):
     fixed={'/':ui.home(m),'/own/':ui.own(m),'/products/':catalog(m),'/support/':support(m)}
     fixed.update({path(p):ui.product(m,p) for p in m['products']})
     fixed['/merchants/']=v5_history.archive(m)
+    # 静态资产页(嵌入组件/价格档案):登记路由索引,内容原样保留不重渲染
+    for _route in ('/embed/','/archive/price-timeseries/'):
+        _f=HERE/_route.strip('/')/'index.html'
+        if _f.is_file():
+            import analytics
+            fixed[_route]=analytics.inject(_f.read_text(encoding='utf8'))
     fixed['/guide/price-history/']=v5_chart.history_page(m)
     fixed.update(v5_watch.pages(m))
     fixed["/submit/"]=v5_public.correction(m)
