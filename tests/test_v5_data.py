@@ -118,10 +118,12 @@ class Sources(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "prices.json"
             path.write_text("old", encoding="utf-8")
+            # 双源全挂(CardNav空页+PriceAI feed非JSON)才整轮失败且不覆盖旧数据;
+            # 单源故障走 fallback,见 test_fetch_fallback
             with patch.object(sys, "argv", ["fetch_prices.py", "--out", str(path), "--no-build",
                                             "--health-dir", directory]), \
                  patch.object(fetch_prices, "fetch", return_value="<html></html>"):
-                with self.assertRaisesRegex(ValueError, "未解析"):
+                with self.assertRaises(Exception):
                     fetch_prices.main()
             self.assertEqual(path.read_text(encoding="utf-8"), "old")
 

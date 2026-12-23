@@ -345,23 +345,22 @@ def collect(args, stats, folder):
         stats.update(stage="fetch", page=page)
         try:
             html_text = fetch(url)
-        except urllib.error.HTTPError as error:
-            if error.code not in (403, 429):
-                raise
-            # 源站挑战/限流:不绕、不重试刷量。已抓到页就降级用已抓页,
-            # 一页没抓到则切 PriceAI 官方 feed 兜底(见下方)。
-            degraded = f"CardNav 第{page}页 HTTP {error.code}，停止分页"
+        except Exception as error:
+            # 单源任何故障(403/429挑战、5xx、超时、连接错误)都不拖垮整轮:
+            # 不绕、不重试刷量。已抓到页就降级用已抓页,一页没抓到则切
+            # PriceAI 官方 feed 兜底(见下方);两源全挂时下方校验保留旧文件。
+            code = getattr(error, "code", type(error).__name__)
+            degraded = f"CardNav 第{page}页抓取失败({code})，停止分页"
             stats["warnings"].append("CARDNAV_PAGINATION_BLOCKED")
             print(f"WARN: {degraded}，已抓 {pages_fetched} 页。")
             break
         stats["stage"] = "parse"
         rows = parse_rows(html_text)
         if not rows or not any(it["shop"] and it["title"] for it in rows):
-            if pages_fetched:
-                degraded = f"CardNav 第{page}页未解析到报价，停止分页"
-                stats["warnings"].append("CARDNAV_PAGE_EMPTY")
-                break
-            raise ValueError(f"第 {page} 页未解析到有效的公开报价，保留上次采集文件。")
+            degraded = f"CardNav 第{page}页未解析到报价，停止分页"
+            stats["warnings"].append("CARDNAV_PAGE_EMPTY")
+            print(f"WARN: {degraded}，已抓 {pages_fetched} 页。")
+            break
         stats.setdefault("counts", []).append(len(rows))
         if len(rows) < 70 or any(not it["shop"] or not it["title"] for it in rows):
             raise health.Alert("PARTIAL_PAGE")
@@ -467,7 +466,12 @@ def collect(args, stats, folder):
     # CardNav 全挂只剩 PriceAI 兜底时 pages=0,样本量门槛不适用
     health.check(data, target, pages_fetched, stats)
     if args.with_categories:
-        collect_categories()
+        try:
+            collect_categories()
+        except Exception:
+            # 多品类双源全挂只保留旧品类文件,不拖垮 Plus 本轮保存发布
+            stats["warnings"].append("CATEGORIES_FAILED")
+            print("WARN: 多品类采集失败，保留旧品类数据，Plus 照常发布。")
     health.commit_snapshot(data, target, folder, not args.no_build, stats)
     print(f"crawled={len(uniq)} dropped={dropped} merged_own={merged} listed={len(kept)}")
 

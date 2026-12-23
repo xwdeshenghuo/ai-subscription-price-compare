@@ -61,6 +61,19 @@ class Fallback(unittest.TestCase):
         self.assertEqual(data["meta"]["pages_fetched"], 0)
         self.assertTrue(any(i["source"] == "priceai" for i in data["items"]))
 
+    def test_cardnav_timeout_falls_back_to_priceai_only(self):
+        # 非403单源故障(超时/5xx)同样不得拖垮整轮
+        def fake(url):
+            raise urllib.error.URLError("timed out")
+        data = self.run_collect(fake)
+        self.assertEqual(data["meta"]["pages_fetched"], 0)
+        self.assertTrue(any(i["source"] == "priceai" for i in data["items"]))
+
+    def test_cardnav_empty_page1_falls_back_to_priceai_only(self):
+        data = self.run_collect(lambda url: "<html>改版空页</html>")
+        self.assertEqual(data["meta"]["pages_fetched"], 0)
+        self.assertTrue(any(i["source"] == "priceai" for i in data["items"]))
+
 
 if __name__ == "__main__":
     unittest.main()
