@@ -261,8 +261,9 @@ class PublicPages(unittest.TestCase):
             "/tools/cost-calculator/",
             "/tools/refund-dispute-helper/",
         }
-        self.assertEqual(len(urls), 28)
-        self.assertEqual(set(urls), {origin + route for route in featured})
+        # 2026-12-23 sitemap 已恢复全量(168 条),featured 只是其中强页子集
+        self.assertGreaterEqual(len(urls), len(featured))
+        self.assertTrue({origin + route for route in featured} <= set(urls))
         routes = {item[1] for item in index}
         self.assertEqual(len(routes), len(index))
         published = {

@@ -22,19 +22,19 @@
 <a class="btn remind" href="/tools/renewal-reminder/"><span class="bell"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></span>续费提醒</a>
 <button class="menu" aria-label="菜单" aria-controls="nav" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button></div></div></header>
 <main id="main" class="wrap"><nav aria-label="面包屑" class="trail"><a href="/">首页</a><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a href="/guide/">排障与工具</a><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span aria-current="page">ChatGPT Plus 订阅地区选择器：按预算选地区档</span></nav><div class="reader paper"><article>
-       <h1>ChatGPT Plus 订阅地区选择器：按预算选地区档</h1><p class="by"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg>更新于 2026-12-21　·　数卡星球工具　·　<a href="/support/#method">行情来源</a></p>
+       <h1>ChatGPT Plus 订阅地区选择器：按预算选地区档</h1><p class="by"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg>更新于 2026-12-23　·　数卡星球工具　·　<a href="/support/#method">行情来源</a></p>
        <p class="standfirst">按预算与稳定性偏好，用今日公开报价的地区样本中位价选订阅地区。数据每日更新。</p><p class="own-strip"><b>自营</b><a href="/products/chatgpt-plus/" data-event="own_product_click" data-channel="own" data-product="chatgpt-plus">ChatGPT Plus</a><span class="own-price">¥118</span><span>本人账号直充，30 天订阅保障</span><a class="btn primary" href="https://www.16688.com.cn/goods/G25645664" target="_blank" rel="noopener" data-event="own_product_click" data-product="chatgpt-plus" data-channel="16688">去 16688 购买<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
        <div class="prose tool">
 
-<p>地区是商家标题的说法，本站不逐单核实交付地区。下面按今日公开报价的地区样本（2026-12-21）帮你缩小范围，样本少的地区结论要打折。</p>
+<p>地区是商家标题的说法，本站不逐单核实交付地区。下面按今日公开报价的地区样本（2026-12-23）帮你缩小范围，样本少的地区结论要打折。</p>
 <label for="budget">你的预算上限（元/月）</label><input id="budget" type="number" value="125">
 <label for="pref">你更看重</label><select id="pref">
 <option value="stable">稳定优先（样本多、中位价附近）</option>
 <option value="cheap">便宜优先（中位价低）</option></select>
 <div class="out" id="out"></div>
-<p>直充带质保今日中位价 ¥125.9。完整报价见<a href="../../#quotes">严选报价</a>。</p>
+<p>直充带质保今日中位价 ¥122.5。完整报价见<a href="../../#quotes">严选报价</a>。</p>
 <script>
-var R=[{"name": "美区", "n": 8, "med": 134.5, "lo": 79.99, "hi": 151.2}, {"name": "菲区", "n": 28, "med": 116.85, "lo": 75.0, "hi": 140.0}];
+var R=[{"name": "美区", "n": 2, "med": 85.4, "lo": 85.0, "hi": 85.8}, {"name": "菲区", "n": 2, "med": 106.6, "lo": 106.2, "hi": 107.0}];
 function calc(){var b=+budget.value||0,p=pref.value;
 var list=R.filter(function(r){return r.med<=b;});
 list.sort(function(a,c){return p==='cheap'?a.med-c.med:c.n-a.n;});

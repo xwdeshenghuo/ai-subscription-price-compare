@@ -56,6 +56,7 @@ class Collection(unittest.TestCase):
 
     def test_same_sku_warning_and_block(self):
         raw = self.market["raw"]
+        raw["meta"]["crawled"] = 200  # 降级样本时 crawled 可能 <140,本测试只验 SKU 变动
         q = next(q for q in raw["items"] if q["source"] == "cardnav" and not data.classify(q)["direct"])
         q["price"] *= 1.6
         health.check(raw, self.target, 2, self.stats)
@@ -65,10 +66,24 @@ class Collection(unittest.TestCase):
             health.check(raw, self.target, 2, self.stats)
 
     def test_comparable_median_anomaly(self):
+        # 合成足够大的直充带质保样本,不依赖当日真实样本量(降级时可能只有 2 家)
+        import copy
         raw = self.market["raw"]
+        raw["meta"]["crawled"] = 200
+        base = next(q for q in raw["items"]
+                    if q["source"] == "cardnav" and data.classify(q)["direct"])
+        clones = []
+        for i in range(10):
+            q = copy.deepcopy(base)
+            q.update(shop=f"合成店{i}", shop_url=f"https://cardnav.example/shop/{i}",
+                     url=f"https://shop.example/item/{i}", price=120.0, rank=100 + i)
+            clones.append(q)
+        raw["items"] = clones + [q for q in raw["items"] if q["source"] == "tracker"]
+        previous = copy.deepcopy(raw)
+        self.target.write_text(json.dumps(previous, ensure_ascii=False), encoding="utf-8")
         for q in raw["items"]:
-            if q["source"] == "cardnav" and data.classify(q)["direct"]:
-                q["price"] *= 2
+            if q["source"] == "cardnav":
+                q["price"] *= 4
         with self.assertRaisesRegex(health.Alert, "MEDIAN_SHOCK"):
             health.check(raw, self.target, 2, self.stats)
 

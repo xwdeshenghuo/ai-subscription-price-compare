@@ -1,0 +1,66 @@
+"""Multi-source fallback: CardNav pagination block degrades, PriceAI supplements."""
+import json
+import sys
+import tempfile
+import urllib.error
+from pathlib import Path
+from unittest.mock import patch
+import unittest
+
+import fetch_prices as fetch
+
+
+def row(rank, price=120.0):
+    return (f'<tr><th data-label="序号">{rank}</th>'
+            f'<td><a href="https://shop.example/item/{rank}" class="product-link">'
+            f'Plus 直充质保30天 {rank}</a>'
+            f'<span class="flat-category-label">直充</span></td>'
+            f'<td class="flat-price-cell">¥{price}</td>'
+            f'<td><span class="stock-badge-in-stock">有货</span></td>'
+            f'<td><a class="merchant-link merchant-text" href="/market/shop/s{rank}">店{rank}</a>'
+            f'<span class="shop-platform-label-text">16688</span></td></tr>')
+
+
+PAGE1 = "<table><tr><th>表头</th></tr>" + "".join(row(i) for i in range(1, 101)) + "</table>"
+PRICEAI = {"chatgpt-plus-recharge": {"slug": "chatgpt-plus-recharge", "top_offers": [
+    {"status": "in_stock", "url": "https://other.example/plus", "source_id": "ldxp-x",
+     "source_store_name": "PriceAI店", "title": "Plus 卡付直充", "price": 107,
+     "currency": "CNY", "captured_at": "2026-12-23T01:47:51+00:00"}]}}
+
+
+class Fallback(unittest.TestCase):
+    def run_collect(self, fake_fetch):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        out = Path(tmp.name) / "prices.json"
+        argv = ["fetch_prices.py", "--out", str(out), "--no-build", "--pages", "5",
+                "--health-dir", str(Path(tmp.name) / "logs")]
+        with patch.object(fetch, "fetch", side_effect=fake_fetch), \
+             patch.object(fetch, "fetch_priceai_products", return_value=PRICEAI), \
+             patch.object(fetch.time, "sleep", return_value=None), \
+             patch.object(sys, "argv", argv):
+            fetch.main()
+        return json.loads(out.read_text(encoding="utf-8"))
+
+    def test_page2_403_degrades_to_page1_plus_priceai(self):
+        def fake(url):
+            if "page=" in url:
+                raise urllib.error.HTTPError(url, 403, "Forbidden", None, None)
+            return PAGE1
+        data = self.run_collect(fake)
+        self.assertEqual(data["meta"]["pages_fetched"], 1)
+        self.assertIn("403", data["meta"]["degraded"])
+        self.assertEqual(data["meta"]["priceai_items"], 1)
+        self.assertTrue(any(i["source"] == "priceai" for i in data["items"]))
+        self.assertGreaterEqual(len(data["items"]), 100)
+
+    def test_cardnav_down_falls_back_to_priceai_only(self):
+        def fake(url):
+            raise urllib.error.HTTPError(url, 403, "Forbidden", None, None)
+        data = self.run_collect(fake)
+        self.assertEqual(data["meta"]["pages_fetched"], 0)
+        self.assertTrue(any(i["source"] == "priceai" for i in data["items"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

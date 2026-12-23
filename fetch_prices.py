@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """ChatGPT Plus 比价数据管线 v1.
 
-数据来源(公开信息,不登录):
-  1. CardNav https://cardnav.xyz/market/category/gpt-plus 默认排序前 2 页(每页 100 条)
+数据来源(公开信息,不登录,多源 fallback):
+  1. CardNav https://cardnav.xyz/market/category/gpt-plus 默认排序逐页慢抓
      解析:序号/商家/商品标题/价格/库存/评分/平台/商品链接/刷新时间
-  2. 16688 Plus 来自 own_products.json。另有私有台账时核对并补链动记录。
+     2026-12-22 起第 2 页起被源站 Cloudflare 挑战(403):遇 403/429 立即停
+     分页、降级用已抓到的页,不绕挑战不刷量;分页恢复后自动回到多页。
+  2. PriceAI 官方公开数据 feed(https://priceai.cc/price-radar-api.md,
+     专供脚本读取,约 5 分钟一版):补 ChatGPT Plus 正价代充 Top 报价,
+     CardNav 首页也抓不到时作兜底源。逐条 source=priceai 标注。
+  3. 16688 Plus 来自 own_products.json。另有私有台账时核对并补链动记录。
 
 过滤规则(用户"全网最低价"口径:只认保质保量、有真实售后的最低价):
   - 剔除缺货
@@ -16,6 +21,7 @@
 输出: prices.json (含 meta 与 items)
 """
 import argparse
+import gzip
 import html
 import json
 import re
@@ -23,6 +29,7 @@ import sys
 import time
 import v5_health as health
 from pathlib import Path
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
@@ -37,7 +44,17 @@ EXTRA_CATEGORIES = [
     ("cursor-pro", "cursor-pro", "Cursor Pro", 30.0),
 ]
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-                    "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"}
+                    "(KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+      "Accept-Encoding": "gzip"}
+PRICEAI_LATEST = "https://data.priceai.cc/latest.json"
+# PriceAI 标准商品 slug -> 本站品类 id(品类页 fallback 用)
+PRICEAI_CATEGORY_SLUGS = {
+    "claude-pro": "claude-pro-month",
+    "gemini-pro": "gemini-pro-recharge",
+    "grok-plus": "super-grok-lite",
+    "grok-premium": "super-grok",
+    "cursor-pro": "cursor-account",
+}
 CST = timezone(timedelta(hours=8))
 
 PRICE_FLOOR = 60.0  # 低于此价的 Plus 月卡不可信
@@ -88,7 +105,54 @@ OWN_SHOPS = [
 def fetch(url):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8")
+        body = r.read()
+        if r.headers.get("Content-Encoding") == "gzip":
+            body = gzip.decompress(body)
+        return body.decode("utf-8")
+
+
+def fetch_priceai_products():
+    """读 PriceAI 官方公开 feed(见 priceai.cc/price-radar-api.md).
+
+    返回 {slug: product}。feed 约 5 分钟一版,latest.json 指针先行,
+    只下载当前 snapshot,不爬 PriceAI HTML 与内部 /api/。
+    """
+    latest = json.loads(fetch(PRICEAI_LATEST))
+    snapshot = json.loads(fetch(latest["snapshot_url"]))
+    return {p["slug"]: p for p in snapshot.get("products", [])}
+
+
+def priceai_items(product, variant):
+    """把 PriceAI Top 报价对齐 prices.json 字段,逐条标注 source=priceai."""
+    items = []
+    for offer in product.get("top_offers", []):
+        if offer.get("status") != "in_stock" or not offer.get("url"):
+            continue
+        source_id = offer.get("source_id") or ""
+        platform = ("16688" if source_id.startswith("16688")
+                    else "链动小铺" if source_id.startswith("ldxp") else "")
+        refreshed = None
+        captured = offer.get("captured_at") or offer.get("last_seen_at")
+        if captured:
+            refreshed = datetime.fromisoformat(
+                captured.replace("Z", "+00:00")).astimezone(CST).isoformat()
+        items.append({
+            "rank": None,
+            "shop": offer.get("source_store_name") or offer.get("source_name") or "",
+            "shop_url": "",
+            "title": offer.get("title") or "",
+            "variant": variant,
+            "price": float(offer["price"]),
+            "currency": offer.get("currency") or "CNY",
+            "stock": "有货",
+            "score": None,
+            "score_type": "product",
+            "platform": platform,
+            "source": "priceai",
+            "url": strip_utm(offer["url"]),
+            "refreshed": refreshed,
+        })
+    return items
 
 
 def strip_utm(url):
@@ -270,20 +334,56 @@ def main():
 
 def collect(args, stats, folder):
     crawled = []
+    pages_fetched = 0
+    degraded = None
     for page in range(1, args.pages + 1):
         url = CARDNAV_BASE if page == 1 else f"{CARDNAV_BASE}?page={page}"
         stats.update(stage="fetch", page=page)
-        html_text = fetch(url)
+        try:
+            html_text = fetch(url)
+        except urllib.error.HTTPError as error:
+            if error.code not in (403, 429):
+                raise
+            # 源站挑战/限流:不绕、不重试刷量。已抓到页就降级用已抓页,
+            # 一页没抓到则切 PriceAI 官方 feed 兜底(见下方)。
+            degraded = f"CardNav 第{page}页 HTTP {error.code}，停止分页"
+            stats["warnings"].append("CARDNAV_PAGINATION_BLOCKED")
+            print(f"WARN: {degraded}，已抓 {pages_fetched} 页。")
+            break
         stats["stage"] = "parse"
         rows = parse_rows(html_text)
         if not rows or not any(it["shop"] and it["title"] for it in rows):
+            if pages_fetched:
+                degraded = f"CardNav 第{page}页未解析到报价，停止分页"
+                stats["warnings"].append("CARDNAV_PAGE_EMPTY")
+                break
             raise ValueError(f"第 {page} 页未解析到有效的公开报价，保留上次采集文件。")
         stats.setdefault("counts", []).append(len(rows))
         if len(rows) < 70 or any(not it["shop"] or not it["title"] for it in rows):
             raise health.Alert("PARTIAL_PAGE")
         crawled.extend(rows)
+        pages_fetched = page
         if page < args.pages:
-            time.sleep(2)
+            time.sleep(3)
+
+    # 第二源:PriceAI 官方 feed 补 Plus 正价代充 Top 报价;
+    # CardNav 一页都没抓到时,它就是唯一公开源。feed 挂了只记警告不拖垮全站
+    # (除非 CardNav 也全挂,那时无公开报价,下面校验会拦下保留旧文件)。
+    priceai_count = 0
+    try:
+        products = fetch_priceai_products()
+        recharge = products.get("chatgpt-plus-recharge")
+        if recharge:
+            known_urls = {it["url"] for it in crawled}
+            extra = [it for it in priceai_items(recharge, "ChatGPT Plus 正价代充")
+                     if it["url"] not in known_urls]
+            crawled.extend(extra)
+            priceai_count = len(extra)
+    except Exception:
+        stats["warnings"].append("PRICEAI_FEED_FAILED")
+        print("WARN: PriceAI feed 读取失败，本轮仅用 CardNav。")
+        if not crawled:
+            raise
 
     # 去重(按商品链接+规格+标题，避免同页不同规格或低于地板价的日卡误触发冲突)
     seen, uniq = {}, []
@@ -333,12 +433,19 @@ def collect(args, stats, folder):
             "category": "ChatGPT Plus 代充",
             "fetched_at": now,
             "tracker_date": tracker["date"], "catalog_date": tracker["catalog_date"],
-            "sources": [
-                f"CardNav {CARDNAV_BASE} (默认排序前{args.pages}页)",
+            "sources": ([
+                f"CardNav {CARDNAV_BASE} (默认排序前{pages_fetched}页"
+                + (f"，{degraded}，样本小于全量" if degraded else "") + ")",
+            ] if pages_fetched else []) + ([
+                f"PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 {priceai_count} 条",
+            ] if priceai_count else []) + [
                 "数卡星球自营清单 own_products.json",
             ] + (["人工台账 bijia-tracker.md"] if tracker["date"] else []),
             "cardnav_total_items": None,
             "cardnav_total_shops": None,
+            "pages_fetched": pages_fetched,
+            "degraded": degraded,
+            "priceai_items": priceai_count,
             "crawled": len(uniq),
             "dropped": dropped,
             "listed": len(kept),
@@ -349,10 +456,12 @@ def collect(args, stats, folder):
         "items": kept,
     }
     stats["stage"] = "validation"
-    if not any(r["source"] == "cardnav" for r in kept):
+    if not any(r["source"] in ("cardnav", "priceai") for r in kept):
         raise ValueError("过滤后无公开报价，未更新采集文件。")
     target = Path(args.out).resolve()
-    health.check(data, target, args.pages, stats)
+    # 降级时按实际抓到的页数校验样本量,不拿全量门槛卡降级样本;
+    # CardNav 全挂只剩 PriceAI 兜底时 pages=0,样本量门槛不适用
+    health.check(data, target, pages_fetched, stats)
     if args.with_categories:
         collect_categories()
     health.commit_snapshot(data, target, folder, not args.no_build, stats)
@@ -365,9 +474,25 @@ def collect_categories(out_path=None):
     now = datetime.now(CST).isoformat(timespec="seconds")
     base_dir = Path(__file__).resolve().parent
     categories = {}
+    priceai_products = None
     for pid, slug, name, floor in EXTRA_CATEGORIES:
         url = f"{CARDNAV_HOST}/market/category/{slug}"
-        rows = parse_rows(fetch(url))
+        source_name = "CardNav"
+        try:
+            rows = parse_rows(fetch(url))
+            if not rows:
+                raise ValueError("empty category page")
+        except Exception:
+            # 单品类源挂了切 PriceAI feed 对应标准商品,不拖垮整轮日更
+            if priceai_products is None:
+                priceai_products = fetch_priceai_products()
+            product = priceai_products.get(PRICEAI_CATEGORY_SLUGS.get(pid, ""))
+            if not product:
+                raise
+            rows = priceai_items(product, name)
+            source_name = "PriceAI"
+            url = f"https://priceai.cc/products/{product['slug']}"
+            print(f"WARN: {pid} CardNav 抓取失败，改用 PriceAI feed {len(rows)} 条。")
         seen, kept = {}, []
         for it in rows:
             if it["url"] in seen:
@@ -384,6 +509,7 @@ def collect_categories(out_path=None):
         categories[pid] = {
             "id": pid,
             "name": name,
+            "source": source_name,
             "source_url": url,
             "fetched_at": now,
             "crawled": len(rows),
@@ -399,8 +525,10 @@ def collect_categories(out_path=None):
                 for r in (direct[:5] + [x for x in kept if x not in direct[:5]])[:10]
             ],
         }
-        time.sleep(1)
-    payload = {"version": 1, "fetched_at": now, "source": "CardNav", "categories": categories}
+        time.sleep(2)
+    payload = {"version": 1, "fetched_at": now,
+               "source": "CardNav（单品类失败时 PriceAI feed 兜底，见各品类 source）",
+               "categories": categories}
     text = json.dumps(payload, ensure_ascii=False, indent=1) + "\n"
     dest = Path(out_path) if out_path else (base_dir / "data/multi-category-prices.json")
     dest.parent.mkdir(parents=True, exist_ok=True)
