@@ -90,3 +90,33 @@ class StockBadgeNumeric(unittest.TestCase):
         items = fetch.parse_rows(html)
         self.assertEqual(items[0]["stock"], "79")
         self.assertEqual(items[1]["stock"], "缺货")
+
+
+class FetchRetry(unittest.TestCase):
+    def test_transient_failure_retried_then_succeeds(self):
+        calls = {"n": 0}
+        class Resp:
+            headers = {}
+            def read(self): return "ok".encode()
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+        def flaky(req, timeout=None):
+            calls["n"] += 1
+            if calls["n"] < 3:
+                raise urllib.error.URLError("timed out")
+            return Resp()
+        with patch.object(fetch.urllib.request, "urlopen", side_effect=flaky), \
+             patch.object(fetch.time, "sleep", return_value=None):
+            self.assertEqual(fetch.fetch("https://example.com"), "ok")
+        self.assertEqual(calls["n"], 3)
+
+    def test_403_challenge_not_retried(self):
+        calls = {"n": 0}
+        def blocked(req, timeout=None):
+            calls["n"] += 1
+            raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", None, None)
+        with patch.object(fetch.urllib.request, "urlopen", side_effect=blocked), \
+             patch.object(fetch.time, "sleep", return_value=None):
+            with self.assertRaises(urllib.error.HTTPError):
+                fetch.fetch("https://example.com")
+        self.assertEqual(calls["n"], 1)

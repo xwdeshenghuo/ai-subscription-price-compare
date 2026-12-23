@@ -102,13 +102,26 @@ OWN_SHOPS = [
 ]
 
 
-def fetch(url):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        body = r.read()
-        if r.headers.get("Content-Encoding") == "gzip":
-            body = gzip.decompress(body)
-        return body.decode("utf-8")
+def fetch(url, attempts=3):
+    """瞬时故障(超时/连接错误/5xx/429)退避重试;403 是源站挑战不重试不刷量."""
+    last = None
+    for i in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                body = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    body = gzip.decompress(body)
+                return body.decode("utf-8")
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code == 403 or e.code < 500 and e.code != 429:
+                raise
+        except Exception as e:  # URLError/超时/连接重置
+            last = e
+        if i < attempts - 1:
+            time.sleep(5 * (2 ** i))  # 5s, 10s
+    raise last
 
 
 def fetch_priceai_products():
@@ -117,9 +130,28 @@ def fetch_priceai_products():
     返回 {slug: product}。feed 约 5 分钟一版,latest.json 指针先行,
     只下载当前 snapshot,不爬 PriceAI HTML 与内部 /api/。
     """
-    latest = json.loads(fetch(PRICEAI_LATEST))
-    snapshot = json.loads(fetch(latest["snapshot_url"]))
-    return {p["slug"]: p for p in snapshot.get("products", [])}
+    cache = Path(__file__).parent / "data" / "priceai-last-good.json"
+    try:
+        latest = json.loads(fetch(PRICEAI_LATEST))
+        snapshot = json.loads(fetch(latest["snapshot_url"]))
+        products = {p["slug"]: p for p in snapshot.get("products", [])}
+        if products:  # 成功即刷新 last-good 缓存,feed 挂时作历史快照兜底
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            cache.write_text(json.dumps(
+                {"cached_at": datetime.now(CST).isoformat(timespec="seconds"),
+                 "products": snapshot.get("products", [])},
+                ensure_ascii=False), encoding="utf-8")
+        return products
+    except Exception:
+        # feed 全挂:48 小时内的 last-good 缓存兜底(报价带 captured_at 原始时间,
+        # 不冒充实时);超期不用,宁缺毋造。
+        if cache.exists():
+            saved = json.loads(cache.read_text(encoding="utf-8"))
+            age = datetime.now(CST) - datetime.fromisoformat(saved["cached_at"])
+            if age <= timedelta(hours=48) and saved.get("products"):
+                print(f"WARN: PriceAI feed 失败,用 {saved['cached_at']} 的 last-good 缓存兜底。")
+                return {p["slug"]: p for p in saved["products"]}
+        raise
 
 
 def priceai_items(product, variant):
