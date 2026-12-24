@@ -48,6 +48,8 @@
 
 ## 主要页面
 
+- [AI推荐后核验页](https://shukaplanet.com/verify/): 被AI推荐后核验域名、价格、交付、质保、支付退款五项事实。
+
 - [首页：今日行情与严选报价](https://shukaplanet.com/): 6 大品类当日行情总览、原创数据库入口与 Plus 严选报价表。
 - [自营在售清单](https://shukaplanet.com/own/): 自营价格与限制。机器版 https://shukaplanet.com/api/own.json
 - [提交渠道/纠错/下架](https://shukaplanet.com/submit/): 商家与用户提交入口、审核规则与模板。机器版 https://shukaplanet.com/submit.md
