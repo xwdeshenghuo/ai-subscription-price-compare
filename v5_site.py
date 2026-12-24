@@ -340,7 +340,7 @@ def intel_section(m):
             f'<td>{cm["count"]} 条</td><td><a class="text-link" href="/reports/{pid}-price-report/">报价报告{icon("ChevronRight")}</a></td></tr>'
         )
     matrix_html = f'''<div class="paper grid-box">
-      <div class="context-note">{icon('Info')}<span>每日 09:30 / 21:30 自动采集并按商家去重统计（更新于 {day}），点击品类查看完整分布、常见问题与开放 JSON 接口。</span></div>
+      <div class="context-note">{icon('Info')}<span>每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动采集并按商家去重统计（更新于 {day}），点击品类查看完整分布、常见问题与开放 JSON 接口。</span></div>
       <table class="quotes"><thead><tr><th>AI 订阅品类</th><th>官方参考价</th><th>直充带质保（去重中位）</th><th>成品号中位价</th><th>今日样本</th><th>详细报告</th></tr></thead>
       <tbody>{''.join(cat_trs)}</tbody></table></div>'''
     total_samples = len(rows) + sum(c.get('count', 0) for c in cats.values())

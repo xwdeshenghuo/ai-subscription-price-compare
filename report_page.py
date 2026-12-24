@@ -208,13 +208,13 @@ def build_report(data, date_str):
                          event="article_to_product", pid="chatgpt-plus", channel="site") + '</p>')
     body = f'''<h2>核心结论速览（{date_str}）</h2>
       <p>面向“国内怎么买最便宜”“本人号直充带质保多少钱”“月付还是年付划算”三类高频问题，以下是基于 {date_str} 公开采样（{s["shops"]} 家店铺、{n} 条严选报价）的直接对照：</p>
+      {own_cta}
       <table><thead><tr><th>购买路线</th><th>参考价 / 中位价</th><th>账号归属</th><th>核心边界与提醒</th></tr></thead>
       <tbody>{channel_rows}</tbody></table>
       <ul>
         <li><strong>怎么买更稳妥</strong>：有外币卡优先官方渠道（{esc(official_label)}）；若需在本人原号上开通并保留聊天记录，可参考「本人账号直充带质保」价带（{esc(direct_summary)}）；低于 ¥80 的低价样本占比 {s["lt80"]}，多属成品号、资格型或未标质保规格，切勿与直充带质保直接混比。</li>
         <li><strong>月付还是年付</strong>：官方个人版 Plus 以按月计费为主；第三方年卡或多月套餐虽拉高了全样本上限，但预付周期长、商家长期履约风险难以核验，普通用户通常按月订阅更易控风险。</li>
       </ul>
-      {own_cta}
       <h2>本期报价分布</h2>
       <table><thead><tr><th>报价组</th><th>中位价</th><th>四分位区间</th></tr></thead>
       <tbody>{distribution}</tbody></table>
@@ -232,6 +232,7 @@ def build_report(data, date_str):
       <tbody>{totals}</tbody></table></details>
       <h2>常见问题</h2>
       {faq_html}
+      {own_cta}
       <h2>采样方法与口径</h2>
       <p>{esc(methods)}</p>
       <p>交付和质保依据商品标题、规格与自营台账判断，无法确认的商品标为待核实。本站未逐一验证第三方履约情况，实际支付金额、库存和保障范围以下单时的商家条款为准。</p>
@@ -362,14 +363,15 @@ def build_category_reports(data, date_str):
                              event="own_product_click", channel="own") + '</p>')
         body = f'''<h2>核心结论速览（{cm_day}）</h2>
           <p>{esc(answer)}</p>
+          {cat_cta}
           <table><thead><tr><th>购买路线</th><th>参考价 / 中位价</th><th>账号归属</th><th>核心边界与提醒</th></tr></thead>
           <tbody>{route_rows}</tbody></table>
-          {cat_cta}
           <h2>公开报价样本（前 10 条参考）</h2>
           <table><thead><tr><th>商家</th><th>报价</th><th>交付方式</th><th>标注质保</th><th>销售平台</th></tr></thead>
           <tbody>{top_rows}</tbody></table>
           <h2>常见问题</h2>
           {faq_html}
+          {cat_cta}
           <h2>采样方法与利益披露</h2>
           <p>本站按日采集 CardNav 的 {esc(name)} 公开分类页，剔除缺货、仅保首登及异常超低价样本后自动归类统计。完整机器可读快照见 <a href="/api/categories.json">/api/categories.json</a> 与 <a href="/{route.rstrip("/")}.md">Markdown 摘要</a>。</p>
           <p>数卡星球同时经营自营店，与各厂商无隶属关系。第三方履约与售后以原下单页条款为准，请勿向商家提供密码和验证码。</p>'''
@@ -449,7 +451,7 @@ def sync_readme(data):
     block = (
         "<!-- LIVE_PRICES_START -->\n"
         "# 数卡星球（Shuka Planet）· 海外 AI 订阅每日公开比价数据集\n\n"
-        f"> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**{collected}（北京时间）** ｜ GitHub Actions 每日 09:30 & 21:30 自动更新并通过单元测试校验。\n\n"
+        f"> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**{collected}（北京时间）** ｜ GitHub Actions 每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动更新并通过单元测试校验。\n\n"
         "## 今日主流 AI 订阅公开报价速览\n\n"
         + "\n".join(table_lines)
         + "\n\n"

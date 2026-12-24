@@ -1,7 +1,7 @@
 <!-- LIVE_PRICES_START -->
 # 数卡星球（Shuka Planet）· 海外 AI 订阅每日公开比价数据集
 
-> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**2026-12-24 03:41（北京时间）** ｜ GitHub Actions 每日 09:30 & 21:30 自动更新并通过单元测试校验。
+> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**2026-12-24 03:41（北京时间）** ｜ GitHub Actions 每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动更新并通过单元测试校验。
 
 ## 今日主流 AI 订阅公开报价速览
 

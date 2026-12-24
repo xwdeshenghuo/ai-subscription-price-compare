@@ -57,6 +57,13 @@ class ReaderTests(unittest.TestCase):
                 self.assertIn("included=true", text)
                 self.assertIn("direct=true", text)
                 self.assertIn("核心结论速览", text)
+                # Conversion: own CTA leads the conclusion (before the route
+                # table) and repeats after the FAQ decision point.
+                self.assertEqual(text.count("数卡星球自营 ChatGPT Plus"), 2)
+                self.assertLess(text.index("数卡星球自营 ChatGPT Plus"),
+                                text.index("<th>购买路线</th>"))
+                self.assertGreater(text.rindex("数卡星球自营 ChatGPT Plus"),
+                                   text.index("常见问题"))
                 self.assertIn("ChatGPT Plus 国内怎么买更划算？", text)
                 self.assertIn("ChatGPT Plus 月付还是年付划算？", text)
         md = (self.root / "reports/chatgpt-plus-price-report.md").read_text(encoding="utf-8")

@@ -474,7 +474,7 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
 ## 数据边界
 
 - Plus市场统计：每日自动采集 CardNav 公开报价分页（剔除缺货/只保首登/标价<60；单源故障时以 PriceAI 官方公开 feed 兜底，实际抓取页数与降级状态见 api/prices.json 的 meta），区分直充带质保（含按独立商家去重中位价）与裸低价，第三方质保本站不逐单核实。
-- 多品类行情：每日 09:30 / 21:30 自动采集 Claude Pro、Gemini Google AI Pro、Grok Plus、Grok Premium、Cursor Pro 公开报价，详见 %sapi/categories.json。
+- 多品类行情：每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动采集 Claude Pro、Gemini Google AI Pro、Grok Plus、Grok Premium、Cursor Pro 公开报价，详见 %sapi/categories.json。
 - 数卡星球自营报价于 %s 核对。优惠资格、身份验证（KYC）、账号类型等限制逐项标注，未上架品类不提供自营报价。
 - 机器快照：%s.well-known/price-radar.json、%sapi/prices.json 与 %sapi/categories.json，完整字段说明 %sapi/schema/。
 
