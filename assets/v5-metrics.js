@@ -50,7 +50,8 @@
   // a later product click still carries the entry source.
   const utmSources = new Set([
     'telegram', 'zhihu', 'bilibili', 'xiaohongshu', 'toutiao', 'github',
-    'ruanyf', 'content', 'dataset', 'tool', 'guide', 'search', 'direct'
+    'ruanyf', 'content', 'dataset', 'tool', 'guide', 'search', 'direct',
+    'share', 'wechat'
   ]);
   // Placements we do not control (e.g. a weekly's link to us) carry no UTM.
   // Derive the entry source from the referrer host, allowlist only, so a
@@ -62,7 +63,7 @@
   ]);
   const utmCampaigns = new Set([
     'daily_price', 'brand_search', 'price_report', 'error_dict',
-    'renewal', 'asset_sample', 'checklist', 'weekly'
+    'renewal', 'asset_sample', 'checklist', 'weekly', 'referral'
   ]);
   function entrySource() {
     try {
@@ -79,10 +80,11 @@
         } catch (_) { /* A bad referrer must not affect the UI. */ }
       }
       if (found.src) {
-        try { sessionStorage.setItem('shuka_src', JSON.stringify(found)); } catch (_) {}
+        try { localStorage.setItem('shuka_src', JSON.stringify({...found, exp: Date.now() + 30*864e5})); } catch (_) {}
         return found;
       }
-      const saved = JSON.parse(sessionStorage.getItem('shuka_src') || '{}');
+      const saved = JSON.parse(localStorage.getItem('shuka_src') || '{}');
+      if (saved.exp && saved.exp < Date.now()) return {};
       const kept = {};
       if (utmSources.has(saved.src)) kept.src = saved.src;
       if (utmCampaigns.has(saved.campaign)) kept.campaign = saved.campaign;
