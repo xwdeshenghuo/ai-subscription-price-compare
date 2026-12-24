@@ -1,0 +1,116 @@
+{
+ "source": "Prompt Piggy promptpiggy.com CC BY 4.0",
+ "fx_source": "Frankfurter ECB",
+ "fx_date": "2026-12-24",
+ "eur_cny": 7.1433,
+ "plans": {
+  "chatgpt-plus": {
+   "countries": 51,
+   "lowest": [
+    {
+     "country": "PH",
+     "eur": 16.04,
+     "cny": 114.58
+    },
+    {
+     "country": "CA",
+     "eur": 16.28,
+     "cny": 116.29
+    },
+    {
+     "country": "BR",
+     "eur": 16.55,
+     "cny": 118.22
+    },
+    {
+     "country": "JP",
+     "eur": 17.37,
+     "cny": 124.08
+    },
+    {
+     "country": "EG",
+     "eur": 17.4,
+     "cny": 124.29
+    }
+   ],
+   "us": [
+    {
+     "eur": 18.73,
+     "cny": 133.79
+    }
+   ]
+  },
+  "claude-pro": {
+   "countries": 51,
+   "lowest": [
+    {
+     "country": "EG",
+     "eur": 17.4,
+     "cny": 124.29
+    },
+    {
+     "country": "ID",
+     "eur": 17.74,
+     "cny": 126.72
+    },
+    {
+     "country": "TR",
+     "eur": 18.2,
+     "cny": 130.01
+    },
+    {
+     "country": "CA",
+     "eur": 18.23,
+     "cny": 130.22
+    },
+    {
+     "country": "MX",
+     "eur": 18.64,
+     "cny": 133.15
+    }
+   ],
+   "us": [
+    {
+     "eur": 18.73,
+     "cny": 133.79
+    }
+   ]
+  },
+  "chatgpt-go": {
+   "countries": 51,
+   "lowest": [
+    {
+     "country": "ID",
+     "eur": 3.81,
+     "cny": 27.22
+    },
+    {
+     "country": "EG",
+     "eur": 3.83,
+     "cny": 27.36
+    },
+    {
+     "country": "IN",
+     "eur": 4.02,
+     "cny": 28.72
+    },
+    {
+     "country": "PH",
+     "eur": 4.37,
+     "cny": 31.22
+    },
+    {
+     "country": "NG",
+     "eur": 4.69,
+     "cny": 33.5
+    }
+   ],
+   "us": [
+    {
+     "eur": 7.49,
+     "cny": 53.5
+    }
+   ]
+  }
+ }
+}
