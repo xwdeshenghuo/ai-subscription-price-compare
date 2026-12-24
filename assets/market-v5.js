@@ -135,8 +135,7 @@
       const show=rows.filter(r=>(mode==='all'||mode===r.dataset.mode)&&(!stock.checked||r.dataset.stock==='1')&&(type.value==='all'||type.value===r.dataset.kind));
       const ordered=sort.value==='asc'?rows.slice():rows.slice().reverse();
       if(sort.value==='desc')show.reverse();
-      // The flagged own quote keeps the first row in either sort order.
-      ordered.sort((a,b)=>Number(b.classList.contains('is-own'))-Number(a.classList.contains('is-own')));
+      // Pure price order in both directions; the own row is flagged, never pinned.
       const size=limit();
       const part=new Set(show.slice(page*size,(page+1)*size));
       for(const r of ordered)r.hidden=!part.has(r);

@@ -850,7 +850,7 @@ def _render_chart_v5(warr_rows, med_warr):
         return 4.0 + 92.0 * (p - lo) / span
 
     # 按价格升序排列,同价位时把自营放在最上层,避免被遮挡
-    ordered = sorted(warr_rows, key=lambda r: (r["price"], r["isOwn"]))
+    ordered = sorted(warr_rows, key=lambda r: r["price"])
     stacks = []  # [(last_x, count)]
     placed = []
     max_level = 0
@@ -1044,8 +1044,8 @@ def build_v5(prices_path="prices.json", out_html="preview-v5/index.html", is_pre
             "stockText": sk_txt,
             "url": url,
         })
-    # 自营置顶,其余价格升序
-    rows.sort(key=lambda r: (not r["isOwn"], r["price"]))
+    # 自营与第三方同一规则:纯价格升序,不置顶(自营仅标识)
+    rows.sort(key=lambda r: r["price"])
 
     warr_rows = [r for r in rows if r["mode"] == "直充带质保"]
     bare_rows = [r for r in rows if r["mode"] != "直充带质保"]
