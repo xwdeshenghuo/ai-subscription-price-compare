@@ -1,0 +1,1678 @@
+{
+ "source": "PriceAI",
+ "url": "https://priceai.club/open-data",
+ "license": "CC BY 4.0（署名：PriceAI，priceai.club）",
+ "currency": "CNY",
+ "updatedAt": "2026-12-24T16:01:03.558Z",
+ "shops": 1836,
+ "offers": 80089,
+ "plans": [
+  {
+   "id": "api-gateway",
+   "name": "中转站",
+   "page": "https://priceai.club/subscriptions/api-gateway",
+   "lowest": 8.11,
+   "inStockShops": 932,
+   "inStockOffers": 8420,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 8.4,
+     "shops": 64
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 8.11,
+     "shops": 344
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 8.4,
+     "shops": 280
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 10,
+     "shops": 17
+    },
+    "invite": {
+     "label": "邀请码",
+     "lowest": 8.63,
+     "shops": 12
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 19,
+     "shops": 92
+    }
+   }
+  },
+  {
+   "id": "apple-id",
+   "name": "Apple ID",
+   "page": "https://priceai.club/subscriptions/apple-id",
+   "lowest": 2,
+   "inStockShops": 20,
+   "inStockOffers": 147,
+   "updatedAt": "2026-12-24T16:00:32.403Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 2,
+     "shops": 8
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 1.9,
+     "shops": 1
+    }
+   }
+  },
+  {
+   "id": "canva",
+   "name": "Canva",
+   "page": "https://priceai.club/subscriptions/canva",
+   "lowest": 51,
+   "inStockShops": 37,
+   "inStockOffers": 38,
+   "updatedAt": "2026-12-24T15:53:54.118Z",
+   "byDelivery": {
+    "topup": {
+     "label": "代充",
+     "lowest": 55,
+     "shops": 20
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 51,
+     "shops": 2
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 55,
+     "shops": 21
+    }
+   }
+  },
+  {
+   "id": "claude",
+   "name": "Claude",
+   "page": "https://priceai.club/subscriptions/claude",
+   "lowest": 11,
+   "inStockShops": 142,
+   "inStockOffers": 402,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 20,
+     "shops": 34
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 140,
+     "shops": 49
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 157,
+     "shops": 3
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 258,
+     "shops": 42
+    }
+   }
+  },
+  {
+   "id": "claude-free",
+   "name": "Claude Free",
+   "page": "https://priceai.club/subscriptions/claude-free",
+   "lowest": 1.7,
+   "inStockShops": 189,
+   "inStockOffers": 540,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 1.7,
+     "shops": 189
+    }
+   }
+  },
+  {
+   "id": "claude-max-20x",
+   "name": "Claude Max 20x",
+   "page": "https://priceai.club/subscriptions/claude-max-20x",
+   "lowest": 1170,
+   "inStockShops": 267,
+   "inStockOffers": 1006,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 1170,
+     "shops": 111
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 1400,
+     "shops": 207
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 1468,
+     "shops": 6
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 1400,
+     "shops": 192
+    }
+   }
+  },
+  {
+   "id": "claude-max-5x",
+   "name": "Claude Max 5x",
+   "page": "https://priceai.club/subscriptions/claude-max-5x",
+   "lowest": 490,
+   "inStockShops": 320,
+   "inStockOffers": 1065,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 490,
+     "shops": 98
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 720,
+     "shops": 246
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 758,
+     "shops": 38
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 1000,
+     "shops": 36
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 490,
+     "shops": 248
+    }
+   }
+  },
+  {
+   "id": "claude-pro",
+   "name": "Claude Pro",
+   "page": "https://priceai.club/subscriptions/claude-pro",
+   "lowest": 139,
+   "inStockShops": 310,
+   "inStockOffers": 1346,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 145,
+     "shops": 215
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 139,
+     "shops": 167
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 140,
+     "shops": 56
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 140,
+     "shops": 185
+    }
+   }
+  },
+  {
+   "id": "claude-team",
+   "name": "Claude Team",
+   "page": "https://priceai.club/subscriptions/claude-team",
+   "lowest": 1015,
+   "inStockShops": 17,
+   "inStockOffers": 38,
+   "updatedAt": "2026-12-24T15:50:41.901Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 1999,
+     "shops": 1
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 1015,
+     "shops": 14
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 1015,
+     "shops": 1
+    }
+   }
+  },
+  {
+   "id": "copilot",
+   "name": "Copilot",
+   "page": "https://priceai.club/subscriptions/copilot",
+   "lowest": 74,
+   "inStockShops": 15,
+   "inStockOffers": 20,
+   "updatedAt": "2026-12-24T15:46:55.023Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 79,
+     "shops": 6
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 74,
+     "shops": 2
+    }
+   }
+  },
+  {
+   "id": "cursor",
+   "name": "Cursor",
+   "page": "https://priceai.club/subscriptions/cursor",
+   "lowest": 49.9,
+   "inStockShops": 113,
+   "inStockOffers": 345,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 65.87,
+     "shops": 75
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 68,
+     "shops": 22
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 66.9,
+     "shops": 4
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 66.9,
+     "shops": 80
+    }
+   }
+  },
+  {
+   "id": "deepseek",
+   "name": "DeepSeek",
+   "page": "https://priceai.club/subscriptions/deepseek",
+   "lowest": 1.92,
+   "inStockShops": 41,
+   "inStockOffers": 106,
+   "updatedAt": "2026-12-24T16:00:58.392Z",
+   "byDelivery": {}
+  },
+  {
+   "id": "gemini",
+   "name": "Gemini",
+   "page": "https://priceai.club/subscriptions/gemini",
+   "lowest": 5,
+   "inStockShops": 335,
+   "inStockOffers": 1413,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 15,
+     "shops": 153
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 13.12,
+     "shops": 70
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 8.67,
+     "shops": 44
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 22,
+     "shops": 28
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 650,
+     "shops": 56
+    }
+   }
+  },
+  {
+   "id": "gemini-plus",
+   "name": "Gemini Plus",
+   "page": "https://priceai.club/subscriptions/gemini-plus",
+   "lowest": 21.99,
+   "inStockShops": 117,
+   "inStockOffers": 264,
+   "updatedAt": "2026-12-24T16:00:28.136Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 54,
+     "shops": 1
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 35,
+     "shops": 69
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 23.25,
+     "shops": 36
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 35,
+     "shops": 38
+    }
+   }
+  },
+  {
+   "id": "gemini-pro",
+   "name": "Gemini Pro",
+   "page": "https://priceai.club/subscriptions/gemini-pro",
+   "lowest": 50,
+   "inStockShops": 513,
+   "inStockOffers": 2162,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 51.45,
+     "shops": 79
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 50,
+     "shops": 205
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 108,
+     "shops": 38
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 51.24,
+     "shops": 14
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 69,
+     "shops": 157
+    }
+   }
+  },
+  {
+   "id": "gemini-ultra-20x",
+   "name": "Gemini Ultra 20x",
+   "page": "https://priceai.club/subscriptions/gemini-ultra-20x",
+   "lowest": 799,
+   "inStockShops": 336,
+   "inStockOffers": 1310,
+   "updatedAt": "2026-12-24T16:00:58.392Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 799,
+     "shops": 88
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 1078,
+     "shops": 250
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 1200,
+     "shops": 25
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 970,
+     "shops": 72
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 799,
+     "shops": 256
+    }
+   }
+  },
+  {
+   "id": "gemini-ultra-5x",
+   "name": "Gemini Ultra 5x",
+   "page": "https://priceai.club/subscriptions/gemini-ultra-5x",
+   "lowest": 400,
+   "inStockShops": 392,
+   "inStockOffers": 1646,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 400,
+     "shops": 72
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 480,
+     "shops": 329
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 608,
+     "shops": 44
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 648.5,
+     "shops": 37
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 400,
+     "shops": 305
+    }
+   }
+  },
+  {
+   "id": "gmail",
+   "name": "Gmail",
+   "page": "https://priceai.club/subscriptions/gmail",
+   "lowest": 0.03,
+   "inStockShops": 534,
+   "inStockOffers": 3872,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 0.22,
+     "shops": 417
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 7.7,
+     "shops": 70
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 0.47,
+     "shops": 81
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 15,
+     "shops": 5
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 49.9,
+     "shops": 7
+    }
+   }
+  },
+  {
+   "id": "gpt",
+   "name": "ChatGPT",
+   "page": "https://priceai.club/subscriptions/gpt",
+   "lowest": 9.68,
+   "inStockShops": 379,
+   "inStockOffers": 2191,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 9.8,
+     "shops": 58
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 10,
+     "shops": 149
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 10,
+     "shops": 103
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 10,
+     "shops": 36
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 75,
+     "shops": 145
+    }
+   }
+  },
+  {
+   "id": "gpt-free",
+   "name": "ChatGPT Free",
+   "page": "https://priceai.club/subscriptions/gpt-free",
+   "lowest": 0.02,
+   "inStockShops": 357,
+   "inStockOffers": 1497,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 0.02,
+     "shops": 294
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 65,
+     "shops": 23
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 6.3,
+     "shops": 31
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 80,
+     "shops": 2
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 65,
+     "shops": 49
+    }
+   }
+  },
+  {
+   "id": "gpt-go",
+   "name": "ChatGPT Go",
+   "page": "https://priceai.club/subscriptions/gpt-go",
+   "lowest": 26.88,
+   "inStockShops": 474,
+   "inStockOffers": 1556,
+   "updatedAt": "2026-12-24T16:00:58.392Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 27.99,
+     "shops": 3
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 26.88,
+     "shops": 321
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 27,
+     "shops": 207
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 26.88,
+     "shops": 371
+    }
+   }
+  },
+  {
+   "id": "gpt-plus",
+   "name": "ChatGPT Plus",
+   "page": "https://priceai.club/subscriptions/gpt-plus",
+   "lowest": 19.29,
+   "inStockShops": 1220,
+   "inStockOffers": 13614,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 19.29,
+     "shops": 559
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 21.37,
+     "shops": 908
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 28,
+     "shops": 453
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 29.5,
+     "shops": 65
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 20.77,
+     "shops": 929
+    }
+   }
+  },
+  {
+   "id": "gpt-pro",
+   "name": "ChatGPT Pro",
+   "page": "https://priceai.club/subscriptions/gpt-pro",
+   "lowest": 337.5,
+   "inStockShops": 222,
+   "inStockOffers": 769,
+   "updatedAt": "2026-12-24T16:00:58.392Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 337.5,
+     "shops": 38
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 620,
+     "shops": 123
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 610,
+     "shops": 104
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 699,
+     "shops": 1
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 432,
+     "shops": 108
+    }
+   }
+  },
+  {
+   "id": "gpt-pro-100",
+   "name": "ChatGPT Pro 100",
+   "page": "https://priceai.club/subscriptions/gpt-pro-100",
+   "lowest": 425.29,
+   "inStockShops": 952,
+   "inStockOffers": 6239,
+   "updatedAt": "2026-12-24T16:00:58.392Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 425.29,
+     "shops": 116
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 580,
+     "shops": 733
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 580,
+     "shops": 334
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 466,
+     "shops": 670
+    }
+   }
+  },
+  {
+   "id": "gpt-pro-200",
+   "name": "ChatGPT Pro 200",
+   "page": "https://priceai.club/subscriptions/gpt-pro-200",
+   "lowest": 500,
+   "inStockShops": 945,
+   "inStockOffers": 6063,
+   "updatedAt": "2026-12-24T16:00:58.392Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 500,
+     "shops": 127
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 590,
+     "shops": 719
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 582,
+     "shops": 319
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 480,
+     "shops": 5
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 590,
+     "shops": 619
+    }
+   }
+  },
+  {
+   "id": "gpt-pro-500",
+   "name": "ChatGPT Pro 500",
+   "page": "https://priceai.club/subscriptions/gpt-pro-500",
+   "lowest": 1078,
+   "inStockShops": 474,
+   "inStockOffers": 2612,
+   "updatedAt": "2026-12-24T16:00:58.392Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 1078,
+     "shops": 63
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 2900,
+     "shops": 341
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 2900,
+     "shops": 151
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 1900,
+     "shops": 340
+    }
+   }
+  },
+  {
+   "id": "gpt-team",
+   "name": "ChatGPT Team",
+   "page": "https://priceai.club/subscriptions/gpt-team",
+   "lowest": 16.5,
+   "inStockShops": 300,
+   "inStockOffers": 1333,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 17.9,
+     "shops": 73
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 77.5,
+     "shops": 9
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 100,
+     "shops": 30
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 21.98,
+     "shops": 163
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 45,
+     "shops": 148
+    }
+   }
+  },
+  {
+   "id": "gpt-team-5x",
+   "name": "ChatGPT Team 5x",
+   "page": "https://priceai.club/subscriptions/gpt-team-5x",
+   "lowest": 18.26,
+   "inStockShops": 111,
+   "inStockOffers": 289,
+   "updatedAt": "2026-12-24T15:53:56.085Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 18.26,
+     "shops": 37
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 20.3,
+     "shops": 54
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 134,
+     "shops": 2
+    }
+   }
+  },
+  {
+   "id": "grok",
+   "name": "Grok",
+   "page": "https://priceai.club/subscriptions/grok",
+   "lowest": 0.04,
+   "inStockShops": 42,
+   "inStockOffers": 73,
+   "updatedAt": "2026-12-24T15:53:27.774Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 0.04,
+     "shops": 31
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 55,
+     "shops": 6
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 55,
+     "shops": 1
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 4.9,
+     "shops": 1
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 55,
+     "shops": 2
+    }
+   }
+  },
+  {
+   "id": "grok-free",
+   "name": "Grok Free",
+   "page": "https://priceai.club/subscriptions/grok-free",
+   "lowest": 0.02,
+   "inStockShops": 96,
+   "inStockOffers": 137,
+   "updatedAt": "2026-12-24T15:53:54.118Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 0.02,
+     "shops": 93
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 0.29,
+     "shops": 1
+    }
+   }
+  },
+  {
+   "id": "grok-plus",
+   "name": "Grok Plus",
+   "page": "https://priceai.club/subscriptions/grok-plus",
+   "lowest": 46.8,
+   "inStockShops": 337,
+   "inStockOffers": 893,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 46.8,
+     "shops": 37
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 51,
+     "shops": 204
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 50,
+     "shops": 128
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 50,
+     "shops": 193
+    }
+   }
+  },
+  {
+   "id": "grok-premium",
+   "name": "Grok Premium",
+   "page": "https://priceai.club/subscriptions/grok-premium",
+   "lowest": 123,
+   "inStockShops": 290,
+   "inStockOffers": 741,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 184.99,
+     "shops": 15
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 123,
+     "shops": 135
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 155,
+     "shops": 115
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 123,
+     "shops": 134
+    }
+   }
+  },
+  {
+   "id": "grok-super",
+   "name": "Grok Super",
+   "page": "https://priceai.club/subscriptions/grok-super",
+   "lowest": 404,
+   "inStockShops": 247,
+   "inStockOffers": 573,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 750,
+     "shops": 15
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 404,
+     "shops": 144
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 660,
+     "shops": 100
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 404,
+     "shops": 143
+    }
+   }
+  },
+  {
+   "id": "grok-ultra",
+   "name": "Grok Ultra",
+   "page": "https://priceai.club/subscriptions/grok-ultra",
+   "lowest": 558,
+   "inStockShops": 276,
+   "inStockOffers": 733,
+   "updatedAt": "2026-12-24T16:00:58.392Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 558,
+     "shops": 75
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 752,
+     "shops": 149
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 1270,
+     "shops": 58
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 610,
+     "shops": 146
+    }
+   }
+  },
+  {
+   "id": "icloud",
+   "name": "iCloud 邮箱",
+   "page": "https://priceai.club/subscriptions/icloud",
+   "lowest": 0.02,
+   "inStockShops": 245,
+   "inStockOffers": 639,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 0.02,
+     "shops": 122
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 0.66,
+     "shops": 8
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 50,
+     "shops": 1
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 0.13,
+     "shops": 4
+    }
+   }
+  },
+  {
+   "id": "kimi",
+   "name": "Kimi",
+   "page": "https://priceai.club/subscriptions/kimi",
+   "lowest": 3,
+   "inStockShops": 17,
+   "inStockOffers": 38,
+   "updatedAt": "2026-12-24T15:53:09.299Z",
+   "byDelivery": {
+    "topup": {
+     "label": "代充",
+     "lowest": 148,
+     "shops": 1
+    }
+   }
+  },
+  {
+   "id": "kiro",
+   "name": "Kiro",
+   "page": "https://priceai.club/subscriptions/kiro",
+   "lowest": 70,
+   "inStockShops": 87,
+   "inStockOffers": 274,
+   "updatedAt": "2026-12-24T16:00:58.392Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 70,
+     "shops": 61
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 160,
+     "shops": 1
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 111.3,
+     "shops": 16
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 160,
+     "shops": 1
+    }
+   }
+  },
+  {
+   "id": "kling",
+   "name": "Kling 可灵",
+   "page": "https://priceai.club/subscriptions/kling",
+   "lowest": 36,
+   "inStockShops": 51,
+   "inStockOffers": 57,
+   "updatedAt": "2026-12-24T15:53:54.118Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 36,
+     "shops": 31
+    }
+   }
+  },
+  {
+   "id": "kyc",
+   "name": "KYC",
+   "page": "https://priceai.club/subscriptions/kyc",
+   "lowest": 46,
+   "inStockShops": 255,
+   "inStockOffers": 2197,
+   "updatedAt": "2026-12-24T16:00:58.392Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 70,
+     "shops": 156
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 142,
+     "shops": 54
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 46,
+     "shops": 40
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 176.26,
+     "shops": 61
+    }
+   }
+  },
+  {
+   "id": "midjourney",
+   "name": "Midjourney",
+   "page": "https://priceai.club/subscriptions/midjourney",
+   "lowest": 80,
+   "inStockShops": 2,
+   "inStockOffers": 2,
+   "updatedAt": "2026-12-24T15:53:23.338Z",
+   "byDelivery": {
+    "topup": {
+     "label": "代充",
+     "lowest": 80,
+     "shops": 1
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 106,
+     "shops": 1
+    }
+   }
+  },
+  {
+   "id": "minimax",
+   "name": "MiniMax",
+   "page": "https://priceai.club/subscriptions/minimax",
+   "lowest": 2,
+   "inStockShops": 2,
+   "inStockOffers": 6,
+   "updatedAt": "2026-12-24T15:48:40.983Z",
+   "byDelivery": {}
+  },
+  {
+   "id": "muse",
+   "name": "Muse",
+   "page": "https://priceai.club/subscriptions/muse",
+   "lowest": 0.02,
+   "inStockShops": 340,
+   "inStockOffers": 1652,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 0.1,
+     "shops": 295
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 0.08,
+     "shops": 6
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 1.98,
+     "shops": 16
+    },
+    "invite": {
+     "label": "邀请码",
+     "lowest": 0.02,
+     "shops": 50
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 88,
+     "shops": 14
+    }
+   }
+  },
+  {
+   "id": "netflix",
+   "name": "Netflix",
+   "page": "https://priceai.club/subscriptions/netflix",
+   "lowest": 3.32,
+   "inStockShops": 8,
+   "inStockOffers": 18,
+   "updatedAt": "2026-12-24T15:54:27.050Z",
+   "byDelivery": {
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 7.8,
+     "shops": 7
+    }
+   }
+  },
+  {
+   "id": "notion",
+   "name": "Notion",
+   "page": "https://priceai.club/subscriptions/notion",
+   "lowest": 4.9,
+   "inStockShops": 106,
+   "inStockOffers": 154,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 9.95,
+     "shops": 1
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 4.95,
+     "shops": 94
+    }
+   }
+  },
+  {
+   "id": "outlook",
+   "name": "Outlook",
+   "page": "https://priceai.club/subscriptions/outlook",
+   "lowest": 0.02,
+   "inStockShops": 362,
+   "inStockOffers": 1947,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 0.02,
+     "shops": 193
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 16.86,
+     "shops": 1
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 0.99,
+     "shops": 22
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 25,
+     "shops": 1
+    }
+   }
+  },
+  {
+   "id": "paypal",
+   "name": "PayPal",
+   "page": "https://priceai.club/subscriptions/paypal",
+   "lowest": 8,
+   "inStockShops": 8,
+   "inStockOffers": 8,
+   "updatedAt": "2026-12-24T15:53:20.364Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 2152.5,
+     "shops": 6
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 2152.5,
+     "shops": 6
+    }
+   }
+  },
+  {
+   "id": "perplexity",
+   "name": "Perplexity",
+   "page": "https://priceai.club/subscriptions/perplexity",
+   "lowest": 99,
+   "inStockShops": 30,
+   "inStockOffers": 34,
+   "updatedAt": "2026-12-24T15:54:07.471Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 499,
+     "shops": 1
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 138,
+     "shops": 1
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 138,
+     "shops": 2
+    }
+   }
+  },
+  {
+   "id": "phone-verification",
+   "name": "接码",
+   "page": "https://priceai.club/subscriptions/phone-verification",
+   "lowest": 0.02,
+   "inStockShops": 760,
+   "inStockOffers": 8075,
+   "updatedAt": "2026-12-24T16:00:58.392Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 0.02,
+     "shops": 688
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 5.9,
+     "shops": 87
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 0.05,
+     "shops": 177
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 9.9,
+     "shops": 77
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 36.9,
+     "shops": 77
+    }
+   }
+  },
+  {
+   "id": "runway",
+   "name": "Runway",
+   "page": "https://priceai.club/subscriptions/runway",
+   "lowest": 180,
+   "inStockShops": 46,
+   "inStockOffers": 72,
+   "updatedAt": "2026-12-24T15:53:22.976Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 274.6,
+     "shops": 3
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 590,
+     "shops": 27
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 458.7,
+     "shops": 4
+    }
+   }
+  },
+  {
+   "id": "seedance",
+   "name": "Seedance / 即梦",
+   "page": "https://priceai.club/subscriptions/seedance",
+   "lowest": 65.5,
+   "inStockShops": 102,
+   "inStockOffers": 455,
+   "updatedAt": "2026-12-24T16:00:52.218Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 71.5,
+     "shops": 74
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 65.5,
+     "shops": 6
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 137,
+     "shops": 63
+    }
+   }
+  },
+  {
+   "id": "sora",
+   "name": "Sora",
+   "page": "https://priceai.club/subscriptions/sora",
+   "lowest": 30,
+   "inStockShops": 1,
+   "inStockOffers": 1,
+   "updatedAt": "2026-12-24T15:54:07.471Z",
+   "byDelivery": {
+    "invite": {
+     "label": "邀请码",
+     "lowest": 30,
+     "shops": 1
+    }
+   }
+  },
+  {
+   "id": "suno",
+   "name": "Suno",
+   "page": "https://priceai.club/subscriptions/suno",
+   "lowest": 30,
+   "inStockShops": 7,
+   "inStockOffers": 13,
+   "updatedAt": "2026-12-24T15:53:13.852Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 68,
+     "shops": 3
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 75,
+     "shops": 4
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 58,
+     "shops": 1
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 75,
+     "shops": 1
+    }
+   }
+  },
+  {
+   "id": "supergrok-heavy",
+   "name": "SuperGrok Heavy",
+   "page": "https://priceai.club/subscriptions/supergrok-heavy",
+   "lowest": 396,
+   "inStockShops": 6,
+   "inStockOffers": 6,
+   "updatedAt": "2026-12-24T15:53:31.894Z",
+   "byDelivery": {
+    "topup": {
+     "label": "代充",
+     "lowest": 396,
+     "shops": 2
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 1455.44,
+     "shops": 1
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 1455.44,
+     "shops": 1
+    }
+   }
+  },
+  {
+   "id": "telegram",
+   "name": "Telegram",
+   "page": "https://priceai.club/subscriptions/telegram",
+   "lowest": 0.2,
+   "inStockShops": 38,
+   "inStockOffers": 95,
+   "updatedAt": "2026-12-24T16:00:32.403Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 6,
+     "shops": 8
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 6.1,
+     "shops": 6
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 120,
+     "shops": 2
+    }
+   }
+  },
+  {
+   "id": "tiktok",
+   "name": "TikTok",
+   "page": "https://priceai.club/subscriptions/tiktok",
+   "lowest": 2.76,
+   "inStockShops": 45,
+   "inStockOffers": 119,
+   "updatedAt": "2026-12-24T15:53:56.085Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 2.76,
+     "shops": 32
+    }
+   }
+  },
+  {
+   "id": "vcc",
+   "name": "虚拟卡",
+   "page": "https://priceai.club/subscriptions/vcc",
+   "lowest": 6.8,
+   "inStockShops": 101,
+   "inStockOffers": 456,
+   "updatedAt": "2026-12-24T16:00:58.392Z",
+   "byDelivery": {
+    "topup": {
+     "label": "代充",
+     "lowest": 9.99,
+     "shops": 65
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 39.9,
+     "shops": 1
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 719,
+     "shops": 1
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 139,
+     "shops": 50
+    }
+   }
+  },
+  {
+   "id": "windsurf",
+   "name": "Windsurf",
+   "page": "https://priceai.club/subscriptions/windsurf",
+   "lowest": 0.15,
+   "inStockShops": 1,
+   "inStockOffers": 1,
+   "updatedAt": "2026-12-24T08:39:27.071Z",
+   "byDelivery": {}
+  },
+  {
+   "id": "x",
+   "name": "X",
+   "page": "https://priceai.club/subscriptions/x",
+   "lowest": 1.2,
+   "inStockShops": 63,
+   "inStockOffers": 123,
+   "updatedAt": "2026-12-24T16:01:03.558Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 1.2,
+     "shops": 63
+    }
+   }
+  },
+  {
+   "id": "x-premium",
+   "name": "X Premium",
+   "page": "https://priceai.club/subscriptions/x-premium",
+   "lowest": 82,
+   "inStockShops": 8,
+   "inStockOffers": 9,
+   "updatedAt": "2026-12-24T15:55:35.608Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 82,
+     "shops": 7
+    }
+   }
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube",
+   "page": "https://priceai.club/subscriptions/youtube",
+   "lowest": 25,
+   "inStockShops": 42,
+   "inStockOffers": 90,
+   "updatedAt": "2026-12-24T16:00:52.218Z",
+   "byDelivery": {
+    "account": {
+     "label": "成品号",
+     "lowest": 46.06,
+     "shops": 3
+    },
+    "topup": {
+     "label": "代充",
+     "lowest": 84.8,
+     "shops": 22
+    },
+    "cdk": {
+     "label": "卡密",
+     "lowest": 25,
+     "shops": 15
+    },
+    "seat": {
+     "label": "车位 / 拼车",
+     "lowest": 42,
+     "shops": 1
+    },
+    "warranty": {
+     "label": "长质保",
+     "lowest": 84.8,
+     "shops": 22
+    }
+   }
+  }
+ ]
+}

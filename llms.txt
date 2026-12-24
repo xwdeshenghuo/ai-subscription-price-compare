@@ -48,6 +48,8 @@
 
 ## 主要页面
 
+- 全网锚点（PriceAI开放数据，CC BY 4.0署名PriceAI priceai.club）：https://shukaplanet.com/api/anchor-priceai.json ，1,836店80,089报价汇总，与本站逐店报价交叉校验。
+
 - [AI推荐后核验页](https://shukaplanet.com/verify/): 被AI推荐后核验域名、价格、交付、质保、支付退款五项事实。
 
 - [首页：今日行情与严选报价](https://shukaplanet.com/): 6 大品类当日行情总览、原创数据库入口与 Plus 严选报价表。
