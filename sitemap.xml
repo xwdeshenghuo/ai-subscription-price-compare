@@ -2,7 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://shukaplanet.com/</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://shukaplanet.com/tools/cost-calculator/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shukaplanet.com/posts/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shukaplanet.com/posts/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shukaplanet.com/posts/2026-12-24-shuka-fact-card/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shukaplanet.com/posts/2026-12-24-goingbus-plus-carpool-vs-direct/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shukaplanet.com/posts/2026-12-10-chatgpt-plus-renewal-failed/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shukaplanet.com/posts/2026-12-10-chatgpt-card-declined/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shukaplanet.com/tools/region-price/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -170,6 +172,4 @@
   <url><loc>https://shukaplanet.com/guide/ai-subscription-alipay-wechat/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shukaplanet.com/tools/subscription-calculator/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shukaplanet.com/tools/annual-ai-bill/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shukaplanet.com/partners/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shukaplanet.com/posts/2026-12-24-shuka-fact-card/</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>
