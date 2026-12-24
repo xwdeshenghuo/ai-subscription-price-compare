@@ -2,18 +2,18 @@
  "date": "2026-12-24",
  "source": "shukaplanet.com",
  "direct_warranty": {
-  "n": 7,
-  "median_cny": 124.9,
+  "n": 10,
+  "median_cny": 121.45,
   "lo_cny": 107.0,
   "hi_cny": 155.0
  },
  "bare": {
-  "n": 31,
-  "median_cny": 82.0
+  "n": 48,
+  "median_cny": 81.0
  },
  "finished_account": {
-  "n": 25,
-  "median_cny": 76.5
+  "n": 34,
+  "median_cny": 75.45
  },
  "note": "Compare like with like: delivery type and warranty length first. Confirm price/stock on order page."
 }

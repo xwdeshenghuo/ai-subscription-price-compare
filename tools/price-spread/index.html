@@ -27,7 +27,7 @@
        <div class="prose tool">
 
 <label for="p">商家报价（元）</label><input id="p" type="number" value="118" step="0.01">
-<label for="m">今日中位价（元）</label><input id="m" type="number" value="124.9" step="0.01">
+<label for="m">今日中位价（元）</label><input id="m" type="number" value="121.45" step="0.01">
 <div class="out" id="out"></div><script>
 function c(){var d=(+p.value||0)-(+m.value||0);
 out.innerHTML='价差 <b>¥'+d.toFixed(2)+'</b>。'+(d>15?'明显高于中位，先问清贵在哪：质保/渠道/交付。':d<-15?'明显低于中位，先核质保写法，别只看低价。':'在中位附近，重点核质保与交付方式。');}

@@ -39,7 +39,7 @@ function calc(){
  if(!expiry.value){out.textContent='选到期日后显示剩余天数。';return;}
  const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
  const d=(expiry.valueAsNumber-today)/86400000;
- out.textContent=name.value+' '+(d>0?'还剩 '+d+' 天到期':d===0?'今天到期':'已过期 '+(-d)+' 天')+'。当前 Plus 直充带质保中位价 ¥124.9。';
+ out.textContent=name.value+' '+(d>0?'还剩 '+d+' 天到期':d===0?'今天到期':'已过期 '+(-d)+' 天')+'。当前 Plus 直充带质保中位价 ¥121.45。';
 }
 [name,expiry].forEach(i=>i.addEventListener('input',calc));calc();
 document.getElementById('save').onclick=function(){
