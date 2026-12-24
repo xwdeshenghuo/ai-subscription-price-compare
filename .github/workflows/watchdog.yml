@@ -1,0 +1,48 @@
+name: watchdog
+
+# Runs 80 minutes after each of the 4 daily auto-update rounds.
+# If no successful collection in the last 7 hours, dispatch one.
+on:
+  schedule:
+    - cron: "50 2,8,14,20 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check last successful auto-update and re-dispatch if stale
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          active=$(gh run list --workflow auto-update.yml --status in_progress --limit 1 --json databaseId --jq 'length')
+          queued=$(gh run list --workflow auto-update.yml --status queued --limit 1 --json databaseId --jq 'length')
+          if [ "$active" -gt 0 ] || [ "$queued" -gt 0 ]; then
+            echo "auto-update already active or queued; watchdog stands down."
+            exit 0
+          fi
+          last=$(gh run list --workflow auto-update.yml --status success --limit 1 --json createdAt --jq '.[0].createdAt // empty')
+          if [ -z "$last" ]; then
+            echo "No successful auto-update found; dispatching."
+            gh workflow run auto-update.yml --ref main
+            exit 0
+          fi
+          age=$(( $(date +%s) - $(date -d "$last" +%s) ))
+          echo "Last successful auto-update: $last (${age}s ago)"
+          if [ "$age" -gt 25200 ]; then
+            echo "Stale (>7h); dispatching auto-update."
+            gh workflow run auto-update.yml --ref main
+          else
+            echo "Fresh enough; nothing to do."
+          fi
