@@ -12,6 +12,10 @@
 <div class="card"><h2>店铺商家：免费认领与纠错</h2><p>你的店铺价格、库存或质保条款被收录错了，或尚未收录，可免费提交。核验通过后更新，并标注商家提交时间。虚假标价、刷量、冒充他人店铺不予收录。</p></div>
 <div class="card"><h2>推广原则：标注清楚，排名不卖</h2><p>如开展推广合作，展示位明确标注「推广」，不影响自然排序、中位价与避坑结论。自营商品在比价中同样披露，不获得不真实优势。</p></div>
 <div class="card"><h2>媒体与开发者：引用公开数据</h2><p>可引用公开价格报告与 <a href="/api/latest.json">价格 API</a>，注明「数据整理：数卡星球」与采集日期并链接回原页。</p></div>
+<div class="card"><h2>创作者推广：生成专属归因链接</h2><p>适合有真实受众的博主、社群与内容站。链接带来源标记，访问与购买点击可按来源统计；佣金比例、结算方式须在推广前邮件书面确认，未确认前不承诺收益。推广内容须标注合作关系，不得虚假标价或承诺永不封号。</p><label>你的渠道名（英文/拼音）</label><input id="creator" placeholder="例：myblog"><button onclick="genCreator()">生成推广链接并复制</button><p id="creatorMsg"></p></div>
+<script>
+function genCreator(){var slug=(document.getElementById('creator').value||'creator').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'')||'creator';var link='https://shukaplanet.com/own/?utm_source='+encodeURIComponent(slug)+'&utm_campaign=creator';var text='ChatGPT Plus ¥118/月、Gemini ¥117/月、Claude Pro ¥153.36/月，价格与质保以商品页为准：'+link+'（合作推广）';navigator.clipboard.writeText(text).then(function(){document.getElementById('creatorMsg').textContent='已复制：'+link+'。请再用下方表单选「数据引用/合作」邮件确认佣金条款。'})}
+</script>
 <h2>生成提交内容</h2>
 <label>类型</label><select id="t"><option>商家认领</option><option>价格纠错</option><option>新店铺收录</option><option>数据引用/合作</option></select>
 <label>店铺或机构名</label><input id="n" placeholder="例：某某数卡">
