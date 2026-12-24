@@ -561,6 +561,7 @@ def own(m):
      <button aria-pressed="true" data-show="all">全部 {len(cards)}</button>
      <button aria-pressed="false" data-show="plans">订阅服务</button><button aria-pressed="false" data-show="credits">额度包</button></div>
      {btn("利益披露","/support/#disclosure",i="ChevronRight")}</div>
+     <section class="paper"><h2>购买前确认</h2><dl><div><dt>账号资格</dt><dd>先看每件商品适用账号；已有有效订阅、自动续费或资格不符时不要下单</dd></div><div><dt>交付与库存</dt><dd>交付方式见商品卡，价格与库存以16688商品页为准</dd></div><div><dt>保障分档</dt><dd>保障范围见商品卡；封号、额度、登录与网络问题通常不在保障内</dd></div><div><dt>续费确认</dt><dd>到期前3天确认是否续费，可用<a href="/tools/renewal-reminder/">续费提醒</a>；Plus不能提前叠加，掉会员后再买</dd></div></dl></section>
      <div class="listings">{''.join(cards)}</div>
      <p class="method">{icon('Info')}自营订单由数卡星球提供售后。下单前请在商品页核对账号资格、保障范围和退款规则。</p>'''
     return shell('/own/','自营商城','查看数卡星球自营订阅与额度商品的价格、适用账号、交付方式和售后范围。',body,'/own/')
