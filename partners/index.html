@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商家认领、价格纠错与合作 · 数卡星球</title>
+<meta name="description" content="AI订阅店铺可免费认领与纠错：提交店铺链接、商品与最新价格核验后更新。推广明确标注，排名不售卖。媒体与开发者可引用公开价格数据。">
+<link rel="canonical" href="https://shukaplanet.com/partners/"><link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
+<meta property="og:title" content="商家认领、价格纠错与合作 · 数卡星球"><meta property="og:type" content="website"><meta property="og:url" content="https://shukaplanet.com/partners/">
+<link rel="stylesheet" href="/assets/market-v5.css"><link rel="stylesheet" href="/assets/reading-v5.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"商家认领和价格纠错收费吗？","acceptedAnswer":{"@type":"Answer","text":"免费。提交店铺链接与商品证据，核验后更新价格、库存与质保口径。"}},{"@type":"Question","name":"付费推广会影响比价排名吗？","acceptedAnswer":{"@type":"Answer","text":"不会。推广如有将明确标注，不进入自然排序与中位价计算。"}},{"@type":"Question","name":"可以引用数卡星球的价格数据吗？","acceptedAnswer":{"@type":"Answer","text":"可以，注明来源数卡星球与采集日期，并链接回对应报告页。"}}]}</script>
+<style>body{max-width:880px;margin:auto;padding:24px 18px 60px;line-height:1.75}label{display:block;margin:12px 0 4px;font-weight:600}input,select,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px}button{padding:11px 22px;border:0;border-radius:8px;background:#111;color:#fff;cursor:pointer;margin:14px 8px 0 0}.card{border:1px solid #e5e5e5;border-radius:12px;padding:18px;margin:16px 0}</style></head>
+<body><p><a href="/">← 数卡星球首页</a></p>
+<h1>商家认领、价格纠错与合作</h1>
+<p>数卡星球整理 AI 订阅公开价格与质保口径，帮助买家在付款前看清价差与风险。每个数字标注来源与采集时间；无来源不展示，不编造销量与库存。</p>
+<div class="card"><h2>店铺商家：免费认领与纠错</h2><p>你的店铺价格、库存或质保条款被收录错了，或尚未收录，可免费提交。核验通过后更新，并标注商家提交时间。虚假标价、刷量、冒充他人店铺不予收录。</p></div>
+<div class="card"><h2>推广原则：标注清楚，排名不卖</h2><p>如开展推广合作，展示位明确标注「推广」，不影响自然排序、中位价与避坑结论。自营商品在比价中同样披露，不获得不真实优势。</p></div>
+<div class="card"><h2>媒体与开发者：引用公开数据</h2><p>可引用公开价格报告与 <a href="/api/latest.json">价格 API</a>，注明「数据整理：数卡星球」与采集日期并链接回原页。</p></div>
+<h2>生成提交内容</h2>
+<label>类型</label><select id="t"><option>商家认领</option><option>价格纠错</option><option>新店铺收录</option><option>数据引用/合作</option></select>
+<label>店铺或机构名</label><input id="n" placeholder="例：某某数卡">
+<label>店铺/商品链接</label><input id="u" placeholder="https://">
+<label>要更新的价格、库存或质保口径</label><textarea id="d" rows="4" placeholder="商品名、最新价、质保天数、是否封号赔付"></textarea>
+<button onclick="gen()">生成并复制</button><button onclick="send()">用邮件发送</button>
+<p id="msg"></p>
+<script>
+function body(){return '类型：'+t.value+'\n名称：'+n.value+'\n链接：'+u.value+'\n内容：'+d.value+'\n来源页：https://shukaplanet.com/partners/'}
+function gen(){navigator.clipboard.writeText(body()).then(()=>msg.textContent='已复制，粘贴发送即可。')}
+function send(){location.href='mailto:qiangengshen@gmail.com?subject='+encodeURIComponent('[数卡星球] '+t.value+' '+n.value)+'&body='+encodeURIComponent(body())}
+</script>
+<h2>常见问题</h2><p><b>认领收费吗？</b>免费，核验后更新。</p><p><b>推广影响排名吗？</b>不影响，推广明确标注。</p><p><b>多久处理？</b>以核验完成为准，价格以店铺实时页为准。</p>
+<p><a href="/guide/chatgpt-buy-guide/">买号与代充避坑指南</a> · <a href="/guide/">排障指南与工具</a></p>
+</body></html>
