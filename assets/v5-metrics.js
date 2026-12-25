@@ -114,7 +114,9 @@
 
   // Also protect automatic SDK pageviews. Keep only the referrer's origin
   // and use the public path even for documents opened with private URL data.
+  try{const q=new URLSearchParams(location.search);if(q.get('internal')==='1')localStorage.setItem('shuka_internal','1');if(q.get('internal')==='0')localStorage.removeItem('shuka_internal');}catch(_){}
   window.shukaBeforeSend = (type, payload) => {
+    try{if(localStorage.getItem('shuka_internal')==='1')return false;}catch(_){}
     if (type !== 'event' || !hosts.has(location.hostname) || !payload) return false;
     const {website, screen, language, name} = payload;
     const clean = {website, screen, language, hostname: location.hostname, url: page};
