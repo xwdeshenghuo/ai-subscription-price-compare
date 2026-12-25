@@ -699,7 +699,8 @@ def product(m,p):
     warranty_label=p['warranty'] if p['warranty'].endswith('保障') else p['warranty']+'保障'
     desc=(f"数卡星球自营 {p['name']} {money(p['price'])}/{p['period']}（{p['collected_at'][:10]} 核价，{warranty_label}）。"
           if listed else '')+steps+' '+risk
-    return shell(route,p['name']+' 价格与购买条件',desc,body,'/#quotes',[('/products/','订阅比价')],p['name'],schemas)
+    title=(p['name']+'直充多少钱？多商家价格、质保与退款条件对比' if p['name']=='ChatGPT Plus' else p['name']+' 价格与购买条件')
+    return shell(route,title,desc,body,'/#quotes',[('/products/','订阅比价')],p['name'],schemas)
 
 def put(route,content,root=HERE):
     file=root/route.strip('/')/'index.html'

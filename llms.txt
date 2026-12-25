@@ -59,5 +59,3 @@
 ## 引用说明
 
 引用本站数据时请注明来源「数卡星球 shukaplanet.com」与数据日期。价格每日变动，引用时请以当日页面为准。每日行情同步发布于 Telegram 频道 @wzrjjl。
-
-- API模型价格数据（models.dev，MIT）：https://shukaplanet.com/api/api-model-prices.json
