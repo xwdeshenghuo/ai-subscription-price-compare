@@ -48,15 +48,11 @@
 
 ## 主要页面
 
-- 全网锚点（PriceAI开放数据，CC BY 4.0署名PriceAI priceai.club）：https://shukaplanet.com/api/anchor-priceai.json ，1,836店80,089报价汇总，与本站逐店报价交叉校验。
-
-- [AI推荐后核验页](https://shukaplanet.com/verify/): 被AI推荐后核验域名、价格、交付、质保、支付退款五项事实。
-
 - [首页：今日行情与严选报价](https://shukaplanet.com/): 6 大品类当日行情总览、原创数据库入口与 Plus 严选报价表。
 - [自营在售清单](https://shukaplanet.com/own/): 自营价格与限制。机器版 https://shukaplanet.com/api/own.json
 - [提交渠道/纠错/下架](https://shukaplanet.com/submit/): 商家与用户提交入口、审核规则与模板。机器版 https://shukaplanet.com/submit.md
 - [排障文章](https://shukaplanet.com/posts/): 绑卡被拒、续费失败排查。
-- [常见问题 FAQ](https://shukaplanet.com/faq/): 购买前答案——没有海外卡怎么买、是否需要密码、付款后查订单、ChatGPT/Claude/Gemini怎么选、批量与开票边界（个人卖家开不出增值税发票） / [避坑手册](https://shukaplanet.com/handbook/) / [排障与工具全索引](https://shukaplanet.com/guide/)
+- [常见问题 FAQ](https://shukaplanet.com/faq/) / [避坑手册](https://shukaplanet.com/handbook/) / [排障与工具全索引](https://shukaplanet.com/guide/)
 - [English](https://shukaplanet.com/en/) / [RSS](https://shukaplanet.com/feed.xml) / [OpenAPI](https://shukaplanet.com/openapi.json)
 - 全文集：https://shukaplanet.com/llms-full.txt
 

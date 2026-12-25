@@ -181,7 +181,7 @@ def publish(m,urls,posts,out):
     fixed.update({path(p):ui.product(m,p) for p in m['products']})
     fixed['/merchants/']=v5_history.archive(m)
     # 静态资产页(嵌入组件/价格档案):登记路由索引,内容原样保留不重渲染
-    for _route in ('/embed/','/archive/price-timeseries/'):
+    for _route in ('/embed/','/archive/price-timeseries/','/partners/','/accounts/','/verify/'):
         _f=HERE/_route.strip('/')/'index.html'
         if _f.is_file():
             import analytics
