@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI会员与API使用成本对比计算器 · 数卡星球</title>
+<meta name="description" content="选择AI模型、填写每月输入输出Token用量，计算API使用成本并与ChatGPT Plus、Claude Pro等官方会员月费对比。价格引用models.dev与官方订阅价格数据。">
+<link rel="canonical" href="https://shukaplanet.com/calculator/"><link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/market-v5.css"><link rel="stylesheet" href="/assets/reading-v5.css">
+<script defer src="/assets/v5-metrics.js"></script>
+<style>label{display:block;margin:14px 0 6px}input,select{width:100%;padding:10px;font-size:16px;box-sizing:border-box}.result{margin-top:20px;padding:16px;border:1px solid #ddd;border-radius:12px}</style>
+</head><body><main style="max-width:860px;margin:0 auto;padding:24px 16px 64px">
+<p><a href="/">数卡星球</a> · 成本计算器</p>
+<h1>AI会员与API使用成本对比计算器</h1>
+<p>选择模型、填写每月用量，算出API成本，再和官方会员月费比一比。</p>
+<label>AI模型（原厂价格，数据 models.dev MIT）</label>
+<select id="model"></select>
+<label>每月输入 Token（万）</label><input id="inp" type="number" value="100" min="0">
+<label>每月输出 Token（万）</label><input id="out" type="number" value="50" min="0">
+<label>对比官方会员</label><select id="plan"></select>
+<div class="result" id="result">加载数据中…</div>
+<h2>重要说明</h2>
+<p>会员权益与API服务并不完全等价：会员是面向个人使用的订阅服务，含客户端、功能与使用限制；API是按量计费的开发者接口。本站不虚构会员Token额度或使用上限，官方未公开的额度不在此估算。对比仅供成本参考。</p>
+<p>数据来源：API价格 <a href="/api/api-model-prices.json">models.dev（MIT）</a>；官方会员价 <a href="/api/official-anchor.json">Prompt Piggy（CC BY 4.0）+ Frankfurter汇率</a>，取美国区月费人民币折算。价格以数据源更新时间为准。</p>
+<script>
+let models=[],plans={};
+const fmt=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:2});
+async function load(){
+ const [a,b]=await Promise.all([fetch('/api/api-model-prices.json').then(r=>r.json()),fetch('/api/official-anchor.json').then(r=>r.json())]);
+ models=a.models.filter(m=>m.first_party&&m.input_usd_per_1m_tokens!=null&&m.output_usd_per_1m_tokens!=null)
+   .sort((x,y)=>x.provider.localeCompare(y.provider)||x.model.localeCompare(y.model));
+ plans=b.plans;
+ document.getElementById('model').innerHTML=models.map((m,i)=>`<option value="${i}">${m.provider} · ${m.model}（入$${m.input_usd_per_1m_tokens}/出$${m.output_usd_per_1m_tokens} 每百万）</option>`).join('');
+ const names={'chatgpt-plus':'ChatGPT Plus','claude-pro':'Claude Pro','chatgpt-go':'ChatGPT Go'};
+ document.getElementById('plan').innerHTML=Object.keys(plans).map(k=>`<option value="${k}">${names[k]||k} 美国区约¥${plans[k].us[0].cny}/月</option>`).join('');
+ calc();
+}
+function calc(){
+ if(!models.length)return;
+ const m=models[document.getElementById('model').value];
+ const inp=+document.getElementById('inp').value||0,out=+document.getElementById('out').value||0;
+ const usd=inp*10000/1e6*m.input_usd_per_1m_tokens+out*10000/1e6*m.output_usd_per_1m_tokens;
+ const plan=plans[document.getElementById('plan').value],cny=plan.us[0].cny;
+ document.getElementById('result').innerHTML=`<strong>${m.provider} ${m.model}</strong><br>每月输入${fmt(inp)}万 + 输出${fmt(out)}万 Token<br>API成本约 <strong>$${fmt(usd)}/月</strong>（入$${m.input_usd_per_1m_tokens}、出$${m.output_usd_per_1m_tokens} 每百万Token）<br>对比会员月费约 <strong>¥${fmt(cny)}/月</strong>（美国区折算）<br><small>会员与API不等价，仅成本参考；汇率与价格见数据源。</small>`;
+}
+document.addEventListener('input',calc);
+load();
+</script>
+</main></body></html>
