@@ -147,7 +147,7 @@ class PublicPages(unittest.TestCase):
             with self.subTest(u=u):
                 self.assertIn('class="own-strip"',main)
                 self.assertIn('class="own-offer"',main)
-                self.assertIn('/goods/G25645664',main)
+                self.assertIn('/goods/G36650209',main)
                 self.assertIn('去 16688 购买',main)
         self.assertIn('Shuka Planet store',doc('/en/card-declined/'))
         self.assertNotIn('class="own-offer"',doc('/api/schema/').split('<main',1)[1])
@@ -155,7 +155,7 @@ class PublicPages(unittest.TestCase):
             self.assertNotIn('class="own-strip"',doc(u))
         # The renewal tool is built separately and leads with the own listing as well.
         renew=doc('/tools/renewal-reminder/').split('<main',1)[1].split('</main>',1)[0]
-        self.assertIn('/goods/G25645664',renew)
+        self.assertIn('/goods/G36650209',renew)
         self.assertIn('去 16688 购买',renew)
         # A plan without an own listing says so and sends the reader to the store.
         missing=[p for p in self.m['products'] if p['price'] is None]

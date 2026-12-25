@@ -56,7 +56,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 SITE_URL = "https://shukaplanet.com/"
 REPO_URL = "https://github.com/xwdeshenghuo/ai-subscription-price-compare"
 # Plus ¥122 商品直达页:2026-12-09 经 CardNav 店铺页核实收录
-OWN_PLUS_URL = "https://www.16688.com.cn/goods/G25645664"
+OWN_PLUS_URL = "https://www.16688.com.cn/goods/G36650209"
 OWN_SHOP_URL = "https://www.16688.com.cn/shop/S833876"
 TG_CHANNEL_URL = "https://t.me/wzrjjl"
 UMAMI_WEBSITE_ID = ""  # Umami Cloud 免费版 Website ID;留空则不注入统计脚本

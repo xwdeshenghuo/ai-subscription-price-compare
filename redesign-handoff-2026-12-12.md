@@ -12,7 +12,7 @@
 ## 真实数据（必须用，不许示例数据）
 - prices.json：每日 11:02 抓取，meta.fetched_at 为抓取时间，items 为报价行（shop/title/variant/price/stock/platform/url/refreshed）。
 - 分类与标注逻辑在 build_static.py：normalize_category()、mode_of()（直充带质保=分类直充且标题含质保，其余裸低价）。统计口径必须与站内一致，不得自创。
-- 自营：数卡星球 16688 店 Plus ¥122、质保30天，链接 https://www.16688.com.cn/goods/G25645664 ，置顶并标"站长自营"。
+- 自营：数卡星球 16688 店 Plus ¥122、质保30天，链接 https://www.16688.com.cn/goods/G36650209 ，置顶并标"站长自营"。
 - TG：https://t.me/wzrjjl
 - 博客：posts/*.md，/posts/ 列表页已上线。
 
