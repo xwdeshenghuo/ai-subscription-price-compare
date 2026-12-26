@@ -40,7 +40,10 @@ GLYPH = {"guide/chatgpt-go-vs-plus/": "ArrowDownUp", "guide/chatgpt-pro-worth-it
          "guide/gemini-pro-renewal-after-purge/": "RefreshCw",
          "guide/gemini-plus-dual-vs-pro-5x/": "BarChart3",
          "guide/youtube-premium-no-family-lite/": "Headphones",
-         "guide/grok-bot-trial-failed/": "CircleAlert"}
+         "guide/grok-bot-trial-failed/": "CircleAlert",
+         "guide/cursor-pro-price-difference/": "ChartNoAxesCombined",
+         "guide/chatgpt-plus-annual-vs-monthly/": "CalendarDays",
+         "guide/claude-pro-drop-renewal/": "Shield"}
 
 
 def facts(m):
@@ -83,7 +86,37 @@ def facts(m):
                         + [p.get("updated") for p in (m.get("own_data") or {}).get("products", [])]
                         if d] or [CHECKED]),
         "gemini_market": gm,
+        "claude_market": _category_market("claude-pro"),
+        "cursor_market": _category_market("cursor-pro"),
+        "plus_year": ui.money(plus * 12),
+        "plus_year_exposure": ui.money(plus * 10),
+        "median_year": (ui.money(m["summary"]["median"] * 12)
+                        if m["summary"]["median"] is not None else None),
+        "dedup_year": ui.money(dedup_n * 12) if dedup_n is not None else None,
+        "bundle": price("bundle-premium") if "bundle-premium" in own else None,
     }
+
+
+def _category_market(slug):
+    """任意品类当日样本(api/categories.json,每日4轮采集);读不到返回None,页面不写死旧数。"""
+    try:
+        with open(os.path.join(BASE, "api", "categories.json"), encoding="utf-8") as fh:
+            g = json.load(fh)["categories"][slug]
+        money_or_none = lambda v: ui.money(v) if v is not None else None
+        return {"date": g["fetched_at"][:10], "count": g["count"], "shops": g["shops"],
+                "all_median": ui.money(g["all"]["median"]),
+                "all_min": ui.money(g["all"]["min"]), "all_max": ui.money(g["all"]["max"]),
+                "q1": money_or_none(g["distribution"]["all"]["q1"]),
+                "q3": money_or_none(g["distribution"]["all"]["q3"]),
+                "direct_count": g["direct"]["count"],
+                "direct_median": money_or_none(g["direct"]["median"]),
+                "direct_min": money_or_none(g["direct"]["min"]),
+                "direct_max": money_or_none(g["direct"]["max"]),
+                "finished_count": g["finished"]["count"],
+                "finished_median": money_or_none(g["finished"]["median"]),
+                "delivery": g.get("delivery_counts") or {}}
+    except Exception:
+        return None
 
 
 def _gemini_market():
@@ -840,9 +873,193 @@ def page_grok_bot_trial(m, f, date_str):
                                      related="grok-premium")
 
 
+def page_cursor_price_difference(m, f, date_str):
+    """GEO长尾(2026-12-27):Cursor Pro价差。核心真实结构:当日样本本人直充带质保为0,
+    低价档主体是额度包而非订阅;三合一不含独立Cursor Pro订阅,明示不冒充。"""
+    path = "guide/cursor-pro-price-difference/"
+    checked, cm, bundle = f["checked"], f["cursor_market"], f["bundle"]
+    if cm:
+        quota = cm["delivery"].get("额度包", 0)
+        market = (f"{cm['date']}本站{cm['count']}条Cursor公开报价({cm['shops']}家店):全样本中位{cm['all_median']}"
+                  f"(四分位{cm['q1']}–{cm['q3']},范围{cm['all_min']}–{cm['all_max']});"
+                  f"按交付方式分,额度包{quota}条、成品账号{cm['finished_count']}条、"
+                  f"待核实{cm['delivery'].get('待核实商品', 0)}条;本人账号直充带质保{cm['direct_count']}条"
+                  + (f",中位{cm['direct_median']}" if cm["direct_median"] else "——当日样本里没有这一档"))
+        quota_row = f"{quota}条/{cm['count']}条({cm['date']}样本)"
+        finished_row = f"{cm['finished_count']}条,中位{cm['finished_median']}({cm['date']}样本)" if cm["finished_median"] else "见Cursor报价报告页"
+        direct_row = (f"{cm['direct_count']}条,中位{cm['direct_median']}({cm['date']}样本)"
+                      if cm["direct_median"] else f"{cm['direct_count']}条({cm['date']}样本,当日无此档报价)")
+    else:
+        market = "当日Cursor品类样本暂缺,市场结构见Cursor报价报告页,不以旧数代替。"
+        quota_row = finished_row = direct_row = "见Cursor报价报告页当日样本"
+    title = "Cursor Pro为什么有的55有的399:额度包不是订阅"
+    answer = (f"先看交付方式再看价:{market}。低价档主体是额度包(买的是用量额度,不是Pro订阅本身),"
+              "和官方Pro订阅不是同一规格,不能只比标价;成品号中位反而更高,贵在账号归属风险。"
+              "官方Pro参考价$20/月(以官网结账页为准)。本站无Cursor Pro自营商品;"
+              + (f"自营三合一{bundle}含Cursor权益但与Grok共享额度、不含独立Cursor Pro订阅,限半价资格免费账号,别买错。" if bundle else ""))
+    body = f"""
+<p class="note">价格口径:{market}。样本为本站每日采集公开报价,分类口径见<a href="/reports/cursor-pro-price-report/">Cursor报价报告</a>;官方参考价$20/月以官网结账页为准,美元价不做汇率换算。自营价{checked}实核(三合一核价日以商品页为准)。</p>
+<h2>价差结构:四种东西,四个价</h2>
+{table(["规格", "当日样本", "你买到的到底是什么"], [
+    ["额度包", quota_row, "用量额度,不是Pro订阅;额度用完即止,订阅状态、模型权限以商家说明为准,逐字核对有效期与适用账号"],
+    ["成品账号", finished_row, "他人注册账号;历史项目与设置不在自己账号,找回/封号风险自担"],
+    ["本人账号直充带质保", direct_row, "充到自己账号且商家写明质保的那一档;当日样本为0时,别拿额度包价当直充价预期"],
+    ["官方Pro订阅", "参考价$20/月,以结账页为准", "本人账号、续费自己掌控;需可用境外支付方式"],
+    ["数卡星球三合一(本站,利益关系明示)", (bundle+",限半价资格免费账号,不可叠加") if bundle else "以店铺页为准", "含Grok Bot+Cursor+X权益,Cursor与Grok共享额度,不含独立Cursor Pro订阅;资格对不上不要硬买"],
+])}
+<h2>怎么选</h2>
+<ul>
+<li><strong>要的是Pro订阅本身:</strong>优先官方;渠道里先问清是订阅、额度包还是成品号,标题没写清的按待核实处理。</li>
+<li><strong>只是额度不够用:</strong>额度包可以算账,但先核有效期、适用账号与退款规则,别把额度包当订阅续费。</li>
+<li><strong>成品号:</strong>只适合临时试用,主力项目不要放在他人账号里。</li>
+<li><strong>已有半价资格:</strong>三合一是共享额度组合,不是独立Cursor Pro;需要独立Pro额度的不要买错这一件。</li>
+</ul>
+<h2>下单前核对</h2>
+<ol>
+<li>交付方式:订阅/额度包/成品号,标题与详情不一致的先停下。</li>
+<li>账号资格:是否限半价资格、是否要求Free状态、能否叠加已有会员。</li>
+<li>质保:保掉订、保额度还是都不保,封号是否在保障内,逐字核对。</li>
+<li>凭证:不要把账号密码或验证码交给商家;索要这些的先核交付方式。</li>
+</ol>
+<p>延伸阅读:<a href="/reports/cursor-pro-price-report/">Cursor报价数据报告</a> · <a href="/guide/cursor-pro-check/">Cursor Pro下单前自查</a> · <a href="/products/cursor-pro/">Cursor Pro价格与购买条件</a> · <a href="/guide/grok-price-difference/">Grok为什么有的25有的64还有219</a></p>
+"""
+    faq = [
+        ("Cursor Pro渠道价为什么比官方便宜那么多?",
+         f"因为规格不同:{market}。低价档主体是额度包,买的是用量不是Pro订阅,不能和官方$20/月参考价直接比。"),
+        ("额度包和Pro订阅有什么区别?",
+         "额度包买的是用量额度,用完即止,不等于开通Pro订阅;订阅是账号档位权益。买之前核对额度有效期、适用账号与商家说明,标题没写清的按待核实处理。"),
+        ("有没有充到自己账号带质保的Cursor Pro?",
+         (f"{cm['date']}本站{cm['count']}条样本中本人账号直充带质保{cm['direct_count']}条" if cm else "见Cursor报价报告页当日样本")
+         + ";当日为0不代表永远没有,下单前看当日样本与商家质保条款,不要拿额度包低价当直充预期。"),
+        ("数卡星球卖Cursor Pro吗?",
+         ("不卖独立Cursor Pro。自营三合一"+bundle+"含Cursor权益但与Grok共享额度、不含独立Cursor Pro订阅,限半价资格免费账号、不可叠加;需要独立Pro的优先官方。" if bundle
+          else "不卖独立Cursor Pro,需要独立Pro的优先官方。")),
+    ]
+    return path, title, answer, page(m, f, path, title, answer, body, faq, date_str,
+                                     related="cursor-pro")
+
+
+def page_plus_annual_vs_monthly(m, f, date_str):
+    """GEO长尾(2026-12-27):Plus年付vs月付总账。官方年付档未核实明示;
+    渠道年付=预付12月,掉订敞口用自营价动态算,不承诺折扣。"""
+    path = "guide/chatgpt-plus-annual-vs-monthly/"
+    plus, checked = f["plus"], f["checked"]
+    title = f"ChatGPT Plus年付多少钱:月付一年{f['plus_year']}总账与预付风险"
+    answer = (f"先算总账再谈折扣:数卡星球自营Plus {plus}/月直充本人账号,连订12个月{f['plus_year']}"
+              f"(非年付套餐,每月到期掉回免费版再买,30天订阅保障,封号不在保障内,{checked}实核);"
+              + (f"市场直充带质保中位{f['median']}/月连订12个月约{f['median_year']},按商家去重中位{f['dedup']}/月约{f['dedup_year']}(低于自营如实并列,{f['asof']}样本{f['count']}条);"
+                 if f["median_year"] else "")
+              + "官方参考价$20/月,官方是否有年付档本站未核实,以官网结账页为准。"
+              f"渠道所谓年付多为一次性预付12个月:质保通常只覆盖前30天,第2个月掉订且无法补开时,敞口可达约{f['plus_year_exposure']}(以自营价示例),先月付验证再谈年付。")
+    body = f"""
+<p class="note">价格口径:自营价{checked}实核;市场中位为{f['asof']}站内{f['count']}条直充带质保样本口径,来源见<a href="/products/chatgpt-plus/">Plus比价页</a>;官方参考价$20/月,年付档未核实,以官网结账页为准,美元价不做汇率换算。</p>
+<h2>一年总账并排(同为12个月)</h2>
+{table(["方案", "12个月总价", "付款与质保边界"], [
+    ["官方月付", "$240/年($20×12,参考价)", "本人账号、续费自己掌控;年付档未核实,结账页没写年付就不要预设存在"],
+    ["数卡星球自营月付连订(本站,利益关系明示)", f["plus_year"]+"("+plus+"×12)", "非年付套餐:每月到期掉回免费版再买,不能提前叠加;30天订阅保障,封号不在保障内;"+checked+"实核"],
+    ["市场直充带质保中位连订(第三方样本)", (f"约{f['median_year']}(中位{f['median']}×12);去重口径约{f['dedup_year']}" if f["median_year"] else "见Plus比价页当日样本"), "两组样本中位乘12的参照账,不是某一家店的年付价;逐店核对质保"],
+    ["渠道年付/预付12个月", "各店不同,先和上面三行比总价再看折扣", "一次性预付:质保天数、掉订补开还是按剩余天数退款、商家存续风险,全部在下单前逐字核对"],
+])}
+<h2>预付年付的风险账</h2>
+<ul>
+<li><strong>质保覆盖期:</strong>多数渠道质保只写30天;预付12个月时,后11个月靠的是商家信用,不是质保条款。</li>
+<li><strong>掉订敞口示例:</strong>以自营价{plus}/月计,预付{f['plus_year']}后第2个月掉订且无法补开,未覆盖部分约{f['plus_year_exposure']};折扣省下的钱先和这个敞口比。</li>
+<li><strong>账号资格变化:</strong>半价资格、地区与风控规则都会变,年付把12个月的规则变化风险一次买断。</li>
+<li><strong>不能叠加:</strong>自营Plus不能提前叠加天数,所谓年付若要求一次充12个月到同一账号,先问清到账方式与到期日显示。</li>
+</ul>
+<h2>怎么选</h2>
+<ul>
+<li><strong>第一次买/换商家:</strong>先月付一个月,验证到账、质保兑现与售后响应,再考虑任何预付。</li>
+<li><strong>已连续月付多月且稳定:</strong>年付只在总价明显低于月付连订、且质保写明覆盖期与退款方式时才算账。</li>
+<li><strong>需要发票报销:</strong>数卡星球为个人卖家,开不了增值税发票;年付大额更要先确认开票再付款。</li>
+</ul>
+<p>延伸阅读:<a href="/guide/plus-renew-early/">Plus没到期能提前续费吗</a> · <a href="/guide/chatgpt-plus-price-difference/">Plus为什么有的80多有的118</a> · <a href="/tools/annual-ai-bill/">年度AI账单生成器</a> · <a href="/tools/subscription-calculator/">订阅回本计算器</a> · <a href="/products/chatgpt-plus/">Plus实时比价</a></p>
+"""
+    faq = [
+        ("ChatGPT Plus年付多少钱?",
+         f"官方参考价$20/月,官方年付档本站未核实,以结账页为准。数卡星球自营{plus}/月连订12个月{f['plus_year']}(非年付套餐,{checked}实核);"
+         + (f"市场直充带质保中位{f['median']}/月连订约{f['median_year']}({f['asof']}样本)。" if f["median_year"] else "市场中位见Plus比价页。")),
+        ("渠道年付比月付便宜,值得买吗?",
+         f"先比总价再看质保覆盖期:质保多只写30天,预付12个月后11个月靠商家信用。第2个月掉订且无法补开时,以自营价示例敞口约{f['plus_year_exposure']}。先月付验证商家,再谈年付。"),
+        ("年付能提前叠加到现有Plus上吗?",
+         "自营Plus不能提前叠加天数,等到期掉回免费版后再买。渠道年付若称可一次叠加12个月,先核对到账方式与订阅页到期日显示,再付款。"),
+        ("年付掉订阅能退款吗?",
+         "以商家下单页条款为准:看清保几天、补开还是按剩余天数退款、是否扣手续费。没写明的按没有处理,不要预设可退。"),
+    ]
+    return path, title, answer, page(m, f, path, title, answer, body, faq, date_str)
+
+
+def page_claude_drop_renewal(m, f, date_str):
+    """GEO长尾(2026-12-27):Claude掉订阅/封号判定与续费成本。
+    只给判定与官方申诉路径,不教绕封;自营质保口径取own_products实核。"""
+    path = "guide/claude-pro-drop-renewal/"
+    claude, checked, cm = f["claude"], f["checked"], f["claude_market"]
+    if cm:
+        market = (f"{cm['date']}本站{cm['count']}条Claude公开报价({cm['shops']}家店)全样本中位{cm['all_median']};"
+                  f"本人账号直充带质保仅{cm['direct_count']}条,中位{cm['direct_median']}"
+                  f"(范围{cm['direct_min']}–{cm['direct_max']});成品账号{cm['finished_count']}条中位{cm['finished_median']}。")
+        direct_row = f"中位{cm['direct_median']}({cm['direct_count']}条,范围{cm['direct_min']}–{cm['direct_max']},{cm['date']}样本)"
+        finished_row = f"中位{cm['finished_median']}({cm['finished_count']}条,{cm['date']}样本)"
+    else:
+        market = "当日Claude品类样本暂缺,市场中位见Claude报价报告页,不以旧数代替。"
+        direct_row = finished_row = "见Claude报价报告页当日样本"
+    title = "Claude Pro掉订阅/被封后怎么办:先判定,再算续费账"
+    answer = (f"先分清三种状态:能登录但降回免费版是掉订阅,无法登录或收到停用通知是封号,开通时被要求身份验证是KYC未过——处理路径完全不同。"
+              f"掉订阅先找原商家按质保处理;数卡星球自营Claude Pro {claude}/月(本人账号,需已通过身份验证,自动发卡自助兑换,"
+              f"掉订优先补订,无法补订按剩余天数扣25%手续费退款,封号不保,{checked}实核)。"
+              f"{market}成品号中位更高且账号不在自己手里,封号后不要靠换成品号硬顶主力号。")
+    body = f"""
+<p class="note">价格口径:自营价{checked}实核;市场样本为本站每日采集公开报价,口径见<a href="/reports/claude-pro-price-report/">Claude报价报告</a>;官方参考价$20/月以官网结账页为准。本页只给判定与合规处理路径,不提供绕封、代过KYC或批量换号方法。</p>
+<h2>第一步:判定你是哪一种</h2>
+{table(["状态", "表现", "处理路径"], [
+    ["掉订阅", "能登录,套餐降回免费版或到期日消失", "先截图订阅页与订单号,找原商家按质保补订或退款;不要在原商家处理前重复购买叠加"],
+    ["封号/停用", "无法登录,或收到账号停用通知", "走官方申诉渠道并保留通知原文;渠道质保通常不保封号,商家承诺包解封的先警惕"],
+    ["KYC未过", "开通/兑换时被要求身份验证且无法完成", "自营Claude要求本人账号已通过身份验证;未过的不要下单,本站不代过KYC"],
+    ["只是额度用完", "能登录、套餐还在,只是用量触顶", "不是掉订:等额度重置或评估升档,不要按掉订找商家补开"],
+])}
+<h2>续费三路成本并排(同为一个月,规格不同不混比)</h2>
+{table(["路线", "月成本", "账号归属与质保边界"], [
+    ["官方正价月付", "$20/月(官方参考价,以结账页为准)", "本人账号;需可用支付方式与身份验证,续费自己掌控"],
+    ["数卡星球自营(本站,利益关系明示)", claude+"/月,自动发卡自助兑换,"+checked+"实核", "本人账号,需已通过KYC;掉订优先补订,无法补订按剩余天数扣25%手续费退款(不含平台支付手续费),封号不保;未注明固定保障天数"],
+    ["市场本人直充带质保(第三方样本)", direct_row, "样本很少,逐店核对质保保掉订还是保封号、退款扣费规则;第三方履约本站不背书"],
+    ["成品账号", finished_row, "他人注册账号,中位反而高于直充;历史记录不在自己账号,找回/封号风险自担"],
+])}
+<h2>自营Claude使用顺序提醒(店铺说明)</h2>
+<ul>
+<li>充值成功后先在Claude网页版正常聊天使用几天,再用Claude Code、桌面版或手机App;店铺说明称刚充值就用Claude Code或桌面版会被官方风控封号,封号不在质保范围。</li>
+<li>不要把账号密码或验证码交给商家;自营为发卡自助兑换,不需要提供密码。</li>
+<li>另行申请官方原路退款的,店铺说明为收到退款后扣除25%再转退;下单前逐字核对商品页条款。</li>
+</ul>
+<h2>掉订/封号后核对清单</h2>
+<ol>
+<li>截图:订阅页套餐与到期日、停用通知原文、订单号与付款记录。</li>
+<li>先判定状态(上表),再联系原商家或官方申诉,不要同时多头重复购买。</li>
+<li>续费前确认KYC状态与账号资格;资格对不上不要硬买。</li>
+<li>先买一个月验证到账与售后,不要年付或预付多月。</li>
+</ol>
+<p>延伸阅读:<a href="/guide/claude-risk/">Claude封号与风控排查</a> · <a href="/guide/claude-pro-check/">Claude Pro购买前自查</a> · <a href="/guide/claude-pro-price-difference/">Claude为什么有的120有的153还有324</a> · <a href="/reports/claude-pro-price-report/">Claude报价数据报告</a> · <a href="/products/claude-pro/">Claude Pro价格与购买条件</a></p>
+"""
+    faq = [
+        ("Claude Pro掉订阅和封号怎么区分?",
+         "能登录但降回免费版是掉订阅,找原商家按质保补订或退款;无法登录或收到停用通知是封号,走官方申诉,渠道质保通常不保封号。只是额度用完、套餐还在的,两者都不是。"),
+        ("Claude掉订阅后最稳的续法是什么?",
+         f"本人账号月付:官方参考价$20/月;数卡星球自营{claude}/月(需已通过KYC,掉订优先补订,无法补订按剩余天数扣25%手续费退款,封号不保,{checked}实核)。{market}"),
+        ("Claude被封后买成品号顶上行吗?",
+         f"不建议当主力:{market}成品号中位高于本人直充,且账号与历史记录不在自己手里,找回或再封无保障。先走官方申诉,主力号用本人账号。"),
+        ("没过KYC能买自营Claude吗?",
+         "不能。自营Claude要求本人账号已通过身份验证(KYC),未过的不要下单;本站不代过KYC,承诺包过的商家先警惕。"),
+        ("刚充值Claude要注意什么?",
+         "店铺说明:先在Claude网页版正常聊天使用几天,再用Claude Code、桌面版或手机App;刚充值就用Claude Code或桌面版会被官方风控封号,封号不在质保范围。"),
+    ]
+    return path, title, answer, page(m, f, path, title, answer, body, faq, date_str,
+                                     related="claude-pro")
+
+
 BUILDERS = [page_go_vs_plus, page_pro_worth_it, page_youtube_cheap,
             page_payment_failed, page_alipay_wechat, page_gemini_purge_renewal,
             page_gemini_plus_dual, page_youtube_no_family, page_grok_bot_trial,
+            page_cursor_price_difference, page_plus_annual_vs_monthly,
+            page_claude_drop_renewal,
             page_calculator, page_annual_bill]
 
 
