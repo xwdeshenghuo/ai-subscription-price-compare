@@ -38,7 +38,8 @@ GLYPH = {"guide/chatgpt-go-vs-plus/": "ArrowDownUp", "guide/chatgpt-pro-worth-it
          "guide/ai-subscription-alipay-wechat/": "CircleDollarSign",
          "tools/subscription-calculator/": "Calculator", "tools/annual-ai-bill/": "ReceiptText",
          "guide/gemini-pro-renewal-after-purge/": "RefreshCw",
-         "guide/gemini-plus-dual-vs-pro-5x/": "BarChart3"}
+         "guide/gemini-plus-dual-vs-pro-5x/": "BarChart3",
+         "guide/youtube-premium-no-family-lite/": "Headphones"}
 
 
 def facts(m):
@@ -686,9 +687,67 @@ calc();
                                      faq, date_str, kind="工具")
 
 
+def page_youtube_no_family(m, f, date_str):
+    """GEO长尾(2026-12-26需求帖e批选题5):拒家庭组人群,Lite vs Premium。
+    权益差引YouTube官方帮助口径(2026-12-26检索);美区价多源冲突明示未核实;
+    本站无YouTube第三方报价样本,不编中位;自营需密码,按本站标准不建议。"""
+    path = "guide/youtube-premium-no-family-lite/"
+    youtube, checked = f["youtube"], f["checked"]
+    title = "YouTube Premium不想加家庭组怎么买:Lite和Premium差在哪"
+    answer = ("不想加家庭组,就只剩本人账号两档:Premium Lite便宜一截,大多数普通视频无广告、"
+              "可后台播放和下载,但音乐内容、Shorts、搜索浏览仍可能有广告,且不含YouTube Music Premium;"
+              "Premium全品类无广告并含Music。美区公开口径Lite $8.99/月、Premium $15.99/月"
+              "(2026-11-23公开来源读数,本站未在官网结账页核实,Premium另有$13.99等说法并存,以结账页为准)。"
+              f"数卡星球自营{youtube}/月为人工充值、商品说明要求提供账号密码,按本站标准不建议;"
+              "月抛成品号更便宜,但每月换号、订阅与观看记录不在自己账号。")
+    body = f"""
+<p class="note">口径:{checked}实核自营价;Lite/Premium权益差为YouTube官方帮助页口径(2026-12-26检索);美区价$8.99/$15.99为2026-11-23公开来源读数,本站未在官网结账页核实,Premium美区价另有$13.99/$16.99说法并存,美元价不做汇率换算,以你账号地区结账页为准。本站暂无YouTube第三方报价样本,不给市场中位,不拿论坛价冒充行情。</p>
+<h2>Lite和Premium差在哪(官方帮助口径)</h2>
+{table(["权益", "Premium Lite", "Premium"], [
+    ["普通视频广告(游戏/新闻/教程等)", "大多数无广告", "无广告"],
+    ["音乐内容/Shorts/搜索浏览广告", "仍可能出现", "无广告"],
+    ["后台播放与下载", "大多数视频可用;音乐与Shorts不可用", "可用(含音乐)"],
+    ["YouTube Music Premium", "不含", "含"],
+    ["继续观看/自动跳过/待播清单/高音质画质", "不含", "含(以地区与设备为准)"],
+    ["美区月价(公开口径,未核实)", "$8.99/月", "$15.99/月(另有$13.99等说法)"],
+])}
+<p>一句话判定:主要看教程、游戏、新闻、博主长视频且不听YouTube Music的,Lite够用;天天听歌、刷Shorts、要音乐后台播放的,Lite省下的钱买不到你要的权益,直接Premium。</p>
+<h2>拒家庭组后,四条路并排</h2>
+{table(["路径", "价格口径", "账号归属与代价"], [
+    ["官方Lite个人版", "美区公开口径$8.99/月,未核实,以结账页为准", "本人账号;需账号地区支持Lite且有可用支付方式,地区不支持则买不到"],
+    ["官方Premium个人版", "美区公开口径$15.99/月,未核实(另有$13.99说法)", "本人账号;权益最全,学生价需SheerID验证资格"],
+    ["月抛/成品号(第三方)", "论坛用户报告约$2/月,未核实,非本站行情", "他人账号每月换:订阅列表、观看记录、推荐都不在自己账号,卖家找回或掉订无保障"],
+    ["数卡星球自营(本站,利益关系明示)", youtube+"/月,人工充值,店铺标注质保一个月,"+checked+"实核", "商品说明要求提供账号密码,按本站标准不建议;不要把密码或验证码交给任何商家"],
+])}
+<h2>下单前核对</h2>
+<ol>
+<li>先在自己账号的会员页看可选方案:地区不支持Lite时页面不会给入口,别为Lite去买跨区号。</li>
+<li>算清你看的是什么:音乐+Shorts占比高就别选Lite,省一半价、广告照看。</li>
+<li>家庭组不是个人版:席位挂在组长账号下,被移除无保障;你已明确不要,就别被低价席位拉回去。</li>
+<li>任何要账号密码、验证码的卖家先停下,包括本站自营这一件;官方开通只需要自己的支付方式。</li>
+<li>跨区低价档与账号地区不符可能被清退,只作风险说明,本站不提供跨区教程。</li>
+</ol>
+<p>延伸阅读:<a href="/guide/youtube-premium-cheap/">YouTube Premium便宜订阅方法与低价区风险</a> · <a href="/guide/youtube-premium-check/">YouTube Premium下单前检查</a> · <a href="/products/youtube-premium/">YouTube Premium价格与购买条件</a> · <a href="/guide/gemini-pro-renewal-after-purge/">Gemini优惠被清退后怎么续</a></p>
+"""
+    faq = [
+        ("不想加家庭组,YouTube Premium怎么买?",
+         "只剩本人账号两档:Premium Lite(美区公开口径$8.99/月,未核实)或Premium($15.99/月,另有$13.99说法,以结账页为准),前提是账号地区支持且有可用支付方式。月抛成品号约$2/月为论坛用户报告、未核实,代价是每月换号、记录不在自己账号。"),
+        ("Premium Lite和Premium差在哪?",
+         "Lite大多数普通视频无广告、可后台播放和下载,但音乐内容、Shorts、搜索浏览仍可能有广告,音乐不可后台/下载,不含YouTube Music Premium和继续观看等附加功能;Premium全品类无广告并含Music(YouTube官方帮助口径,2026-12-26检索)。"),
+        ("Lite能后台听歌吗?",
+         "不能。Lite的后台播放与下载不适用于音乐内容(含官方MV、Art Track、儿歌及含音乐合作伙伴内容的用户视频)和Shorts;要后台听歌选Premium。"),
+        ("月抛账号为什么便宜,能长期用吗?",
+         "便宜在账号不是你的:每月换一个成品号,订阅、观看记录、推荐算法都不积累,卖家找回或掉订时无保障。只适合临时看,不适合当主力账号。"),
+        ("数卡星球的YouTube自营值得买吗?",
+         f"自营{youtube}/月为人工充值、店铺标注质保一个月({checked}实核),但商品说明要求提供账号密码,按本站标准不建议。不要把密码或验证码交给任何商家,优先官方渠道。"),
+    ]
+    return path, title, answer, page(m, f, path, title, answer, body, faq, date_str,
+                                     related="youtube-premium")
+
+
 BUILDERS = [page_go_vs_plus, page_pro_worth_it, page_youtube_cheap,
             page_payment_failed, page_alipay_wechat, page_gemini_purge_renewal,
-            page_gemini_plus_dual, page_calculator, page_annual_bill]
+            page_gemini_plus_dual, page_youtube_no_family, page_calculator, page_annual_bill]
 
 
 def home_row(entry):
