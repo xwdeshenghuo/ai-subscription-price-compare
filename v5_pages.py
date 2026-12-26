@@ -105,7 +105,7 @@ def support(m):
     <p>开通后不支持无理由退款或换号。另行申请官方退款时，需待店铺实际收到退款，扣除 20% 手续费后转退。其他商品的保障范围和退款规则请查看对应商品详情。</p>
     <h2 id="method">报价来源与分类</h2>
     <p>市场报价采自 CardNav 公开列表与站内补充记录。按现有严选规则筛选来源及样本，再根据标题与规格识别商品。最近采集于 {m['asof'][:16].replace('T',' ')}（北京时间）。库存未知时不推定有货。</p>
-    <p>自营报价来自 16688 数卡星球店铺，核对日期为 {m['own_data']['updated']}。与原页有差异时，请以原交易页的商品规格、价格及库存为准。官方价格是对应档位的参考值，实际币种和税费依当地结算页而定。</p>
+    <p>自营报价来自 16688 数卡星球店铺，逐件核对，最新核价日期为 {ui.own_checked(m)}，每件日期见对应商品页。与原页有差异时，请以原交易页的商品规格、价格及库存为准。官方价格是对应档位的参考值，实际币种和税费依当地结算页而定。</p>
     <ul><li><b>本人账号直充</b>在已有账号上开通。成品账号交付另一个账号，共享账号由多人使用。</li>
     <li><b>资格型商品</b>有明确前置条件，额度包按使用量计费。信息不清或互相矛盾的记录列为待核实商品。</li>
     <li><b>直充带质保</b>仅计算交付给本人账号、明确写明质保且符合统计规则的样本。中位价取排序后的中间值，偶数条取中间两项的平均值。其余在裸低价组单独查看，部分也标有质保。</li></ul>
@@ -122,10 +122,11 @@ def support(m):
 def catalog(m):
     rows=[]
     for p in m['products']:
-        rows.append(f'''<a class="catalog-row" href="{path(p)}">{ui.logo(p['id'])}
+        buy=ui.store_link(p,True,with_price=True) if ui.buyable(p) else ''
+        rows.append(f'''<div class="catalog-row"><a class="catalog-main" href="{path(p)}">{ui.logo(p['id'])}
         <strong>{esc(p['name'])}</strong><span>{esc(p['conditions']).replace(',', '，')}{ui.conflict(p)}</span>
-        <b>{ui.money(p['price'])}</b>{icon('ChevronRight')}</a>''')
-    main=intro('全部订阅与额度','自营售价 · '+m['own_data']['updated']+'　进入详情查看交付条件与官方渠道。',ui.search())
+        <b>{ui.money(p['price'])}</b>{icon('ChevronRight')}</a>{buy}</div>''')
+    main=intro('全部订阅与额度','自营售价 · 逐件核价至 '+ui.own_checked(m)+'　可直接购买，或进入详情查看交付条件与官方渠道。',ui.search())
     return shell('/products/','订阅商品与价格目录','比较不同订阅的自营售价、适用条件、额度及官方渠道。',main+'<div class="paper catalog">'+''.join(rows)+'</div>','/#quotes',crumb='订阅比价')
 
 def directory(items,blog=False):

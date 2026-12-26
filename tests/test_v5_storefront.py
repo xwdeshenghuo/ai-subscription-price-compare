@@ -31,7 +31,7 @@ class PublicPages(unittest.TestCase):
                     shown=p['terms'].replace('开通后 30 天内，','保障从开通当天算起。') if p['id'] in ('chatgpt-plus','chatgpt-go') and p['warranty']=='30天' else p['terms']
                     self.assertIn(shown,text)
                     if store_link(p):
-                        self.assertEqual(text.count(store_link(p)),2)
+                        self.assertEqual(text.count(store_link(p,with_price=True)),2)
                 else:
                     # Nothing in the page body points at a shop listing; the footer is site-wide.
                     self.assertNotIn('/goods/',text.split('<main',1)[1].split('</main>',1)[0])

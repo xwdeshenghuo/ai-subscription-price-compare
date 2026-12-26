@@ -172,7 +172,7 @@ def hot_list(m):
        <b>{money(p['price'])}</b><small>/ {esc(p['period'])}</small>{icon('ChevronRight')}</a>'''
        for p in picks)
     return f'''<section class="paper hot">{section("热门订阅","全部商品","/products/")}
-      {rows}<p class="source-line">自营售价 · {m['own_data']['updated']}　{"部分价格有差异，见详情" if any(conflict(p) for p in m["own"]) else "以商品页为准"}</p></section>'''
+      {rows}<p class="source-line">自营售价 · 逐件核价至 {own_checked(m)}　{"部分价格有差异，见详情" if any(conflict(p) for p in m["own"]) else "以商品页为准"}</p></section>'''
 
 def price_header():
     return f'''<a href="/products/chatgpt-plus/" class="named">{logo(PLUS)}<h2>ChatGPT Plus</h2>{icon('ArrowUpRight')}</a>'''
@@ -201,8 +201,8 @@ def lead(m):
     own=next(p for p in m['products'] if p['id']==PLUS)
     price=money(own['price'])
     warranty=own['warranty']
-    label=f'本人号 · 质保 {warranty}' if re.fullmatch(r'\d+天',warranty) else '查看服务说明'
-    buy=store_link(own,True)
+    label=(f"本人号 · 质保 {warranty} · {own['collected_at'][:10]} 核价" if re.fullmatch(r'\d+天',warranty) else '查看服务说明')
+    buy=store_link(own,True,with_price=True)
     return f'''<section class="paper main-price">
        <div class="sec-head">{price_header()}{median_note(m)}</div>
        <div class="focus-data dual-price">
@@ -514,13 +514,19 @@ def buyable(p):
     in_stock=bool(stock) and not stock.startswith(('缺','无货','以商品页'))
     return in_stock and bool(listed_link(p)) and not p.get('credentials_required') and not conflict(p)
 
-def store_link(p, compact=False):
+def own_checked(m):
+    """Latest per-item own price check date; items are checked on different days."""
+    return max((p['collected_at'][:10] for p in m['own'] if p.get('collected_at')), default=m['own_data']['updated'])
+
+def store_link(p, compact=False, with_price=False):
     """Link only to the matching own listing."""
     url=listed_link(p)
     if not url:
         return ''
     offer=buyable(p)
     label=('去 16688 购买' if compact else '16688 自营购买') if offer else '16688 自营详情'
+    if with_price and offer:
+        label=f"{money(p['price'])} {label}"
     return btn(label,url,'btn primary' if offer else 'btn','ArrowUpRight','own_product_click',p['id'],'16688')
 
 def selling_points(p):
@@ -554,18 +560,19 @@ def own(m):
         <div class="listing-value">{money(p["price"])} <small>/ {esc(p['period'])}</small></div>
         <p>{esc(desc)}{conflict(p)}</p>
         <dl><div><dt>交付方式</dt><dd>{esc(p['fulfillment'])}</dd></div><div><dt>售后保障</dt><dd>{esc(p['warranty'])}</dd></div>
-        <div><dt>库存状态</dt><dd>{esc(p['stock'])}</dd></div></dl>{usage}{more}
-        <div class="spread">{detail}{store_link(p,True)}</div></article>''')
+        <div><dt>库存状态</dt><dd>{esc(p['stock'])}</dd></div>
+        <div><dt>核价日期</dt><dd>{esc(p['collected_at'][:10])}</dd></div></dl>{usage}{more}
+        <div class="spread">{detail}{store_link(p,True,with_price=True)}</div></article>''')
     after=btn('售后与退款','/support/#terms','btn','ArrowRight','support_click')
-    body=intro('自营商城',f'由数卡星球独立提供服务 · {m["own_data"]["updated"]} 核对 · 价格与库存以 16688 商品页为准',after)
+    body=intro('自营商城',f'由数卡星球独立提供服务 · 逐件核价至 {own_checked(m)}（每件日期见商品卡）· 价格与库存以 16688 商品页为准',after)
     body+=f'''<div class="shop-filter"><div class="seg">
      <button aria-pressed="true" data-show="all">全部 {len(cards)}</button>
      <button aria-pressed="false" data-show="plans">订阅服务</button><button aria-pressed="false" data-show="credits">额度包</button></div>
      {btn("利益披露","/support/#disclosure",i="ChevronRight")}</div>
+     <div class="listings">{''.join(cards)}</div>
      <section class="paper"><h2>购买前确认</h2><dl><div><dt>账号资格</dt><dd>先看每件商品适用账号；已有有效订阅、自动续费或资格不符时不要下单</dd></div><div><dt>交付与库存</dt><dd>交付方式见商品卡，价格与库存以16688商品页为准</dd></div><div><dt>保障分档</dt><dd>保障范围见商品卡；封号、额度、登录与网络问题通常不在保障内</dd></div><div><dt>续费确认</dt><dd>到期前3天确认是否续费，可用<a href="/tools/renewal-reminder/">续费提醒</a>；Plus不能提前叠加，掉会员后再买</dd></div></dl></section>
      <section class="paper"><h2>能不能拼车共享？先分流再买</h2><dl><div><dt>ChatGPT Plus / Claude Pro</dt><dd>个人订阅，无独立席位。共享登录会共用对话、设置与额度，不要把账号密码给他人；要独享选下方直充到自己账号。</dd></div><div><dt>Gemini / Google AI Pro</dt><dd>家庭组权益以 Google 官方资格与地区为准，成员用各自账号；下单前核对家庭组状态，已有订阅不要叠加。</dd></div><div><dt>多人办公</dt><dd>选官方 Team/Business，每人独立账号；个人拼车省的钱抵不过封号与隐私风险。</dd></div></dl></section>
      <section class="paper"><h2>2人同行，各自独立开通</h2><p>不是合租拼车：两人各自用自己的账号独立下单、独立交付。把下面这段发给朋友或群里，对方从链接进来选品，你不用垫付、不用共享账号。拼单优惠以16688商品页当时活动为准，无活动时按商品页价格下单。</p><button class="btn primary" type="button" onclick="copyPair(this)">复制同行邀请文案</button> <span id="pairMsg" aria-live="polite"></span><script>function copyPair(b){{var t='我准备开AI订阅，数卡星球自营Plus ¥118/月、Gemini ¥117/月、Claude Pro ¥153.36/月，各自独立账号开通不是合租，价格质保以商品页为准，一起看看：https://shukaplanet.com/own/?utm_source=pair&utm_campaign=pair_share';navigator.clipboard.writeText(t).then(function(){{document.getElementById('pairMsg').textContent='已复制，发给朋友即可。'}}).catch(function(){{document.getElementById('pairMsg').textContent=t}})}}</script></section>
-     <div class="listings">{''.join(cards)}</div>
      <p class="method">{icon('Info')}自营订单由数卡星球提供售后。下单前请在商品页核对账号资格、保障范围和退款规则。</p>'''
     return shell('/own/','自营商城','查看数卡星球自营订阅与额度商品的价格、适用账号、交付方式和售后范围。',body,'/own/')
 
@@ -603,7 +610,7 @@ def product(m,p):
     risk=p['requirement'] if listed else REFERENCES.get(pid,steps)
     summary='个人额度包' if p['delivery']=='额度包' else ('月度订阅 · '+p['delivery'] if listed else '套餐与价格参考')
     if pid=='claude-max': summary='月度订阅 · 20x'
-    direct=store_link(p)
+    direct=store_link(p,with_price=True)
     official=btn('官方渠道',p['official_url'],'btn' if direct and not p['credentials_required'] else 'btn primary','ArrowUpRight','official_click',pid,'official')
     actions=(official+direct if p['credentials_required'] else direct+official)
     service=btn('售后说明','/support/#terms','text-link','ChevronRight','support_click',pid)

@@ -10,7 +10,7 @@ import statistics
 import v5_data
 from v5_history import _sources
 from v5_pages import contents
-from v5_site import DOMAIN as SITE, HERE as BASE, btn, esc, icon, money, put, shell, store_link
+from v5_site import DOMAIN as SITE, HERE as BASE, btn, buyable, esc, icon, money, put, shell, store_link
 
 PATH = "reports/chatgpt-plus-price-report/"
 
@@ -203,9 +203,13 @@ def build_report(data, date_str):
     if own and own.get("price") is not None:
         own_cta = (f'<p class="method">{icon("ShieldCheck")}<span>数卡星球自营 ChatGPT Plus {money(own["price"])}/月'
                    f'（{own["collected_at"][:10]} 核价，本人账号直充，{esc(own["warranty"] if own["warranty"].endswith("保障") else own["warranty"]+"保障")}；下单前核对账号资格与退款规则）。</span>'
-                   + store_link(own, True)
+                   + store_link(own, True, with_price=True)
                    + btn("查看购买条件", "/products/chatgpt-plus/", i="ChevronRight",
                          event="article_to_product", pid="chatgpt-plus", channel="site") + '</p>')
+    dock = (f'<div class="phone-dock">{store_link(own, True, with_price=True)}'
+            + btn("购买条件", "/products/chatgpt-plus/", i="ChevronRight",
+                  event="article_to_product", pid="chatgpt-plus", channel="site") + '</div>'
+            if own and buyable(own) else '')
     body = f'''<h2>核心结论速览（{date_str}）</h2>
       <p>面向“国内怎么买最便宜”“本人号直充带质保多少钱”“月付还是年付划算”三类高频问题，以下是基于 {date_str} 公开采样（{s["shops"]} 家店铺、{n} 条严选报价）的直接对照：</p>
       {own_cta}
@@ -238,7 +242,7 @@ def build_report(data, date_str):
       <p>交付和质保依据商品标题、规格与自营台账判断，无法确认的商品标为待核实。本站未逐一验证第三方履约情况，实际支付金额、库存和保障范围以下单时的商家条款为准。</p>
       <p>查看<a href="/api/prices.json">初筛数据 JSON</a> 时，选择 <code>included=true</code> 可复算本报告的严选范围，再选 <code>direct=true</code> 可复算直充带质保组。也可下载<a href="/prices.csv">初筛数据 CSV</a>、<a href="/api/history.json">逐日历史与快照来源</a>或<a href="/reports/chatgpt-plus-price-report.md">报告摘要</a>。引用时请注明数卡星球及采集日期。</p>
       <h2>利益披露</h2><p>{esc(disclosure)}</p>
-      <p>第三方订阅有账号受限或售后承诺无法兑现的风险。核对<a href="/products/chatgpt-plus/" data-event="article_to_product" data-product="chatgpt-plus" data-channel="site" data-category="trend">具体报价与质保条款</a>时，请勿向商家提供密码和验证码。</p>'''
+      <p>第三方订阅有账号受限或售后承诺无法兑现的风险。核对<a href="/products/chatgpt-plus/" data-event="article_to_product" data-product="chatgpt-plus" data-channel="site" data-category="trend">具体报价与质保条款</a>时，请勿向商家提供密码和验证码。</p>{dock}'''
     graph = [
         {
             "@type": "Dataset", "name": title, "description": opening,
@@ -351,7 +355,7 @@ def build_category_reports(data, date_str):
         if own_p and own_p.get("price") is not None:
             cat_cta = (f'<p class="method">{icon("ShieldCheck")}<span>数卡星球自营 {esc(name)} {money(own_p["price"])}/{esc(own_p["period"])}'
                        f'（{own_p["collected_at"][:10]} 核价，{esc(own_p["warranty"] if own_p["warranty"].endswith("保障") else own_p["warranty"]+"保障")}；下单前核对账号资格与退款规则）。</span>'
-                       + store_link(own_p, True)
+                       + store_link(own_p, True, with_price=True)
                        + btn("查看购买条件", f"/products/{pid}/", i="ChevronRight",
                              event="article_to_product", pid=pid, channel="site") + '</p>')
         else:
@@ -361,8 +365,11 @@ def build_category_reports(data, date_str):
                              event="article_to_product", pid=pid, channel="site")
                        + btn("自营商城", "/own/", i="ChevronRight",
                              event="own_product_click", channel="own") + '</p>')
+        dock = (f'<div class="phone-dock">{store_link(own_p, True, with_price=True)}'
+                + btn("购买条件", f"/products/{pid}/", i="ChevronRight",
+                      event="article_to_product", pid=pid, channel="site") + '</div>'
+                if own_p and buyable(own_p) else '')
         body = f'''<h2>核心结论速览（{cm_day}）</h2>
-          <p>{esc(answer)}</p>
           {cat_cta}
           <table><thead><tr><th>购买路线</th><th>参考价 / 中位价</th><th>账号归属</th><th>核心边界与提醒</th></tr></thead>
           <tbody>{route_rows}</tbody></table>
@@ -374,7 +381,7 @@ def build_category_reports(data, date_str):
           {cat_cta}
           <h2>采样方法与利益披露</h2>
           <p>本站按日采集 CardNav 的 {esc(name)} 公开分类页，剔除缺货、仅保首登及异常超低价样本后自动归类统计。完整机器可读快照见 <a href="/api/categories.json">/api/categories.json</a> 与 <a href="/{route.rstrip("/")}.md">Markdown 摘要</a>。</p>
-          <p>数卡星球同时经营自营店，与各厂商无隶属关系。第三方履约与售后以原下单页条款为准，请勿向商家提供密码和验证码。</p>'''
+          <p>数卡星球同时经营自营店，与各厂商无隶属关系。第三方履约与售后以原下单页条款为准，请勿向商家提供密码和验证码。</p>{dock}'''
         graph = [
             {
                 "@type": "Dataset", "name": title, "description": answer,
