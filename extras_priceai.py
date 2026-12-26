@@ -487,6 +487,8 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
 - [ChatGPT Plus 没到期能提前续费吗](https://shukaplanet.com/guide/plus-renew-early/): 不能提前叠加天数，等退回 Free 当天再开，换渠道先关原自动续费防双扣
 - [ChatGPT Plus 为什么有的80多有的118](https://shukaplanet.com/guide/chatgpt-plus-price-difference/): 2026-12-26样本82条，90元以下37条0条本人直充，直充中位124.9元/成品号中位82.5元，价差差在账号归属与资格质保
 - [Gemini Pro 为什么有的20多有的117](https://shukaplanet.com/guide/gemini-pro-price-difference/): 2026-12-26样本75条，带质保本人直充仅3条132–138元/成品号中位78元，低价档是成品号、家庭组与待核实CDK
+- [Claude Pro 为什么有的120有的153，还有324](https://shukaplanet.com/guide/claude-pro-price-difference/): 2026-12-26样本89条，带质保本人直充仅4条139.98–179.99元中位160.39元/成品号58条中位324元规格混杂，最低120元是未注明质保成品号
+- [ChatGPT Plus 能开发票报销吗](https://shukaplanet.com/guide/chatgpt-plus-invoice/): 官网只有英文Invoice、商店只有收据；2026-12-26样本81条仅6条标可开票，本人账号类3条中位112元，自营个人卖家开不了增值税发票
 - [AI 订阅真实履约数据库](%sdatabases/fulfillment/): 记录实际成交价、到账耗时、是否满 30 天与真实售后（API: %sapi/fulfillment.json）
 - [AI 订阅政策与套餐规则变更数据库](%sdatabases/policy-changes/): 追踪大厂档位、权益与计费规则（API: %sapi/policy-changes.json）
 - [AI 会员购买与续费兼容数据库](%sdatabases/renewal-compatibility/): Web / iOS / Google Play 跨渠道切换防重复扣费矩阵（API: %sapi/renewal-compatibility.json）
