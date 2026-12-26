@@ -34,7 +34,7 @@
 <div class="out" id="out"></div>
 <p>直充带质保今日中位价 ¥124.9。完整报价见<a href="../../#quotes">严选报价</a>。</p>
 <script>
-var R=[{"name": "美区", "n": 6, "med": 136.5, "lo": 79.2, "hi": 155.0}, {"name": "菲区", "n": 17, "med": 108.0, "lo": 63.8, "hi": 125.0}];
+var R=[{"name": "美区", "n": 8, "med": 128.0, "lo": 79.2, "hi": 155.0}, {"name": "菲区", "n": 15, "med": 107.0, "lo": 63.8, "hi": 125.0}];
 function calc(){var b=+budget.value||0,p=pref.value;
 var list=R.filter(function(r){return r.med<=b;});
 list.sort(function(a,c){return p==='cheap'?a.med-c.med:c.n-a.n;});
