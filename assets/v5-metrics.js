@@ -18,7 +18,8 @@
   ]);
   const defaults = new Map([
     ['product_view', ['site', 'product']],
-    ['own_product_click', ['own', 'own']],
+    ['own_product_click', ['16688', 'own']],
+    ['own_product_view', ['own', 'own']],
     ['merchant_click', ['merchant', 'unknown']],
     ['official_click', ['official', 'product']],
     ['support_click', ['site', 'guide']],
@@ -238,6 +239,9 @@
 
   function start() {
     mountCheck();
+    // Umami is a deferred script and may land after DOMContentLoaded; flushing
+    // into a missing SDK used to drop early buy clicks silently. Retry briefly.
+    if (!window.umami?.track && pending.length && (start.tries = (start.tries || 0) + 1) <= 20) { setTimeout(start, 250); return; }
     ready = true;
     pending.splice(0).forEach(([name, record]) => send(name, record));
     if (pageProduct) window.shukaTrack('product_view');

@@ -8,7 +8,7 @@ const path = require('node:path');
 const adapter = fs.readFileSync(path.join(__dirname, '../assets/v5-metrics.js'), 'utf8');
 const origin = 'https://shukaplanet.com';
 const expected = [
-  'product_view', 'own_product_click', 'merchant_click', 'official_click', 'support_click',
+  'product_view', 'own_product_click', 'own_product_view', 'merchant_click', 'official_click', 'support_click',
   'compare_filter', 'article_to_product', 'channel_click', 'renewal_reminder',
   'price_alert_create', 'search_query'
 ];

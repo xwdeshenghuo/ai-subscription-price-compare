@@ -428,7 +428,7 @@ def build_category_reports(data, date_str):
                        + btn("查看购买条件", f"/products/{pid}/", i="ChevronRight",
                              event="article_to_product", pid=pid, channel="site")
                        + btn("自营商城", "/own/", i="ChevronRight",
-                             event="own_product_click", channel="own") + '</p>')
+                             event="own_product_view", channel="own") + '</p>')
         dock = (f'<div class="phone-dock">{store_link(own_p, True, with_price=True)}'
                 + btn("购买条件", f"/products/{pid}/", i="ChevronRight",
                       event="article_to_product", pid=pid, channel="site") + '</div>'

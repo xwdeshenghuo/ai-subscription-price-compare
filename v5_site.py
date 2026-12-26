@@ -111,7 +111,7 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
 <script defer src="/assets/market-v5.js"></script>{extra}</head>
 <body id="top"><a class="skip" href="#main">跳至正文</a>
 <header class="mast"><div class="wrap bar">{brand()}<nav aria-label="主导航" id="nav">{links}</nav>
-<div class="actions"><a class="btn primary shop-cta" href="/own/" data-event="own_product_click" data-channel="own">{icon("Store")}自营商城</a>
+<div class="actions"><a class="btn primary shop-cta" href="/own/" data-event="own_product_view" data-channel="own">{icon("Store")}自营商城</a>
 <a class="tg" data-event="channel_click" data-channel="telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/wzrjjl">{icon("Send")} TG 日报</a>
 <a class="btn remind" href="/tools/renewal-reminder/"><span class="bell">{icon("Bell")}</span>续费提醒</a>
 <button class="menu" aria-label="菜单" aria-controls="nav" aria-expanded="false">{icon("Menu")}</button></div></div></header>
@@ -157,7 +157,7 @@ def conflict(p):
     return f'<span class="conflict">{checks["checked"]} 店铺展示 {money(seen)}，与本站报价不同，以店铺展示价为准。</span>'
 
 def product_tile(p):
-    return f'''<a href="{path(p)}" data-product="{p['id']}" data-event="own_product_click" data-channel="own" class="product-tile">
+    return f'''<a href="{path(p)}" data-product="{p['id']}" data-event="own_product_view" data-channel="own" class="product-tile">
        <div class="named">{logo(p['id'])}<h3>{esc(p["name"])}</h3>{icon("ChevronRight")}</div>
        <div class="tile-price">{money(p["price"])} <small>/ {esc(p["period"])}</small></div>
        <p>{esc(p["conditions"]).replace(",","，")}{conflict(p)}</p></a>'''
@@ -167,7 +167,7 @@ def hot_list(m):
     # Homepage picks: listings that do not ask for the buyer's password (see buyable).
     picks=[p for pid in ('claude-pro','gemini-pro','grok-plus','chatgpt-go','grok-premium','codex-credits')
            if (p:=items.get(pid)) and buyable(p)][:4]
-    rows=''.join(f'''<a href="{path(p)}" class="hot-row" data-event="own_product_click" data-product="{p['id']}" data-channel="own">
+    rows=''.join(f'''<a href="{path(p)}" class="hot-row" data-event="own_product_view" data-product="{p['id']}" data-channel="own">
        {logo(p['id'])}<strong>{esc(p['name'])}</strong>
        <b>{money(p['price'])}</b><small>/ {esc(p['period'])}</small>{icon('ChevronRight')}</a>'''
        for p in picks)
@@ -203,17 +203,25 @@ def lead(m):
     warranty=own['warranty']
     label=(f"本人号 · 质保 {warranty} · {own['collected_at'][:10]} 核价" if re.fullmatch(r'\d+天',warranty) else '查看服务说明')
     buy=store_link(own,True,with_price=True)
+    # Same page also shows the by-shop deduped median in the category table;
+    # naming both calibers here stops ¥118 looking cheap against one and
+    # expensive against the other with no explanation.
+    import v5_data as _vd
+    _ds=_vd.summarize_by_shop([q for q in m['quotes'] if q['direct']])
+    dedup=(f"<span>按商家去重中位 {money(_ds['median'])}（{_ds['shops']} 店）</span>"
+           if _ds.get('shops') and _ds.get('median') is not None else '')
     return f'''<section class="paper main-price">
        <div class="sec-head">{price_header()}{median_note(m)}</div>
        <div class="focus-data dual-price">
-         <a class="my-price" href="{path(own)}" data-event="own_product_click" data-channel="own" data-product="{PLUS}">
+         <a class="my-price" href="{path(own)}" data-event="own_product_view" data-channel="own" data-product="{PLUS}">
            <p>自营售价 / 月</p><div class="hero-value">{price}</div>
            <span>{icon("ShieldCheck")}{esc(label)}</span></a>
          <div class="market-price"><p>直充带质保中位价</p><div class="hero-value">{money(s["median"])}</div>
-           {change(m["history"])}</div>
+           {change(m["history"])}{dedup}</div>
          {spark(m["history"])}</div>
        <div class="mini-stats"><span>{s["count"]} 条同类报价<b>{money(s["min"])} – {money(s["max"])}</b></span>
-         {buy}{btn("对比报价","#quotes",i="")}{btn("自营详情",path(own),i="ArrowRight",event="own_product_click",pid=PLUS,channel="own")}</div>
+         {buy}{btn("对比报价","#quotes",i="")}{btn("自营详情",path(own),i="ArrowRight",event="own_product_view",pid=PLUS,channel="own")}
+         <small class="buy-eligibility">下单前确认：个人免费账号、无有效订阅或自动续费 · 自动发货自助充值 · 质保 30 天（封号/违规除外）</small></div>
        </section>'''
 
 
@@ -493,7 +501,7 @@ def home(m):
     # Mobile sticky buy bar, same as the Plus/report pages: the home page is long and
     # its only priced buy CTA sits in the hero, so scrolled readers had no buy path.
     if own_plus and buyable(own_plus):
-        body+=(f'<div class="phone-dock">{store_link(own_plus,True,with_price=True)}'
+        body+=(f'<div class="phone-dock"><small>自营 ¥118 · 本人号直充 · 质保30天 · 需无有效订阅</small>{store_link(own_plus,True,with_price=True)}'
                +btn("购买条件",path(own_plus),i="ChevronRight",
                     event="article_to_product",pid=PLUS,channel="site")+'</div>')
     own_txt=f"自营 ChatGPT Plus {money(own_plus['price'])}/月（{own_plus['collected_at'][:10]} 核价）；" if own_plus and own_plus['price'] is not None else ''
@@ -628,7 +636,11 @@ def product(m,p):
         unit='每月' if p['period']=='月' else '每 '+p['period']
         price_cells+=f'''<div class="our-value"><span>自营售价</span><strong>{money(p['price'])}</strong><small>{esc(unit)}</small></div>'''
     if plus:
-        price_cells+=f'''<div><span>直充带质保中位价</span><strong>{money(m['summary']['median'])}</strong><small>{m['summary']['count']} 条同类报价</small></div>'''
+        import v5_data as _vd2
+        _ds2=_vd2.summarize_by_shop([q for q in m['quotes'] if q['direct']])
+        _dedup2=(f" · 去重中位 {money(_ds2['median'])}（{_ds2['shops']} 店）"
+                 if _ds2.get('shops') and _ds2.get('median') is not None else '')
+        price_cells+=f'''<div><span>直充带质保中位价</span><strong>{money(m['summary']['median'])}</strong><small>{m['summary']['count']} 条同类报价{_dedup2}</small></div>'''
     usd=p['official_price']
     hint='美元 / 月 · 美区' if pid=='youtube-premium' else '美元 / 月'
     price_cells+=f'''<div><span>官方参考价</span><strong>{'$'+number(usd) if usd is not None else '按档位'}</strong><small>{hint if usd is not None else '见官方定价页'}</small></div>'''
@@ -645,7 +657,7 @@ def product(m,p):
         <div><dt>库存状态</dt><dd>{esc(p['stock'])}</dd></div></dl>''' if listed else ''
     caution='<small>商品说明涉及账号密码，请勿分享登录凭据</small>' if p['credentials_required'] else ''
     if not direct:
-        actions+=btn('自营商城','/own/','btn','ChevronRight','own_product_click','','own')
+        actions+=btn('自营商城','/own/','btn','ChevronRight','own_product_view','','own')
     points=selling_points(p)
     eligibility=''
     if (plus and listed and direct and p['stock_count'] != 0 and not p['credentials_required']

@@ -23,7 +23,7 @@ def _own_strip(p,english):
     """One line under the standfirst: the own listing for this topic and a direct link."""
     if not p or not ui.buyable(p):
         return ''
-    name=f'<a href="{path(p)}" data-event="own_product_click" data-channel="own" data-product="{p["id"]}">{esc(p["name"])}</a>'
+    name=f'<a href="{path(p)}" data-event="own_product_view" data-channel="own" data-product="{p["id"]}">{esc(p["name"])}</a>'
     if english:
         text=f'<b>Shuka Planet store</b>{name}<span class="own-price">{ui.money(p["price"])}</span><span>/ month · terms in Chinese</span>'
     else:
@@ -33,7 +33,7 @@ def _own_strip(p,english):
 def _own_card(p,english):
     """Sidebar block for content pages: the buyable own listing, or the reason it is not offered."""
     if p and ui.buyable(p):
-        name=f'<b><a href="{path(p)}" data-event="own_product_click" data-channel="own" data-product="{p["id"]}">{esc(p["name"])}</a></b>'
+        name=f'<b><a href="{path(p)}" data-event="own_product_view" data-channel="own" data-product="{p["id"]}">{esc(p["name"])}</a></b>'
         return (f'<div class="own-offer">{name}<span class="own-price">{ui.money(p["price"])} <small>/ '
                 f'{"month" if english else "月"}</small></span>'
                 +('' if english else f'<small>{esc(p["conditions"])}</small>')
@@ -50,7 +50,7 @@ def _own_card(p,english):
         return f'<div class="own-offer">{name}<small>{note}</small>{btn("Read the notice" if english else "查看说明",path(p))}</div>'
     note='This plan has no own listing yet.' if english else '这款商品暂无自营报价。'
     label='Own store' if english else '逛自营商城'
-    return f'<div class="own-offer"><small>{note}</small>{btn(label,"/own/","btn primary",i="ArrowRight",event="own_product_click",channel="own")}</div>'
+    return f'<div class="own-offer"><small>{note}</small>{btn(label,"/own/","btn primary",i="ArrowRight",event="own_product_view",channel="own")}</div>'
 
 def article(m,url,title,desc,markup,day,kind='指南',footer='',active='/guide/',related=None,faq=(),extra=''):
     """`related` names the product a page is about when the title does not say it; `faq` is the
