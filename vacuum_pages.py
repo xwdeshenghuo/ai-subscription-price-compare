@@ -59,7 +59,10 @@ def facts(m):
                               ["Claude Pro", rounded("claude-pro"), 3]]),
         "median": ui.money(m["summary"]["median"]) if m["summary"]["median"] is not None else "暂无",
         "count": m["summary"]["count"], "asof": m["asof"][:10],
-        "checked": (m.get("own_data") or {}).get("updated") or CHECKED,
+        # Per-listing核价日 can be newer than the ledger file date; quote the newest.
+        "checked": max([d for d in [(m.get("own_data") or {}).get("updated")]
+                        + [p.get("updated") for p in (m.get("own_data") or {}).get("products", [])]
+                        if d] or [CHECKED]),
     }
 
 
@@ -68,7 +71,7 @@ def page(m, f, path, title, answer, body, faq, date_str, kind="指南", related=
     faq_html = "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in faq)
     markup = (body.replace('<p class="note">', '<p class="vac-note">') + OWN
               + "<h2>常见问题</h2>" + faq_html
-              + f'<p class="vac-note">核查日期:{CHECKED}。自营价为{f["checked"]}自家店铺实核,官方价为公开来源检索,'
+              + f'<p class="vac-note">自营价核查日期:{f["checked"]}。自营价为{f["checked"]}自家店铺实核,官方价为公开来源检索,'
                 '标注未核实处以官网结账页为准;价格库存随时变化,下单前以店铺页为准。</p>')
     product = next(p for p in m["products"] if p["id"] == related)
     return article(m, "/" + path, title, answer, markup, date_str,
@@ -250,8 +253,8 @@ def page_alipay_wechat(m, f, date_str):
     plus, go, gemini, claude = f["plus"], f["go"], f["gemini"], f["claude"]
     youtube, grok, checked = f["youtube"], f["grok"], f["checked"]
     answer = (f"ChatGPT官方结账不支持支付宝/微信直接付款(以官网结账页为准);支持支付宝/微信的现实路径是国内渠道代充。"
-              f"数卡星球自营ChatGPT Plus {plus}/月,直充本人账号,只需账号邮箱,不用提供密码、验证码或Session,"
-              f"30天订阅保障(封号不在质保内),个人卖家开不了增值税发票。")
+              f"数卡星球自营ChatGPT Plus {plus}/月,直充本人账号,需个人免费账号,只需账号邮箱,不用提供密码、验证码或Session,"
+              f"自动发货自助充值,30天订阅保障(封号不在质保内),个人卖家开不了增值税发票。")
     body = f"""
 <p class="note">自营价{checked}实核;官方支付方式为公开信息整理,标注未核实处以官网结账页为准;渠道店支付方式以店铺结账页为准。下表为数卡星球自营Plus的公开事实,利益关系明示,不是第三方评测结论。</p>
 <h2>数卡星球ChatGPT Plus代充事实卡</h2>
@@ -259,7 +262,10 @@ def page_alipay_wechat(m, f, date_str):
     ["Plus月费", plus+"/月,直充本人账号(不是成品号、不是共享号)"],
     ["支付方式", "支付宝、微信(以16688店铺结账页显示为准)"],
     ["需要提供的凭证", "只需账号邮箱;不用提供账号密码、邮箱验证码或Session登录凭证"],
+    ["账号资格", "需使用个人免费账号,无有效订阅或自动续费,且没有零元、试用或异常低价开通记录;不符合的不要下单"],
+    ["交付方式", "自动发货,下单后按商品页说明自助完成充值,不用等人工;开通后在订阅设置页核对套餐名称与到期日(本站不承诺具体到账分钟数)"],
     ["质保与售后", "30天订阅保障,质保期内不掉订阅;账号被封不在质保范围内,细则以商品页条款为准"],
+    ["失败与退款", "具体适用条件、退款与开票规则以下单页商品说明为准,下单前逐项核对;已扣款未生效先保留订单号在原订单页联系客服,不要重复付款"],
     ["发票", "个人卖家,开不了增值税发票;需要报销发票的不要下单"],
     ["续费", "不能提前叠加天数,会员到期掉回免费版后再买"],
 ])}
@@ -353,6 +359,10 @@ def page_alipay_wechat(m, f, date_str):
          "质保期内不掉订阅,账号被封不在质保范围内;具体处理方式以商品页条款和订单售后为准,下单前逐字核对。"),
         ("到期后怎么续费?",
          f"掉回免费版后重新下单直充即可,自营{plus}/月;续费前先比价,同一规格直充带质保再比,不要拿成品号低价当续费价。"),
+        ("什么账号能充数卡星球自营Plus?",
+         "需使用个人免费账号,无有效订阅或自动续费,且没有零元、试用或异常低价开通记录。还有会员没到期、或开着自动续费的,先等到期掉回免费版再买。"),
+        ("付款后怎么开通,要等人工吗?",
+         "自动发货,下单后按商品页说明自助完成充值,不用等人工;本站不承诺具体到账分钟数。开通后在ChatGPT订阅设置页核对套餐名称与到期日;已扣款未生效保留订单号在原订单页联系客服,不要重复付款。"),
     ]
     return path, title, answer, page(m, f, path, title, answer, body, faq, date_str)
 

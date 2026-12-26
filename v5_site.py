@@ -23,6 +23,7 @@ LOGOS = {'chatgpt':'openai','claude':'claude-color','youtube':'youtube','gemini'
 TYPES = {'本人账号直充':'direct','成品账号':'account','共享账号':'shared',
          '资格型商品':'eligible','额度包':'credits','待核实商品':'unknown'}
 ITEMS = [
+    ('CircleDollarSign','ChatGPT Plus能用支付宝/微信买吗？','官方不支持直付；代充价格、凭证、质保与开票','/guide/ai-subscription-alipay-wechat/'),
     ('CreditCard','绑卡被拒，先查哪一步？','Your card has been declined',POST_CARD),
     ('CircleAlert','付款未获批准，如何排查？','Payment was not approved',POST_PAY),
     ('RefreshCw','自动续费失败怎么办？','付款方式被移除与重新订阅',POST_RENEW),
