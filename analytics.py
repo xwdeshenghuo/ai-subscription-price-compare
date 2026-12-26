@@ -12,9 +12,15 @@ CLICK_JS = ""  # Older shells import this. head_snippet now includes all handler
 
 # The pre-V5 calculator and other static pages may already have the old footer
 # listener. Remove only our own snippets, never adjacent application scripts.
+# Match the whole marker pair whatever is inside: build_static strips the
+# v5-metrics <script> from hand-written pages before calling inject(), so
+# requiring that script here left an empty marker pair behind on every build.
+# The tempered body never crosses another marker or </head>, so a stray
+# opening marker cannot swallow page content up to some later END.
 _MANAGED = re.compile(
-    re.escape(MARKER) + r"\s*<script defer [^>]*v5-metrics\.js[^>]*></script>.*?"
-    + re.escape(END), re.S)
+    r"(?m:^[ \t]*)?" + re.escape(MARKER)
+    + r"(?:(?!" + re.escape(MARKER) + r"|</head>).)*?"
+    + re.escape(END) + r"(?:[ \t]*\r?\n)?", re.S | re.I)
 _LEGACY = re.compile(
     re.escape(MARKER) + r"\s*<script>\s*\(function\(\)\{\s*document\.addEventListener\("
     + r"""["']click["'](?:(?!</script>).)*order_click.*?</script>""", re.S)
