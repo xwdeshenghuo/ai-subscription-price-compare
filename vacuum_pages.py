@@ -39,7 +39,8 @@ GLYPH = {"guide/chatgpt-go-vs-plus/": "ArrowDownUp", "guide/chatgpt-pro-worth-it
          "tools/subscription-calculator/": "Calculator", "tools/annual-ai-bill/": "ReceiptText",
          "guide/gemini-pro-renewal-after-purge/": "RefreshCw",
          "guide/gemini-plus-dual-vs-pro-5x/": "BarChart3",
-         "guide/youtube-premium-no-family-lite/": "Headphones"}
+         "guide/youtube-premium-no-family-lite/": "Headphones",
+         "guide/grok-bot-trial-failed/": "CircleAlert"}
 
 
 def facts(m):
@@ -64,6 +65,8 @@ def facts(m):
         "go_available": go is not None, "gemini": price("gemini-pro"),
         "claude": price("claude-pro"), "youtube": price("youtube-premium"),
         "grok": price("grok-plus") + "/" + price("grok-premium"),
+        "grok_plus": price("grok-plus"), "grok_premium": price("grok-premium"),
+        "grok_market": _grok_market(),
         "plus_n": ui.number(plus), "diff": int(round(plus - go)) if go is not None else None,
         "preset": json.dumps([["ChatGPT Plus", rounded("chatgpt-plus"), 12],
                               ["Gemini AI Pro", rounded("gemini-pro"), 6],
@@ -96,6 +99,23 @@ def _gemini_market():
                 "finished_count": g["finished"]["count"],
                 "direct_median_n": g["direct"]["median"],
                 "finished_median": ui.money(g["finished"]["median"])}
+    except Exception:
+        return None
+
+
+def _grok_market():
+    """Grok品类当日样本(api/categories.json,每日4轮采集);读不到返回None,页面不写死旧数。"""
+    try:
+        with open(os.path.join(BASE, "api", "categories.json"), encoding="utf-8") as fh:
+            cats = json.load(fh)["categories"]
+        out = {}
+        for key, slug in (("plus", "grok-plus"), ("premium", "grok-premium")):
+            g = cats[slug]
+            out[key] = {"date": g["fetched_at"][:10], "count": g["count"],
+                        "all_median": ui.money(g["all"]["median"]),
+                        "direct_count": g["direct"]["count"],
+                        "direct_median": ui.money(g["direct"]["median"])}
+        return out
     except Exception:
         return None
 
@@ -745,9 +765,85 @@ def page_youtube_no_family(m, f, date_str):
                                      related="youtube-premium")
 
 
+def page_grok_bot_trial(m, f, date_str):
+    """GEO长尾(2026-12-26需求帖e批观察位):Grok Bot试用绑卡失败/掉订阅。
+    试用资格公开来源互相冲突(仅美国 vs 16个国家/地区),一律标未核实;
+    绑卡被拒、第二天掉订为2026-12-24至25日论坛用户报告,不作官方规则;
+    不提供跨区领取教程,不承诺包过。"""
+    path = "guide/grok-bot-trial-failed/"
+    gp, gprem, checked, gm = f["grok_plus"], f["grok_premium"], f["checked"], f["grok_market"]
+    if gm:
+        market = (f"{gm['premium']['date']}样本:Grok Premium {gm['premium']['count']}条全样本中位"
+                  f"{gm['premium']['all_median']}、带质保直充{gm['premium']['direct_count']}条中位"
+                  f"{gm['premium']['direct_median']};Grok Plus {gm['plus']['count']}条全样本中位"
+                  f"{gm['plus']['all_median']}、带质保直充仅{gm['plus']['direct_count']}条中位"
+                  f"{gm['plus']['direct_median']}")
+    else:
+        market = "当日Grok第三方样本暂缺,本站不写死旧中位"
+    title = "Grok Bot 14天免费试用为什么过不了:绑卡失败与第二天掉订阅"
+    answer = ("先分清你领的是哪种试用:公开来源称14天试用是邀请链接的Premium档试用、须网页端绑卡、"
+              "面向新用户,且地区资格说法冲突(仅美国与16个国家/地区两种口径并存,本站未在官网结账页核实);"
+              "中国大陆不在其中一份公开名单内。绑卡被拒、开通后第二天掉订阅均为2026-12-24至25日论坛用户报告,"
+              "官方原因未核实,别连刷卡、别用虚假信息跨区领取。"
+              f"真要长期用Bot:公开口径Premium $30/月含Bot、Plus $8/月不含Bot(未核实,以结账页为准);"
+              f"数卡星球自营Grok Premium CDK {gprem}/月(美区兑换码、不可叠加已有会员、30天订阅提前失效保障、封号不保),"
+              f"自营Grok Plus CDK {gp}/月不含Bot、限美区半价资格。{market}。")
+    body = f"""
+<p class="note">口径:{checked}实核自营价;{market}。14天试用资格、地区名单、$8/$30档位价为2026-12月公开来源检索,说法互相冲突处标未核实,本站未在官网结账页逐项核实,以你账号结账页显示为准;美元价不做汇率换算。绑卡被拒与掉订阅为论坛用户报告,不是官方规则。</p>
+<h2>过不了,先对这五道门槛</h2>
+{table(["门槛", "公开口径(未核实)", "对不上的表现"], [
+    ["是不是邀请试用", "14天试用称须经邀请链接在网页端开通;App内购不参与邀请计划(公开来源说法)", "在App里订阅只会走商店档,页面不显示14天免费"],
+    ["是不是新用户", "称须此前未用过相关试用、近期未付费订阅过Grok/X/Cursor等(口径各源不一)", "结账页只显示常规付费方案,没有$0试用"],
+    ["地区资格", "仅美国与16个国家/地区两种名单并存,冲突未核实;一份名单未含中国大陆", "页面不给试用入口,或绑卡环节被拒"],
+    ["支付卡", "称须网页结账绑卡,试用结束自动转付费;卡的发卡地要求各源说法不一", "国内卡被拒为论坛多例用户报告,原因未核实"],
+    ["邀请名额", "每位推荐人名额上限各源说法不一(10次/每月20次并存)", "链接打开只剩原价方案,别直接按原价付款"],
+])}
+<p>判定法只有一条:提交绑卡前,结账页必须明确显示14天免费试用、当天实付$0和首次扣款日期。没显示这三样,就不是你以为的那个试用,停下别付。另有公开来源称部分账号有7天用量体验入口,与14天邀请试用不是一回事,同样未核实。</p>
+<h2>第二天掉订阅,怎么办</h2>
+<ul>
+<li><strong>先留证:</strong>截图订阅状态页、账单页和绑卡成功记录,记下开通与掉订时间;掉订原因官方未公开说明,本站不猜是资格复核还是支付复核。</li>
+<li><strong>别连刷:</strong>反复换卡、换账号重试只会叠加风控与扣款风险;先查原卡有没有预授权或扣款,试用期被扣款先走官方账单申诉。</li>
+<li><strong>别跨区硬领:</strong>用虚假地区信息、他人卡或脚本领取,掉订与封号风险自担;本站不提供跨区教程,也不承诺包过。</li>
+<li><strong>急用就转正价路径:</strong>试用本就是获客活动,资格对不上时等下一次活动,或按下面总账选付费档,别为免费两周搭上主账号。</li>
+</ul>
+<h2>真要长期用Bot,三条路并排</h2>
+{table(["路径", "价格口径", "资格与质保边界"], [
+    ["官方Premium", "公开口径$30/月含Grok Bot,未核实,以结账页为准", "本人账号;须地区与支付方式可用,Plus档$8/月公开口径不含Bot"],
+    ["数卡星球自营Grok Premium CDK(本站,利益关系明示)", gprem+"/月,"+checked+"实核", "美区兑换码,不可叠加已有会员;保障30天内订阅提前失效,账号封禁不在保障内"],
+    ["数卡星球自营Grok Plus CDK(本站,利益关系明示)", gp+"/月,"+checked+"实核", "不含Bot,限美区半价资格且无有效会员;要Bot别买错这一档"],
+    ["第三方市场参照", market, "全样本含成品号与待核实规格,直充样本很少,中位只作参照不作承诺"],
+])}
+<p>自营价如实并列:Premium自营{gprem}低于当日直充中位、Plus自营{gp}高于当日直充中位(样本条数见上),本站不置顶作弊。另有含Bot的三合一档限半价资格免费账号、不可叠加,价格与在售以店铺页为准,资格对不上不要硬买。</p>
+<h2>下单/绑卡前核对</h2>
+<ol>
+<li>结账页没写14天免费、$0和首次扣款日,就不要绑卡。</li>
+<li>先确认你要的是Bot:Plus档不含Bot,买错档不退差价的风险先想清。</li>
+<li>已有会员别叠加兑换码;半价资格档先核资格再付款。</li>
+<li>质保只保订阅提前失效,不保封号;不要把账号密码或验证码交给任何商家。</li>
+<li>试用转付费前设提醒:公开口径称到期自动扣款,取消时限以账单页为准。</li>
+</ol>
+<p>延伸阅读:<a href="/guide/grok-check/">Grok Plus与Premium适用条件区别</a> · <a href="/guide/grok-price-difference/">Grok为什么有的25有的64还有219</a> · <a href="/products/grok-premium/">Grok Premium价格与购买条件</a> · <a href="/guide/error-card-declined/">绑卡被拒排查</a></p>
+"""
+    faq = [
+        ("Grok Bot 14天免费试用为什么我领不了?",
+         "公开来源称该试用须经邀请链接网页端绑卡、面向新用户,且地区资格说法冲突(仅美国与16个国家/地区并存,本站未核实);一份名单未含中国大陆。结账页不显示14天免费与当天$0,就说明当前账号/链接不符合,不要按原价付款。"),
+        ("Grok Bot试用绑国内卡为什么被拒?",
+         "2026-12-24至25日论坛多例用户报告国内卡被拒、个别称走Google Play才过,均为用户报告、官方原因未核实;另有公开来源称App内购不参与邀请试用。别连刷换卡,先核结账页是否显示试用资格。"),
+        ("试用开通第二天掉订阅是怎么回事?",
+         "论坛有第二天掉订阅多例用户报告,官方未公开说明原因,本站不猜是资格还是支付复核。先截图留证、查原卡扣款与预授权,被扣款走官方账单申诉,不要反复换号重试。"),
+        ("Grok Plus含Bot吗?",
+         f"公开口径称Plus $8/月不含Grok Bot、Premium $30/月才含(未核实,以结账页为准)。本站自营Grok Plus CDK {gp}/月同样不含Bot且限美区半价资格,要Bot看Premium档。"),
+        ("数卡星球的Grok Premium质保保什么?",
+         f"自营{gprem}/月为美区兑换码、不可叠加已有会员({checked}实核),保障30天内订阅提前失效,账号封禁不在保障内,不承诺永不封号。"),
+    ]
+    return path, title, answer, page(m, f, path, title, answer, body, faq, date_str,
+                                     related="grok-premium")
+
+
 BUILDERS = [page_go_vs_plus, page_pro_worth_it, page_youtube_cheap,
             page_payment_failed, page_alipay_wechat, page_gemini_purge_renewal,
-            page_gemini_plus_dual, page_youtube_no_family, page_calculator, page_annual_bill]
+            page_gemini_plus_dual, page_youtube_no_family, page_grok_bot_trial,
+            page_calculator, page_annual_bill]
 
 
 def home_row(entry):
