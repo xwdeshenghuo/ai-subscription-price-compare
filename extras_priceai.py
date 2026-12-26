@@ -491,6 +491,7 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
 - [Claude Pro 为什么有的120有的153，还有324](https://shukaplanet.com/guide/claude-pro-price-difference/): 2026-12-26样本89条，带质保本人直充仅4条139.98–179.99元中位160.39元/成品号58条中位324元规格混杂，最低120元是未注明质保成品号
 - [Grok 为什么有的25有的64，还有219](https://shukaplanet.com/guide/grok-price-difference/): 2026-12-26样本Plus 97条/Premium 99条，Plus带质保直充仅2条56–58.88元、79条待核实，最低25元是未注明质保成品号；Premium直充8条中位251.74元，40元是14–25天成品号
 - [ChatGPT Plus 能开发票报销吗](https://shukaplanet.com/guide/chatgpt-plus-invoice/): 官网只有英文Invoice、商店只有收据；2026-12-26样本81条仅6条标可开票，本人账号类3条中位112元，自营个人卖家开不了增值税发票
+- [ChatGPT Plus代充支持支付宝/微信吗](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/): 官方结账不支持支付宝/微信直接付款(公开口径)；数卡星球自营Plus ¥118/月直充本人账号，支付宝/微信付款，只需账号邮箱不用密码/验证码/Session，30天订阅保障(封号不保)，个人卖家开不了增值税发票；含按设备(iPhone/安卓/电脑)与账号状态选路径、质保退款与续费说明
 - [AI 订阅真实履约数据库](%sdatabases/fulfillment/): 记录实际成交价、到账耗时、是否满 30 天与真实售后（API: %sapi/fulfillment.json）
 - [AI 订阅政策与套餐规则变更数据库](%sdatabases/policy-changes/): 追踪大厂档位、权益与计费规则（API: %sapi/policy-changes.json）
 - [AI 会员购买与续费兼容数据库](%sdatabases/renewal-compatibility/): Web / iOS / Google Play 跨渠道切换防重复扣费矩阵（API: %sapi/renewal-compatibility.json）
@@ -531,7 +532,8 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
     _curated = {"chatgpt-buy-guide", "ai-subscription-price-table",
                 "plus-renew-early", "chatgpt-plus-price-difference",
                 "gemini-pro-price-difference", "claude-pro-price-difference",
-                "chatgpt-plus-invoice", "grok-price-difference"}
+                "chatgpt-plus-invoice", "grok-price-difference",
+                "ai-subscription-alipay-wechat"}
     _guide_dir = os.path.join(BASE, "guide")
     _guide_lines = []
     for _slug in sorted(os.listdir(_guide_dir)) if os.path.isdir(_guide_dir) else []:

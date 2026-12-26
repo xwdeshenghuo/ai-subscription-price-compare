@@ -280,13 +280,36 @@ def page_alipay_wechat(m, f, date_str):
     ["YouTube Premium", "不支持(公开口径)", "支持,以店铺结账页为准", youtube+"/月,人工充值需账号密码,不建议"],
     ["Grok Plus/Premium", "未核实", "支持,以店铺结账页为准", grok+",CDK质保30天"],
 ])}
+<h2>按设备和账号状态选开通路径</h2>
+{table(["你的情况", "开通路径", "说明"], [
+    ["iPhone/iPad", "App Store内购或渠道代充",
+     "内购走苹果账户付款方式,地区与礼品卡限制以苹果商店页为准;只有支付宝/微信且内购走不通的,渠道代充直充本人账号,只需邮箱"],
+    ["安卓手机", "Google Play内购或渠道代充",
+     "内购走Google Play付款方式,以商店结账页为准;没有可用境外支付方式的,渠道代充直充本人账号,只需邮箱"],
+    ["电脑网页版", "官网订阅或渠道代充",
+     "官网结账不支持支付宝/微信直接付款(公开口径);有境外支付卡优先官网,只有支付宝/微信走渠道代充"],
+    ["已有免费版账号", "直充本人账号",
+     "下单时填账号邮箱即可,不用提供密码、验证码或Session;开通后在订阅设置页核对套餐与到期日"],
+    ["Plus还没到期", "等到期掉回免费版再买",
+     "代充不能提前叠加天数,未到期下单可能无法到账或覆盖剩余天数;详见<a href=\"/guide/plus-renew-early/\">Plus没到期能提前续费吗</a>"],
+    ["还没有ChatGPT账号", "先自己注册免费账号再直充",
+     "不要买成品号当主力号:账号归属与原始邮箱不在自己手里,有找回风险;先注册本人账号,再直充"],
+])}
 <h2>怎么选</h2>
 <ul>
 <li><strong>有境外支付卡:</strong>优先官方订阅,最稳,续费自己掌控。</li>
 <li><strong>只有支付宝/微信:</strong>渠道店是现实路径,代价是多一层商家风险——核对交付方式、质保期和售后条款再下单。</li>
 <li><strong>不要</strong>把账号密码或验证码交给商家;直充自己号只需要账号邮箱。</li>
 </ul>
-<p>延伸阅读:<a href="/guide/chatgpt-payment-failed/">ChatGPT付款失败怎么办</a> · <a href="/products/chatgpt-plus/">Plus实时比价</a> · <a href="/tools/subscription-calculator/">订阅回本计算器</a></p>
+<h2>开通全流程:每一步看哪页</h2>
+<ol>
+<li>怎么开通、官方为什么付不了:<a href="/guide/chatgpt-payment-failed/">ChatGPT付款失败/续费失败怎么办</a></li>
+<li>平台价格怎么比、为什么有的80多有的118:<a href="/products/chatgpt-plus/">Plus多商家价格对比</a> · <a href="/guide/chatgpt-plus-price-difference/">价差差在哪</a></li>
+<li>成品号、代充直充、拼车怎么选:<a href="/guide/chatgpt-buy-guide/">买号与代充避坑指南</a></li>
+<li>能不能开发票报销:<a href="/guide/chatgpt-plus-invoice/">Plus能开发票吗</a></li>
+<li>没到期能不能提前续、续费怎么续:<a href="/guide/plus-renew-early/">Plus没到期能提前续费吗</a></li>
+</ol>
+<p>延伸阅读:<a href="/tools/subscription-calculator/">订阅回本计算器</a> · <a href="/guide/ai-subscription-price-table/">AI订阅价格总表</a></p>
 """
     faq = [
         ("ChatGPT官方能用支付宝吗?",
@@ -301,6 +324,21 @@ def page_alipay_wechat(m, f, date_str):
          "付款本身走平台担保相对可控,风险主要在交付与质保兑现:下单前核对交付方式、质保期,不要交账号密码。"),
         ("Claude官方支持银联吗?",
          "有公开说法称Claude订阅可选China与银联支付,本站未核实,以官网结账页为准。"),
+        ("iPhone上怎么开通ChatGPT Plus?",
+         "两条路:App Store内购(走苹果账户付款方式,地区限制以商店页为准),或渠道代充直充本人账号。"
+         f"数卡星球自营{plus}/月,支付宝/微信付款,只需账号邮箱,不用密码或Session。"),
+        ("安卓手机怎么开通ChatGPT Plus?",
+         "两条路:Google Play内购(以商店结账页为准),或渠道代充直充本人账号。"
+         f"数卡星球自营{plus}/月,支付宝/微信付款,只需账号邮箱。"),
+        ("已有免费版账号,代充会换号吗?",
+         "不会。直充是充到你本人账号上,历史对话保留;下单填账号邮箱即可,不要提供密码、验证码或Session。"),
+        ("Plus还没到期,能提前买续上吗?",
+         "不能提前叠加天数。等会员到期掉回免费版后再买,未到期下单可能无法到账或覆盖剩余天数。"),
+        ("代充后掉订阅或封号怎么办?",
+         "先分清:掉订阅是账号能登录但降回免费版,封号是账号被停用。数卡星球自营Plus有30天订阅保障,"
+         "质保期内不掉订阅,账号被封不在质保范围内;具体处理方式以商品页条款和订单售后为准,下单前逐字核对。"),
+        ("到期后怎么续费?",
+         f"掉回免费版后重新下单直充即可,自营{plus}/月;续费前先比价,同一规格直充带质保再比,不要拿成品号低价当续费价。"),
     ]
     return path, title, answer, page(m, f, path, title, answer, body, faq, date_str)
 

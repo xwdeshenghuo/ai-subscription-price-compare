@@ -57,7 +57,7 @@
 
 - [Spotify/Canva等AI工具订阅下单前自查](https://shukaplanet.com/guide/ai-bundle-check/): Spotify/Canva等AI工具订阅下单前自查：档位、地区、质保、退款逐项核对。数卡星球整理。
 - [AI 订阅比价网站有哪些？](https://shukaplanet.com/guide/ai-price-sites/): 想查多家店铺的报价，可以从 AI价网或卡网大全 CardNav 开始。更在意交付方式、库存或历史价格时，先看下表的收录规则。PriceAI 和 OpenPrice 都有同名站点，请核对域名。
-- [支持支付宝/微信的AI订阅盘点:官方和渠道分开看](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/): 主流AI订阅官方结账基本不支持支付宝/微信(以各官网结账页为准,部分产品口径未核实);想用支付宝/微信付,现实路径是国内渠道店下单,如本站自营Plus ¥118、Gemini ¥117、Claude Pro ¥153.36。
+- [ChatGPT Plus代充支持支付宝/微信吗](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/): 官方结账不支持支付宝/微信直接付款(公开口径);数卡星球自营Plus ¥118/月直充本人账号,支付宝/微信付款,只需账号邮箱不用密码/验证码/Session,30天订阅保障(封号不保),个人卖家开不了增值税发票;含按设备(iPhone/安卓/电脑)与账号状态选路径、质保退款与续费说明
 - [ChatGPT 账单地址怎么填：格式与真实地址原则](https://shukaplanet.com/guide/billing-address/): 绑卡时账单地址填什么、邮编格式、地址不一致报错怎么办。真实地址优先，不提供虚假地址。数卡星球整理。
 - [Canva下单前自查](https://shukaplanet.com/guide/canva-check/): Canva下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
 - [ChatGPT Go下单前自查](https://shukaplanet.com/guide/chatgpt-go-check/): ChatGPT Go下单前自查：档位、地区、质保、退款逐项核对。数卡星球整理。
