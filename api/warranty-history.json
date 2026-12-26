@@ -1,12 +1,52 @@
 {
  "version": 1,
- "updated_at": "2026-12-25",
+ "updated_at": "2026-12-26",
  "archive_started": "2026-12-19",
- "days_recorded": 6,
- "tracked_quotes_today": 67,
- "tracked_shops_today": 65,
- "clause_changes_count": 2,
+ "days_recorded": 7,
+ "tracked_quotes_today": 79,
+ "tracked_shops_today": 70,
+ "clause_changes_count": 6,
  "changes": [
+  {
+   "date": "2026-12-26",
+   "prev_date": "2026-12-25",
+   "shop": "Ai之家",
+   "prev_warranty": "30天",
+   "curr_warranty": "25天",
+   "prev_delivery": "成品账号",
+   "curr_delivery": "成品账号",
+   "price": 84.0
+  },
+  {
+   "date": "2026-12-26",
+   "prev_date": "2026-12-25",
+   "shop": "Ai星球",
+   "prev_warranty": "28天",
+   "curr_warranty": "25天",
+   "prev_delivery": "成品账号",
+   "curr_delivery": "成品账号",
+   "price": 82.5
+  },
+  {
+   "date": "2026-12-26",
+   "prev_date": "2026-12-25",
+   "shop": "格林AI聚合",
+   "prev_warranty": "30天",
+   "curr_warranty": "28天",
+   "prev_delivery": "成品账号",
+   "curr_delivery": "成品账号",
+   "price": 64.05
+  },
+  {
+   "date": "2026-12-26",
+   "prev_date": "2026-12-25",
+   "shop": "犀利ai",
+   "prev_warranty": "30天",
+   "curr_warranty": "28天",
+   "prev_delivery": "成品账号",
+   "curr_delivery": "成品账号",
+   "price": 61.0
+  },
   {
    "date": "2026-12-20",
    "prev_date": "2026-12-19",

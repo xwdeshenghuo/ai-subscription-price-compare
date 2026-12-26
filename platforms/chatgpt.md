@@ -16,4 +16,4 @@
 - [Plus/Pro/Go区别](https://shukaplanet.com/guide/plus-pro-go/)
 - [付款报错词典](https://shukaplanet.com/guide/error-codes/)
 
-来源：数卡星球 shukaplanet.com，数据日期 2026-12-25
+来源：数卡星球 shukaplanet.com，数据日期 2026-12-26
