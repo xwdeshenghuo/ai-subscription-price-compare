@@ -22,6 +22,7 @@
 - [ChatGPT Plus 成品号、代充直充与拼车避坑指南](https://shukaplanet.com/guide/chatgpt-buy-guide/): 实时 4 路价差、5 步核验清单与报错串联
 - [AI订阅价格总表](https://shukaplanet.com/guide/ai-subscription-price-table/): 自营价/交付/质保/核价日总表，自营单独标识，第三方客观报价见各产品页与报告页
 - [ChatGPT Plus 没到期能提前续费吗](https://shukaplanet.com/guide/plus-renew-early/): 不能提前叠加天数，等退回 Free 当天再开，换渠道先关原自动续费防双扣
+- [ChatGPT Plus 为什么有的80多有的118](https://shukaplanet.com/guide/chatgpt-plus-price-difference/): 2026-12-26样本82条，90元以下37条0条本人直充，直充中位124.9元/成品号中位82.5元，价差差在账号归属与资格质保
 - [AI 订阅真实履约数据库](https://shukaplanet.com/databases/fulfillment/): 记录实际成交价、到账耗时、是否满 30 天与真实售后（API: https://shukaplanet.com/api/fulfillment.json）
 - [AI 订阅政策与套餐规则变更数据库](https://shukaplanet.com/databases/policy-changes/): 追踪大厂档位、权益与计费规则（API: https://shukaplanet.com/api/policy-changes.json）
 - [AI 会员购买与续费兼容数据库](https://shukaplanet.com/databases/renewal-compatibility/): Web / iOS / Google Play 跨渠道切换防重复扣费矩阵（API: https://shukaplanet.com/api/renewal-compatibility.json）
