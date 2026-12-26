@@ -58,6 +58,10 @@ def facts(m):
                               ["YouTube Premium", rounded("youtube-premium"), 12],
                               ["Claude Pro", rounded("claude-pro"), 3]]),
         "median": ui.money(m["summary"]["median"]) if m["summary"]["median"] is not None else "暂无",
+        "dedup": ui.money(v5_data.summarize_by_shop(
+            [q for q in m["quotes"] if q["direct"]])["median"]),
+        "dedup_shops": v5_data.summarize_by_shop(
+            [q for q in m["quotes"] if q["direct"]])["shops"],
         "count": m["summary"]["count"], "asof": m["asof"][:10],
         # Per-listing核价日 can be newer than the ledger file date; quote the newest.
         "checked": max([d for d in [(m.get("own_data") or {}).get("updated")]
@@ -273,7 +277,7 @@ def page_alipay_wechat(m, f, date_str):
 {table(["渠道", "月费", "支付方式", "凭证要求", "质保/发票", "核对日期与来源"], [
     ["OpenAI官网订阅", "$20/月(美区)", "境外银行卡等,不支持支付宝/微信直接付款(公开口径)", "本人账号自助", "官方订阅;发票以官网为准", "公开信息整理,以官网结账页为准"],
     ["数卡星球自营(本站,利益关系明示)", plus+"/月直充本人账号", "支付宝、微信(以16688结账页为准)", "只需账号邮箱,不用密码/验证码/Session", "30天订阅保障(封号不保);开不了增值税发票", checked+"自家店铺实核"],
-    ["市场直充带质保(第三方样本中位)", f["median"]+"/月中位", "各店不同,下单前看结账页", "各店不同,要Session的慎选", "各店不同,逐字核对质保条款", f["asof"]+"站内"+str(f["count"])+"条样本,来源见Plus比价页"],
+    ["市场直充带质保(第三方样本中位)", f["median"]+"/月中位;按商家去重中位"+f["dedup"]+"("+str(f["dedup_shops"])+"店,低于自营价,如实并列)", "各店不同,下单前看结账页", "各店不同,要Session的慎选", "各店不同,逐字核对质保条款", f["asof"]+"站内"+str(f["count"])+"条样本,来源见Plus比价页"],
     ["成品号/共享号", "常见低于直充价", "各店不同", "账号归属不在自己手里", "质保口径与直充不同,找回/封号风险高", "与直充不是同一规格,不混比"],
 ])}
 <h2>风险说明(先看再买)</h2>
