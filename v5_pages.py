@@ -210,6 +210,8 @@ def publish(m,urls,posts,out):
     for route in ('/guide/price-history/','/tools/renewal-reminder/','/tools/price-alert-threshold/','/merchants/'):
         label=html.unescape(re.search(r'<h1[^>]*>(.*?)</h1>',fixed[route],re.S)[1])
         directory_items[route]=(label,'','',m['asof'][:10],'工具')
+    directory_items['/guide/ai-subscription-price-table/']=('AI订阅价格总表','','',m['asof'][:10],'指南')
+    directory_items['/guide/plus-renew-early/']=('ChatGPT Plus 没到期能提前续费吗？会不会叠加天数','','',m['asof'][:10],'指南')
     fixed['/guide/']=directory(directory_items)
     fixed['/posts/']=directory(items,True)
     for u,fields in items.items():
