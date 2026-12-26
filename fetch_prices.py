@@ -21,6 +21,9 @@
 输出: prices.json (含 meta 与 items)
 """
 import argparse
+from collections import Counter
+import statistics
+from decimal import Decimal, ROUND_HALF_UP
 import gzip
 import html
 import json
@@ -508,6 +511,64 @@ def collect(args, stats, folder):
     print(f"crawled={len(uniq)} dropped={dropped} merged_own={merged} listed={len(kept)}")
 
 
+
+def _quartile_range(rows):
+    """Inclusive Q1/Q3 matching report_page._quartiles, for category snapshots."""
+    values = [Decimal(str(r["price"])) for r in rows]
+    if not values:
+        return {"q1": None, "q3": None}
+    if len(values) == 1:
+        v = float(values[0].quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+        return {"q1": v, "q3": v}
+    lower, _, upper = statistics.quantiles(values, n=4, method="inclusive")
+    return {"q1": float(lower.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)),
+            "q3": float(upper.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))}
+
+
+def _category_history_entry(cm):
+    return {"date": (cm.get("fetched_at") or "")[:10], "fetched_at": cm.get("fetched_at"),
+            "source": cm.get("source"), "count": cm.get("count"), "shops": cm.get("shops"),
+            "all_median": (cm.get("all") or {}).get("median"),
+            "direct_count": (cm.get("direct") or {}).get("count"),
+            "direct_median": (cm.get("direct") or {}).get("median"),
+            "bare_count": (cm.get("bare") or {}).get("count"),
+            "bare_median": (cm.get("bare") or {}).get("median")}
+
+
+def _merge_category_history(base_dir, categories):
+    """Persist one latest-round summary per category per day; never backfill."""
+    path = base_dir / "data/category-history.json"
+    history = {}
+    if path.is_file():
+        try:
+            history = json.loads(path.read_text(encoding="utf-8")).get("categories", {})
+        except Exception:
+            history = {}
+    # Seed from the snapshot being replaced (real prior summary, e.g. 2026-12-25).
+    prior_path = base_dir / "data/multi-category-prices.json"
+    if prior_path.is_file():
+        try:
+            prior = json.loads(prior_path.read_text(encoding="utf-8")).get("categories", {})
+            for pid, cm in prior.items():
+                if cm.get("count"):
+                    entry = _category_history_entry(cm)
+                    history.setdefault(pid, {})[entry["date"]] = entry
+        except Exception:
+            pass
+    for pid, cm in categories.items():
+        if cm.get("count"):
+            entry = _category_history_entry(cm)
+            history.setdefault(pid, {})[entry["date"]] = entry
+    out = {"version": 1, "note": "每日最新一轮品类汇总；仅记录实际采集日，不补造历史",
+           "categories": {pid: [days[d] for d in sorted(days)] for pid, days in sorted(history.items())}}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(out, ensure_ascii=False, indent=1) + "\n"
+    path.write_text(text, encoding="utf-8")
+    api_path = base_dir / "api/category-history.json"
+    api_path.parent.mkdir(parents=True, exist_ok=True)
+    api_path.write_text(text, encoding="utf-8")
+    return out
+
 def collect_categories(out_path=None):
     """Fetch live public market quotes for non-Plus AI subscriptions from CardNav."""
     import v5_data
@@ -560,6 +621,16 @@ def collect_categories(out_path=None):
             "direct_by_shop": v5_data.summarize_by_shop(direct),
             "finished": v5_data.summarize(finished),
             "bare": v5_data.summarize(bare),
+            "distribution": {
+                "direct": {**v5_data.summarize(direct), **_quartile_range(direct)},
+                "direct_by_shop": {**v5_data.summarize_by_shop(direct),
+                                   **_quartile_range(v5_data.dedup_by_shop(direct))},
+                "finished": {**v5_data.summarize(finished), **_quartile_range(finished)},
+                "bare": {**v5_data.summarize(bare), **_quartile_range(bare)},
+                "all": {**v5_data.summarize(kept), **_quartile_range(kept)},
+            },
+            "delivery_counts": dict(Counter(r["delivery"] for r in kept)),
+            "platform_counts": dict(Counter(r.get("platform") or "未注明" for r in kept).most_common()),
             "top_quotes": [
                 {k: r.get(k) for k in ("shop", "title", "price", "delivery", "warranty", "mode", "platform", "stock", "url")}
                 for r in (direct[:5] + [x for x in kept if x not in direct[:5]])[:10]
@@ -569,6 +640,7 @@ def collect_categories(out_path=None):
     payload = {"version": 1, "fetched_at": now,
                "source": "CardNav（单品类失败时 PriceAI feed 兜底，见各品类 source）",
                "categories": categories}
+    _merge_category_history(base_dir, categories)
     text = json.dumps(payload, ensure_ascii=False, indent=1) + "\n"
     dest = Path(out_path) if out_path else (base_dir / "data/multi-category-prices.json")
     dest.parent.mkdir(parents=True, exist_ok=True)

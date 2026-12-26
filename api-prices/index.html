@@ -1,4 +1,9 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI模型API价格对比查询（318家供应商10362模型）- 数卡星球</title><meta name="description" content="查询318家供应商10362个AI模型API输入输出价格，区分官方与第三方，数据来源models.dev MIT。"></head><body>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI模型API价格对比查询（318家供应商10362模型）- 数卡星球</title><meta name="description" content="查询318家供应商10362个AI模型API输入输出价格，区分官方与第三方，数据来源models.dev MIT。"><link rel="canonical" href="https://shukaplanet.com/api-prices/">
+  <!-- shuka-analytics -->
+  <script defer src="/assets/v5-metrics.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab" data-domains="shukaplanet.com,www.shukaplanet.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="shukaBeforeSend" referrerpolicy="no-referrer"></script>
+  <!-- /shuka-analytics -->
+</head><body>
 <h1>AI模型API价格对比查询</h1>
 <p>数据来源 models.dev（MIT署名），更新 2026-12-25T16:29:14.281287+08:00，覆盖 318 家供应商、10362 条模型记录，单位USD/百万Token。下表为官方供应商低价前100（静态可抓取），完整查询用下方搜索（加载JSON筛选）。</p>
 <input id=q placeholder="搜索模型或供应商" style="width:100%;padding:10px">
@@ -9,4 +14,4 @@
 let all=[];fetch('/api/api-model-prices.json').then(r=>r.json()).then(d=>all=d.models);
 function render(){const q=document.getElementById('q').value.toLowerCase(),f=document.getElementById('f').value;if(!q&&!f)return;const m=all.filter(x=>(!q||(x.model+x.provider).toLowerCase().includes(q))&&(!f||String(x.first_party?1:0)===f)).slice(0,200);document.getElementById('t').innerHTML='<tr><th>供应商</th><th>模型</th><th>输入$/1M</th><th>输出$/1M</th><th>类型</th></tr>'+m.map(x=>`<tr><td>${x.provider}</td><td>${x.model}</td><td>$${x.input_usd_per_1m_tokens}</td><td>$${x.output_usd_per_1m_tokens}</td><td>${x.first_party?'官方':'第三方'}</td></tr>`).join('')}
 document.getElementById('q').oninput=render;document.getElementById('f').onchange=render;
-</script></body></html>
+</script><script defer src="/assets/market-v5.js"></script></body></html>

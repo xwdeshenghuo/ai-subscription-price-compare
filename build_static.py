@@ -48,6 +48,7 @@
 import html
 import json
 import os
+import pathlib
 import re
 import statistics
 from datetime import datetime, timezone, timedelta
@@ -720,6 +721,38 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
                 all_urls.append(_u)
     except Exception as _e:  # 真空页失败不拖垮每日构建
         print("真空页生成失败(已跳过): %s" % _e)
+    # 已上线但非 publish() 生成的页面(手工/专项页)也要进 sitemap 与站内搜索,
+    # 否则每次构建都会把它们从 sitemap 抹掉(2026-12-26 实测 plus-renew-early 等)。
+    import json as _json, re as _re
+    _search_path = os.path.join(BASE, "assets/search-v5.json")
+    _entries = _json.loads(open(_search_path, encoding="utf-8").read()) if os.path.exists(_search_path) else []
+    _known = {e[1] for e in _entries}
+    for _page in sorted(pathlib.Path(BASE).rglob("index.html")):
+        _rel = _page.relative_to(BASE)
+        if _rel.parts[0] in {"examples", "node_modules", ".git", ".venv"}:
+            continue
+        _route = "/" + _rel.as_posix()[:-len("index.html")]
+        if _route not in _known:
+            _html = _page.read_text(encoding="utf-8", errors="ignore")
+            # 手工页补齐 canonical + 统计注入,否则无流量数据且测试门禁不过
+            if 'rel="canonical"' not in _html and "</head>" in _html:
+                _html = _html.replace("</head>", '<link rel="canonical" href="https://shukaplanet.com%s"></head>' % _route, 1)
+            _html = _re.sub(r'<script defer src="/assets/(?:v5-metrics|market-v5)\.js"></script>', "", _html)
+            from analytics import inject as _inject_analytics
+            _html = _inject_analytics(_html)
+            if 'src="/assets/market-v5.js"' not in _html and "</body>" in _html:
+                _html = _html.replace("</body>", '<script defer src="/assets/market-v5.js"></script></body>', 1)
+            _page.write_text(_html, encoding="utf-8")
+            _title = _re.search(r"<title>(.*?)</title>", _html, _re.S)
+            _desc = _re.search(r'name="description" content="([^"]*)"', _html)
+            _entries.append([(_title.group(1).split("·")[0].strip() if _title else _route),
+                             _route, "站内", _desc.group(1) if _desc else ""])
+            _known.add(_route)
+        _url = SITE_URL.rstrip("/") + _route
+        if _url not in {u[0] for u in all_urls}:
+            all_urls.append((_url, date_str, "weekly", "0.7"))
+    open(_search_path, "w", encoding="utf-8").write(
+        _json.dumps(_entries, ensure_ascii=False, separators=(",", ":")))
     # sitemap全量提交(2026-12-23恢复):收缩28页未带来收录,全量页面提交,靠真实数据页吃长尾
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

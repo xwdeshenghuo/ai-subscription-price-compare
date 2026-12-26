@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-25T15:50:40+08:00",
+ "fetched_at": "2026-12-26T14:54:50+08:00",
  "source": "CardNav（单品类失败时 PriceAI feed 兜底，见各品类 source）",
  "categories": {
   "claude-pro": {
@@ -8,41 +8,106 @@
    "name": "Claude Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/claude-pro",
-   "fetched_at": "2026-12-25T15:50:40+08:00",
+   "fetched_at": "2026-12-26T14:54:50+08:00",
    "crawled": 100,
-   "count": 92,
+   "count": 89,
    "shops": 85,
    "all": {
-    "count": 92,
+    "count": 89,
     "min": 120.0,
-    "max": 1122.0,
+    "max": 1071.0,
     "median": 280.0
    },
    "direct": {
     "count": 4,
-    "min": 158.9,
+    "min": 139.98,
     "max": 179.99,
-    "median": 161.94
+    "median": 160.39
    },
    "direct_by_shop": {
     "shops": 4,
-    "min": 158.9,
+    "min": 139.98,
     "max": 179.99,
-    "median": 161.94
+    "median": 160.39
    },
    "finished": {
-    "count": 64,
+    "count": 58,
     "min": 120.0,
-    "max": 1122.0,
-    "median": 299.99
+    "max": 1071.0,
+    "median": 324.0
    },
    "bare": {
-    "count": 88,
+    "count": 85,
     "min": 120.0,
-    "max": 1122.0,
+    "max": 1071.0,
     "median": 280.0
    },
+   "distribution": {
+    "direct": {
+     "count": 4,
+     "min": 139.98,
+     "max": 179.99,
+     "median": 160.39,
+     "q1": 154.17,
+     "q3": 166.41
+    },
+    "direct_by_shop": {
+     "shops": 4,
+     "min": 139.98,
+     "max": 179.99,
+     "median": 160.39,
+     "q1": 154.17,
+     "q3": 166.41
+    },
+    "finished": {
+     "count": 58,
+     "min": 120.0,
+     "max": 1071.0,
+     "median": 324.0,
+     "q1": 280.0,
+     "q3": 353.75
+    },
+    "bare": {
+     "count": 85,
+     "min": 120.0,
+     "max": 1071.0,
+     "median": 280.0,
+     "q1": 168.0,
+     "q3": 340.0
+    },
+    "all": {
+     "count": 89,
+     "min": 120.0,
+     "max": 1071.0,
+     "median": 280.0,
+     "q1": 160.0,
+     "q3": 339.0
+    }
+   },
+   "delivery_counts": {
+    "成品账号": 58,
+    "本人账号直充": 10,
+    "待核实商品": 21
+   },
+   "platform_counts": {
+    "链动小铺": 36,
+    "自建站": 25,
+    "16688": 15,
+    "卡密小店": 8,
+    "云猫寄售": 5
+   },
    "top_quotes": [
+    {
+     "shop": "小咪AI直营",
+     "title": "Claude Pro 月卡质保30天订阅（iOS直充）下单前先看说明！",
+     "price": 139.98,
+     "delivery": "本人账号直充",
+     "warranty": "30天",
+     "mode": "直充带质保",
+     "platform": "16688",
+     "stock": "有货",
+     "url": "https://www.16688.com.cn/goods/G30002247"
+    },
     {
      "shop": "AI订阅补给站",
      "title": "Claude Pro直充 卡密自助充值 账号须已完成KYC 质保订阅封号无售后",
@@ -51,7 +116,7 @@
      "warranty": "有质保，期限未明",
      "mode": "直充带质保",
      "platform": "链动小铺",
-     "stock": "9",
+     "stock": "8",
      "url": "https://wzyp.cn/item/eflspy"
     },
     {
@@ -64,17 +129,6 @@
      "platform": "链动小铺",
      "stock": "9",
      "url": "https://wzyp.cn/item/ry8aj6"
-    },
-    {
-     "shop": "AI新时代",
-     "title": "【卡冲官方充值】Claude pro （质保订阅）",
-     "price": 162.0,
-     "delivery": "本人账号直充",
-     "warranty": "有质保，期限未明",
-     "mode": "直充带质保",
-     "platform": "云猫寄售",
-     "stock": "36",
-     "url": "https://catfk.com/item/vt41hc"
     },
     {
      "shop": "云三省AI会员速充铺",
@@ -106,19 +160,30 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "自建站",
-     "stock": "6",
+     "stock": "28",
      "url": "https://aisou.pro/item/45"
     },
     {
-     "shop": "AI gogo渠道 （招代理对接马：gogo）",
-     "title": "已过KYC! Claude邮箱高权重 proton Mali邮箱",
+     "shop": "全网最低批发ai账号店铺",
+     "title": "Claude pro【官方直充｜月卡｜风控变低，但请看清楚商品介绍】",
+     "price": 130.0,
+     "delivery": "本人账号直充",
+     "warranty": "未注明",
+     "mode": "裸低价",
+     "platform": "自建站",
+     "stock": "有货",
+     "url": "https://aizhanghao.xyz/item/46"
+    },
+    {
+     "shop": "智惠充",
+     "title": "Claude Pro(官方礼品卡)",
      "price": 130.0,
      "delivery": "待核实商品",
      "warranty": "未注明",
      "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "29",
-     "url": "https://wzyp.cn/item/ittfvr"
+     "platform": "自建站",
+     "stock": "17",
+     "url": "https://zhcgo.top/item/5"
     },
     {
      "shop": "Token6 AI 账号批发",
@@ -130,17 +195,6 @@
      "platform": "自建站",
      "stock": "有货",
      "url": "https://token6.us/item/46"
-    },
-    {
-     "shop": "云洲AI",
-     "title": "Claude Pro IOS代充（质保订阅） · 默认规格",
-     "price": 133.0,
-     "delivery": "待核实商品",
-     "warranty": "有质保，期限未明",
-     "mode": "裸低价",
-     "platform": "自建站",
-     "stock": "有货",
-     "url": "https://8884999.xyz/products/claudepro-ios"
     },
     {
      "shop": "基德小铺",
@@ -160,73 +214,128 @@
    "name": "Gemini Google AI Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gemini-pro",
-   "fetched_at": "2026-12-25T15:50:40+08:00",
+   "fetched_at": "2026-12-26T14:54:50+08:00",
    "crawled": 100,
-   "count": 81,
-   "shops": 75,
+   "count": 75,
+   "shops": 73,
    "all": {
-    "count": 81,
+    "count": 75,
     "min": 20.0,
-    "max": 1680.0,
-    "median": 110.0
+    "max": 389.99,
+    "median": 114.48
    },
    "direct": {
     "count": 3,
-    "min": 107.8,
-    "max": 151.8,
-    "median": 135.0
+    "min": 132.0,
+    "max": 138.0,
+    "median": 132.0
    },
    "direct_by_shop": {
     "shops": 3,
-    "min": 107.8,
-    "max": 151.8,
-    "median": 135.0
+    "min": 132.0,
+    "max": 138.0,
+    "median": 132.0
    },
    "finished": {
-    "count": 37,
+    "count": 35,
     "min": 30.0,
-    "max": 211.68,
-    "median": 95.15
+    "max": 165.0,
+    "median": 78.0
    },
    "bare": {
-    "count": 78,
+    "count": 72,
     "min": 20.0,
-    "max": 1680.0,
-    "median": 109.5
+    "max": 389.99,
+    "median": 110.0
+   },
+   "distribution": {
+    "direct": {
+     "count": 3,
+     "min": 132.0,
+     "max": 138.0,
+     "median": 132.0,
+     "q1": 132.0,
+     "q3": 135.0
+    },
+    "direct_by_shop": {
+     "shops": 3,
+     "min": 132.0,
+     "max": 138.0,
+     "median": 132.0,
+     "q1": 132.0,
+     "q3": 135.0
+    },
+    "finished": {
+     "count": 35,
+     "min": 30.0,
+     "max": 165.0,
+     "median": 78.0,
+     "q1": 55.4,
+     "q3": 107.5
+    },
+    "bare": {
+     "count": 72,
+     "min": 20.0,
+     "max": 389.99,
+     "median": 110.0,
+     "q1": 59.95,
+     "q3": 134.57
+    },
+    "all": {
+     "count": 75,
+     "min": 20.0,
+     "max": 389.99,
+     "median": 114.48,
+     "q1": 60.0,
+     "q3": 134.71
+    }
+   },
+   "delivery_counts": {
+    "待核实商品": 29,
+    "成品账号": 35,
+    "共享账号": 7,
+    "本人账号直充": 4
+   },
+   "platform_counts": {
+    "链动小铺": 34,
+    "16688": 18,
+    "自建站": 17,
+    "卡密小店": 4,
+    "云猫寄售": 2
    },
    "top_quotes": [
     {
-     "shop": "源头厂家 - Ai代冲",
-     "title": "【可开票】Gemini Pro / iOS官方充值 / 直冲自己账号 / 质保订阅30天",
-     "price": 107.8,
+     "shop": "Praxis AI",
+     "title": "【直充】Gemini Pro一个月直充(ios渠道)【质保一个月】",
+     "price": 132.0,
      "delivery": "本人账号直充",
-     "warranty": "30天",
+     "warranty": "1个月",
      "mode": "直充带质保",
-     "platform": "卡密小店",
-     "stock": "25",
-     "url": "https://www.kmdian.com/item/KM24768845"
+     "platform": "链动小铺",
+     "stock": "1",
+     "url": "https://wzyp.cn/item/589equ"
     },
     {
-     "shop": "FlyAI源头",
-     "title": "Gemini Pro 月卡（Google AI Pro）｜个人号直充｜自助开通【质保30天】 · 默认规格",
-     "price": 135.0,
-     "delivery": "本人账号直充",
-     "warranty": "30天",
-     "mode": "直充带质保",
-     "platform": "自建站",
-     "stock": "2",
-     "url": "https://flyai.qzz.io/products/gemini-google-ai-pro-1m"
-    },
-    {
-     "shop": "天地一家大Ai盟",
-     "title": "【官方正价直充】Google Gemini AI Pro月卡/支持Antigravity/直充个人号/质保30天/可开票",
-     "price": 151.8,
+     "shop": "nnnfff",
+     "title": "Gemini Pro 20刀 【IOS渠道】正价代充你的号 质保订阅30天",
+     "price": 132.0,
      "delivery": "本人账号直充",
      "warranty": "30天",
      "mode": "直充带质保",
      "platform": "链动小铺",
-     "stock": "19",
-     "url": "https://wzyp.cn/item/bqp0r9"
+     "stock": "4",
+     "url": "https://wzyp.cn/item/nfmdo5"
+    },
+    {
+     "shop": "主流Ai铺",
+     "title": "Gemini Pro 充自己账号（质保订阅）",
+     "price": 138.0,
+     "delivery": "本人账号直充",
+     "warranty": "有质保，期限未明",
+     "mode": "直充带质保",
+     "platform": "链动小铺",
+     "stock": "7",
+     "url": "https://wzyp.cn/item/kd20ig"
     },
     {
      "shop": "RentokenAI - AI充值源头招代理",
@@ -251,28 +360,6 @@
      "url": "https://blog.esfine.chat/products/gemini-pro"
     },
     {
-     "shop": "LLID.ME｜老霖出海账号商城",
-     "title": "Gemini pro官方订阅 4.99刀3个月2.5折优惠资格号｜可用Antigravity反重力 需自行订阅 · 美区Gemini Pro 2.5折优惠资格号",
-     "price": 32.9,
-     "delivery": "资格型商品",
-     "warranty": "未注明",
-     "mode": "裸低价",
-     "platform": "自建站",
-     "stock": "有货",
-     "url": "https://www.llid.me/products/Gemini_pro"
-    },
-    {
-     "shop": "商家0035",
-     "title": "随机地区|不足三个月或者更低|gemini pro  协议开通不质保订阅",
-     "price": 37.0,
-     "delivery": "待核实商品",
-     "warranty": "无质保",
-     "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "38",
-     "url": "https://wzyp.cn/item/hwq05h"
-    },
-    {
      "shop": "梦景AI小铺",
      "title": "【官网20刀正价订阅】【拼车月卡】家庭组席位邀请Gemini Pro【非常稳定】【质保订阅30天】【反重力解锁付费模型】【全区可邀】【自动邀请】【可原家庭组续期】找代理分销",
      "price": 44.0,
@@ -280,19 +367,41 @@
      "warranty": "30天",
      "mode": "裸低价",
      "platform": "16688",
-     "stock": "7",
+     "stock": "2",
      "url": "https://www.16688.com.cn/goods/G81774704"
     },
     {
-     "shop": "智铺 AI",
-     "title": "Gemini 成品号 反重力free号 能用反重力 适合订阅utral和pro 带rt",
-     "price": 45.0,
+     "shop": "白子的Ai",
+     "title": "【官网20刀正价订阅】【拼车月卡】家庭组席位邀请Gemini Pro【非常稳定】【质保订阅30天】【反重力解锁付费模型】【全区可邀】【自动邀请】【可原家庭组续期】找代理分销",
+     "price": 47.59,
+     "delivery": "共享账号",
+     "warranty": "30天",
+     "mode": "裸低价",
+     "platform": "16688",
+     "stock": "5",
+     "url": "https://www.16688.com.cn/goods/G18995747"
+    },
+    {
+     "shop": "Gemini源头供货商",
+     "title": "Gemini Pro 3个月随机地区成品号（不支持反重力不质保剩余时长）",
+     "price": 50.0,
+     "delivery": "成品账号",
+     "warranty": "无质保",
+     "mode": "裸低价",
+     "platform": "链动小铺",
+     "stock": "54",
+     "url": "https://wzyp.cn/item/4t81o7"
+    },
+    {
+     "shop": "星聚ai（对接：xjai）",
+     "title": "Antigravity反重力资格已过验【带gcp】高权重 | 不带订阅 | 带RT",
+     "price": 50.0,
      "delivery": "成品账号",
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "6",
-     "url": "https://wzyp.cn/item/v8xxgk"
+     "stock": "20",
+     "url": "https://wzyp.cn/item/mppkkw"
     },
     {
      "shop": "君羊卡网 · Junyang Digital Store",
@@ -312,15 +421,15 @@
    "name": "Grok Plus",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/grok-plus",
-   "fetched_at": "2026-12-25T15:50:40+08:00",
+   "fetched_at": "2026-12-26T14:54:50+08:00",
    "crawled": 100,
    "count": 97,
-   "shops": 95,
+   "shops": 96,
    "all": {
     "count": 97,
     "min": 25.0,
-    "max": 600.0,
-    "median": 65.0
+    "max": 654.9,
+    "median": 62.0
    },
    "direct": {
     "count": 2,
@@ -335,16 +444,70 @@
     "median": 57.44
    },
    "finished": {
-    "count": 16,
+    "count": 12,
     "min": 25.0,
-    "max": 85.1,
-    "median": 74.42
+    "max": 84.0,
+    "median": 61.21
    },
    "bare": {
     "count": 95,
     "min": 25.0,
-    "max": 600.0,
-    "median": 65.0
+    "max": 654.9,
+    "median": 62.4
+   },
+   "distribution": {
+    "direct": {
+     "count": 2,
+     "min": 56.0,
+     "max": 58.88,
+     "median": 57.44,
+     "q1": 56.72,
+     "q3": 58.16
+    },
+    "direct_by_shop": {
+     "shops": 2,
+     "min": 56.0,
+     "max": 58.88,
+     "median": 57.44,
+     "q1": 56.72,
+     "q3": 58.16
+    },
+    "finished": {
+     "count": 12,
+     "min": 25.0,
+     "max": 84.0,
+     "median": 61.21,
+     "q1": 37.47,
+     "q3": 81.4
+    },
+    "bare": {
+     "count": 95,
+     "min": 25.0,
+     "max": 654.9,
+     "median": 62.4,
+     "q1": 55.0,
+     "q3": 70.2
+    },
+    "all": {
+     "count": 97,
+     "min": 25.0,
+     "max": 654.9,
+     "median": 62.0,
+     "q1": 55.0,
+     "q3": 70.0
+    }
+   },
+   "delivery_counts": {
+    "成品账号": 12,
+    "待核实商品": 79,
+    "本人账号直充": 5,
+    "资格型商品": 1
+   },
+   "platform_counts": {
+    "链动小铺": 43,
+    "自建站": 37,
+    "16688": 11,
+    "云猫寄售": 6
    },
    "top_quotes": [
     {
@@ -355,7 +518,7 @@
      "warranty": "1个月",
      "mode": "直充带质保",
      "platform": "云猫寄售",
-     "stock": "225",
+     "stock": "224",
      "url": "https://catfk.com/item/nkxh4f"
     },
     {
@@ -381,26 +544,15 @@
      "url": "https://ycy.baibaicat.site/item/152"
     },
     {
-     "shop": "小咪AI批发",
-     "title": "Gr0k Plus 稳定特殊渠道月卡独享成品号1（不支持Gr0k Bot、Cursor、Build，质保24小时）",
-     "price": 31.67,
-     "delivery": "成品账号",
+     "shop": "8877自营账号",
+     "title": "Grok Plus 1-3个月（24小时质保）.",
+     "price": 30.31,
+     "delivery": "待核实商品",
      "warranty": "24小时",
      "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "18",
-     "url": "https://wzyp.cn/item/7zan3j"
-    },
-    {
-     "shop": "柳贯一的仙窍",
-     "title": "Gr0k Plus 稳定特殊渠道月卡独享成品号1（不支持Gr0k Bot、Cursor、Build，质保24小时）",
-     "price": 32.87,
-     "delivery": "成品账号",
-     "warranty": "24小时",
-     "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "18",
-     "url": "https://wzyp.cn/item/tyod0w"
+     "platform": "自建站",
+     "stock": "1",
+     "url": "https://123456787kelie.top/item/2493"
     },
     {
      "shop": "AI大白杂货铺",
@@ -410,7 +562,7 @@
      "warranty": "24小时",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "19",
+     "stock": "3",
      "url": "https://wzyp.cn/item/3movqh"
     },
     {
@@ -421,30 +573,41 @@
      "warranty": "5天",
      "mode": "裸低价",
      "platform": "自建站",
-     "stock": "98",
+     "stock": "96",
      "url": "https://xiyueai.cc/item/33"
     },
     {
-     "shop": "星河AI会员 · xingheplus.com｜ChatGPT Plus / Claude / Gemini 会员代充",
+     "shop": "xxsxjt",
+     "title": "Gr0k Plus 稳定特殊渠道月卡独享成品号1（不支持Gr0k Bot、Cursor、Build，质保24小时）",
+     "price": 34.36,
+     "delivery": "成品账号",
+     "warranty": "24小时",
+     "mode": "裸低价",
+     "platform": "链动小铺",
+     "stock": "4",
+     "url": "https://wzyp.cn/item/uoxl9a"
+    },
+    {
+     "shop": "AI猪的店铺",
      "title": "grok 一个月 plus 成品账号（质保7天）",
-     "price": 49.5,
+     "price": 38.5,
      "delivery": "成品账号",
      "warranty": "7天",
      "mode": "裸低价",
      "platform": "自建站",
      "stock": "有货",
-     "url": "https://xingheplus.com/item/1089"
+     "url": "https://aizzx.me/item/1089"
     },
     {
-     "shop": "秋九一卡网",
-     "title": "Grok Plus 卡充CDK 一个月（质保订阅） · 默认规格",
-     "price": 50.0,
-     "delivery": "待核实商品",
-     "warranty": "有质保，期限未明",
+     "shop": "Token6 AI 账号批发",
+     "title": "grok 一个月 plus 成品账号（质保7天）",
+     "price": 38.5,
+     "delivery": "成品账号",
+     "warranty": "7天",
      "mode": "裸低价",
      "platform": "自建站",
-     "stock": "19",
-     "url": "https://autnine.com/products/grok-plus"
+     "stock": "有货",
+     "url": "https://token6.us/item/1089"
     },
     {
      "shop": "Aisou智充",
@@ -454,7 +617,7 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "自建站",
-     "stock": "117",
+     "stock": "175",
      "url": "https://aisou.pro/item/14"
     }
    ]
@@ -464,39 +627,93 @@
    "name": "Grok Premium",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/grok-premium",
-   "fetched_at": "2026-12-25T15:50:40+08:00",
+   "fetched_at": "2026-12-26T14:54:50+08:00",
    "crawled": 99,
    "count": 99,
-   "shops": 84,
+   "shops": 95,
    "all": {
     "count": 99,
     "min": 40.0,
     "max": 2204.0,
-    "median": 221.0
+    "median": 225.5
    },
    "direct": {
-    "count": 7,
+    "count": 8,
     "min": 215.0,
-    "max": 335.4,
-    "median": 220.0
+    "max": 516.0,
+    "median": 251.74
    },
    "direct_by_shop": {
-    "shops": 7,
+    "shops": 8,
     "min": 215.0,
-    "max": 335.4,
-    "median": 220.0
+    "max": 516.0,
+    "median": 251.74
    },
    "finished": {
-    "count": 13,
+    "count": 12,
     "min": 40.0,
-    "max": 302.5,
-    "median": 73.2
+    "max": 242.0,
+    "median": 65.5
    },
    "bare": {
-    "count": 92,
+    "count": 91,
     "min": 40.0,
     "max": 2204.0,
-    "median": 223.0
+    "median": 225.5
+   },
+   "distribution": {
+    "direct": {
+     "count": 8,
+     "min": 215.0,
+     "max": 516.0,
+     "median": 251.74,
+     "q1": 219.5,
+     "q3": 309.6
+    },
+    "direct_by_shop": {
+     "shops": 8,
+     "min": 215.0,
+     "max": 516.0,
+     "median": 251.74,
+     "q1": 219.5,
+     "q3": 309.6
+    },
+    "finished": {
+     "count": 12,
+     "min": 40.0,
+     "max": 242.0,
+     "median": 65.5,
+     "q1": 58.74,
+     "q3": 137.91
+    },
+    "bare": {
+     "count": 91,
+     "min": 40.0,
+     "max": 2204.0,
+     "median": 225.5,
+     "q1": 164.43,
+     "q3": 237.97
+    },
+    "all": {
+     "count": 99,
+     "min": 40.0,
+     "max": 2204.0,
+     "median": 225.5,
+     "q1": 174.0,
+     "q3": 238.75
+    }
+   },
+   "delivery_counts": {
+    "成品账号": 12,
+    "待核实商品": 66,
+    "资格型商品": 12,
+    "本人账号直充": 9
+   },
+   "platform_counts": {
+    "链动小铺": 61,
+    "16688": 17,
+    "自建站": 15,
+    "云猫寄售": 6
    },
    "top_quotes": [
     {
@@ -507,7 +724,7 @@
      "warranty": "1个月",
      "mode": "直充带质保",
      "platform": "链动小铺",
-     "stock": "983",
+     "stock": "982",
      "url": "https://wzyp.cn/item/nab725"
     },
     {
@@ -522,17 +739,6 @@
      "url": "https://wzyp.cn/item/w74s0u"
     },
     {
-     "shop": "像素柜台",
-     "title": "【官方正价直充】 Grok Premium 5x 会员，美区订阅30天丨质保全程，实付订阅/可开发票 · Gork Premium 会员 一个月\n【美区正价直充丨质保订阅】",
-     "price": 218.8,
-     "delivery": "本人账号直充",
-     "warranty": "全程（标题标注）",
-     "mode": "直充带质保",
-     "platform": "自建站",
-     "stock": "1",
-     "url": "https://guitai.cc/products/grok-premium"
-    },
-    {
      "shop": "代理猫",
      "title": "【官方直充】Grok Premium 1个月 质保订阅",
      "price": 220.0,
@@ -540,7 +746,7 @@
      "warranty": "1个月",
      "mode": "直充带质保",
      "platform": "云猫寄售",
-     "stock": "82",
+     "stock": "80",
      "url": "https://catfk.com/item/hij0ij"
     },
     {
@@ -551,8 +757,19 @@
      "warranty": "1个月",
      "mode": "直充带质保",
      "platform": "链动小铺",
-     "stock": "983",
+     "stock": "982",
      "url": "https://wzyp.cn/item/l7y3i7"
+    },
+    {
+     "shop": "👑NEON AI｜霓虹玩家AI👑(专注精品✨)🔥",
+     "title": "Gro. premium 官方1个月卡付直充【30天质保订阅】",
+     "price": 273.48,
+     "delivery": "本人账号直充",
+     "warranty": "30天",
+     "mode": "直充带质保",
+     "platform": "链动小铺",
+     "stock": "18",
+     "url": "https://wzyp.cn/item/cal9xf"
     },
     {
      "shop": "RuiLao的ai小店",
@@ -566,48 +783,48 @@
      "url": "https://ycy.baibaicat.site/item/151"
     },
     {
-     "shop": "66hk ai（gptpro/Claude卡付成本价）",
-     "title": "Grok 会员 1个月 · X Premium（Grok 基础）",
-     "price": 59.0,
+     "shop": "Ai源",
+     "title": "【质保1天】SupergrooK【Gro Premium】",
+     "price": 50.49,
      "delivery": "待核实商品",
-     "warranty": "未注明",
-     "mode": "裸低价",
-     "platform": "云猫寄售",
-     "stock": "19",
-     "url": "https://catfk.com/item/ywzn7p"
-    },
-    {
-     "shop": "智铺 AI",
-     "title": "Gr0k Premium+Cursor Premium+Gr0k bot 成品号14天 $30/月档  质保一天",
-     "price": 60.0,
-     "delivery": "成品账号",
-     "warranty": "有质保，期限未明",
+     "warranty": "1天",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "12",
-     "url": "https://wzyp.cn/item/cjpz55"
+     "stock": "1",
+     "url": "https://wzyp.cn/item/udvhku"
     },
     {
-     "shop": "G神数字商品商城",
-     "title": "Grok Premium 4x｜14天成品账号",
-     "price": 65.0,
-     "delivery": "成品账号",
-     "warranty": "未注明",
+     "shop": "赫默斯",
+     "title": "【质保1天】SupergrooK【Gro Premium】",
+     "price": 50.9,
+     "delivery": "待核实商品",
+     "warranty": "1天",
      "mode": "裸低价",
-     "platform": "自建站",
-     "stock": "有货",
-     "url": "https://ultralinktls.cn/GGOD/shop/product/SKU9E08843AD7A14F8E9512E2F2027F35DA"
+     "platform": "链动小铺",
+     "stock": "1",
+     "url": "https://wzyp.cn/item/hh7vdz"
     },
     {
      "shop": "云边AI小卖部｜反重力Gemini·OpenAI Plus/Team·Claude自动发卡",
      "title": "Gr0k Premium 4X | Gr0k Bot | 14天独享成品号",
-     "price": 65.0,
+     "price": 52.0,
      "delivery": "成品账号",
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "16688",
-     "stock": "13",
+     "stock": "10",
      "url": "https://www.16688.com.cn/goods/G33158300"
+    },
+    {
+     "shop": "麦当蟹AI",
+     "title": "Gr0k Premium 4X | Gr0k Bot | 14天独享成品号",
+     "price": 54.95,
+     "delivery": "成品账号",
+     "warranty": "未注明",
+     "mode": "裸低价",
+     "platform": "16688",
+     "stock": "10",
+     "url": "https://www.16688.com.cn/goods/G20714452"
     }
    ]
   },
@@ -616,15 +833,15 @@
    "name": "Cursor Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/cursor-pro",
-   "fetched_at": "2026-12-25T15:50:40+08:00",
-   "crawled": 53,
-   "count": 48,
-   "shops": 20,
+   "fetched_at": "2026-12-26T14:54:50+08:00",
+   "crawled": 56,
+   "count": 49,
+   "shops": 21,
    "all": {
-    "count": 48,
+    "count": 49,
     "min": 55.0,
     "max": 399.9,
-    "median": 123.65
+    "median": 119.9
    },
    "direct": {
     "count": 0,
@@ -639,29 +856,70 @@
     "median": null
    },
    "finished": {
-    "count": 11,
+    "count": 3,
     "min": 170.0,
     "max": 399.9,
-    "median": 192.5
+    "median": 198.9
    },
    "bare": {
-    "count": 48,
+    "count": 49,
     "min": 55.0,
     "max": 399.9,
-    "median": 123.65
+    "median": 119.9
+   },
+   "distribution": {
+    "direct": {
+     "count": 0,
+     "min": null,
+     "max": null,
+     "median": null,
+     "q1": null,
+     "q3": null
+    },
+    "direct_by_shop": {
+     "shops": 0,
+     "min": null,
+     "max": null,
+     "median": null,
+     "q1": null,
+     "q3": null
+    },
+    "finished": {
+     "count": 3,
+     "min": 170.0,
+     "max": 399.9,
+     "median": 198.9,
+     "q1": 184.45,
+     "q3": 299.4
+    },
+    "bare": {
+     "count": 49,
+     "min": 55.0,
+     "max": 399.9,
+     "median": 119.9,
+     "q1": 98.4,
+     "q3": 130.8
+    },
+    "all": {
+     "count": 49,
+     "min": 55.0,
+     "max": 399.9,
+     "median": 119.9,
+     "q1": 98.4,
+     "q3": 130.8
+    }
+   },
+   "delivery_counts": {
+    "待核实商品": 8,
+    "额度包": 38,
+    "成品账号": 3
+   },
+   "platform_counts": {
+    "链动小铺": 43,
+    "16688": 3,
+    "自建站": 3
    },
    "top_quotes": [
-    {
-     "shop": "叶叶AI",
-     "title": "CursorPro插件（月）全模型",
-     "price": 55.0,
-     "delivery": "待核实商品",
-     "warranty": "未注明",
-     "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "5",
-     "url": "https://wzyp.cn/item/8ste9z"
-    },
     {
      "shop": "Ai星球",
      "title": "CursorPro插件（月）全模型",
@@ -670,8 +928,19 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "5",
+     "stock": "4",
      "url": "https://wzyp.cn/item/crvmmc"
+    },
+    {
+     "shop": "叶叶AI",
+     "title": "CursorPro插件（月）全模型",
+     "price": 55.0,
+     "delivery": "待核实商品",
+     "warranty": "未注明",
+     "mode": "裸低价",
+     "platform": "链动小铺",
+     "stock": "4",
+     "url": "https://wzyp.cn/item/8ste9z"
     },
     {
      "shop": "GGbond ai",
@@ -681,7 +950,7 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "5",
+     "stock": "4",
      "url": "https://wzyp.cn/item/unjlft"
     },
     {
@@ -696,6 +965,17 @@
      "url": "https://wzyp.cn/item/nkjuav"
     },
     {
+     "shop": "奶小崽专卖小铺",
+     "title": "Cursor pro auto账号",
+     "price": 89.6,
+     "delivery": "待核实商品",
+     "warranty": "未注明",
+     "mode": "裸低价",
+     "platform": "16688",
+     "stock": "有货",
+     "url": "https://www.16688.com.cn/goods/G93551508"
+    },
+    {
      "shop": "麦子Shopping",
      "title": "Cursor Pro 2600 积分 1 个月全保",
      "price": 90.0,
@@ -705,6 +985,17 @@
      "platform": "链动小铺",
      "stock": "",
      "url": "https://wzyp.cn/item/86h963"
+    },
+    {
+     "shop": "Ai星球",
+     "title": "Cursor Pro 2600 积分 1 个月全保",
+     "price": 90.2,
+     "delivery": "额度包",
+     "warranty": "未注明",
+     "mode": "裸低价",
+     "platform": "链动小铺",
+     "stock": "",
+     "url": "https://wzyp.cn/item/sdptaf"
     },
     {
      "shop": "何春秋的仙窍",
@@ -729,17 +1020,6 @@
      "url": "https://wzyp.cn/item/thvidj"
     },
     {
-     "shop": "Ai星球",
-     "title": "Cursor Pro 2600 积分 1 个月全保",
-     "price": 90.2,
-     "delivery": "额度包",
-     "warranty": "未注明",
-     "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "",
-     "url": "https://wzyp.cn/item/sdptaf"
-    },
-    {
      "shop": "Ai二向箔",
      "title": "Cursor Pro 2600积分｜API卡密 1个月｜质保30天 #035",
      "price": 94.3,
@@ -749,17 +1029,6 @@
      "platform": "链动小铺",
      "stock": "",
      "url": "https://wzyp.cn/item/aqgfb3"
-    },
-    {
-     "shop": "AI创星【代理码1122】",
-     "title": "Cursor Pro 2600 积分 1 个月全保",
-     "price": 94.3,
-     "delivery": "额度包",
-     "warranty": "未注明",
-     "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "",
-     "url": "https://wzyp.cn/item/454hom"
     }
    ]
   }

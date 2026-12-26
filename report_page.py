@@ -285,6 +285,55 @@ def build_report(data, date_str):
     return SITE + "/" + PATH, date_str, "daily", "0.9"
 
 
+
+def _cat_distribution_rows(cm):
+    """Plus-report style distribution table from stored category aggregates."""
+    dist = cm.get("distribution") or {}
+    groups = [
+        ("直充带质保（全部 SKU）", dist.get("direct") or cm["direct"]),
+        ("直充带质保（按商家去重）", dist.get("direct_by_shop") or cm["direct_by_shop"]),
+        ("成品账号", dist.get("finished") or cm["finished"]),
+        ("其余公开样本（裸低价）", dist.get("bare") or cm["bare"]),
+        ("全部公开样本", dist.get("all") or cm["all"]),
+    ]
+    rows = ""
+    for label, s in groups:
+        count = s.get("count", s.get("shops", 0))
+        if s.get("q1") is not None and s.get("q3") is not None:
+            quart = _range(s["q1"], s["q3"])
+        else:
+            quart = "本期快照未记录"
+        rows += (f'<tr><td>{label}<br><small>{count} 条</small></td>'
+                 f'<td><strong>{money(s["median"]) if count else "—"}</strong></td>'
+                 f'<td>{quart}<br><small>范围 {_range(s.get("min"), s.get("max"))}</small></td></tr>')
+    return rows
+
+
+def _cat_count_rows(counts, total, order=None):
+    if not counts:
+        return ""
+    keys = [k for k in (order or []) if k in counts] + [k for k in counts if k not in (order or [])]
+    return "".join(
+        f"<tr><td>{esc(k)}</td><td>{counts[k]}</td><td>{_percent(counts[k], total)}</td></tr>"
+        for k in keys)
+
+
+def _cat_history(pid, cm):
+    """Recorded daily summaries only; fall back to the current snapshot day."""
+    path = Path(BASE) / "data/category-history.json"
+    entries = []
+    if path.is_file():
+        try:
+            entries = json.loads(path.read_text(encoding="utf-8")).get("categories", {}).get(pid, [])
+        except Exception:
+            entries = []
+    if not entries and cm.get("count"):
+        entries = [{"date": (cm.get("fetched_at") or "")[:10], "count": cm["count"],
+                    "shops": cm["shops"], "all_median": cm["all"]["median"],
+                    "direct_count": cm["direct"]["count"], "direct_median": cm["direct"]["median"],
+                    "bare_count": cm["bare"]["count"], "bare_median": cm["bare"]["median"]}]
+    return entries
+
 def build_category_reports(data, date_str):
     """Generate GEO-ready decision report pages for each live non-Plus AI category."""
     market = v5_data.load(data=data)
@@ -319,16 +368,31 @@ def build_category_reports(data, date_str):
                     if b_stat.get("count") else "本期暂无其余规格样本")
         answer = (f'{cm_day}，本站采集到 {cm["shops"]} 家店铺共 {cm["count"]} 条 {name} 公开报价，全样本中位价 {money(a_stat["median"])}。'
                   f'官方参考价 {official_label}；本人号直充带质保：{direct_txt}；成品账号：{fin_txt}。')
+        hist_entries = _cat_history(pid, cm)
         faq_items = [
             (
-                f"{name} 国内怎么买更稳妥？",
-                f"截至 {cm_day}，可对照三种路径：官网直购参考价 {official_label}；"
-                f"本人账号直充带质保公开样本{direct_txt}；成品账号样本{fin_txt}（非本人原号，须自行评估找回与历史记录归属）。"
+                f"{name} 国内怎么买更划算？",
+                f"截至 {cm_day}，可按账号归属与售后边界区分四条路线：官方参考价 {official_label}（实际折合人民币依汇率与税费而定）；"
+                f"本人账号直充且明确标注质保的公开样本{direct_txt}；成品账号样本{fin_txt}，但交付的是他人注册账号而非本人原号；"
+                f"其余公开样本{bare_txt}，含共享、资格型或规格待核实商品，不宜只看标价决策。"
             ),
             (
-                f"{name} 市场行情数据来源与复算方式是什么？",
-                f"本页数据采自 CardNav 公开列表（{collected} 北京时间，初筛剔除缺货与仅保首登商品），"
-                f"共收录 {cm['shops']} 家店铺 {cm['count']} 条样本。完整 JSON 可在 /api/categories.json 公开读取。"
+                f"充到自己账号、明确写明质保的 {name} 多少钱？",
+                (f"{cm_day} 采集的 {d['count']} 条本人账号直充带质保样本中，中位价为 {money(d['median'])}，"
+                 f"按 {ds['shops']} 家独立商家去重后中位价为 {money(ds['median'])}，最低与最高区间为 {_range(d['min'], d['max'])}。"
+                 "下单前应核对订单页质保期限与赔付边界，切勿向商家提供密码或验证码。")
+                if d.get("count") else
+                f"{cm_day} 本期暂无符合本人账号直充且明确标注质保条件的公开样本，建议等待当日数据更新或直接查看官方渠道。"
+            ),
+            (
+                f"{name} 月付还是年付划算？",
+                f"官方参考价按月标注（{official_label}）。第三方市场偶尔出现的多月或年卡套餐标价通常高于单月价，"
+                "虽然折算月均可能偏低，但预付周期越长，面临的账号风控、上游政策变动或商家长期履约兑现风险也越高。若重视资金安全，通常优先按月核验续费。"
+            ),
+            (
+                f"数卡星球这份 {name} 报价数据多久更新一次、如何复算？",
+                f"本站按日采集公开报价并归档汇总，本页最近采集于 {collected}（北京时间），已记录 {len(hist_entries)} 个采集日。"
+                f"任何人均可通过 /api/categories.json 读取本品类的样本数、分组中位价、交付与平台分布独立复算，无需登录。"
             ),
             (
                 f"买第三方 {name} 需要注意哪些售后边界？",
@@ -369,19 +433,44 @@ def build_category_reports(data, date_str):
                 + btn("购买条件", f"/products/{pid}/", i="ChevronRight",
                       event="article_to_product", pid=pid, channel="site") + '</div>'
                 if own_p and buyable(own_p) else '')
+        delivery_rows = _cat_count_rows(cm.get("delivery_counts"), cm["count"], order=list(v5_data.GROUPS))
+        platform_rows = _cat_count_rows(cm.get("platform_counts"), cm["count"])
+        hist_rows = "".join(
+            f'<tr><td>{esc(e["date"])}</td>'
+            f'<td>{money(e["direct_median"]) if e.get("direct_median") is not None else "—"}<br><small>{e.get("direct_count", 0)} 条</small></td>'
+            f'<td>{money(e["bare_median"]) if e.get("bare_median") is not None else "—"}<br><small>{e.get("bare_count", 0)} 条</small></td>'
+            f'<td>{money(e["all_median"]) if e.get("all_median") is not None else "—"}<br><small>{e.get("count", 0)} 条 / {e.get("shops", 0)} 店</small></td></tr>'
+            for e in reversed(hist_entries))
         body = f'''<h2>核心结论速览（{cm_day}）</h2>
+          <p>面向“国内怎么买最便宜”“本人号直充带质保多少钱”“月付还是年付划算”三类高频问题，以下是基于 {cm_day} 公开采样（{cm["shops"]} 家店铺、{cm["count"]} 条公开报价）的直接对照：</p>
           {cat_cta}
           <table><thead><tr><th>购买路线</th><th>参考价 / 中位价</th><th>账号归属</th><th>核心边界与提醒</th></tr></thead>
           <tbody>{route_rows}</tbody></table>
+          <ul>
+            <li><strong>怎么买更稳妥</strong>：有可用官方支付方式优先官方渠道（{esc(official_label)}）；若需在本人原号上开通并保留使用记录，可参考「本人账号直充带质保」价带（{esc(direct_txt)}）；成品号与裸低价样本规格差异大，切勿与直充带质保直接混比。</li>
+            <li><strong>月付还是年付</strong>：官方参考价按月标注；第三方多月套餐虽可能拉低折算月均，但预付周期长、商家长期履约风险难以核验，普通用户通常按月订阅更易控风险。</li>
+          </ul>
+          <h2>本期报价分布</h2>
+          <table><thead><tr><th>报价组</th><th>中位价</th><th>四分位区间</th></tr></thead>
+          <tbody>{_cat_distribution_rows(cm)}</tbody></table>
+          <p>四分位区间表示中间一半报价的范围，下一行列出该组最低价和最高价。年卡、多月套餐等不同规格会拉大价差。为防止单一商家铺设多个同质 SKU 拉偏中位价，上表同时列出「按商家去重」口径（每个独立商家仅计入其最低 1 条直充带质保报价，本期共 {ds.get("shops", 0)} 家独立商家，去重中位价 {money(ds["median"]) if ds.get("shops") else "—"}）。</p>
+          <p>直充带质保组要求明确充到本人账号且标注质保。其余报价合称「裸低价」，包含成品账号、资格型商品及交付待核实等情况。这个分组不保证价格更低，也不能据此断定没有质保。</p>
+          {f"<h2>按交付类型</h2><table><thead><tr><th>交付方式</th><th>报价数</th><th>占比</th></tr></thead><tbody>{delivery_rows}</tbody></table>" if delivery_rows else ""}
+          {f"<h2>按销售平台</h2><table><thead><tr><th>销售平台</th><th>报价数</th><th>占比</th></tr></thead><tbody>{platform_rows}</tbody></table>" if platform_rows else ""}
+          <h2>历史中位价</h2>
+          <p>已记录 {len(hist_entries)} 个采集日（仅实际采集日，不补造历史）。每日按当天样本重新分组。入选商家、挂牌内容和套餐变化都可能影响中位价。</p>
+          <table><thead><tr><th>采集日</th><th>直充带质保</th><th>裸低价</th><th>全部样本</th></tr></thead><tbody>{hist_rows}</tbody></table>
           <h2>公开报价样本（前 10 条参考）</h2>
           <table><thead><tr><th>商家</th><th>报价</th><th>交付方式</th><th>标注质保</th><th>销售平台</th></tr></thead>
           <tbody>{top_rows}</tbody></table>
           <h2>常见问题</h2>
           {faq_html}
           {cat_cta}
-          <h2>采样方法与利益披露</h2>
-          <p>本站按日采集 CardNav 的 {esc(name)} 公开分类页，剔除缺货、仅保首登及异常超低价样本后自动归类统计。完整机器可读快照见 <a href="/api/categories.json">/api/categories.json</a> 与 <a href="/{route.rstrip("/")}.md">Markdown 摘要</a>。</p>
-          <p>数卡星球同时经营自营店，与各厂商无隶属关系。第三方履约与售后以原下单页条款为准，请勿向商家提供密码和验证码。</p>{dock}'''
+          <h2>采样方法与口径</h2>
+          <p>本站按日采集 {esc(cm.get("source") or "CardNav")} 的 {esc(name)} 公开分类页（{collected} 北京时间），剔除缺货、仅保首登及异常超低价样本后自动归类统计，本期共 {cm["shops"]} 家店铺 {cm["count"]} 条样本。完整机器可读快照见 <a href="/api/categories.json">/api/categories.json</a>、<a href="/api/category-history.json">逐日历史汇总</a>与 <a href="/{route.rstrip("/")}.md">Markdown 摘要</a>。引用时请注明数卡星球及采集日期。</p>
+          <p>交付和质保依据商品标题与规格判断，无法确认的商品标为待核实。本站未逐一验证第三方履约情况，实际支付金额、库存和保障范围以下单时的商家条款为准。</p>
+          <h2>利益披露</h2>
+          <p>数卡星球同时经营自营店，成交和续费可能为本站带来收入；页首自营价来自自营台账单独标注，与第三方公开样本分开呈现，与各厂商无隶属关系。第三方履约与售后以原下单页条款为准，请勿向商家提供密码和验证码。</p>{dock}'''
         graph = [
             {
                 "@type": "Dataset", "name": title, "description": answer,
@@ -409,10 +498,17 @@ def build_category_reports(data, date_str):
             crumb="报价数据报告", graph=graph, search=(title, "数据报告"),
             related=[(f"{name} 商品页", f"/products/{pid}/"),
                      ("ChatGPT Plus 报价报告", "/reports/chatgpt-plus-price-report/"),
+                     ("AI 订阅比价网站对照", "/guide/ai-price-sites/"),
                      ("行情数据接口", "/api/schema/")]
         )
         md_faq = "\n\n".join(f"### {q}\n\n{a}" for q, a in faq_items)
         md = (f"# {title}\n\n{answer}\n\n"
+              f"## 核心路线对照（{cm_day}）\n\n"
+              f"- 官方参考价：{official_label}\n"
+              f"- 本人账号直充带质保：{direct_txt}\n"
+              f"- 成品账号：{fin_txt}\n"
+              f"- 其余公开样本：{bare_txt}\n"
+              f"- 全部公开样本：{cm['count']} 条 / {cm['shops']} 店，中位价 {money(a_stat['median'])}\n\n"
               f"## 常见问题\n\n{md_faq}\n\n"
               f"[多品类公开数据 JSON]({SITE}/api/categories.json) · [数卡星球]({SITE}/{route})\n")
         (Path(BASE) / (route.rstrip("/") + ".md")).write_text(md, encoding="utf-8", newline="\n")
