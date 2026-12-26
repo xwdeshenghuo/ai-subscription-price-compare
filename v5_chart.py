@@ -45,7 +45,7 @@ def spark(series):
             shape+=f'<circle cx="{x(p):.2f}" cy="{y(p):.2f}" r="4.5" stroke="white" stroke-width="2" fill="#2063ee"><title>{p["date"]} · {ui.money(p["median"])}</title></circle>'
     tip=points[-1]
     shape+=f'<circle cx="{x(tip):.2f}" cy="{y(tip):.2f}" r="10" fill="#2063ee" opacity=".16"/>'
-    return f'''<a href="#trends" class="spark" aria-label="近 7 日中位价走势，查看历史报价">
+    return f'''<a href="#trends" class="spark" aria-label="{points[0]["date"][5:].replace("-","/")}近 7 日{tip["date"][5:].replace("-","/")}中位价走势，查看历史报价">
     <svg aria-hidden="true" viewBox="0 0 400 136" preserveAspectRatio="none">{shape}</svg>
     <span><time>{points[0]["date"][5:].replace("-","/")}</time>近 7 日<time>{tip["date"][5:].replace("-","/")}</time></span></a>'''
 

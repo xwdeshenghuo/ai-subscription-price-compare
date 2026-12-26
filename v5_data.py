@@ -32,7 +32,7 @@ BRANDS = {
     "grok-plus": ("xAI", "https://grok.com/plans", CONDITIONAL),
     "grok-premium": ("xAI", "https://grok.com/plans", "CDK兑换"),
     "claude-max": ("Anthropic", "https://claude.com/pricing", "下单前核对"),
-    "codex-credits": ("OpenAI", "https://developers.openai.com/codex/pricing/", CREDITS),
+    "codex-credits": ("OpenAI", "https://learn.chatgpt.com/docs/pricing", CREDITS),
     "cursor-pro": ("Cursor", "https://cursor.com/", UNKNOWN),
     "perplexity-pro": ("Perplexity", "https://www.perplexity.ai/pro", UNKNOWN),
     "midjourney": ("Midjourney", "https://www.midjourney.com/", UNKNOWN),
