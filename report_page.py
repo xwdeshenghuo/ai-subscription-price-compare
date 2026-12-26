@@ -555,6 +555,7 @@ def sync_readme(data):
         "<!-- LIVE_PRICES_START -->\n"
         "# 数卡星球（Shuka Planet）· 海外 AI 订阅每日公开比价数据集\n\n"
         f"> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**{collected}（北京时间）** ｜ GitHub Actions 每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动更新并通过单元测试校验。\n\n"
+        "**准备给自己的 ChatGPT 账号开通 Plus？** [先核对账号条件、当日报价和售后范围](https://shukaplanet.com/products/chatgpt-plus/?utm_source=github&utm_campaign=plus_readme)。半价资格、在订续费和免费账号新开要求不同。页面含数卡星球自营报价，购买前请核对商家说明。本文由 AI 辅助整理。\n\n"
         "## 今日主流 AI 订阅公开报价速览\n\n"
         + "\n".join(table_lines)
         + "\n\n"

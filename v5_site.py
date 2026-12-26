@@ -647,6 +647,17 @@ def product(m,p):
     if not direct:
         actions+=btn('自营商城','/own/','btn','ChevronRight','own_product_click','','own')
     points=selling_points(p)
+    eligibility=''
+    if (plus and listed and direct and p['stock_count'] != 0 and not p['credentials_required']
+        and p['url']=='https://www.16688.com.cn/goods/G98669158'
+        and risk=='需使用个人免费账号，无有效订阅或自动续费，且没有零元、试用或异常低价开通记录。'):
+        eligibility='''<div id="plus-check-v1" hidden><details class="conditions">
+        <summary>这款 Plus 适合我的账号吗？</summary>
+        <p>只在本页判断，不用提供账号、密码或验证码。</p>
+        <label>现在是个人免费账号吗？<select><option value="">请选择</option><option value="y">是</option><option value="n">否</option><option value="?">不确定</option></select></label>
+        <label>还有有效订阅或自动续费吗？<select><option value="">请选择</option><option value="y">有</option><option value="n">没有</option><option value="?">不确定</option></select></label>
+        <label>曾有零元、试用或异常低价开通记录吗？<select><option value="">请选择</option><option value="y">有</option><option value="n">没有</option><option value="?">不确定</option></select></label>
+        <p role="status" aria-live="polite">请逐项确认，答案不会上传。</p></details></div>'''
     # The offer comes before the exclusions; the exclusions still sit right below it.
     gain=('<div class="gain"><h3>自营提供</h3><ul>'+''.join(f'<li>{icon("Check")}{esc(h)}</li>' for h in points)+'</ul></div>') if points else ''
     body=f'''<div class="product-head named">{logo(pid)}<div><h1>{name}</h1><p>{esc(p["brand"])} · {esc(summary)}</p></div></div>
@@ -654,7 +665,7 @@ def product(m,p):
     <section class="paper summary"><div class="spread"><h2>价格概览</h2>{median_note(m) if plus else ''}</div>
     <div class="values">{price_cells}</div>
     <p class="dateline">{icon("Clock3")} {esc(note)}</p>
-    {gain}{usage_note(p)}<div class="cta">{caution}{actions}</div>
+    {gain}{usage_note(p)}{eligibility}<div class="cta">{caution}{actions}</div>
     <div class="tip">{icon("ShieldCheck")}<div><b>{protection if listed else '套餐选择'}</b><p>{tip}</p>{limits}</div></div>
     </section>
     <aside class="paper purchase"><div class="spread"><h2>{'适用条件' if listed else '官方订阅'}</h2>{service if listed else ''}</div>

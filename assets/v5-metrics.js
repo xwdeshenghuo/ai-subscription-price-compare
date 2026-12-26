@@ -63,7 +63,7 @@
   ]);
   const utmCampaigns = new Set([
     'daily_price', 'brand_search', 'price_report', 'error_dict',
-    'renewal', 'asset_sample', 'checklist', 'weekly', 'referral'
+    'renewal', 'asset_sample', 'checklist', 'weekly', 'referral', 'creator', 'plus_readme'
   ]);
   function entrySource() {
     try {
@@ -98,6 +98,36 @@
   }
   const pageProduct = productFrom(page);
 
+  let variant = '';
+  function mountCheck() {
+    const panel = document.getElementById('plus-check-v1');
+    if (!panel || pageProduct !== 'chatgpt-plus') return;
+    try {
+      const key = 'shuka_plus_check_v1';
+      let arm = localStorage.getItem(key);
+      if (!['control','check'].includes(arm)) {
+        arm = Math.random() < 0.5 ? 'control' : 'check';
+        localStorage.setItem(key, arm);
+      }
+      variant = arm;
+    } catch (_) { return; }
+    if (variant !== 'check') return;
+    const inputs = Array.from(panel.querySelectorAll('select'));
+    const status = panel.querySelector('[role=status]');
+    if (!status || inputs.length !== 3) { variant = ''; return; }
+    function refresh() {
+      const [free, active, prior] = inputs.map(x => x.value);
+      status.textContent = free === 'n' ? '这款仅适用于个人免费账号，请先核对套餐。'
+        : active === 'y' ? '暂不建议购买，请先核对订阅到期时间和自动续费。'
+        : prior === 'y' ? '这款不适用于有上述开通记录的账号。'
+        : [free, active, prior].includes('?') ? '请先在官方账号页面核对套餐和账单记录，确认前暂缓付款。'
+        : free === 'y' && active === 'n' && prior === 'n' ? '初步符合页面条件。请再核对下单页限制和退款条款。'
+        : '请逐项确认，答案不会上传。';
+    }
+    panel.addEventListener('change', refresh);
+    refresh();
+    panel.hidden = false;
+  }
   function fields(name, props = {}) {
     const [channel, category] = defaults.get(name);
     const product = products.has(props.product) ? props.product : pageProduct;
@@ -109,6 +139,7 @@
     if (product) record.product = product;
     if (entry.src) record.src = entry.src;
     if (entry.campaign) record.campaign = entry.campaign;
+    if (variant && product === 'chatgpt-plus' && ['product_view','own_product_click'].includes(name)) record.plus_check_v1 = variant;
     return record;
   }
 
@@ -206,6 +237,7 @@
   }, true);
 
   function start() {
+    mountCheck();
     ready = true;
     pending.splice(0).forEach(([name, record]) => send(name, record));
     if (pageProduct) window.shukaTrack('product_view');

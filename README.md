@@ -3,6 +3,8 @@
 
 > 官网：https://shukaplanet.com/ ｜ 最近自动采集：**2026-12-26 15:30（北京时间）** ｜ GitHub Actions 每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动更新并通过单元测试校验。
 
+**准备给自己的 ChatGPT 账号开通 Plus？** [先核对账号条件、当日报价和售后范围](https://shukaplanet.com/products/chatgpt-plus/?utm_source=github&utm_campaign=plus_readme)。半价资格、在订续费和免费账号新开要求不同。页面含数卡星球自营报价，购买前请核对商家说明。本文由 AI 辅助整理。
+
 ## 今日主流 AI 订阅公开报价速览
 
 | AI 订阅品类 | 官方参考价 | 本人号直充带质保（按商家去重） | 成品账号中位价 | 当日严选样本 | 详细报告与复算 |

@@ -441,3 +441,10 @@ html:has(dialog[open]){overflow:hidden}
 /* The shop's usage reminder, stated next to its offer. */
 p.usage-note{display:flex;align-items:flex-start;gap:9px;margin-top:16px;padding:12px 14px;border-radius:var(--small);background:var(--wash);font-size:13.5px;line-height:1.7;color:var(--text)}
 p.usage-note .ic{width:17px;height:17px;flex:none;margin-top:3px;color:var(--brand)}
+
+#plus-check-v1[hidden]{display:none!important}
+#plus-check-v1{margin:12px 0;border:1px solid currentColor;border-radius:12px;padding:10px 14px}
+#plus-check-v1 summary{cursor:pointer;font-weight:650;line-height:1.6}
+#plus-check-v1 label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:10px 0;font-size:14px}
+#plus-check-v1 select{font:inherit;padding:6px 10px;border-radius:7px;min-height:40px}
+#plus-check-v1 [role=status]{font-weight:650;line-height:1.6}
