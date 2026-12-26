@@ -37,7 +37,8 @@ GLYPH = {"guide/chatgpt-go-vs-plus/": "ArrowDownUp", "guide/chatgpt-pro-worth-it
          "guide/youtube-premium-cheap/": "Globe", "guide/chatgpt-payment-failed/": "CreditCard",
          "guide/ai-subscription-alipay-wechat/": "CircleDollarSign",
          "tools/subscription-calculator/": "Calculator", "tools/annual-ai-bill/": "ReceiptText",
-         "guide/gemini-pro-renewal-after-purge/": "RefreshCw"}
+         "guide/gemini-pro-renewal-after-purge/": "RefreshCw",
+         "guide/gemini-plus-dual-vs-pro-5x/": "BarChart3"}
 
 
 def facts(m):
@@ -46,8 +47,17 @@ def facts(m):
     price = lambda pid: ui.money(own[pid]["price"])
     rounded = lambda pid: int(round(own[pid]["price"]))
     plus = own["chatgpt-plus"]["price"]
+    gemini_p = own["gemini-pro"]["price"]
     go = own.get("chatgpt-go", {}).get("price")
+    gm = _gemini_market()
+    dedup_n = v5_data.summarize_by_shop([q for q in m["quotes"] if q["direct"]])["median"]
     return {
+        "dual": ui.money(plus + gemini_p), "dual_year": ui.money((plus + gemini_p) * 12),
+        "median_n": m["summary"]["median"], "dedup_n": dedup_n,
+        "market_dual": (ui.money(m["summary"]["median"] + gm["direct_median_n"])
+                        if gm and m["summary"]["median"] is not None else None),
+        "market_dual_dedup": (ui.money(dedup_n + gm["direct_median_n"])
+                              if gm and dedup_n is not None else None),
         "plus": price("chatgpt-plus"),
         "go": price("chatgpt-go") if go is not None else "暂无自营在售",
         "go_available": go is not None, "gemini": price("gemini-pro"),
@@ -68,7 +78,7 @@ def facts(m):
         "checked": max([d for d in [(m.get("own_data") or {}).get("updated")]
                         + [p.get("updated") for p in (m.get("own_data") or {}).get("products", [])]
                         if d] or [CHECKED]),
-        "gemini_market": _gemini_market(),
+        "gemini_market": gm,
     }
 
 
@@ -83,6 +93,7 @@ def _gemini_market():
                 "direct_median": ui.money(g["direct"]["median"]),
                 "direct_min": ui.money(g["direct"]["min"]), "direct_max": ui.money(g["direct"]["max"]),
                 "finished_count": g["finished"]["count"],
+                "direct_median_n": g["direct"]["median"],
                 "finished_median": ui.money(g["finished"]["median"])}
     except Exception:
         return None
@@ -461,6 +472,79 @@ def page_gemini_purge_renewal(m, f, date_str):
                                      related="gemini-pro")
 
 
+def page_gemini_plus_dual(m, f, date_str):
+    """GEO长尾(2026-12-26需求帖e批选题4):Gemini+Plus双开总账 vs 上5x(Pro $100档)。
+    自营价与市场中位取当日构建数据动态拼总账;官方价为公开口径,5x倍数说法不一明示未核实。"""
+    path = "guide/gemini-plus-dual-vs-pro-5x/"
+    plus, gemini, dual, checked = f["plus"], f["gemini"], f["dual"], f["checked"]
+    gm = f["gemini_market"]
+    title = f"Gemini Pro+ChatGPT Plus双开一个月多少钱:{dual}总账 vs 上5x"
+    if gm and f["market_dual"]:
+        market = (f"市场参照:{f['asof']}本站样本Plus直充带质保中位{f['median']}({f['count']}条,"
+                  f"按商家去重中位{f['dedup']}/{f['dedup_shops']}店,低于自营价如实并列),"
+                  f"Gemini本人直充带质保中位{gm['direct_median']}(仅{gm['direct_count']}条/{gm['direct_shops']}家,"
+                  f"{gm['date']}样本{gm['count']}条);两中位相加约{f['market_dual']}/月"
+                  f"(Plus用去重中位则约{f['market_dual_dedup']}/月),是不同样本拼的总账,只作参照。")
+        market_row = f"约{f['market_dual']}/月(去重口径约{f['market_dual_dedup']}/月)"
+    else:
+        market = "当日市场样本暂缺,中位见Plus与Gemini报价报告页,不以旧数代替。"
+        market_row = "见Plus/Gemini报价报告页当日样本"
+    answer = (f"双开先算总账:数卡星球自营ChatGPT Plus {plus}/月+Gemini Google AI Pro {gemini}/月={dual}/月"
+              f"(连订12个月{f['dual_year']},非年付套餐,均为本人账号、30天订阅保障、封号不在保障内,{checked}实核);"
+              f"官方参考价Plus $20/月+Gemini $19.99/月=$39.99/月。常说的「5x」是ChatGPT Pro $100/月档,"
+              "单品一个月就比官方双开总价还高一倍多;除非瓶颈只在ChatGPT/Codex且天天撞Plus额度上限,"
+              f"否则双开+额度分流更划算。{market}本站无Pro自营商品。")
+    body = f"""
+<p class="note">价格口径:自营价{checked}实核;官方参考价Plus $20/月、Gemini $19.99/月、Pro $100/$200/$500三档为公开口径,以官网结账页为准,美元价不做汇率换算。「5x」为Pro $100档的旧命名,公开来源对额度倍数的说法不一,本站未核实到官方固定倍数,不要把5x当所有功能的固定5倍额度。</p>
+<h2>双开总账表(同为一个月)</h2>
+{table(["方案", "月费", "账号归属", "说明"], [
+    ["官方双开", "$39.99/月(Plus $20+Gemini $19.99,参考价)", "本人账号", "需可用境外支付方式;续费自己掌控,最稳"],
+    ["数卡星球自营双开(本站,利益关系明示)", f"{dual}/月(Plus {plus}+Gemini {gemini}),连订12个月{f['dual_year']}", "本人账号", "Plus需个人免费账号无有效订阅、只需邮箱;Gemini为iOS渠道、需当前没有订阅;均30天订阅保障,封号不在保障内;"+checked+"实核"],
+    ["市场直充带质保中位拼账(第三方样本)", market_row, "本人账号", "Plus与Gemini是两组不同样本的中位相加,不是某一家店的套餐价;逐店核对质保条款"],
+    ["只上5x(ChatGPT Pro $100档)", "$100/月(官方参考价)", "本人账号", "只解决ChatGPT一边的额度,不含Gemini;本站无Pro自营,渠道Pro为高客单、质保口径乱,下单前逐字核对"],
+    ["拼车/家庭组/成品号", "常见低于本人直充", "共享席位或他人账号", "便宜在账号归属:管理员可移除成员、家庭组更换受限(以Google规则为准)、成品号有找回风险;主力号不建议"],
+])}
+<h2>额度分流:双开为什么常常够用</h2>
+{table(["任务类型", "优先走哪边", "理由"], [
+    ["长文档、表格、多模态素材处理", "Gemini", "把吃上下文和素材处理的活挪出Plus额度"],
+    ["规划推理、深度研究、Codex写代码", "ChatGPT Plus", "Plus的核心价值在这边,额度留给它"],
+    ["日常问答、改写、翻译等轻活", "任一边或免费档", "轻活别占主力额度,溢出先分流再考虑升档"],
+])}
+<p>分流的前提是两边都开着:只开Plus时所有活挤一个额度池,「不够用」有一半是没分流,不是档位太低。</p>
+<h2>什么情况才值得上5x</h2>
+<ul>
+<li>近一个月天天撞Plus额度上限,且撞的都是ChatGPT/Codex的活,Gemini那边帮不上——瓶颈只在一边。</li>
+<li>撞上限耽误的交付值多少钱,盖得住$100/月与双开总账的差价;盖不住就别升。</li>
+<li>先双开月付跑一个月并记录撞上限次数,再决定;不要一上来年付或预付多月,本站不承诺任何档位永不封号。</li>
+<li>双开后两边都天天撞上限的,才进入5x的讨论范围;只撞一边先分流。</li>
+</ul>
+<h2>双开下单前核对</h2>
+<ol>
+<li>资格:Plus需个人免费账号、无有效订阅或自动续费、无零元/试用/异常低价记录;Gemini需当前没有订阅的Google账号。已有订阅导致未到账不在保障内。</li>
+<li>续费:两边都不能提前叠加天数,到期掉回免费版后再买;换渠道前关原自动续费防双扣。</li>
+<li>凭证:Plus只需账号邮箱,不要提供密码、验证码或Session;任何商家索要这些先停下。</li>
+<li>质保:均保障订阅30天,封号不在保障内;补开或退款方式以下单页条款为准,逐字核对。</li>
+<li>发票:数卡星球为个人卖家,开不了增值税发票,需要报销的不要下单。</li>
+</ol>
+<p>延伸阅读:<a href="/guide/chatgpt-pro-worth-it/">ChatGPT Pro值得买吗</a> · <a href="/guide/gemini-pro-renewal-after-purge/">Gemini优惠被清退后怎么续</a> · <a href="/guide/chatgpt-plus-price-difference/">Plus为什么有的80多有的118</a> · <a href="/guide/gemini-pro-price-difference/">Gemini为什么有的20多有的117</a> · <a href="/tools/subscription-calculator/">订阅回本计算器</a> · <a href="/tools/annual-ai-bill/">年度AI账单生成器</a> · <a href="/products/chatgpt-plus/">Plus实时比价</a> · <a href="/products/gemini-pro/">Gemini实时比价</a></p>
+"""
+    faq = [
+        ("Gemini Pro和ChatGPT Plus双开一个月多少钱?",
+         f"官方参考价$39.99/月(Plus $20+Gemini $19.99);数卡星球自营{dual}/月(Plus {plus}+Gemini {gemini},本人账号,30天订阅保障,封号不保,{checked}实核)。{market}"),
+        ("5x是什么,和双开比哪个划算?",
+         "5x是ChatGPT Pro $100/月档的旧命名,只含ChatGPT一边额度,单品月费高于官方双开总价$39.99。瓶颈只在ChatGPT/Codex且天天撞Plus上限才考虑5x;两边都用的先双开分流。额度倍数公开说法不一,本站未核实到官方固定倍数。"),
+        ("Plus不够用,是升5x还是加开Gemini?",
+         "先看不够用的是哪类活:长文档、多模态、执行类活能挪去Gemini的,加开Gemini总账更低;只有Codex和ChatGPT推理天天撞上限、Gemini帮不上的,才轮到5x。"),
+        ("双开能提前续费叠加吗?",
+         "不能。Plus和Gemini自营都不能提前叠加天数,等到期掉回免费版后再买;换渠道续之前关原自动续费防双扣。"),
+        ("拼车20x或家庭组不是更便宜吗?",
+         "标价通常更低,但买的是共享席位或他人账号:管理员可移除成员、家庭组更换受限(以Google规则为准)、历史记录不在自己账号。只适合临时用,主力号建议本人账号。"),
+        ("数卡星球卖Pro 5x吗?",
+         "不卖。本站无Pro自营商品(高客单隔离),页内5x只作总账对比;渠道Pro报价价差大、质保口径乱,远低于官方价的先想想货从哪来。"),
+    ]
+    return path, title, answer, page(m, f, path, title, answer, body, faq, date_str)
+
+
 def page_calculator(m, f, date_str):
     path = "tools/subscription-calculator/"
     title = "AI订阅回本计算器:包月还是按量付费哪个省"
@@ -604,7 +688,7 @@ calc();
 
 BUILDERS = [page_go_vs_plus, page_pro_worth_it, page_youtube_cheap,
             page_payment_failed, page_alipay_wechat, page_gemini_purge_renewal,
-            page_calculator, page_annual_bill]
+            page_gemini_plus_dual, page_calculator, page_annual_bill]
 
 
 def home_row(entry):

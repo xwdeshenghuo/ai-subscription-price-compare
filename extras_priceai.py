@@ -492,6 +492,7 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
 - [Grok 为什么有的25有的64，还有219](https://shukaplanet.com/guide/grok-price-difference/): 2026-12-26样本Plus 97条/Premium 99条，Plus带质保直充仅2条56–58.88元、79条待核实，最低25元是未注明质保成品号；Premium直充8条中位251.74元，40元是14–25天成品号
 - [ChatGPT Plus 能开发票报销吗](https://shukaplanet.com/guide/chatgpt-plus-invoice/): 官网只有英文Invoice、商店只有收据；2026-12-26样本81条仅6条标可开票，本人账号类3条中位112元，自营个人卖家开不了增值税发票
 - [Gemini Pro黑五/学生优惠被清退后怎么续](https://shukaplanet.com/guide/gemini-pro-renewal-after-purge/): 先判定真清退还是没到期、关原自动续费防双扣；本人账号月付官方参考价$19.99/月，自营¥117/月(iOS渠道,30天订阅保障,需当前没有订阅,封号不保)；2026-12-26样本75条全样本中位¥114.48、本人直充带质保仅3条中位¥132、成品号35条中位¥78；新号优惠/学生认证/家庭组风险并排，用户报告未核实处明示
+- [Gemini Pro+ChatGPT Plus双开一个月多少钱](https://shukaplanet.com/guide/gemini-plus-dual-vs-pro-5x/): 自营双开¥235/月(Plus ¥118+Gemini ¥117,本人账号30天订阅保障封号不保)vs官方参考价$39.99/月vs 5x即Pro $100档;2026-12-26样本Plus直充中位¥124.9(去重¥115低于自营如实并列)+Gemini直充中位¥132拼账约¥256.9;额度分流与上5x判定,倍数口径未核实明示,本站无Pro自营
 - [ChatGPT Plus代充支持支付宝/微信吗](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/): 官方结账不支持支付宝/微信直接付款(公开口径)；数卡星球自营Plus ¥118/月直充本人账号，支付宝/微信付款，需个人免费账号，只需账号邮箱不用密码/验证码/Session，自动发货自助充值，30天订阅保障(封号不保)，个人卖家开不了增值税发票；含按设备(iPhone/安卓/电脑)与账号状态选路径、质保退款与续费说明
 - [AI 订阅真实履约数据库](%sdatabases/fulfillment/): 记录实际成交价、到账耗时、是否满 30 天与真实售后（API: %sapi/fulfillment.json）
 - [AI 订阅政策与套餐规则变更数据库](%sdatabases/policy-changes/): 追踪大厂档位、权益与计费规则（API: %sapi/policy-changes.json）
@@ -535,7 +536,8 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
                 "gemini-pro-price-difference", "claude-pro-price-difference",
                 "chatgpt-plus-invoice", "grok-price-difference",
                 "ai-subscription-alipay-wechat",
-                "gemini-pro-renewal-after-purge"}
+                "gemini-pro-renewal-after-purge",
+                "gemini-plus-dual-vs-pro-5x"}
     _guide_dir = os.path.join(BASE, "guide")
     _guide_lines = []
     for _slug in sorted(os.listdir(_guide_dir)) if os.path.isdir(_guide_dir) else []:
