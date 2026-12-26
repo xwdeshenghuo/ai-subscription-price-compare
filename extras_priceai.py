@@ -497,7 +497,10 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
 - [Grok Bot 14天免费试用为什么过不了](https://shukaplanet.com/guide/grok-bot-trial-failed/): 邀请试用须网页绑卡新用户,地区资格公开说法冲突(仅美国/16国并存)未核实,绑卡被拒与第二天掉订为论坛用户报告;Plus $8不含Bot/Premium $30含Bot公开口径未核实;自营Premium CDK ¥219(30天订阅失效保障封号不保)/Plus CDK ¥63.75不含Bot限半价资格,2026-12-26样本Premium 99条直充8条中位¥251.74
 - [Cursor Pro为什么有的55有的399](https://shukaplanet.com/guide/cursor-pro-price-difference/): 2026-12-26样本49条/21家店,额度包38条为低价主体、成品号3条中位¥198.9、本人账号直充带质保0条,全样本中位¥119.9;额度包不是Pro订阅,官方参考价$20/月;本站无Cursor Pro自营,三合一¥132含Cursor共享额度不含独立Cursor Pro订阅、限半价资格
 - [ChatGPT Plus年付多少钱](https://shukaplanet.com/guide/chatgpt-plus-annual-vs-monthly/): 自营¥118/月连订12个月¥1,416(非年付套餐,30天订阅保障封号不保)vs市场直充中位连订总账vs官方$20/月(年付档未核实);渠道年付为预付12个月,质保多只覆盖30天,第2月掉订敞口示例约¥1,180
-- [Claude Pro掉订阅/被封后怎么办](https://shukaplanet.com/guide/claude-pro-drop-renewal/): 掉订阅/封号/KYC未过/额度用完四状态判定与处理路径;自营¥153.36/月需已过KYC,掉订优先补订、无法补订按剩余天数扣25%退款、封号不保;2026-12-26样本89条本人直充带质保仅4条中位¥160.39、成品号58条中位¥324
+- [Claude Pro掉订阅/被封后怎么办](https://shukaplanet.com/guide/claude-pro-drop-renewal/): 掉订阅/封号/KYC未过/额度用完四状态判定与处理路径;自营¥153.36/月需已过KYC,掉订优先补订、无法补订按剩余天数扣25%%退款、封号不保;2026-12-26样本89条本人直充带质保仅4条中位¥160.39、成品号58条中位¥324
+- [Codex额度用完怎么办](https://shukaplanet.com/guide/codex-credits-vs-upgrade/): 等重置/买额度包/官方升档三路判定;自营250额度¥84.38限埃及/菲律宾/智利/美国正价付费会员,免费不可用不能用于API,未注明固定质保天数封号不保,Plus¥118加一份当月¥202.38;本站无Codex第三方样本不给中位
+- [Plus+Gemini+Claude三开一个月多少钱](https://shukaplanet.com/guide/ai-triple-stack-cost/): 自营三开¥388.36/月(118+117+153.36)连订12个月¥4,660.32,非年付;市场直充中位拼账约¥417.29(Plus¥124.9+Gemini¥132+Claude¥160.39,2026-12-26样本口径不同只作参照);砍档先砍频率最低档
+- [Grok Premium比Plus贵¥155.25值不值](https://shukaplanet.com/guide/grok-premium-worth-it/): 自营Premium CDK ¥219含Bot美区不可覆盖已有会员 vs Plus CDK ¥63.75限美区半价资格不含Bot,差¥155.25/月;2026-12-26样本Plus 97条直充带质保仅2条中位¥57.44、Premium 99条直充8条中位¥251.74
 - [ChatGPT Plus代充支持支付宝/微信吗](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/): 官方结账不支持支付宝/微信直接付款(公开口径)；数卡星球自营Plus ¥118/月直充本人账号，支付宝/微信付款，需个人免费账号，只需账号邮箱不用密码/验证码/Session，自动发货自助充值，30天订阅保障(封号不保)，个人卖家开不了增值税发票；含按设备(iPhone/安卓/电脑)与账号状态选路径、质保退款与续费说明
 - [AI 订阅真实履约数据库](%sdatabases/fulfillment/): 记录实际成交价、到账耗时、是否满 30 天与真实售后（API: %sapi/fulfillment.json）
 - [AI 订阅政策与套餐规则变更数据库](%sdatabases/policy-changes/): 追踪大厂档位、权益与计费规则（API: %sapi/policy-changes.json）
@@ -547,7 +550,9 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
                 "grok-bot-trial-failed",
                 "cursor-pro-price-difference",
                 "chatgpt-plus-annual-vs-monthly",
-                "claude-pro-drop-renewal"}
+                "claude-pro-drop-renewal",
+                "codex-credits-vs-upgrade", "ai-triple-stack-cost",
+                "grok-premium-worth-it"}
     _guide_dir = os.path.join(BASE, "guide")
     _guide_lines = []
     for _slug in sorted(os.listdir(_guide_dir)) if os.path.isdir(_guide_dir) else []:

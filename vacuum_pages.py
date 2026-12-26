@@ -43,7 +43,10 @@ GLYPH = {"guide/chatgpt-go-vs-plus/": "ArrowDownUp", "guide/chatgpt-pro-worth-it
          "guide/grok-bot-trial-failed/": "CircleAlert",
          "guide/cursor-pro-price-difference/": "ChartNoAxesCombined",
          "guide/chatgpt-plus-annual-vs-monthly/": "CalendarDays",
-         "guide/claude-pro-drop-renewal/": "Shield"}
+         "guide/claude-pro-drop-renewal/": "Shield",
+         "guide/codex-credits-vs-upgrade/": "ChartLine",
+         "guide/ai-triple-stack-cost/": "Boxes",
+         "guide/grok-premium-worth-it/": "SlidersHorizontal"}
 
 
 def facts(m):
@@ -94,6 +97,17 @@ def facts(m):
                         if m["summary"]["median"] is not None else None),
         "dedup_year": ui.money(dedup_n * 12) if dedup_n is not None else None,
         "bundle": price("bundle-premium") if "bundle-premium" in own else None,
+        "codex_credits": price("codex-credits") if "codex-credits" in own else None,
+        "codex_plus_total": ui.money(plus + own["codex-credits"]["price"]) if "codex-credits" in own else None,
+        "triple": ui.money(plus + gemini_p + own["claude-pro"]["price"]),
+        "triple_year": ui.money((plus + gemini_p + own["claude-pro"]["price"]) * 12),
+        "triple_no_claude": ui.money(plus + gemini_p),
+        "triple_no_gemini": ui.money(plus + own["claude-pro"]["price"]),
+        "triple_no_plus": ui.money(gemini_p + own["claude-pro"]["price"]),
+        "grok_diff": ui.money(own["grok-premium"]["price"] - own["grok-plus"]["price"]),
+        "grok_premium_year": ui.money(own["grok-premium"]["price"] * 12),
+        "grok_plus_year": ui.money(own["grok-plus"]["price"] * 12),
+        "grok_diff_year": ui.money((own["grok-premium"]["price"] - own["grok-plus"]["price"]) * 12),
     }
 
 
@@ -114,7 +128,9 @@ def _category_market(slug):
                 "direct_max": money_or_none(g["direct"]["max"]),
                 "finished_count": g["finished"]["count"],
                 "finished_median": money_or_none(g["finished"]["median"]),
-                "delivery": g.get("delivery_counts") or {}}
+                "delivery": g.get("delivery_counts") or {},
+                "direct_median_n": g["direct"]["median"],
+                "all_median_n": g["all"]["median"]}
     except Exception:
         return None
 
@@ -580,7 +596,7 @@ def page_gemini_plus_dual(m, f, date_str):
 <li>质保:均保障订阅30天,封号不在保障内;补开或退款方式以下单页条款为准,逐字核对。</li>
 <li>发票:数卡星球为个人卖家,开不了增值税发票,需要报销的不要下单。</li>
 </ol>
-<p>延伸阅读:<a href="/guide/chatgpt-pro-worth-it/">ChatGPT Pro值得买吗</a> · <a href="/guide/gemini-pro-renewal-after-purge/">Gemini优惠被清退后怎么续</a> · <a href="/guide/chatgpt-plus-price-difference/">Plus为什么有的80多有的118</a> · <a href="/guide/gemini-pro-price-difference/">Gemini为什么有的20多有的117</a> · <a href="/tools/subscription-calculator/">订阅回本计算器</a> · <a href="/tools/annual-ai-bill/">年度AI账单生成器</a> · <a href="/products/chatgpt-plus/">Plus实时比价</a> · <a href="/products/gemini-pro/">Gemini实时比价</a></p>
+<p>延伸阅读:<a href="/guide/chatgpt-pro-worth-it/">ChatGPT Pro值得买吗</a> · <a href="/guide/gemini-pro-renewal-after-purge/">Gemini优惠被清退后怎么续</a> · <a href="/guide/chatgpt-plus-price-difference/">Plus为什么有的80多有的118</a> · <a href="/guide/gemini-pro-price-difference/">Gemini为什么有的20多有的117</a> · <a href="/tools/subscription-calculator/">订阅回本计算器</a> · <a href="/tools/annual-ai-bill/">年度AI账单生成器</a> · <a href="/products/chatgpt-plus/">Plus实时比价</a> · <a href="/products/gemini-pro/">Gemini实时比价</a> · <a href="/guide/ai-triple-stack-cost/">Plus+Gemini+Claude三开总账</a></p>
 """
     faq = [
         ("Gemini Pro和ChatGPT Plus双开一个月多少钱?",
@@ -855,7 +871,7 @@ def page_grok_bot_trial(m, f, date_str):
 <li>质保只保订阅提前失效,不保封号;不要把账号密码或验证码交给任何商家。</li>
 <li>试用转付费前设提醒:公开口径称到期自动扣款,取消时限以账单页为准。</li>
 </ol>
-<p>延伸阅读:<a href="/guide/grok-check/">Grok Plus与Premium适用条件区别</a> · <a href="/guide/grok-price-difference/">Grok为什么有的25有的64还有219</a> · <a href="/products/grok-premium/">Grok Premium价格与购买条件</a> · <a href="/guide/error-card-declined/">绑卡被拒排查</a></p>
+<p>延伸阅读:<a href="/guide/grok-check/">Grok Plus与Premium适用条件区别</a> · <a href="/guide/grok-price-difference/">Grok为什么有的25有的64还有219</a> · <a href="/products/grok-premium/">Grok Premium价格与购买条件</a> · <a href="/guide/grok-premium-worth-it/">Grok Premium比Plus贵155值不值</a> · <a href="/guide/error-card-declined/">绑卡被拒排查</a></p>
 """
     faq = [
         ("Grok Bot 14天免费试用为什么我领不了?",
@@ -921,7 +937,7 @@ def page_cursor_price_difference(m, f, date_str):
 <li>质保:保掉订、保额度还是都不保,封号是否在保障内,逐字核对。</li>
 <li>凭证:不要把账号密码或验证码交给商家;索要这些的先核交付方式。</li>
 </ol>
-<p>延伸阅读:<a href="/reports/cursor-pro-price-report/">Cursor报价数据报告</a> · <a href="/guide/cursor-pro-check/">Cursor Pro下单前自查</a> · <a href="/products/cursor-pro/">Cursor Pro价格与购买条件</a> · <a href="/guide/grok-price-difference/">Grok为什么有的25有的64还有219</a></p>
+<p>延伸阅读:<a href="/reports/cursor-pro-price-report/">Cursor报价数据报告</a> · <a href="/guide/cursor-pro-check/">Cursor Pro下单前自查</a> · <a href="/products/cursor-pro/">Cursor Pro价格与购买条件</a> · <a href="/guide/grok-price-difference/">Grok为什么有的25有的64还有219</a> · <a href="/guide/codex-credits-vs-upgrade/">Codex额度用完买额度包还是升档</a></p>
 """
     faq = [
         ("Cursor Pro渠道价为什么比官方便宜那么多?",
@@ -1055,11 +1071,170 @@ def page_claude_drop_renewal(m, f, date_str):
                                      related="claude-pro")
 
 
+def page_codex_credits_vs_upgrade(m, f, date_str):
+    """GEO长尾(2026-12-27):Codex额度用完买额度包还是升档。
+    自营额度包资格/价格取own_products实核;本站无Codex第三方样本,明示不编中位。"""
+    path = "guide/codex-credits-vs-upgrade/"
+    plus, checked, credits = f["plus"], f["checked"], f["codex_credits"]
+    title = "Codex额度用完怎么办:买额度包还是升档等重置"
+    answer = (f"先看账号资格再算账:数卡星球自营Codex 250额度{credits}(个人额度包,限埃及、菲律宾、智利、美国的正价付费会员,"
+              f"免费账号不可用、额度不能用于API,自动充值到个人账号,未注明固定质保天数、封号不在保障内,核价日以商品页为准);"
+              f"它不是会员订阅,不含Plus权益。已在订自营Plus {plus}/月再加一份额度包当月合计{f['codex_plus_total']}。"
+              "只是偶尔触顶先等额度重置或买一份额度包验证;每周都触顶再评估官方升档(本站无Pro自营,官方价以结账页为准)。"
+              "本站暂无Codex额度包第三方报价样本,不给市场中位价。")
+    body = f"""
+<p class="note">价格口径:自营价{checked}实核(额度包核价日以商品页为准,库存低时先看商品页);本站无Codex额度包第三方样本,不编造中位价;官方升档价以官网结账页为准。</p>
+<h2>三条路并排(规格不同不混比)</h2>
+{table(["路线", "成本", "适用与边界"], [
+    ["等额度重置", "¥0", "偶尔触顶、能等重置窗口的先等;重置节奏以账号内用量页显示为准,本站不替官方承诺时间"],
+    ["数卡星球自营Codex 250额度(本站,利益关系明示)", (credits+"/份,自动充值") if credits else "以店铺页为准", "限埃及、菲律宾、智利、美国正价付费会员;免费账号不可用,额度不能用于API;只增加个人使用额度,不含会员订阅;未注明固定质保天数,封号不在保障内"],
+    ["官方升档", "以官网结账页为准,本站无Pro自营", "每周都触顶、额度包要反复买时再算;升档前先核账号地区与支付方式,不要用他人卡或伪造地址"],
+    ["只订Plus不用额度包", plus+"/月(自营直充本人账号,30天订阅保障,封号不保)", "用量在Plus额度内够用就不加买;Plus不能提前叠加,到期掉回免费版再买"],
+])}
+<h2>怎么判定</h2>
+<ul>
+<li><strong>一个月触顶1次以内:</strong>先等重置;赶工期再买一份额度包,先核地区与正价付费会员资格,资格对不上不要硬买。</li>
+<li><strong>每周都触顶:</strong>把一个月买额度包的份数乘单价,和官方升档月价比;反复买包还贵过升档,就走官方升档。</li>
+<li><strong>免费账号:</strong>额度包用不了,先解决订阅本身,不要买包碰运气。</li>
+<li><strong>想拿额度跑API:</strong>自营额度包明确不能用于API,API用量走官方API计费,别买错。</li>
+</ul>
+<h2>下单前核对</h2>
+<ol>
+<li>账号地区与档位:是否在埃及、菲律宾、智利、美国正价付费会员范围内。</li>
+<li>库存:额度包库存低时以商品页为准,缺货不要先付款等补货承诺。</li>
+<li>质保:未注明固定天数,封号不在保障内;需要固定质保的先问清再下单。</li>
+<li>凭证:不要把账号密码、验证码或Session交给商家。</li>
+</ol>
+<p>延伸阅读:<a href="/guide/codex-check/">Codex额度包适用账号自查</a> · <a href="/products/codex-credits/">Codex额度包价格与购买条件</a> · <a href="/guide/chatgpt-pro-worth-it/">ChatGPT Pro值得买吗</a> · <a href="/guide/cursor-pro-price-difference/">Cursor额度包不是订阅:价差结构</a> · <a href="/products/chatgpt-plus/">Plus实时比价</a></p>
+"""
+    faq = [
+        ("Codex额度用完最便宜的办法是什么?",
+         f"能等就等重置(¥0);赶工期且账号在埃及、菲律宾、智利、美国正价付费会员范围内,可买自营250额度包{credits}/份(免费账号不可用,不能用于API,未注明固定质保天数)。"),
+        ("Codex额度包等于开通Plus或Pro吗?",
+         "不等于。额度包只增加个人使用额度,不含会员订阅;没订阅的免费账号买了也用不了。先有正价付费会员,再谈加额度。"),
+        ("每周都触顶,买额度包还是升档?",
+         "算月账:一个月买包份数乘单价,和官方升档月价(以结账页为准)比。反复买包贵过升档就升档;偶尔触顶买包更划算。本站无Pro自营。"),
+        ("Codex额度包有市场中位价吗?",
+         "本站暂无Codex额度包第三方报价样本,不给中位价;页内只有自营价与资格口径,下单前以商品页为准。"),
+    ]
+    return path, title, answer, page(m, f, path, title, answer, body, faq, date_str,
+                                     related="codex-credits")
+
+
+def page_ai_triple_stack(m, f, date_str):
+    """GEO长尾(2026-12-27):Plus+Gemini+Claude三开总账与砍档顺序。
+    自营三价动态求和;市场拼账用当日三品类直充中位,高于自营如实并列。"""
+    path = "guide/ai-triple-stack-cost/"
+    checked = f["checked"]
+    gm, cm = f["gemini_market"], f["claude_market"]
+    market = None
+    if gm and cm and f["median_n"] is not None and gm["direct_median_n"] and cm["direct_median_n"]:
+        total = f["median_n"] + gm["direct_median_n"] + cm["direct_median_n"]
+        market = (f"市场拼账参照:Plus直充带质保中位{f['median']}({f['asof']}样本{f['count']}条)"
+                  f"+Gemini直充中位{gm['direct_median']}({gm['date']}样本{gm['direct_count']}条)"
+                  f"+Claude直充中位{cm['direct_median']}({cm['date']}样本{cm['direct_count']}条)"
+                  f"=约{ui.money(total)}/月,三组样本口径不同,只作参照不是某一家店的组合价。")
+    title = f"ChatGPT Plus+Gemini+Claude三开一个月多少钱:{f['triple']}总账"
+    answer = (f"三开先算总账:数卡星球自营Plus {f['plus']}+Gemini {f['gemini']}+Claude Pro {f['claude']}={f['triple']}/月"
+              f"(连订12个月{f['triple_year']},非年付套餐;均为本人账号,Plus/Gemini 30天订阅保障封号不保,"
+              f"Claude需已过KYC、掉订优先补订无法补订按剩余天数扣25%退款封号不保,{checked}实核)。"
+              + (market or "市场拼账样本暂缺,见各品类报告页,不以旧数代替。")
+              + f"砍档顺序:先砍使用频率最低的一档——只留Plus+Gemini {f['triple_no_claude']}/月,"
+                f"只留Plus+Claude {f['triple_no_gemini']}/月,只留Gemini+Claude {f['triple_no_plus']}/月。")
+    body = f"""
+<p class="note">价格口径:自营价{checked}实核;{market or '市场样本见各品类报告页。'}官方参考价Plus $20/月、Gemini $19.99/月、Claude $20/月,以各官网结账页为准,美元价不做汇率换算。</p>
+<h2>组合总账并排(同为一个月)</h2>
+{table(["组合", "月成本", "边界"], [
+    ["三开:Plus+Gemini+Claude(自营,本站利益关系明示)", f["triple"]+"/月,连订12个月"+f["triple_year"], "非年付套餐,逐月到期再买;Claude需已过KYC;三档质保口径不同,逐项核对"],
+    ["只留Plus+Gemini(砍Claude)", f["triple_no_claude"]+"/月", "省下Claude一档;需要Claude时再单月开通,不要为偶尔用预付多月"],
+    ["只留Plus+Claude(砍Gemini)", f["triple_no_gemini"]+"/月", "Gemini低价档多为成品号/家庭组,砍掉后别拿低价档当本人直充预期"],
+    ["只留Gemini+Claude(砍Plus)", f["triple_no_plus"]+"/月", "Plus相关权益随之停;恢复时等掉回免费版再买,不能提前叠加"],
+    ["市场直充中位拼账(第三方样本参照)", market or "见各品类报告页当日样本", "三组样本拼账,不是组合套餐价;逐店核对质保与资格"],
+])}
+<h2>砍档判定(先砍频率,不先砍单价)</h2>
+<ul>
+<li><strong>看最近30天实际打开次数:</strong>一周用不到1次的那档先停一个月,停掉不影响的就别续。</li>
+<li><strong>Claude最贵但不可替代时保留:</strong>自营Claude {f['claude']}是三档里最贵的一档,砍它省得最多;但主力工作流在Claude上的,先砍另外两档。</li>
+<li><strong>不要用成品号凑三开:</strong>成品号中位与直充中位口径不同,账号不在自己手里,三开省下的钱抵不过主力号找回风险。</li>
+<li><strong>逐月买,不年付:</strong>三档都逐月验证到账与售后,任何一档年付预付前先看质保覆盖期。</li>
+</ul>
+<p>延伸阅读:<a href="/guide/gemini-plus-dual-vs-pro-5x/">Gemini+Plus双开总账</a> · <a href="/guide/claude-pro-vs-plus/">Claude Pro和Plus怎么选</a> · <a href="/tools/annual-ai-bill/">年度AI账单生成器</a> · <a href="/guide/ai-subscription-price-table/">AI订阅价格总表</a> · <a href="/products/chatgpt-plus/">Plus实时比价</a></p>
+"""
+    faq = [
+        ("Plus、Gemini、Claude三开一个月多少钱?",
+         f"自营三开{f['triple']}/月(Plus {f['plus']}+Gemini {f['gemini']}+Claude {f['claude']},{checked}实核),连订12个月{f['triple_year']}。{market or ''}"),
+        ("三开太贵先砍哪一档?",
+         f"先砍最近30天打开最少的一档。只留Plus+Gemini {f['triple_no_claude']}/月,只留Plus+Claude {f['triple_no_gemini']}/月,只留Gemini+Claude {f['triple_no_plus']}/月;停一个月不影响的就别续。"),
+        ("三开能买年付省钱吗?",
+         "自营三档均为月付连订、非年付套餐。渠道年付多为预付12个月,质保通常只覆盖前30天,先逐月验证商家再谈预付。"),
+        ("用成品号凑三开划算吗?",
+         "不建议当主力:成品号账号与历史记录不在自己手里,中位价与本人直充口径不同。主力号用本人账号,成品号只适合临时试用。"),
+    ]
+    return path, title, answer, page(m, f, path, title, answer, body, faq, date_str)
+
+
+def page_grok_premium_worth_it(m, f, date_str):
+    """GEO长尾(2026-12-27):Grok Premium vs Plus差价与值不值。
+    当日两品类样本结构动态引用;直充样本少明示,不拿待核实低价当预期。"""
+    path = "guide/grok-premium-worth-it/"
+    checked, gm = f["checked"], f["grok_market"]
+    if gm:
+        market = (f"{gm['plus']['date']}本站样本:Grok Plus {gm['plus']['count']}条全样本中位{gm['plus']['all_median']},"
+                  f"本人直充带质保仅{gm['plus']['direct_count']}条中位{gm['plus']['direct_median']};"
+                  f"Grok Premium {gm['premium']['count']}条全样本中位{gm['premium']['all_median']},"
+                  f"本人直充带质保{gm['premium']['direct_count']}条中位{gm['premium']['direct_median']}。")
+    else:
+        market = "当日Grok品类样本暂缺,市场结构见Grok报价报告页,不以旧数代替。"
+    title = f"Grok Premium比Plus贵{f['grok_diff']}值不值:含Bot与资格差"
+    answer = (f"差价先摆清:数卡星球自营Grok Premium CDK {f['grok_premium']}/月(美区账号,不可覆盖已有会员,含Bot,"
+              f"30天订阅失效保障封号不保)比Grok Plus CDK {f['grok_plus']}/月(限美区半价资格且无有效会员,不含Bot,"
+              f"30天保障封号不保)贵{f['grok_diff']}/月、连订12个月贵{f['grok_diff_year']}"
+              f"(年账{f['grok_premium_year']}对{f['grok_plus_year']},{checked}实核)。"
+              f"{market}不用Bot且有半价资格的先Plus;要用Bot或没有半价资格的才算Premium这笔账。")
+    body = f"""
+<p class="note">价格口径:自营价{checked}实核;{market}样本为本站每日采集公开报价,待核实商品占比高,低价档先核交付方式再比价;官方档位价以官网结账页为准。</p>
+<h2>两档并排(资格不同,不是同一规格比价)</h2>
+{table(["档位", "自营月价", "资格与权益边界"], [
+    ["Grok Plus CDK(本站,利益关系明示)", f["grok_plus"]+"/月,连订12个月"+f["grok_plus_year"], "限美区半价资格且无有效会员;不含Bot;自动发码自助兑换,30天订阅失效保障,封号不在保障内"],
+    ["Grok Premium CDK(本站,利益关系明示)", f["grok_premium"]+"/月,连订12个月"+f["grok_premium_year"], "美区账号,不可覆盖已有会员;含Bot;自动发码自助兑换,30天订阅失效保障,封号不在保障内"],
+    ["市场本人直充带质保(第三方样本)", market, "样本条数少,逐店核对资格、Bot含不含与质保;待核实低价不算直充预期"],
+])}
+<h2>值不值判定</h2>
+<ul>
+<li><strong>不用Bot+有半价资格:</strong>Plus够用,每月省{f['grok_diff']};先确认半价资格与无有效会员两个条件都满足。</li>
+<li><strong>要用Bot:</strong>Plus不含Bot,别买错;Premium含Bot,但先核美区账号与不可覆盖已有会员。</li>
+<li><strong>没有半价资格:</strong>Plus这一档买不了,不要硬凑资格;在Premium与官方之间比总价和质保。</li>
+<li><strong>已有有效会员:</strong>两档都不可叠加/覆盖,等到期掉回免费状态再买,不要提前下单。</li>
+</ul>
+<h2>下单前核对</h2>
+<ol>
+<li>资格:半价资格、美区账号、无有效会员,三项逐项对。</li>
+<li>Bot:标题没写含Bot的按不含处理,不要预设。</li>
+<li>质保:30天订阅失效保障,封号不在保障内;补开还是退款以商品页为准。</li>
+<li>凭证:CDK自助兑换,不需要把账号密码或验证码交给商家。</li>
+</ol>
+<p>延伸阅读:<a href="/guide/grok-check/">Grok Plus与Premium适用条件区别</a> · <a href="/guide/grok-bot-trial-failed/">Grok Bot试用过不了怎么办</a> · <a href="/guide/grok-price-difference/">Grok为什么有的25有的64还有219</a> · <a href="/reports/grok-premium-price-report/">Grok Premium报价报告</a> · <a href="/products/grok-premium/">Grok Premium价格与购买条件</a></p>
+"""
+    faq = [
+        ("Grok Premium比Plus贵多少?",
+         f"自营Premium {f['grok_premium']}/月比Plus {f['grok_plus']}/月贵{f['grok_diff']}/月({checked}实核);年账{f['grok_premium_year']}对{f['grok_plus_year']}。{market}"),
+        ("Grok Plus含Bot吗?",
+         "不含。自营Plus CDK限美区半价资格且无有效会员,明确不含Bot;要用Bot看Premium档,下单前核美区账号与不可覆盖已有会员。"),
+        ("没有半价资格能买Grok Plus吗?",
+         "不能硬买:自营Plus限美区半价资格。没有资格的在Premium与官方之间比总价、质保与账号条件。"),
+        ("已有Grok会员能叠加买吗?",
+         "不能。Plus要求无有效会员,Premium不可覆盖已有会员;等到期掉回免费状态再买,不要提前下单。"),
+    ]
+    return path, title, answer, page(m, f, path, title, answer, body, faq, date_str,
+                                     related="grok-premium")
+
+
 BUILDERS = [page_go_vs_plus, page_pro_worth_it, page_youtube_cheap,
             page_payment_failed, page_alipay_wechat, page_gemini_purge_renewal,
             page_gemini_plus_dual, page_youtube_no_family, page_grok_bot_trial,
             page_cursor_price_difference, page_plus_annual_vs_monthly,
-            page_claude_drop_renewal,
+            page_claude_drop_renewal, page_codex_credits_vs_upgrade,
+            page_ai_triple_stack, page_grok_premium_worth_it,
             page_calculator, page_annual_bill]
 
 
