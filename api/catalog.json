@@ -1,6 +1,6 @@
 {
  "version": 1,
- "asof": "2026-12-26T22:23:37+08:00",
+ "asof": "2026-12-27T03:47:21+08:00",
  "currency": "CNY",
  "official_currency": "USD",
  "source": "https://shukaplanet.com",
@@ -188,7 +188,7 @@
    "stock_count": null,
    "shop": "数卡星球(16688店)",
    "url": "https://www.16688.com.cn/goods/G19654044",
-   "official_url": "https://developers.openai.com/codex/pricing/",
+   "official_url": "https://learn.chatgpt.com/docs/pricing",
    "source": "数卡星球自营",
    "collected_at": "2026-12-23",
    "verification": "站内台账",

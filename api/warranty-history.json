@@ -1,12 +1,42 @@
 {
  "version": 1,
- "updated_at": "2026-12-26",
+ "updated_at": "2026-12-27",
  "archive_started": "2026-12-19",
- "days_recorded": 7,
- "tracked_quotes_today": 79,
- "tracked_shops_today": 66,
- "clause_changes_count": 6,
+ "days_recorded": 8,
+ "tracked_quotes_today": 76,
+ "tracked_shops_today": 67,
+ "clause_changes_count": 9,
  "changes": [
+  {
+   "date": "2026-12-27",
+   "prev_date": "2026-12-26",
+   "shop": "AI贝贝【分销码：aibeibei】",
+   "prev_warranty": "有质保，期限未明",
+   "curr_warranty": "30天",
+   "prev_delivery": "待核实商品",
+   "curr_delivery": "待核实商品",
+   "price": 125.0
+  },
+  {
+   "date": "2026-12-27",
+   "prev_date": "2026-12-26",
+   "shop": "格林AI聚合",
+   "prev_warranty": "28天",
+   "curr_warranty": "25天",
+   "prev_delivery": "成品账号",
+   "curr_delivery": "成品账号",
+   "price": 63.0
+  },
+  {
+   "date": "2026-12-27",
+   "prev_date": "2026-12-26",
+   "shop": "犀利ai",
+   "prev_warranty": "28天",
+   "curr_warranty": "25天",
+   "prev_delivery": "成品账号",
+   "curr_delivery": "成品账号",
+   "price": 60.0
+  },
   {
    "date": "2026-12-26",
    "prev_date": "2026-12-25",
