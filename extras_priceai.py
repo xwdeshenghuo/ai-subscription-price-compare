@@ -6,6 +6,7 @@ api/latest.json) + robots参数防重。自营数据同源 own_products.json;
 Plus市场数据来自当日抓价统计 st;其余品类价带为2026-12-13全网核查
 (expansion-list-2026-12-13.md)并在页上注明日期,不写死成当日价。
 每日 build_extras 调用,抓价重建自动更新。"""
+import html as _html
 import json
 import os
 import re
@@ -523,6 +524,38 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
        SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE,
        prod_lines, plat_lines, SITE, SITE, SITE, SITE, SITE, SITE, SITE,
        SITE, SITE, SITE, SITE, SITE, SITE)
+    # 指南全表:自动扫描 guide/*/index.html(标题+描述取自页面本身),
+    # 防手写清单漏页(2026-12-26实测66页仅手写收录8页、漏58页)。
+    # 上文精选段已收录的8页不重复;vacuum/report/hub等publish后生成的页
+    # 在仓库中持久存在,扫描时同样收录,新增guide页下轮构建自动进表。
+    _curated = {"chatgpt-buy-guide", "ai-subscription-price-table",
+                "plus-renew-early", "chatgpt-plus-price-difference",
+                "gemini-pro-price-difference", "claude-pro-price-difference",
+                "chatgpt-plus-invoice", "grok-price-difference"}
+    _guide_dir = os.path.join(BASE, "guide")
+    _guide_lines = []
+    for _slug in sorted(os.listdir(_guide_dir)) if os.path.isdir(_guide_dir) else []:
+        if _slug in _curated:
+            continue
+        _page_path = os.path.join(_guide_dir, _slug, "index.html")
+        if not os.path.isfile(_page_path):
+            continue
+        with open(_page_path, encoding="utf-8", errors="ignore") as _f:
+            _doc = _f.read()
+        _t = re.search(r"<title>(.*?)</title>", _doc, re.S)
+        _title = _html.unescape(_t.group(1)).split("·")[0].strip() if _t else _slug
+        _d = re.search(r'name="description" content="([^"]*)"', _doc)
+        _desc = _html.unescape(_d.group(1)).strip() if _d else ""
+        if len(_desc) > 140:
+            _desc = _desc[:140].rstrip() + "…"
+        _guide_lines.append("- [%s](%sguide/%s/)%s"
+                            % (_title, SITE, _slug,
+                               (": " + _desc) if _desc else ""))
+    if _guide_lines:
+        _guide_section = ("## 排障与选购指南全表（%d页，另有上文精选%d页）\n\n%s\n\n"
+                          % (len(_guide_lines), len(_curated),
+                             "\n".join(_guide_lines)))
+        llms = llms.replace("## 主要页面", _guide_section + "## 主要页面", 1)
     write("llms.txt", llms)
     full = ("# 数卡星球 llms-full 全文集（%s生成）\n\n%s\n\n---\n\n" % (date_str, llms)
             + "\n\n---\n\n".join(md_texts[k] for k in sorted(md_texts)))

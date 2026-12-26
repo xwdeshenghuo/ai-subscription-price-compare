@@ -55,6 +55,67 @@
 - [Gemini平台页](https://shukaplanet.com/platforms/gemini/): Google AI Pro $19.99/月;Markdown https://shukaplanet.com/platforms/gemini.md
 - [Grok平台页](https://shukaplanet.com/platforms/grok/): SuperGrok $30/月，半价资格档另计;Markdown https://shukaplanet.com/platforms/grok.md
 
+## 排障与选购指南全表（58页，另有上文精选8页）
+
+- [Spotify/Canva等AI工具订阅下单前自查](https://shukaplanet.com/guide/ai-bundle-check/): Spotify/Canva等AI工具订阅下单前自查：档位、地区、质保、退款逐项核对。数卡星球整理。
+- [AI 订阅比价网站有哪些？](https://shukaplanet.com/guide/ai-price-sites/): 想查多家店铺的报价，可以从 AI价网或卡网大全 CardNav 开始。更在意交付方式、库存或历史价格时，先看下表的收录规则。PriceAI 和 OpenPrice 都有同名站点，请核对域名。
+- [支持支付宝/微信的AI订阅盘点:官方和渠道分开看](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/): 主流AI订阅官方结账基本不支持支付宝/微信(以各官网结账页为准,部分产品口径未核实);想用支付宝/微信付,现实路径是国内渠道店下单,如本站自营Plus ¥118、Gemini ¥117、Claude Pro ¥153.36。
+- [ChatGPT 账单地址怎么填：格式与真实地址原则](https://shukaplanet.com/guide/billing-address/): 绑卡时账单地址填什么、邮编格式、地址不一致报错怎么办。真实地址优先，不提供虚假地址。数卡星球整理。
+- [Canva下单前自查](https://shukaplanet.com/guide/canva-check/): Canva下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [ChatGPT Go下单前自查](https://shukaplanet.com/guide/chatgpt-go-check/): ChatGPT Go下单前自查：档位、地区、质保、退款逐项核对。数卡星球整理。
+- [ChatGPT Go和Plus区别:到底差在哪](https://shukaplanet.com/guide/chatgpt-go-vs-plus/): 本站自营Go暂无在售;每天干活选Plus(自营¥118/月,市场直充带质保中位¥124.9)。官方美区价Go $8/月、Plus $20/月。Go可能有广告且无高级推理与完整Codex,Plus是无广告主力档。
+- [ChatGPT付款失败/续费失败怎么办:按报错对号入座](https://shukaplanet.com/guide/chatgpt-payment-failed/): 先看报错原文再动手:card declined多为发卡行风控或不支持境外线上支付,续费失败多为卡过期、余额不足或银行拦截自动扣款。官方路径优先:换支持境外支付的卡、联系发卡行放行、核对账单地址后重试。
+- [ChatGPT Plus值不值得买：下单前自查清单](https://shukaplanet.com/guide/chatgpt-plus-worth-it/): 按使用频率、官方付款条件和今日中位价自查，再决定买不买Plus。数卡星球整理。
+- [ChatGPT Pro值得买吗:先劝退90%的人](https://shukaplanet.com/guide/chatgpt-pro-worth-it/): 大多数人不值得。Pro官方三档$100/$200/$500/月,是Plus($20/月)的5到25倍;只有天天撞Plus额度上限、靠Codex或agent干活赚钱的人才回本,轻中度用户Plus足够。
+- [Claude Pro 购买前如何核对身份验证和质保范围？](https://shukaplanet.com/guide/claude-pro-check/): 核对 Claude Pro 交付方式、账号条件和质保除外情形。
+- [Claude Pro和ChatGPT Plus怎么选：对照清单](https://shukaplanet.com/guide/claude-pro-vs-plus/): 按用途、付款方式、质保写法对照两档订阅，核对交付限制。数卡星球整理。
+- [Claude 封号与风控排查：常见触发点与自查清单](https://shukaplanet.com/guide/claude-risk/): Claude 账号被封、订阅异常先查什么：登录环境、支付记录、账号共享与地区。数卡星球整理，只写自查步骤，不承诺解封。
+- [Codex 额度包适用于哪些账号？](https://shukaplanet.com/guide/codex-check/): 核对 Codex 额度包适用账号、交付方式及退换条件。
+- [Cursor Pro下单前自查](https://shukaplanet.com/guide/cursor-pro-check/): Cursor Pro下单前自查：档位、地区、质保逐项核对。数卡星球整理。
+- [Descript下单前自查](https://shukaplanet.com/guide/descript-check/): Descript下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [ElevenLabs下单前自查](https://shukaplanet.com/guide/elevenlabs-check/): ElevenLabs下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [ChatGPT 报错「Authentication required / 3DS」是什么意思，怎么解决](https://shukaplanet.com/guide/error-authentication-required/): ChatGPT 付款出现 Authentication required / 3DS 时的原因与排查顺序。数卡星球整理。
+- [ChatGPT 报错「Billing address mismatch」是什么意思，怎么解决](https://shukaplanet.com/guide/error-billing-address-mismatch/): ChatGPT 付款出现 Billing address mismatch 时的原因与排查顺序。数卡星球整理。
+- [ChatGPT 报错「Your card was declined」是什么意思，怎么解决](https://shukaplanet.com/guide/error-card-declined/): ChatGPT 付款出现 Your card was declined 时的原因与排查顺序。数卡星球整理。
+- [ChatGPT 付款报错词典：英文报错对照与排查](https://shukaplanet.com/guide/error-codes/): card declined、insufficient funds、3DS、地区不支持等常见英文付款报错是什么意思、先查什么。数卡星球整理。
+- [ChatGPT 付款报错对照图库：看到这句先查什么](https://shukaplanet.com/guide/error-gallery/): 常见付款报错原文与排查要点对照卡。文字示意、非真实截图，避免误导。数卡星球整理。
+- [ChatGPT 报错「Insufficient funds」是什么意思，怎么解决](https://shukaplanet.com/guide/error-insufficient-funds/): ChatGPT 付款出现 Insufficient funds 时的原因与排查顺序。数卡星球整理。
+- [ChatGPT 报错「Payment method not supported」是什么意思，怎么解决](https://shukaplanet.com/guide/error-payment-method-not-supported/): ChatGPT 付款出现 Payment method not supported 时的原因与排查顺序。数卡星球整理。
+- [ChatGPT 提示「付款未获批准 / Payment was not approved」怎么办？先别急着换卡](https://shukaplanet.com/guide/error-payment-not-approved/): ChatGPT 结账提示付款未获批准时，先查银行有没有记录，再查地区、卡片信息、3DS 验证和试用资格。依据 OpenAI 帮助中心 2026 年 12 月页面整理，数卡星球。
+- [ChatGPT 报错「Region / country not supported」是什么意思，怎么解决](https://shukaplanet.com/guide/error-region-not-supported/): ChatGPT 付款出现 Region / country not supported 时的原因与排查顺序。数卡星球整理。
+- [ChatGPT 报错「Subscription already active」是什么意思，怎么解决](https://shukaplanet.com/guide/error-subscription-already-active/): ChatGPT 付款出现 Subscription already active 时的原因与排查顺序。数卡星球整理。
+- [ChatGPT 报错「Too many attempts」是什么意思，怎么解决](https://shukaplanet.com/guide/error-too-many-attempts/): ChatGPT 付款出现 Too many attempts 时的原因与排查顺序。数卡星球整理。
+- [ChatGPT 提示「Too many subscriptions associated with this card or device」或「Device limit reached」怎么办？](https://shukaplanet.com/guide/error-too-many-subscriptions/): 这句报错是 ChatGPT 自己的卡/设备限制，不是银行拒付。先分清结账被拦、登录被拦还是已付款用不了，再按官方路径处理；别为了腾名额先取消原订阅。依据 OpenAI 帮助中心 2026 年 12 月页面整理，数卡星球。
+- [Adobe Firefly下单前自查](https://shukaplanet.com/guide/firefly-check/): Adobe Firefly下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [Freepik下单前自查](https://shukaplanet.com/guide/freepik-check/): Freepik下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [Gamma下单前自查](https://shukaplanet.com/guide/gamma-check/): Gamma下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [Gemini Advanced/Google AI Pro下单前自查](https://shukaplanet.com/guide/gemini-advanced-check/): 地区、家庭组、渠道与质保逐项核对后再下单。数卡星球整理。
+- [Gemini 订阅地区与家庭组规则：买前先核对](https://shukaplanet.com/guide/gemini-region/): Gemini 订阅的地区限制、家庭组席位与独立订阅区别、iOS 渠道注意事项。数卡星球整理，下单前逐项核对交付方式。
+- [Grok Plus 与 Premium 的适用条件有什么区别？](https://shukaplanet.com/guide/grok-check/): 核对 Grok Plus 与 Grok Premium 的适用资格和质保范围。
+- [HeyGen下单前自查](https://shukaplanet.com/guide/heygen-check/): HeyGen下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [Ideogram下单前自查](https://shukaplanet.com/guide/ideogram-check/): Ideogram下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [可灵Kling下单前自查](https://shukaplanet.com/guide/kling-check/): 可灵Kling下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [Krea AI下单前自查](https://shukaplanet.com/guide/krea-check/): Krea AI下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [Leonardo AI下单前自查](https://shukaplanet.com/guide/leonardo-check/): Leonardo AI下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [Luma AI下单前自查](https://shukaplanet.com/guide/luma-check/): Luma AI下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [Midjourney下单前自查](https://shukaplanet.com/guide/midjourney-check/): Midjourney下单前自查：档位、地区、质保、退款逐项核对。数卡星球整理。
+- [Notion AI下单前自查](https://shukaplanet.com/guide/notion-ai-check/): Notion AI下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [Cursor、Perplexity、Midjourney 订阅怎么买：付款与交付注意](https://shukaplanet.com/guide/other-ai-subscriptions/): 除 ChatGPT 外，Cursor、Perplexity、Midjourney 订阅的官方付款、渠道交付与质保核对清单。
+- [Perplexity Pro下单前自查](https://shukaplanet.com/guide/perplexity-pro-check/): Perplexity Pro下单前自查：档位、地区、质保逐项核对。数卡星球整理。
+- [Pika下单前自查](https://shukaplanet.com/guide/pika-check/): Pika下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [ChatGPT Plus、Pro、Go 怎么选：档位区别与今日行情](https://shukaplanet.com/guide/plus-pro-go/): 比较 Go、Plus 和 Pro 的适用场景，并查看自营报价与 Plus 直充带质保中位价。
+- [ChatGPT Plus 直充价格历史与中位价指数](https://shukaplanet.com/guide/price-history/): 数卡星球每日快照归档的直充带质保中位价历史，数据随每日抓取增长，可引用注明来源。
+- [中位价怎么看：为什么不只看最低价](https://shukaplanet.com/guide/price-median-explained/): 了解中位价的计算方法，以及如何对照交付方式和质保期限比较价格。数卡星球整理。
+- [Recraft下单前自查](https://shukaplanet.com/guide/recraft-check/): Recraft下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [AI订阅续费失败排查顺序](https://shukaplanet.com/guide/renewal-failed/): 续费扣款失败先查余额、卡过期、自动续费开关和官方账单页，别连刷。数卡星球整理。
+- [Runway下单前自查](https://shukaplanet.com/guide/runway-check/): Runway下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [Spotify下单前自查](https://shukaplanet.com/guide/spotify-check/): Spotify下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [AI订阅学生优惠资格自查（不代办认证）](https://shukaplanet.com/guide/student-discount-check/): 只做资格信息自查：学校邮箱、在读证明、官方入口。数卡星球整理，不代办学生认证。
+- [Suno下单前自查](https://shukaplanet.com/guide/suno-check/): Suno下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [Windsurf下单前自查](https://shukaplanet.com/guide/windsurf-check/): Windsurf下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [YouTube Premium便宜订阅方法:合规路径与低价区风险](https://shukaplanet.com/guide/youtube-premium-cheap/): 合规便宜法只有三条:学生价(需SheerID验证)、家庭组同住分摊、年付;跨区低价与陌生人合租有清退封号风险,劝退。本站自营的¥85/月是店铺人工充值,商品说明要求提供账号密码,按本页标准不建议。
+- [YouTube Premium下单前自查](https://shukaplanet.com/guide/youtube-premium-check/): YouTube Premium下单前自查：档位、地区、质保逐项核对。数卡星球整理。
+
 ## 主要页面
 
 - [首页：今日行情与严选报价](https://shukaplanet.com/): 6 大品类当日行情总览、原创数据库入口与 Plus 严选报价表。

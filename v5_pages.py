@@ -217,6 +217,17 @@ def publish(m,urls,posts,out):
     directory_items['/guide/claude-pro-price-difference/']=('Claude Pro 为什么有的120有的153，还有324？价差差在哪','','',m['asof'][:10],'指南')
     directory_items['/guide/grok-price-difference/']=('Grok 为什么有的25有的64，还有219？价差差在哪','','',m['asof'][:10],'指南')
     directory_items['/guide/chatgpt-plus-invoice/']=('ChatGPT Plus 能开发票报销吗？可开票的多少钱','','',m['asof'][:10],'指南')
+    # publish之后才生成的guide页(vacuum/report/hub等)不在urls里,靠手工逐条登记
+    # 必然漏页(2026-12-26实测漏9页,其中支付宝微信/Pro值不值/YouTube便宜法
+    # 全站仅首页1条入链)。改为自动扫描磁盘上已上线的guide页补进目录,
+    # 标题取页面<title>,新增guide页下轮构建自动获得/guide/索引入链。
+    for _page in sorted((HERE/'guide').glob('*/index.html')):
+        _route='/guide/'+_page.parent.name+'/'
+        if _route in directory_items:
+            continue
+        _match=re.search(r'<title>(.*?)</title>',_page.read_text(encoding='utf8',errors='ignore'),re.S)
+        _label=html.unescape(_match[1]).split('·')[0].strip() if _match else _page.parent.name
+        directory_items[_route]=(_label,'','',m['asof'][:10],'指南')
     fixed['/guide/']=directory(directory_items)
     fixed['/posts/']=directory(items,True)
     for u,fields in items.items():
