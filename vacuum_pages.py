@@ -36,7 +36,8 @@ OWN = ('<p class="vac-own"><strong>利益披露：</strong>本页由数卡星球
 GLYPH = {"guide/chatgpt-go-vs-plus/": "ArrowDownUp", "guide/chatgpt-pro-worth-it/": "CircleHelp",
          "guide/youtube-premium-cheap/": "Globe", "guide/chatgpt-payment-failed/": "CreditCard",
          "guide/ai-subscription-alipay-wechat/": "CircleDollarSign",
-         "tools/subscription-calculator/": "Calculator", "tools/annual-ai-bill/": "ReceiptText"}
+         "tools/subscription-calculator/": "Calculator", "tools/annual-ai-bill/": "ReceiptText",
+         "guide/gemini-pro-renewal-after-purge/": "RefreshCw"}
 
 
 def facts(m):
@@ -67,7 +68,24 @@ def facts(m):
         "checked": max([d for d in [(m.get("own_data") or {}).get("updated")]
                         + [p.get("updated") for p in (m.get("own_data") or {}).get("products", [])]
                         if d] or [CHECKED]),
+        "gemini_market": _gemini_market(),
     }
+
+
+def _gemini_market():
+    """Gemini品类当日样本(api/categories.json,每日4轮采集);读不到返回None,页面不写死旧数。"""
+    try:
+        with open(os.path.join(BASE, "api", "categories.json"), encoding="utf-8") as fh:
+            g = json.load(fh)["categories"]["gemini-pro"]
+        return {"date": g["fetched_at"][:10], "count": g["count"], "shops": g["shops"],
+                "all_median": ui.money(g["all"]["median"]),
+                "direct_count": g["direct"]["count"], "direct_shops": g["direct_by_shop"]["shops"],
+                "direct_median": ui.money(g["direct"]["median"]),
+                "direct_min": ui.money(g["direct"]["min"]), "direct_max": ui.money(g["direct"]["max"]),
+                "finished_count": g["finished"]["count"],
+                "finished_median": ui.money(g["finished"]["median"])}
+    except Exception:
+        return None
 
 
 def page(m, f, path, title, answer, body, faq, date_str, kind="指南", related="chatgpt-plus"):
@@ -371,6 +389,78 @@ def page_alipay_wechat(m, f, date_str):
     return path, title, answer, page(m, f, path, title, answer, body, faq, date_str)
 
 
+def page_gemini_purge_renewal(m, f, date_str):
+    """GEO长尾(2026-12-26需求帖e批选题1/2):黑五/学生优惠清退后怎么续。
+    价格与样本取当日构建数据;清退判定/新号优惠等为公开求助帖用户报告,未核实处明示。"""
+    path = "guide/gemini-pro-renewal-after-purge/"
+    title = "Gemini Pro黑五/学生优惠被清退后怎么续:判定、三路成本与质保"
+    gemini, checked, gm = f["gemini"], f["checked"], f["gemini_market"]
+    if gm:
+        market = (f"{gm['date']}本站{gm['count']}条Gemini公开报价({gm['shops']}家店)全样本中位{gm['all_median']};"
+                  f"本人账号直充带质保仅{gm['direct_count']}条/{gm['direct_shops']}家,中位{gm['direct_median']}"
+                  f"(范围{gm['direct_min']}–{gm['direct_max']});成品账号{gm['finished_count']}条中位{gm['finished_median']}。")
+        direct_row = f"中位{gm['direct_median']}({gm['direct_count']}条/{gm['direct_shops']}家,范围{gm['direct_min']}–{gm['direct_max']},{gm['date']}样本)"
+        finished_row = f"中位{gm['finished_median']}({gm['finished_count']}条,{gm['date']}样本)"
+    else:
+        market = "当日Gemini品类样本暂缺,市场中位见Gemini报价报告页,不以旧数代替。"
+        direct_row = finished_row = "见Gemini报价报告页当日样本"
+    answer = (f"先确认订阅真掉没掉、原自动续费关没关,再选路:要稳用本人Google账号月付——官方参考价$19.99/月,"
+              f"数卡星球自营{gemini}/月(iOS渠道,30天订阅保障,需当前没有订阅的账号,封号不在保障内);"
+              f"{market}自营价低于直充带质保中位,如实并列。新号优惠、学生认证、家庭组/成品号更便宜,"
+              "但分别要换号、过资格校验或共享账号,清退与掉队风险自担,本站不代办认证、不承诺包过。")
+    body = f"""
+<p class="note">价格口径:自营价{checked}实核;市场样本为本站每日采集公开报价,口径见<a href="/reports/gemini-pro-price-report/">Gemini报价报告</a>;官方参考价$19.99/月以官网结账页为准。清退判定与新号优惠为2026-12-24至25日公开求助帖中的用户报告,本站未逐例核实,标注「用户报告」处不要当官方规则。</p>
+<h2>第一步:先判定是真清退,还是没到期</h2>
+<ul>
+<li><strong>看订阅状态:</strong>在Google账号订阅/会员页核对套餐名称与到期日;还能用、到期日未到,不要重复买——自营Gemini要求当前没有订阅,已有订阅导致未到账不在保障内。</li>
+<li><strong>看续费记录:</strong>用户报告称学生/优惠资格失效后,续费时可能先扣款再退款、订阅随即掉回免费档(未核实)。出现秒扣秒退先停手,保留扣款与退款记录,不要连刷付款资料。</li>
+<li><strong>关原自动续费:</strong>换渠道续之前先关掉原优惠订阅的自动续费,防资格恢复或系统重试时双扣;关没关以订阅页显示为准。</li>
+<li><strong>升级入口被要求重新认证:</strong>用户报告称点升级被重定向到学生认证(SheerID)是资格已失效的信号(未核实);认证邮箱不在自己手里的,申诉路径通常走不通,别买「包过认证」。</li>
+</ul>
+<h2>三路成本并排(同为一个月,规格不同不混比)</h2>
+{table(["路线", "月成本", "账号归属", "主要风险"], [
+    ["官方正价月付", "$19.99/月(官方参考价,实际币种税费以结账页为准)", "本人账号", "需可用境外支付方式;最稳,续费自己掌控"],
+    ["数卡星球自营(本站,利益关系明示)", gemini+"/月,iOS渠道,30天订阅保障", "本人Google账号(需当前没有订阅)", "封号不在保障内;补开/退款方式商品页未列明,下单前在订单中核对;"+checked+"实核"],
+    ["市场本人直充带质保(第三方样本)", direct_row, "本人账号", "样本少,逐店核对质保保掉订还是保封号;第三方履约本站不背书"],
+    ["新号优惠/学生认证", "用户报告有新号约$4.99/月×3个月等优惠(未核实,以官方活动页为准)", "多为新号或需资格校验", "换号成本、优惠后回正价、资格复核被清退;老号常刷不出新号优惠(用户报告)"],
+    ["家庭组席位/成品账号", finished_row+"(成品账号口径)", "共享席位或他人注册账号", "管理员可移除成员、家庭组更换受限(以Google规则为准);成品号找回/封号风险,历史记录不在自己账号"],
+])}
+<h2>怎么选</h2>
+<ul>
+<li><strong>主力号、怕再掉:</strong>本人账号月付,先买一个月验证到账与售后,不要年付、不要预付多月。</li>
+<li><strong>能接受换号、只图便宜:</strong>新号优惠先看官方活动页资格与地区限制,算清优惠结束后的正价再决定;不要为了优惠叠低价区,二次清退概率本站无数据、不编数字。</li>
+<li><strong>学生认证刚掉:</strong>先按上面判定法确认资格状态;不符合资格的不要买代认证,本站不代办、不包过。</li>
+<li><strong>家庭组/成品号:</strong>只适合临时用、用完即弃的场景;主力资料与历史记录不要放在共享或他人账号里。</li>
+</ul>
+<h2>续费前核对清单</h2>
+<ol>
+<li>订阅页:当前套餐、到期日、自动续费开没开。</li>
+<li>支付记录:有没有秒扣秒退、退款是否到账,保留截图与订单号。</li>
+<li>下单页:账号资格要求、质保天数、保掉订还是保封号、补开或退款方式,逐字核对。</li>
+<li>凭证:不要把Google账号密码或验证码交给商家;索要这些的先停下核对交付方式。</li>
+<li>开通后:回订阅页核对套餐名称与到期日,再开始重度使用。</li>
+</ol>
+<p>延伸阅读:<a href="/reports/gemini-pro-price-report/">Gemini报价数据报告</a> · <a href="/guide/gemini-pro-price-difference/">Gemini为什么有的20多有的117</a> · <a href="/guide/student-discount-check/">学生优惠资格自查</a> · <a href="/guide/gemini-region/">Gemini地区与家庭组规则</a> · <a href="/products/gemini-pro/">Gemini实时比价</a></p>
+"""
+    faq = [
+        ("Gemini学生认证掉了,订阅还在吗?",
+         "先看订阅页套餐与到期日:没到期通常还能用到期;用户报告称资格失效后续费时可能先扣款再退款、订阅掉回免费档(本站未逐例核实)。出现秒扣秒退先停手保留记录,不要连刷付款资料。"),
+        ("黑五/学生优惠被清退后,最稳的续法是什么?",
+         f"本人Google账号月付。官方参考价$19.99/月;数卡星球自营{gemini}/月(iOS渠道,30天订阅保障,需当前没有订阅的账号,封号不在保障内,{checked}实核)。先买一个月,不要年付。"),
+        ("新号4.99美元优惠还能刷吗?",
+         "公开求助帖中有用户报告新号约$4.99/月×3个月优惠,也有人报告刷不出或优惠被顶掉(均未核实)。以官方活动页的资格、地区与账号限制为准;老号、已订阅过的账号不要预设能刷到。"),
+        ("家庭组和成品号为什么便宜那么多?",
+         (f"因为规格不同:{market}家庭组是共享席位、成品号是他人注册账号,账号归属与历史记录都不在自己手里,不能和本人账号直充只比标价。" if gm else
+          "因为规格不同:家庭组是共享席位、成品号是他人注册账号,账号归属与历史记录都不在自己手里,不能和本人账号直充只比标价。")),
+        ("续费前要关自动续费吗?",
+         "换渠道续之前先关原优惠订阅的自动续费,防系统重试或资格变化时双扣;以订阅页显示的自动续费状态为准,关完截图留存。"),
+        ("自营Gemini质保保什么?",
+         "保障订阅30天;因账号已有订阅导致未到账、账号封禁均不在保障范围内。商品页未列明补开或退款方式,下单前请在订单中核对处理规则。"),
+    ]
+    return path, title, answer, page(m, f, path, title, answer, body, faq, date_str,
+                                     related="gemini-pro")
+
+
 def page_calculator(m, f, date_str):
     path = "tools/subscription-calculator/"
     title = "AI订阅回本计算器:包月还是按量付费哪个省"
@@ -513,8 +603,8 @@ calc();
 
 
 BUILDERS = [page_go_vs_plus, page_pro_worth_it, page_youtube_cheap,
-            page_payment_failed, page_alipay_wechat, page_calculator,
-            page_annual_bill]
+            page_payment_failed, page_alipay_wechat, page_gemini_purge_renewal,
+            page_calculator, page_annual_bill]
 
 
 def home_row(entry):
