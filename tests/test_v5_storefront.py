@@ -140,6 +140,21 @@ class PublicPages(unittest.TestCase):
                     self.assertLess(text.index('class="cta"'),text.index('class="tip"'))
                     self.assertIn(p['conditions'],text.split('class="gain"',1)[1].split('class="cta"',1)[0])
 
+    def test_stock_filter_and_home_dock(self):
+        """仅看有货 must keep numeric-remainder and own rows; home carries the mobile buy dock."""
+        for u in ('/','/products/chatgpt-plus/'):
+            text=doc(u)
+            rows=re.findall(r'data-stock="(\d)"[^>]*data-quote="([^"]*)"',text)
+            self.assertTrue(rows)
+            for flag,quote in rows:
+                stock=json.loads(quote.replace('&quot;','"'))['stock_text']
+                expected=stock in ('有货','现货','充足','库存很多') or bool(re.fullmatch(r'余\s*[1-9]\d*',stock))
+                self.assertEqual(flag,'1' if expected else '0',(u,stock))
+        home=doc('/')
+        dock=home.split('class="phone-dock"',1)[1].split('</div>',1)[0]
+        self.assertIn('/goods/G98669158',dock)
+        self.assertIn('去 16688 购买',dock)
+
     def test_own_on_reading_pages(self):
         """Guide, tool and English pages carry the listing for their topic; service pages do not sell."""
         for u in ('/guide/error-payment-not-approved/','/en/card-declined/'):

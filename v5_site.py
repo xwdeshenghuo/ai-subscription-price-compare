@@ -248,6 +248,9 @@ def comp(m,all_products=True):
         else:
             status=f'规格不明 · {day}'
         stock=q['stock_text']
+        # In-stock labels include numeric remainders (余 N) and the own 库存很多;
+        # matching only the literal 有货 hid 66/78 rows (incl. the own row) behind 仅看有货.
+        in_stock=stock in ('有货','现货','充足','库存很多') or bool(re.fullmatch(r'余\s*[1-9]\d*',stock))
         source='数卡星球' if q['own'] else 'CardNav'
         details={k:q.get(k,'') for k in ('shop','title','warranty','stock_text','url','platform','collected_at','delivery','risk','authorization','own','merchant_id','price','product_id','mode','verification')}
         details["position"]=position
@@ -256,8 +259,8 @@ def comp(m,all_products=True):
         cover_class=' class="explicit-cover"' if '质保' in q['warranty'] else ''
         attrs=esc(script_data(details))
         row_class=' class="is-own"' if q['own'] else ''
-        rows.append(f'''<tr{hidden}{row_class} data-mode="{'direct' if q['direct'] else 'bare'}" data-kind="{TYPES[q['delivery']]}" data-price="{q['price']}" data-stock="{int(stock=='有货')}" data-quote="{attrs}">
-        <td><div class="seller">{esc(label)}{extra}</div><span class="stock {'yes' if stock=='有货' else ''}">{esc(stock)}</span></td>
+        rows.append(f'''<tr{hidden}{row_class} data-mode="{'direct' if q['direct'] else 'bare'}" data-kind="{TYPES[q['delivery']]}" data-price="{q['price']}" data-stock="{int(in_stock)}" data-quote="{attrs}">
+        <td><div class="seller">{esc(label)}{extra}</div><span class="stock {'yes' if in_stock else ''}">{esc(stock)}</span></td>
         <td class="quote-price">{money(q['price'])}</td><td>{esc(q['delivery'])}</td><td{cover_class}>{esc(q['warranty'])}</td>
         <td>{esc(source)}<span class="source-extra"> / {esc(q['platform'])}</span></td>
         <td><span class="verification">{icon('CircleCheck' if q['verified'] else 'Clock3')}{status}</span></td>
@@ -487,6 +490,12 @@ def home(m):
         ]}
     ]
     own_plus=next((p for p in m['products'] if p['id']==PLUS),None)
+    # Mobile sticky buy bar, same as the Plus/report pages: the home page is long and
+    # its only priced buy CTA sits in the hero, so scrolled readers had no buy path.
+    if own_plus and buyable(own_plus):
+        body+=(f'<div class="phone-dock">{store_link(own_plus,True,with_price=True)}'
+               +btn("购买条件",path(own_plus),i="ChevronRight",
+                    event="article_to_product",pid=PLUS,channel="site")+'</div>')
     own_txt=f"自营 ChatGPT Plus {money(own_plus['price'])}/月（{own_plus['collected_at'][:10]} 核价）；" if own_plus and own_plus['price'] is not None else ''
     if s['count']:
         home_desc=(f"{day} 行情：ChatGPT Plus 本人账号直充带质保中位价 {money(s['median'])}（{s['count']} 条样本）。{own_txt}"

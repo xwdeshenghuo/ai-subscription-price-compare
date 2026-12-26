@@ -102,16 +102,18 @@
       ['商品授权',q.authorization]];
     for (const [key,val] of facts){const d=tag('div','');d.append(tag('dt',key),tag('dd',val));fields.append(d)}
     const links=tag('div','','pair');
-    const support=tag('a',q.own?'售后说明':'分类说明','btn'); support.href='/support/#'+(q.own?'terms':'method');links.append(support);
-    if(q.merchant_id){
-      const archive=tag('a','历史报价','btn'); archive.href='/merchants/#'+q.merchant_id;links.append(archive);
-    }
+    // The merchant link is the dialog's primary action, so it comes first for every
+    // seller alike (own and third-party); support/archive stay secondary.
     if(/^https:\/\//.test(q.url)){
       // The own shop may see that the buyer came from here; other sites stay unlisted.
       const source=tag('a',q.own?(q.offer?'去 16688 购买':'16688 自营详情'):'原始来源',q.own&&q.offer?'btn primary':'btn');
       source.href=q.url;source.target='_blank';source.rel=q.own?'noopener':'noopener noreferrer nofollow';
       Object.assign(source.dataset,{event:q.own?'own_product_click':'merchant_click',channel:q.own?'16688':'merchant',product:q.product_id,category:row.dataset.kind});
       links.append(source);
+    }
+    const support=tag('a',q.own?'售后说明':'分类说明','btn'); support.href='/support/#'+(q.own?'terms':'method');links.append(support);
+    if(q.merchant_id){
+      const archive=tag('a','历史报价','btn'); archive.href='/merchants/#'+q.merchant_id;links.append(archive);
     }
     const correction=tag('a','反馈报价错误','text-link');
     correction.href='/submit/#quote-'+q.position;
