@@ -95,13 +95,17 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
     links+='<a class="narrow-only" href="/tools/renewal-reminder/">续费提醒</a><a class="narrow-only" href="/tools/price-alert-threshold/">降价监测</a>'
     badge=('<div class="foot-badge"><a href="https://openhunts.com" target="_blank" rel="noopener" title="OpenHunts Club">'
            '<img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a></div>') if route=='/' else ''
+    alt=({'/':('/en/','en'),'/en/':('/','zh-CN')}.get(route))
+    hreflang=(f'<link rel="alternate" hreflang="{alt[1]}" href="{DOMAIN+alt[0]}">'
+              f'<link rel="alternate" hreflang="{lang}" href="{DOMAIN+route}">'
+              f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}/">') if alt else ''
     full=esc(title+' · 数卡星球')
     share=DOMAIN+'/assets/og-card.png'
     return f'''<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{full}</title><meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{DOMAIN+route}"><link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
+<link rel="canonical" href="{DOMAIN+route}">{hreflang}<link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
 <script>if(location.hostname==='xwdeshenghuo.github.io' && location.pathname.startsWith('/ai-subscription-price-compare/'))location.replace(document.querySelector('link[rel=canonical]').href+location.hash)</script>
 <meta name="theme-color" content="#ffffff"><meta property="og:site_name" content="数卡星球">
 <meta property="og:title" content="{full}"><meta property="og:description" content="{esc(desc)}">
@@ -310,7 +314,7 @@ def trust_section(m):
       <p style="margin:0 0 10px"><strong>2. 下单只填邮箱，不用给密码。</strong>自营 Plus {price}/月，在 16688 店里支付宝/微信付款，只需要你的账号邮箱，不用密码、不用验证码。谁让你交密码的都别买。</p>
       <p style="margin:0 0 10px"><strong>3. 充完自己核对。</strong>按订单页说明自助兑换，然后在 ChatGPT 设置里看套餐是不是 Plus、到期日对不对。对不上先别重复付款，留着订单号找客服核查。</p>
       <p style="margin:0 0 12px;color:var(--muted)"><strong>保障说清：</strong>自营 Plus 有 30 天订阅保障，30 天内掉订阅按商品页规则处理；封号不在保障内，开不了增值税发票（个人卖家）。真实成交与售后记录公开在<a href="/databases/fulfillment/">履约数据库</a>，不编评价、不晒假销量。</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px">{buy}<a class="text-link" href="/guide/ai-subscription-alipay-wechat/">看支付宝/微信购买全流程 →</a><a class="text-link" href="/databases/fulfillment/">看真实履约记录 →</a></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">{buy}<a class="text-link" href="/guide/ai-subscription-alipay-wechat/">看支付宝/微信购买全流程 →</a><a class="text-link" href="/databases/fulfillment/">看真实履约记录 →</a><a class="text-link" href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer" data-event="channel_click" data-channel="telegram">TG 频道看限免与续费提醒 →</a></div>
     </div></section>'''
 
 def shop_section(m):
