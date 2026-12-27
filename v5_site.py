@@ -117,7 +117,7 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
 <body id="top"><a class="skip" href="#main">跳至正文</a>
 <header class="mast"><div class="wrap bar">{brand()}<nav aria-label="主导航" id="nav">{links}</nav>
 <div class="actions"><a class="btn primary shop-cta" href="/own/" data-event="own_product_view" data-channel="own">{icon("Store")}自营商城</a>
-<a class="tg" data-event="channel_click" data-channel="telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/wzrjjl">{icon("Send")} TG 日报</a>
+<a class="tg" data-event="channel_click" data-channel="telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/wzrjjl">{icon("Send")} 免费额度雷达</a>
 <a class="btn remind" href="/tools/renewal-reminder/"><span class="bell">{icon("Bell")}</span>续费提醒</a>
 <button class="menu" aria-label="菜单" aria-controls="nav" aria-expanded="false">{icon("Menu")}</button></div></div></header>
 <main id="main" class="wrap">{trail(parts) if route!='/' else ''}{body}</main>
@@ -129,7 +129,7 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
 <section><h2>帮助中心</h2><a href="/guide/">排障与工具</a><a href="/posts/">文章列表</a><a href="/accounts/">防骗核验</a><a href="/support/#terms" data-event="support_click">售后与退款规则</a><a href="/support/#privacy">隐私政策</a></section>
 </div><div class="legal"><span>© 2026 数卡星球　Shuka Planet</span><span>价格与库存以原页面为准</span>
 <a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="noopener" data-event="own_product_click" data-channel="16688">16688 店铺信息 {icon('ArrowUpRight')}</a>
-<a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">Telegram 日报 {icon('ArrowUpRight')}</a></div>
+<a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">Telegram 免费额度雷达 @wzrjjl {icon('ArrowUpRight')}</a></div>
 </div></footer>
 <dialog class="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><h2 id="sheet-title">报价详情</h2><button aria-label="关闭" data-close>{icon('X')}</button></div><div id="sheet-content"></div></dialog>
 </body></html>'''
@@ -490,7 +490,7 @@ def home(m):
     {comp(m)}{shop_section(m)}{trends(m)}
     <section class="block" id="diag">{section('排障与选购指南','全部指南','/guide/')}{reads()}</section>
     <section class="method" id="method">{icon('Info')}<span>行情来自 CardNav 公开报价与本站自营报价，按交付方式和质保分别归类。商家标注不等于本站核验。</span>{btn("了解数据来源","/support/#method",i="ChevronRight")}</section>
-    <section class="method" id="alerts">{icon('Send')}<span><strong>降价、补货与新品只读提醒</strong>：Telegram 频道只发行情异动、缺货补货与官方政策变更，无群聊刷屏；不想装 Telegram 可订阅 RSS 每日行情。</span><a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer" data-event="channel_click" data-channel="telegram">关注 @wzrjjl</a><a href="/feed.xml">RSS 订阅</a></section>
+    <section class="method" id="alerts">{icon('Send')}<span><strong>免费额度到期与降价补货提醒</strong>：Telegram 频道「AI免费额度雷达」每天核免费额度与限免到期，写清截止、门槛、绑卡冻结，也发行情异动与补货提醒，无群聊刷屏；不想装 Telegram 可订阅 RSS 每日行情。</span><a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer" data-event="channel_click" data-channel="telegram">关注免费额度雷达 @wzrjjl</a><a href="/feed.xml">RSS 订阅</a></section>
     <div id="faq" class="help-line"><a href="/faq/">常见问题</a>
     <a href="/guide/chatgpt-buy-guide/">买号与代充避坑</a>
     <a href="/databases/policy-changes/">政策变更库</a><a href="/databases/renewal-compatibility/">续费兼容库</a>

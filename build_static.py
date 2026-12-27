@@ -823,7 +823,7 @@ def _v5_header(root, is_home=True):
         '      <a href="%sposts/"%s>排障文章</a>\n'
         '    </nav>\n'
         '    <a class="head-tg" href="%s" target="_blank" rel="noopener noreferrer">\n'
-        '      %s<span>TG 日报</span><span class="handle">@wzrjjl</span>\n'
+        '      %s<span>免费额度雷达</span><span class="handle">@wzrjjl</span>\n'
         '    </a>\n'
         '  </div>\n'
         '</header>' % (home_href, anchor_prefix, anchor_prefix, anchor_prefix, anchor_prefix,
@@ -855,7 +855,7 @@ def _v5_footer(root, openhunts_badge=False):
         '        <a href="%sposts/">排障文章归档</a>\n'
         '        <a href="%s#method">数据来源与过滤方法</a>\n'
         '        <a href="%s#warranty">服务说明与售后边界</a>\n'
-        '        <a href="%s" target="_blank" rel="noopener noreferrer">Telegram 每日行情与售后 @wzrjjl ↗</a>\n'
+        '        <a href="%s" target="_blank" rel="noopener noreferrer">Telegram AI免费额度雷达｜限免到期提醒 @wzrjjl ↗</a>\n'
         '        <a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="nofollow sponsored noopener noreferrer">站长自营店 · 16688 搜「数卡星球」↗</a>\n'
         '      </div>\n'
         '    </div>\n'
