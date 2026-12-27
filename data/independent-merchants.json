@@ -1,0 +1,158 @@
+{
+ "generated_at": "2026-12-28 00:19",
+ "timezone": "Asia/Shanghai",
+ "product": "ChatGPT Plus 月付(独立站商家公开报价)",
+ "method": "公开页面直爬,原文片段保留供核验;价格以下单页为准",
+ "merchants": [
+  {
+   "name": "瑶瑶ai训练师",
+   "url": "https://kw.yaoyao.chat/",
+   "status": 200,
+   "plus_offers": [
+    {
+     "price_cny": 129.0,
+     "context": "外信用卡 不要密码·充你自己的号 没开通成功全额退 30 天质保·掉会员补整月 ChatGPT Plus 会员 · 1 个月 1个月 ¥129 3个月 ¥387 6个月 ¥774 1年 ¥1548 ¥129 老客户 ¥12"
+    }
+   ]
+  },
+  {
+   "name": "奶糖小店",
+   "url": "https://getai.trade/",
+   "status": 200,
+   "plus_offers": [
+    {
+     "price_cny": 129.0,
+     "context": "外信用卡 不要密码·充你自己的号 没开通成功全额退 30 天质保·掉会员补整月 ChatGPT Plus 会员 · 1 个月 1个月 ¥129 3个月 ¥387 6个月 ¥774 1年 ¥1548 ¥129 老客户 ¥12"
+    }
+   ]
+  },
+  {
+   "name": "苏哲AI",
+   "url": "https://suzhe.ai/store",
+   "status": 200,
+   "plus_offers": [
+    {
+     "price_cny": 119.0,
+     "context": "话与 Projects，符合 OpenAI Article 9106926）： ChatGPT Plus ¥119/月（代理 ¥115）、ChatGPT Pro 10X ¥675/月（代理 ¥6"
+    }
+   ]
+  },
+  {
+   "name": "GETGPT Pro",
+   "url": "https://getgpt.pro/",
+   "status": 200,
+   "plus_offers": []
+  },
+  {
+   "name": "Ai66",
+   "url": "https://ai66.org/",
+   "status": 200,
+   "plus_offers": [
+    {
+     "price_cny": 178.0,
+     "context": "ChatGPT代充与GPT充值｜Plus ¥178起 · 无需海外卡20秒自助秒充（免密码）- Ai66.org Ai66 .or"
+    }
+   ]
+  },
+  {
+   "name": "AIchongzhi",
+   "url": "https://aichongzhi.org/",
+   "status": 200,
+   "plus_offers": [
+    {
+     "price_cny": 178.0,
+     "context": "AIchongzhi.org 的 ChatGPT 充值与代充产品页 目前展示 Plus ¥178、Pro 5× ¥880 和 Pro 20× ¥1580 三档，并说明卡密自助或"
+    }
+   ]
+  },
+  {
+   "name": "Pay2GPT",
+   "url": "https://pay2gpt.com/",
+   "status": 200,
+   "plus_offers": [
+    {
+     "price_cny": 167.0,
+     "context": "ubnio ↗ 没搜到这个套餐。 去同团队综合站 Subnio 看看 → 开通 Plus · ≈ ¥167 /月 在 Telegram 下单 c77ee1d#open\" data-c77"
+    }
+   ]
+  },
+  {
+   "name": "GetVIP",
+   "url": "https://getvip.pro/",
+   "status": 200,
+   "plus_offers": []
+  },
+  {
+   "name": "考拉Plus",
+   "url": "https://pluskoala.com/",
+   "status": 200,
+   "plus_offers": [
+    {
+     "price_cny": 169.0,
+     "context": "码 质保 30 天：中途掉订阅按剩余天数退款 封号、停用不在质保范围 立即购买 ChatGPT Plus 充值（苹果 iOS 区） 个人 / 办公 / 轻度开发 · iOS 美区 价格：¥169 / 月 适用账号：没有任何套餐的免费账号 iOS 正规美区渠道，订阅 1 个月"
+    },
+    {
+     "price_cny": 149.0,
+     "context": "月 质保 30 天：中途掉订阅按剩余天数退款 封号、停用不在质保范围 立即购买 ChatGPT Plus 充值（菲律宾区） 个人 / 办公 / 轻度开发 · 菲律宾区 价格：¥149 / 月 适用账号：没有任何套餐的免费账号（已有 Plus 须等到期） 菲律宾区"
+    }
+   ]
+  },
+  {
+   "name": "星桥订阅",
+   "url": "https://xingqiaosub.com/",
+   "status": 200,
+   "plus_offers": [
+    {
+     "price_cny": 165.0,
+     "context": "，不写代码也能入门 ¥165 起 OpenAI 官网标价 $20 / 月 购买 ChatGPT Plus ChatGPT Plus 充值 ¥165 × 支付宝 / 银行卡 推荐 付款后自动确认 微信支付 暂不可用 我已了解 退"
+    }
+   ]
+  },
+  {
+   "name": "PayForGPT",
+   "url": "https://payforgpt.com/",
+   "status": 200,
+   "plus_offers": [
+    {
+     "price_cny": 160.0,
+     "context": "lus/Pro 充值 · 代充 免密开通到自己的账号 · 支付宝 / 微信付款 Plus 付款后自动发卡密，Go、Pro 付款后由客服帮你充值。 购买 Plus 月卡 ¥160 看全部 ChatGPT 套餐 观看 Plus 充值视频 “ 天才就是 1% 的"
+    }
+   ]
+  },
+  {
+   "name": "AIXiamo",
+   "url": "https://aixiamo.com/",
+   "status": 200,
+   "plus_offers": [
+    {
+     "price_cny": 148.8,
+     "context": "o 100美元（10x，原5x）/ Pro 200美元（20x）国内充值与代充 Plus ¥ 148.8 元 Pro100 / 10x ¥ 739 元 Pro200 ¥ 1298 元"
+    }
+   ]
+  },
+  {
+   "name": "秒冲ai",
+   "url": "https://miaochong.org/",
+   "status": 200,
+   "plus_offers": []
+  },
+  {
+   "name": "AITopUp",
+   "url": "https://aitopup.io/",
+   "status": 200,
+   "plus_offers": []
+  },
+  {
+   "name": "合租俱乐部",
+   "url": "https://hezuclubs.com/",
+   "status": 200,
+   "plus_offers": []
+  },
+  {
+   "name": "AccountShare",
+   "url": "https://accountshare.ai/",
+   "error": "HTTP Error 403: Forbidden",
+   "plus_offers": []
+  }
+ ]
+}
