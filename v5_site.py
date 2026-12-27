@@ -680,7 +680,7 @@ def product(m,p):
     points=selling_points(p)
     eligibility=''
     if (plus and listed and direct and p['stock_count'] != 0 and not p['credentials_required']
-        and p['url']=='https://www.16688.com.cn/goods/G83787393'
+        and p['url']=='https://www.16688.com.cn/goods/G36650209'
         and risk=='需使用个人免费账号，无有效订阅或自动续费，且没有零元、试用或异常低价开通记录。'):
         eligibility='''<div id="plus-check-v1" hidden><details class="conditions">
         <summary>这款 Plus 适合我的账号吗？</summary>
