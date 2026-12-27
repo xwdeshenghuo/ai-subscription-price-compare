@@ -408,10 +408,11 @@ def page_youtube_cheap(m, f, date_str):
 
 def page_payment_failed(m, f, date_str):
     path = "guide/chatgpt-payment-failed/"
-    title = "ChatGPT付款失败/续费失败怎么办:按报错对号入座"
+    title = "ChatGPT付款失败怎么办2026:Your card has been declined/Payment Was Not Approved排障"
     plus, go = f["plus"], f["go"]
-    answer = ("先看报错原文再动手:card declined多为发卡行风控或不支持境外线上支付,续费失败多为卡过期、余额不足或银行拦截自动扣款。"
-              "官方路径优先:换支持境外支付的卡、联系发卡行放行、核对账单地址后重试。")
+    answer = ("先看报错原文再动手,别连着重试:Your card has been declined多为发卡行风控或不支持境外线上支付,Payment Was Not Approved多为支付地区与账号地区不符或银行拦截,续费失败多为卡过期、余额不足或银行拦截自动扣款。"
+              "官方路径优先:换支持境外支付的卡、联系发卡行放行、核对账单地址后重试。"
+              f"实在付不了再考虑直充本人账号:数卡星球自营Plus {f['plus']}/月({f['checked']}核价,自营披露),30天订阅保障(封号不保),只需账号邮箱不用密码、验证码或Session,个人卖家开不了增值税发票;同规格对照瑶瑶¥129、PlusDodo¥169(2026-12-27实访商家自述)。")
     body = f"""
 <h2>按报错对号入座</h2>
 {table(["报错/现象", "常见原因", "解法"], [
@@ -435,10 +436,15 @@ def page_payment_failed(m, f, date_str):
 <li>不要把账号密码、验证码交给任何声称能帮你付款的人。</li>
 </ul>
 <h2>实在付不了的替代</h2>
-<p>官方路径走不通时,可考虑直充自己号(本站自营Plus {plus}/月,质保30天){f"或先用Go({go}/月,埃及区)过渡" if f["go_available"] else "(本站自营Go暂无在售)"};这是自营商品,利益关系明示,下单前核对质保条款。</p>
+<p>官方路径走不通时,可考虑直充自己号(本站自营Plus {plus}/月,质保30天){f"或先用Go({go}/月,埃及区)过渡" if f["go_available"] else "(本站自营Go暂无在售)"};这是自营商品,利益关系明示。口径写清:30天订阅保障,封号不在质保内,不承诺永不封号;只需账号邮箱,不用提供密码、验证码或Session;个人卖家开不了增值税发票。同规格对照:瑶瑶¥129、PlusDodo¥169(2026-12-27实访商家自述,条款以下单页为准)。下单前核对质保条款与账号资格(个人免费账号、无有效订阅或自动续费)。</p>
+<p>买Plus先看这五页:<a href="/guide/ai-subscription-alipay-wechat/">ChatGPT Plus支付宝怎么买2026</a> · <a href="/guide/chatgpt-payment-failed/">ChatGPT付款失败怎么办</a> · <a href="/reports/chatgpt-plus-price-report/">ChatGPT Plus多少钱一个月</a> · <a href="/guide/plus-renew-early/">Plus没到期能提前续费吗</a> · <a href="/guide/ai-subscription-price-table/">Plus/Claude/Gemini国内各多少钱</a></p>
 <p>延伸阅读:<a href="/products/chatgpt-plus/">Plus实时比价</a> · <a href="/guide/chatgpt-go-vs-plus/">Go和Plus区别</a> · <a href="/guide/error-codes/">报错代码总表</a></p>
 """
     faq = [
+        ("Your card has been declined是什么意思?",
+         "银行卡被发卡行拒绝:常见原因是发卡行风控、不支持境外线上支付或额度/币种限制。先联系发卡行开通境外线上支付并放行,或换支持境外支付的卡;不要连着重试,试卡次数多了可能锁账。"),
+        ("付款失败能改用支付宝或微信买吗?",
+         "官网结账不支持支付宝/微信直接付款(公开口径)。只有支付宝/微信的,现实路径是国内渠道代充直充本人账号,核对质保、凭证要求与开票口径再下单,不要把密码、验证码或Session交给商家。"),
         ("续费失败会立刻停Plus吗?",
          "通常有宽限期,不会立刻停;宽限时长以官网订阅页显示为准,尽快更新付款方式。"),
         ("换卡后会不会重复扣款?",
@@ -451,12 +457,13 @@ def page_payment_failed(m, f, date_str):
 
 def page_alipay_wechat(m, f, date_str):
     path = "guide/ai-subscription-alipay-wechat/"
-    title = "ChatGPT Plus代充支持支付宝/微信吗:价格、凭证、质保与开票"
+    title = "ChatGPT Plus支付宝怎么买2026:微信支付、国内怎么订阅与代充价格"
     plus, go, gemini, claude = f["plus"], f["go"], f["gemini"], f["claude"]
     youtube, grok, checked = f["youtube"], f["grok"], f["checked"]
     answer = (f"ChatGPT官方结账不支持支付宝/微信直接付款(以官网结账页为准);支持支付宝/微信的现实路径是国内渠道代充。"
               f"数卡星球自营ChatGPT Plus {plus}/月,直充本人账号,需个人免费账号,只需账号邮箱,不用提供密码、验证码或Session,"
-              f"自动发货自助充值,30天订阅保障(封号不在质保内),个人卖家开不了增值税发票。")
+              f"自动发货自助充值,30天订阅保障(封号不在质保内),个人卖家开不了增值税发票。"
+              f"自营价{checked}核价;同规格对照:瑶瑶¥129、PlusDodo¥169(2026-12-27实访商家自述,质保与开票口径见下表)。")
     body = f"""
 <p class="note">自营价{checked}实核;官方支付方式为公开信息整理,标注未核实处以官网结账页为准;渠道店支付方式以店铺结账页为准。下表为数卡星球自营Plus的公开事实,利益关系明示,不是第三方评测结论。</p>
 <h2>数卡星球ChatGPT Plus代充事实卡</h2>
@@ -539,10 +546,17 @@ def page_alipay_wechat(m, f, date_str):
 <li>成品号、代充直充、拼车怎么选:<a href="/guide/chatgpt-buy-guide/">买号与代充避坑指南</a></li>
 <li>能不能开发票报销:<a href="/guide/chatgpt-plus-invoice/">Plus能开发票吗</a></li>
 <li>没到期能不能提前续、续费怎么续:<a href="/guide/plus-renew-early/">Plus没到期能提前续费吗</a></li>
+<li>Plus一个月多少钱、各家报价差在哪:<a href="/reports/chatgpt-plus-price-report/">ChatGPT Plus多少钱一个月2026价格报告</a></li>
 </ol>
+<p>买Plus先看这五页:<a href="/guide/ai-subscription-alipay-wechat/">ChatGPT Plus支付宝怎么买2026</a> · <a href="/guide/chatgpt-payment-failed/">ChatGPT付款失败怎么办</a> · <a href="/reports/chatgpt-plus-price-report/">ChatGPT Plus多少钱一个月</a> · <a href="/guide/plus-renew-early/">Plus没到期能提前续费吗</a> · <a href="/guide/ai-subscription-price-table/">Plus/Claude/Gemini国内各多少钱</a></p>
 <p>延伸阅读:<a href="/tools/subscription-calculator/">订阅回本计算器</a> · <a href="/guide/ai-subscription-price-table/">AI订阅价格总表</a></p>
 """
     faq = [
+        ("国内怎么订阅ChatGPT Plus?",
+         "三条路:有境外支付卡走官网$20/月;只有支付宝/微信走国内渠道代充直充本人账号;成品号/拼车账号归属不在自己手里,不建议当主力号。"
+         f"数卡星球自营{plus}/月({checked}核价),只需账号邮箱,30天订阅保障(封号不保),开不了增值税发票。"),
+        ("只用微信怎么买ChatGPT Plus?",
+         "官网不支持微信直接付款。渠道店结账页支持微信的,在微信内打开店铺商品链接通常能看到微信支付入口,以16688结账页实际显示为准;付款后按商品页说明自助充值,只需账号邮箱,不用密码、验证码或Session。"),
         ("ChatGPT官方能用支付宝吗?",
          "公开口径为不支持,官方结账以银行卡等境外支付方式为主;以官网结账页当前显示为准。"),
         ("数卡星球ChatGPT Plus代充多少钱?",

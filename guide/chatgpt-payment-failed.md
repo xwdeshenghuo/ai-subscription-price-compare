@@ -1,8 +1,8 @@
-# ChatGPT付款失败/续费失败怎么办:按报错对号入座
+# ChatGPT付款失败怎么办2026:Your card has been declined/Payment Was Not Approved排障
 
-> 先看报错原文再动手:card declined多为发卡行风控或不支持境外线上支付,续费失败多为卡过期、余额不足或银行拦截自动扣款。官方路径优先:换支持境外支付的卡、联系发卡行放行、核对账单地址后重试。
+> 先看报错原文再动手,别连着重试:Your card has been declined多为发卡行风控或不支持境外线上支付,Payment Was Not Approved多为支付地区与账号地区不符或银行拦截,续费失败多为卡过期、余额不足或银行拦截自动扣款。官方路径优先:换支持境外支付的卡、联系发卡行放行、核对账单地址后重试。实在付不了再考虑直充本人账号:数卡星球自营Plus ¥118/月(2026-12-27核价,自营披露),30天订阅保障(封号不保),只需账号邮箱不用密码、验证码或Session,个人卖家开不了增值税发票;同规格对照瑶瑶¥129、PlusDodo¥169(2026-12-27实访商家自述)。
 
-来源:数卡星球 https://shukaplanet.com/guide/chatgpt-payment-failed/ · 更新:2026-12-27 · 自营价核查:2026-12-26
+来源:数卡星球 https://shukaplanet.com/guide/chatgpt-payment-failed/ · 更新:2026-12-27 · 自营价核查:2026-12-27
 
 利益披露:本页由数卡星球编写,数卡星球自营AI订阅直充并运营本站;自营价为自家商品价,第三方中位价来自每日抓取样本,口径不同不要混比。第三方订阅存在封号与质保兑现风险,不要把账号密码或验证码交给商家。
 
@@ -27,11 +27,21 @@
 
 ## 实在付不了的替代
 
-官方路径走不通时,可考虑直充自己号(本站自营Plus ¥118/月,质保30天)(本站自营Go暂无在售);这是自营商品,利益关系明示,下单前核对质保条款。
+官方路径走不通时,可考虑直充自己号(本站自营Plus ¥118/月,质保30天)(本站自营Go暂无在售);这是自营商品,利益关系明示。口径写清:30天订阅保障,封号不在质保内,不承诺永不封号;只需账号邮箱,不用提供密码、验证码或Session;个人卖家开不了增值税发票。同规格对照:瑶瑶¥129、PlusDodo¥169(2026-12-27实访商家自述,条款以下单页为准)。下单前核对质保条款与账号资格(个人免费账号、无有效订阅或自动续费)。
+
+[[[[[买Plus先看这五页:ChatGPT Plus支付宝怎么买2026](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/) · ChatGPT付款失败怎么办](https://shukaplanet.com/guide/chatgpt-payment-failed/) · ChatGPT Plus多少钱一个月](https://shukaplanet.com/reports/chatgpt-plus-price-report/) · Plus没到期能提前续费吗](https://shukaplanet.com/guide/plus-renew-early/) · Plus/Claude/Gemini国内各多少钱](https://shukaplanet.com/guide/ai-subscription-price-table/)
 
 [[[延伸阅读:Plus实时比价](https://shukaplanet.com/products/chatgpt-plus/) · Go和Plus区别](https://shukaplanet.com/guide/chatgpt-go-vs-plus/) · 报错代码总表](https://shukaplanet.com/guide/error-codes/)
 
 ## 常见问题
+
+### Your card has been declined是什么意思?
+
+银行卡被发卡行拒绝:常见原因是发卡行风控、不支持境外线上支付或额度/币种限制。先联系发卡行开通境外线上支付并放行,或换支持境外支付的卡;不要连着重试,试卡次数多了可能锁账。
+
+### 付款失败能改用支付宝或微信买吗?
+
+官网结账不支持支付宝/微信直接付款(公开口径)。只有支付宝/微信的,现实路径是国内渠道代充直充本人账号,核对质保、凭证要求与开票口径再下单,不要把密码、验证码或Session交给商家。
 
 ### 续费失败会立刻停Plus吗?
 
@@ -45,4 +55,4 @@
 
 先查银行流水确认是预授权还是已入账,预授权通常会自动释放;已入账未开通的,带订单信息找官方支持处理。
 
-自营价核查日期:2026-12-26。官方价为公开来源检索,标注未核实处以官网结账页为准;价格库存随时变化,下单前以店铺页为准。引用请注明来源「数卡星球 shukaplanet.com」与数据日期。
+自营价核查日期:2026-12-27。官方价为公开来源检索,标注未核实处以官网结账页为准;价格库存随时变化,下单前以店铺页为准。引用请注明来源「数卡星球 shukaplanet.com」与数据日期。

@@ -98,7 +98,7 @@ def build_report(data, date_str):
     collected = market["asof"][:16].replace("T", " ")
     n = len(rows)
     raw = len(data["items"])
-    title = "ChatGPT Plus 报价数据报告"
+    title = "ChatGPT Plus多少钱一个月2026:国内直充价格报告"
     if current["count"]:
         lead = (f'直充带质保的中位价为 {money(current["median"])}，'
                 f'{current["count"]} 条同类报价分布在 {_range(current["min"], current["max"])}。')
@@ -181,6 +181,10 @@ def build_report(data, date_str):
             "虽然折算月均可能偏低，但预付周期越长，面临的账号风控、上游政策变动或商家长期履约兑现风险也越高。若重视资金安全，通常优先按月核验续费。"
         ),
         (
+            "ChatGPT Plus代充¥118靠谱吗？为什么比瑶瑶¥129、PlusDodo¥169便宜？",
+            "先看规格是否同款:本人账号直充、质保天数、要交什么凭证、能不能开票,四项不同价差就不同。数卡星球自营¥118/月(自营披露)为30天订阅保障、封号不保,只需账号邮箱不用密码/验证码/Session,开不了增值税发票;瑶瑶¥129、PlusDodo¥169为2026-12-27实访商家自述,其质保与开票口径以下单页为准。任何商家承诺永不封号都不可信,先买一个月验证交付与售后。"
+        ),
+        (
             "数卡星球这份报价数据多久更新一次、如何复算？",
             f"本站按日采集公开报价并归档快照，本页最近采集于 {collected}（北京时间），已累计记录 {days} 个采集日。"
             f"任何人均可通过 /api/prices.json 筛选 included=true 与 direct=true 独立复算当日中位价，无需登录。"
@@ -215,6 +219,7 @@ def build_report(data, date_str):
       {own_cta}
       <table><thead><tr><th>购买路线</th><th>参考价 / 中位价</th><th>账号归属</th><th>核心边界与提醒</th></tr></thead>
       <tbody>{channel_rows}</tbody></table>
+      <p>点名对照(2026-12-27实访商家自述,以下单页为准):瑶瑶Plus本人账号¥129/月、PlusDodo¥169/月;数卡星球自营¥118/月为本站商品,利益关系明示,30天订阅保障(封号不保),直充本人账号只需账号邮箱、不用密码/验证码/Session,个人卖家开不了增值税发票,不承诺永不封号。价差含质保、凭证与开票口径差异,同规格再比。</p>
       <ul>
         <li><strong>怎么买更稳妥</strong>：有外币卡优先官方渠道（{esc(official_label)}）；若需在本人原号上开通并保留聊天记录，可参考「本人账号直充带质保」价带（{esc(direct_summary)}）；低于 ¥80 的低价样本占比 {s["lt80"]}，多属成品号、资格型或未标质保规格，切勿与直充带质保直接混比。</li>
         <li><strong>月付还是年付</strong>：官方个人版 Plus 以按月计费为主；第三方年卡或多月套餐虽拉高了全样本上限，但预付周期长、商家长期履约风险难以核验，普通用户通常按月订阅更易控风险。</li>
@@ -234,6 +239,7 @@ def build_report(data, date_str):
       <details><summary>逐日查看全部严选样本和低价占比</summary>
       <table><thead><tr><th>日期</th><th>报价</th><th>中位价</th><th>低于 ¥100</th></tr></thead>
       <tbody>{totals}</tbody></table></details>
+      <p>买Plus先看这五页:<a href="/guide/ai-subscription-alipay-wechat/">ChatGPT Plus支付宝怎么买2026</a> · <a href="/guide/chatgpt-payment-failed/">ChatGPT付款失败怎么办</a> · <a href="/reports/chatgpt-plus-price-report/">ChatGPT Plus多少钱一个月</a> · <a href="/guide/plus-renew-early/">Plus没到期能提前续费吗</a> · <a href="/guide/ai-subscription-price-table/">Plus/Claude/Gemini国内各多少钱</a></p>
       <h2>常见问题</h2>
       {faq_html}
       {own_cta}
