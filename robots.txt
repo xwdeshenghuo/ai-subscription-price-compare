@@ -6,6 +6,8 @@ User-agent: ChatGPT-User
 User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Claude-SearchBot
+User-agent: ClaudeBot
+User-agent: CCBot
 User-agent: Bingbot
 User-agent: Google-Extended
 User-agent: Googlebot

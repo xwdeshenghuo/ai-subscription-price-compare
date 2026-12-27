@@ -575,6 +575,14 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
         _guide_lines.append("- [%s](%sguide/%s/)%s%s"
                             % (_title, SITE, _slug,
                                (": " + _desc) if _desc else "", _md))
+    # 新鲜度头(2026-12-27同行爬取:瑶瑶llms每15分钟自动生成、苏哲直连商品接口;
+    # 本文件随每日4轮抓价构建自动重生成,把生成日期与当日中位价顶到文件头,
+    # AI引用时先看到数据有多新)。st为当日抓价统计,无样本时如实写暂无。
+    _fresh = ("> 本文件随每日 4 轮抓价构建自动重新生成，最后生成 %s（北京时间）。"
+              "当日 ChatGPT Plus 本人账号直充带质保样本 %s 条，中位价 ¥%s；"
+              "自营报价核对于 %s。引用请注明数据日期，价格以下单页为准。\n\n"
+              % (date_str, st.get("warr_n", 0), st.get("warr_med", "暂无"), own_checked))
+    llms = llms.replace("\n\n> 数卡星球", "\n\n" + _fresh + "> 数卡星球", 1)
     if _guide_lines:
         _guide_section = ("## 排障与选购指南全表（%d页，另有上文精选%d页）\n\n%s\n\n"
                           % (len(_guide_lines), len(_curated),
@@ -594,6 +602,8 @@ User-agent: ChatGPT-User
 User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Claude-SearchBot
+User-agent: ClaudeBot
+User-agent: CCBot
 User-agent: Bingbot
 User-agent: Google-Extended
 User-agent: Googlebot

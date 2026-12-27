@@ -296,6 +296,23 @@ def comp(m,all_products=True):
       <div class="pagination"><span aria-live="polite"></span><button aria-label="上一页">{icon("ChevronLeft")}</button><b></b><button aria-label="下一页">{icon("ChevronRight")}</button></div>
       </div></section>'''
 
+def trust_section(m):
+    """Human-readable buy path (peer crawl 2026-12-27: sellers put 三步开通+退款/评价
+    on the homepage; ours only showed data). Real facts only: no invented reviews,
+    refund handled per listing terms, real records live in the fulfillment database."""
+    own=next((p for p in m['products'] if p['id']==PLUS),None)
+    price=money(own['price']) if own and own['price'] is not None else '¥118'
+    buy=store_link(own,True,with_price=True) if own else ''
+    return f'''<section class="block" id="how-to-buy">
+    {section('第一次买？三步就够','自营售后与退款说明','/support/#terms','不用海外卡，支付宝/微信就能付')}
+    <div class="paper grid-box" style="padding:20px 22px;line-height:1.8">
+      <p style="margin:0 0 10px"><strong>1. 先确认账号能充。</strong>用你自己的 ChatGPT 账号，要是免费版、当前没有会员在生效。已经有会员的先别买，Plus 不能提前叠加，等到期掉回免费版再开。</p>
+      <p style="margin:0 0 10px"><strong>2. 下单只填邮箱，不用给密码。</strong>自营 Plus {price}/月，在 16688 店里支付宝/微信付款，只需要你的账号邮箱，不用密码、不用验证码。谁让你交密码的都别买。</p>
+      <p style="margin:0 0 10px"><strong>3. 充完自己核对。</strong>按订单页说明自助兑换，然后在 ChatGPT 设置里看套餐是不是 Plus、到期日对不对。对不上先别重复付款，留着订单号找客服核查。</p>
+      <p style="margin:0 0 12px;color:var(--muted)"><strong>保障说清：</strong>自营 Plus 有 30 天订阅保障，30 天内掉订阅按商品页规则处理；封号不在保障内，开不了增值税发票（个人卖家）。真实成交与售后记录公开在<a href="/databases/fulfillment/">履约数据库</a>，不编评价、不晒假销量。</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">{buy}<a class="text-link" href="/guide/ai-subscription-alipay-wechat/">看支付宝/微信购买全流程 →</a><a class="text-link" href="/databases/fulfillment/">看真实履约记录 →</a></div>
+    </div></section>'''
+
 def shop_section(m):
     indexed={p['id']:p for p in m['own']}
     tiles=''.join(product_tile(indexed[k]) for k in (PLUS,'claude-pro','gemini-pro','chatgpt-go') if k in indexed and buyable(indexed[k]))
@@ -463,6 +480,7 @@ def home(m):
     body=f'''<div class="intro"><div><h1>海外 AI 订阅行情</h1>
     <p class="dateline"><i class="dot"></i>行情更新于 {asof} <span>北京时间</span></p></div>{search()}</div>
     <div class="overview" id="market">{lead(m)}{hot_list(m)}</div>
+    {trust_section(m)}
     {wizard_section(m)}
     {intel_section(m)}
     {comp(m)}{shop_section(m)}{trends(m)}
