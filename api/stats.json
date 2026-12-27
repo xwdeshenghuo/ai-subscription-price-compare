@@ -3,11 +3,11 @@
  "date": "2026-12-28",
  "direct_warranty": {
   "count": 11,
-  "median_cny": 124.9,
+  "median_cny": 128.0,
   "min_cny": 107.0,
   "max_cny": 155.0
  },
- "own_plus_cny": 118,
+ "own_plus_cny": 128,
  "own_warranty_days": 30,
  "note": "直充带质保按商家标题、规格和自营商品说明判断，不代表已核验第三方承诺。"
 }

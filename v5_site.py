@@ -209,7 +209,7 @@ def lead(m):
     label=(f"本人号 · 质保 {warranty} · {own['collected_at'][:10]} 核价" if re.fullmatch(r'\d+天',warranty) else '查看服务说明')
     buy=store_link(own,True,with_price=True)
     # Same page also shows the by-shop deduped median in the category table;
-    # naming both calibers here stops ¥118 looking cheap against one and
+    # naming both calibers here stops the own price looking cheap against one and
     # expensive against the other with no explanation.
     import v5_data as _vd
     _ds=_vd.summarize_by_shop([q for q in m['quotes'] if q['direct']])
@@ -305,7 +305,7 @@ def trust_section(m):
     on the homepage; ours only showed data). Real facts only: no invented reviews,
     refund handled per listing terms, real records live in the fulfillment database."""
     own=next((p for p in m['products'] if p['id']==PLUS),None)
-    price=money(own['price']) if own and own['price'] is not None else '¥118'
+    price=money(own['price']) if own and own['price'] is not None else '¥128'
     buy=store_link(own,True,with_price=True) if own else ''
     return f'''<section class="block" id="how-to-buy">
     {section('第一次买？三步就够','自营售后与退款说明','/support/#terms','不用海外卡，支付宝/微信就能付')}
@@ -313,6 +313,8 @@ def trust_section(m):
       <p style="margin:0 0 10px"><strong>1. 先确认账号能充。</strong>用你自己的 ChatGPT 账号，要是免费版、当前没有会员在生效。已经有会员的先别买，Plus 不能提前叠加，等到期掉回免费版再开。</p>
       <p style="margin:0 0 10px"><strong>2. 下单只填邮箱，不用给密码。</strong>自营 Plus {price}/月，在 16688 店里支付宝/微信付款，只需要你的账号邮箱，不用密码、不用验证码。谁让你交密码的都别买。</p>
       <p style="margin:0 0 10px"><strong>3. 充完自己核对。</strong>按订单页说明自助兑换，然后在 ChatGPT 设置里看套餐是不是 Plus、到期日对不对。对不上先别重复付款，留着订单号找客服核查。</p>
+      <p style="margin:0 0 10px"><strong>为什么自营只要 {price}？</strong>独立代充站公开页同规格本人账号直充约 ¥148–199/月（2026-12-28 核价，来源各站公开页）；自营 {price}/月同样是本人账号直充、30 天订阅保障不掉订阅，差别在质保、凭证与开票口径——自营封号不保、开不了增值税发票，下单前把这几项核清再比。完整对照见<a href="/reports/chatgpt-plus-price-report/">Plus 价格报告</a>。</p>
+      <p style="margin:0 0 10px"><strong>到期提醒：</strong>Plus 不能提前叠加，会员没到期别买，等掉回免费版后再续。关注 TG 频道 <a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer" data-event="channel_click" data-channel="telegram">@wzrjjl</a> 看到期提醒，到期后回来下单即可；本站不收集邮箱。</p>
       <p style="margin:0 0 12px;color:var(--muted)"><strong>保障说清：</strong>自营 Plus 有 30 天订阅保障，30 天内掉订阅按商品页规则处理；封号不在保障内，开不了增值税发票（个人卖家）。真实成交与售后记录公开在<a href="/databases/fulfillment/">履约数据库</a>，不编评价、不晒假销量。</p>
       <div style="display:flex;flex-wrap:wrap;gap:12px">{buy}<a class="text-link" href="/guide/ai-subscription-alipay-wechat/">看支付宝/微信购买全流程 →</a><a class="text-link" href="/databases/fulfillment/">看真实履约记录 →</a><a class="text-link" href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer" data-event="channel_click" data-channel="telegram">TG 频道看限免与续费提醒 →</a></div>
     </div></section>'''
@@ -524,7 +526,7 @@ def home(m):
     # Mobile sticky buy bar, same as the Plus/report pages: the home page is long and
     # its only priced buy CTA sits in the hero, so scrolled readers had no buy path.
     if own_plus and buyable(own_plus):
-        body+=(f'<div class="phone-dock"><small>自营 ¥118 · 本人号直充 · 质保30天 · 需无有效订阅</small>{store_link(own_plus,True,with_price=True)}'
+        body+=(f'<div class="phone-dock"><small>自营 ¥128 · 本人号直充 · 质保30天 · 需无有效订阅</small>{store_link(own_plus,True,with_price=True)}'
                +btn("购买条件",path(own_plus),i="ChevronRight",
                     event="article_to_product",pid=PLUS,channel="site")+'</div>')
     own_txt=f"自营 ChatGPT Plus {money(own_plus['price'])}/月（{own_plus['collected_at'][:10]} 核价）；" if own_plus and own_plus['price'] is not None else ''
@@ -612,7 +614,7 @@ def own(m):
      <div class="listings">{''.join(cards)}</div>
      <section class="paper"><h2>购买前确认</h2><dl><div><dt>账号资格</dt><dd>先看每件商品适用账号；已有有效订阅、自动续费或资格不符时不要下单</dd></div><div><dt>交付与库存</dt><dd>交付方式见商品卡，价格与库存以16688商品页为准</dd></div><div><dt>保障分档</dt><dd>保障范围见商品卡；封号、额度、登录与网络问题通常不在保障内</dd></div><div><dt>续费确认</dt><dd>到期前3天确认是否续费，可用<a href="/tools/renewal-reminder/">续费提醒</a>；Plus不能提前叠加，掉会员后再买</dd></div></dl></section>
      <section class="paper"><h2>能不能拼车共享？先分流再买</h2><dl><div><dt>ChatGPT Plus / Claude Pro</dt><dd>个人订阅，无独立席位。共享登录会共用对话、设置与额度，不要把账号密码给他人；要独享选下方直充到自己账号。</dd></div><div><dt>Gemini / Google AI Pro</dt><dd>家庭组权益以 Google 官方资格与地区为准，成员用各自账号；下单前核对家庭组状态，已有订阅不要叠加。</dd></div><div><dt>多人办公</dt><dd>选官方 Team/Business，每人独立账号；个人拼车省的钱抵不过封号与隐私风险。</dd></div></dl></section>
-     <section class="paper"><h2>2人同行，各自独立开通</h2><p>不是合租拼车：两人各自用自己的账号独立下单、独立交付。把下面这段发给朋友或群里，对方从链接进来选品，你不用垫付、不用共享账号。拼单优惠以16688商品页当时活动为准，无活动时按商品页价格下单。</p><button class="btn primary" type="button" onclick="copyPair(this)">复制同行邀请文案</button> <span id="pairMsg" aria-live="polite"></span><script>function copyPair(b){{var t='我准备开AI订阅，数卡星球自营Plus ¥118/月、Gemini ¥117/月、Claude Pro ¥153.36/月，各自独立账号开通不是合租，价格质保以商品页为准，一起看看：https://shukaplanet.com/own/?utm_source=pair&utm_campaign=pair_share';navigator.clipboard.writeText(t).then(function(){{document.getElementById('pairMsg').textContent='已复制，发给朋友即可。'}}).catch(function(){{document.getElementById('pairMsg').textContent=t}})}}</script></section>
+     <section class="paper"><h2>2人同行，各自独立开通</h2><p>不是合租拼车：两人各自用自己的账号独立下单、独立交付。把下面这段发给朋友或群里，对方从链接进来选品，你不用垫付、不用共享账号。拼单优惠以16688商品页当时活动为准，无活动时按商品页价格下单。</p><button class="btn primary" type="button" onclick="copyPair(this)">复制同行邀请文案</button> <span id="pairMsg" aria-live="polite"></span><script>function copyPair(b){{var t='我准备开AI订阅，数卡星球自营Plus ¥128/月、Gemini ¥117/月、Claude Pro ¥153.36/月，各自独立账号开通不是合租，价格质保以商品页为准，一起看看：https://shukaplanet.com/own/?utm_source=pair&utm_campaign=pair_share';navigator.clipboard.writeText(t).then(function(){{document.getElementById('pairMsg').textContent='已复制，发给朋友即可。'}}).catch(function(){{document.getElementById('pairMsg').textContent=t}})}}</script></section>
      <p class="method">{icon('Info')}自营订单由数卡星球提供售后。下单前请在商品页核对账号资格、保障范围和退款规则。</p>'''
     return shell('/own/','自营商城','查看数卡星球自营订阅与额度商品的价格、适用账号、交付方式和售后范围。',body,'/own/')
 
