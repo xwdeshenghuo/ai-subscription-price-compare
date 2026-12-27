@@ -585,6 +585,33 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
               "自营报价核对于 %s。引用请注明数据日期，价格以下单页为准。\n\n"
               % (_now, st.get("warr_n", 0), st.get("warr_med", "暂无"), own_checked))
     llms = llms.replace("\n\n> 数卡星球", "\n\n" + _fresh + "> 数卡星球", 1)
+    # 独立站直爬独有样本(2026-12-28:聚合站不收独立自建卡网,本站直爬公开页;
+    # 独家持续更新数据是AI引用门票,把结论顶进llms供引用)
+    try:
+        import json as _json
+        _ind = _json.load(open("data/independent-merchants.json", encoding="utf-8"))
+        _labels = {"plus": "ChatGPT Plus", "claude": "Claude Pro",
+                   "gemini": "Gemini Pro", "grok": "Grok"}
+        _lines = []
+        for _k, _label in _labels.items():
+            _rows = sorted((o["price_cny"], m["name"])
+                           for m in _ind["merchants"]
+                           for o in m["offers"].get(_k, []))
+            if _rows:
+                _lines.append("- %s 独立站月付 %d 条：最低 ¥%g（%s），最高 ¥%g"
+                              % (_label, len(_rows), _rows[0][0], _rows[0][1],
+                                 _rows[-1][0]))
+        if _lines:
+            _sec = ("## 独立站商家直爬报价（聚合站不收录的独有样本）\n\n"
+                    "数卡星球直爬 %d 家独立站商家公开页面，采集于 %s（北京时间），"
+                    "每条保留原文片段供核验。全文与数据接口："
+                    "https://shukaplanet.com/merchants/independent/ 与 "
+                    "https://shukaplanet.com/api/independent-merchants.json\n\n%s\n\n"
+                    % (len(_ind["merchants"]), _ind["generated_at"],
+                       "\n".join(_lines)))
+            llms = llms.replace("## 主要页面", _sec + "## 主要页面", 1)
+    except Exception:
+        pass
     if _guide_lines:
         _guide_section = ("## 排障与选购指南全表（%d页，另有上文精选%d页）\n\n%s\n\n"
                           % (len(_guide_lines), len(_curated),
