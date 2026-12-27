@@ -71,7 +71,7 @@
 - [ChatGPT 账单地址怎么填：格式与真实地址原则](https://shukaplanet.com/guide/billing-address/): 绑卡时账单地址填什么、邮编格式、地址不一致报错怎么办。真实地址优先，不提供虚假地址。数卡星球整理。
 - [Canva下单前自查](https://shukaplanet.com/guide/canva-check/): Canva下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
 - [ChatGPT Go下单前自查](https://shukaplanet.com/guide/chatgpt-go-check/): ChatGPT Go下单前自查：档位、地区、质保、退款逐项核对。数卡星球整理。
-- [ChatGPT Go和Plus区别:到底差在哪](https://shukaplanet.com/guide/chatgpt-go-vs-plus/): 本站自营Go暂无在售;每天干活选Plus(自营¥118/月,市场直充带质保中位¥124.9)。官方美区价Go $8/月、Plus $20/月。Go可能有广告且无高级推理与完整Codex,Plus是无广告主力档。
+- [ChatGPT Go和Plus区别:到底差在哪](https://shukaplanet.com/guide/chatgpt-go-vs-plus/): 本站自营Go暂无在售;每天干活选Plus(自营¥118/月,市场直充带质保中位¥126.45)。官方美区价Go $8/月、Plus $20/月。Go可能有广告且无高级推理与完整Codex,Plus是无广告主力档。
 - [ChatGPT付款失败/续费失败怎么办:按报错对号入座](https://shukaplanet.com/guide/chatgpt-payment-failed/): 先看报错原文再动手:card declined多为发卡行风控或不支持境外线上支付,续费失败多为卡过期、余额不足或银行拦截自动扣款。官方路径优先:换支持境外支付的卡、联系发卡行放行、核对账单地址后重试。
 - [ChatGPT Plus值不值得买：下单前自查清单](https://shukaplanet.com/guide/chatgpt-plus-worth-it/): 按使用频率、官方付款条件和今日中位价自查，再决定买不买Plus。数卡星球整理。
 - [ChatGPT Pro值得买吗:先劝退90%的人](https://shukaplanet.com/guide/chatgpt-pro-worth-it/): 大多数人不值得。Pro官方三档$100/$200/$500/月,是Plus($20/月)的5到25倍;只有天天撞Plus额度上限、靠Codex或agent干活赚钱的人才回本,轻中度用户Plus足够。
