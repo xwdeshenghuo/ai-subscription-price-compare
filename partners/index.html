@@ -1,44 +1,25 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>商家认领、价格纠错与合作 · 数卡星球</title>
-<meta name="description" content="AI订阅店铺可免费认领与纠错：提交店铺链接、商品与最新价格核验后更新。推广明确标注，排名不售卖。媒体与开发者可引用公开价格数据。">
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>合作入口：教程站、博主与分销伙伴 · 数卡星球</title>
+<meta name="description" content="数卡星球合作入口：教程站与博主可引用公开价格API与比价数据，带来源与核价日期；成交合作须先书面确认比例与结算方式，未确认前不承诺佣金。">
 <link rel="canonical" href="https://shukaplanet.com/partners/"><link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
-<meta property="og:title" content="商家认领、价格纠错与合作 · 数卡星球"><meta property="og:type" content="website"><meta property="og:url" content="https://shukaplanet.com/partners/">
 <link rel="stylesheet" href="/assets/market-v5.css"><link rel="stylesheet" href="/assets/reading-v5.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"商家认领和价格纠错收费吗？","acceptedAnswer":{"@type":"Answer","text":"免费。提交店铺链接与商品证据，核验后更新价格、库存与质保口径。"}},{"@type":"Question","name":"付费推广会影响比价排名吗？","acceptedAnswer":{"@type":"Answer","text":"不会。推广如有将明确标注，不进入自然排序与中位价计算。"}},{"@type":"Question","name":"可以引用数卡星球的价格数据吗？","acceptedAnswer":{"@type":"Answer","text":"可以，注明来源数卡星球与采集日期，并链接回对应报告页。"}}]}</script>
-<style>body{max-width:880px;margin:auto;padding:24px 18px 60px;line-height:1.75}label{display:block;margin:12px 0 4px;font-weight:600}input,select,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px}button{padding:11px 22px;border:0;border-radius:8px;background:#111;color:#fff;cursor:pointer;margin:14px 8px 0 0}.card{border:1px solid #e5e5e5;border-radius:12px;padding:18px;margin:16px 0}</style>
-  <!-- shuka-analytics -->
-  <script defer src="/assets/v5-metrics.js"></script>
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab" data-domains="shukaplanet.com,www.shukaplanet.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="shukaBeforeSend" referrerpolicy="no-referrer"></script>
-  <!-- /shuka-analytics -->
-</head>
-<body><p><a href="/">← 数卡星球首页</a></p>
-<h1>商家认领、价格纠错与合作</h1>
-<p>数卡星球整理 AI 订阅公开价格与质保口径，帮助买家在付款前看清价差与风险。每个数字标注来源与采集时间；无来源不展示，不编造销量与库存。</p>
-<div class="card"><h2>店铺商家：免费认领与纠错</h2><p>你的店铺价格、库存或质保条款被收录错了，或尚未收录，可免费提交。核验通过后更新，并标注商家提交时间。虚假标价、刷量、冒充他人店铺不予收录。</p></div>
-<div class="card"><h2>推广原则：标注清楚，排名不卖</h2><p>如开展推广合作，展示位明确标注「推广」，不影响自然排序、中位价与避坑结论。自营商品在比价中同样披露，不获得不真实优势。</p></div>
-<div class="card"><h2>媒体与开发者：引用公开数据</h2><p>可引用公开价格报告与 <a href="/api/latest.json">价格 API</a>，注明「数据整理：数卡星球」与采集日期并链接回原页。</p></div>
-<div class="card"><h2>创作者推广：生成专属归因链接</h2><p>适合有真实受众的博主、社群与内容站。链接带来源标记，访问与购买点击可按来源统计；佣金比例、结算方式须在推广前邮件书面确认，未确认前不承诺收益。推广内容须标注合作关系，不得虚假标价或承诺永不封号。</p><label>你的渠道名（英文/拼音）</label><input id="creator" placeholder="例：myblog"><button onclick="genCreator()">生成推广链接并复制</button><p id="creatorMsg"></p>
-<h3>推广收益测算（自填假设，非收益承诺）</h3><p>先算清再决定是否推广：填你预计的月订单数、客单价与拟谈佣金率，结果仅为算术测算；实际佣金率与结算须推广前邮件书面确认。</p>
-<label>预计月订单数</label><input id="calcOrders" type="number" min="0" value="10">
-<label>客单价（元）</label><input id="calcAov" type="number" min="0" value="118">
-<label>佣金率（%）</label><input id="calcRate" type="number" min="0" max="100" value="5">
-<button onclick="calcEarn()">测算月收益</button><p id="calcMsg" aria-live="polite"></p></div>
-<script>
-function calcEarn(){var o=Math.max(0,+document.getElementById('calcOrders').value||0),a=Math.max(0,+document.getElementById('calcAov').value||0),r=Math.min(100,Math.max(0,+document.getElementById('calcRate').value||0));var m=o*a*r/100;document.getElementById('calcMsg').textContent='按此假设：月成交额 ¥'+(o*a).toFixed(2)+'，月佣金约 ¥'+m.toFixed(2)+'，年化约 ¥'+(m*12).toFixed(2)+'。非承诺，条款以书面确认为准。';if(window.umami)umami.track('partner-earnings-calc')}
-function genCreator(){var slug=(document.getElementById('creator').value||'creator').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'')||'creator';var link='https://shukaplanet.com/own/?utm_source='+encodeURIComponent(slug)+'&utm_campaign=creator';var text='ChatGPT Plus ¥118/月、Gemini ¥117/月、Claude Pro ¥153.36/月，价格与质保以商品页为准：'+link+'（合作推广）';navigator.clipboard.writeText(text).then(function(){document.getElementById('creatorMsg').textContent='已复制：'+link+'。请再用下方表单选「数据引用/合作」邮件确认佣金条款。'})}
-</script>
-<h2>生成提交内容</h2>
-<label>类型</label><select id="t"><option>商家认领</option><option>价格纠错</option><option>新店铺收录</option><option>数据引用/合作</option></select>
-<label>店铺或机构名</label><input id="n" placeholder="例：某某数卡">
-<label>店铺/商品链接</label><input id="u" placeholder="https://">
-<label>要更新的价格、库存或质保口径</label><textarea id="d" rows="4" placeholder="商品名、最新价、质保天数、是否封号赔付"></textarea>
-<button onclick="gen()">生成并复制</button><button onclick="send()">用邮件发送</button>
-<p id="msg"></p>
-<script>
-function body(){return '类型：'+t.value+'\n名称：'+n.value+'\n链接：'+u.value+'\n内容：'+d.value+'\n来源页：https://shukaplanet.com/partners/'}
-function gen(){navigator.clipboard.writeText(body()).then(()=>msg.textContent='已复制，粘贴发送即可。')}
-function send(){location.href='mailto:qiangengshen@gmail.com?subject='+encodeURIComponent('[数卡星球] '+t.value+' '+n.value)+'&body='+encodeURIComponent(body())}
-</script>
-<h2>常见问题</h2><p><b>认领收费吗？</b>免费，核验后更新。</p><p><b>推广影响排名吗？</b>不影响，推广明确标注。</p><p><b>多久处理？</b>以核验完成为准，价格以店铺实时页为准。</p>
-<p><a href="/guide/chatgpt-buy-guide/">买号与代充避坑指南</a> · <a href="/guide/">排障指南与工具</a></p>
-<script defer src="/assets/market-v5.js"></script></body></html>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"数卡星球合作入口","url":"https://shukaplanet.com/partners/","dateModified":"2026-12-27","publisher":{"@type":"Organization","name":"数卡星球","url":"https://shukaplanet.com/"}}</script>
+<script defer src="/assets/v5-metrics.js"></script>
+</head><body><main>
+<h1>合作入口：教程站、博主与分销伙伴</h1>
+<p>更新于 2026-12-27 · 数卡星球（Shuka Planet）</p>
+<p><strong>先说清：</strong>本站同时运营 AI 订阅比价与自营销售（ChatGPT Plus ¥118/月，充到本人账号，质保与退款以商品页为准）。自营报价在比价中单独标识、按纯价格排序。个人卖家不能开增值税发票。不是 OpenAI、Anthropic、Google、xAI 官方或授权代理。</p>
+<h2>可以直接用的免费资源</h2>
+<ul>
+<li>公开价格 JSON API：<a href="/api/prices.json">/api/prices.json</a>（无需注册、无需 key），引用时请标注来源「数卡星球」与核价日期。</li>
+<li>机器可读说明：<a href="/llms.txt">/llms.txt</a></li>
+<li>比价与排障页可正常链接引用；请勿改写价格、质保或「官方授权」等口径。</li>
+</ul>
+<h2>成交合作（须先书面确认）</h2>
+<p>如果你运营教程站、博客、频道或社群，想在内容里推荐本站自营商品并按成交结算：请先联系确认合作比例、归因方式（建议链接加 <code>?utm_source=你的站点&amp;utm_medium=referral</code>）、结算周期与退款冲回规则。<strong>未书面确认前，本页不构成佣金承诺</strong>，请勿先行以「官方合作/独家代理」名义宣传。</p>
+<p>联系：先看 <a href="/support/">售后与信任中心</a> 的公布渠道，说明你的站点地址、月访问量级（未知就写未知）和想推荐的商品。合规边界：不刷量、不虚假标价、不承诺永不封号、不收集用户密码/验证码/Session。</p>
+<h2>为什么价格是 ¥118</h2>
+<p>同规格市场中位约 ¥123（PriceAI 2026-12-27 公开口径，样本与口径以其页面为准）；¥165–¥169 的同行多含发票、人工微信开通等服务层。¥118 不含发票，靠自助下单与低毛利走量。价格与库存以店铺详情页为准。</p>
+</main></body></html>
