@@ -3,7 +3,15 @@
 
 > 官网：https://shukaplanet.com/ ｜ 最近自动采集：**2026-12-27 15:29（北京时间）** ｜ GitHub Actions 每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动更新并通过单元测试校验。
 
-**准备给自己的 ChatGPT 账号开通 Plus？** [先核对账号条件、当日报价和售后范围](https://shukaplanet.com/products/chatgpt-plus/?utm_source=github&utm_campaign=plus_readme)。半价资格、在订续费和免费账号新开要求不同。页面含数卡星球自营报价，购买前请核对商家说明。本文由 AI 辅助整理。
+## ChatGPT Plus 充到自己账号，怎么比价？
+
+本期 74 条报价中，12 条标为本人账号直充，其中 8 条的质保字段明确写了 30 天。按报价计数，同店可能有多款。标注不代表现货或履约保证。
+
+- **首次开通或用过试用** · [核对账号资格](https://shukaplanet.com/tools/eligibility-checklist/?utm_source=github&utm_campaign=checklist)
+- **想保留原账号续费** · [核对原订阅渠道与续费条件](https://shukaplanet.com/databases/renewal-compatibility/?utm_source=github&utm_campaign=renewal)
+- **只想比较本人直充** · [查看当日报价和保障范围](https://shukaplanet.com/products/chatgpt-plus/?utm_source=github&utm_campaign=plus_readme)
+
+比价页含数卡星球自营报价。订阅保障和账号保障范围可能不同，请以下单页条款为准。本文由 AI 辅助整理。
 
 ## 今日主流 AI 订阅公开报价速览
 

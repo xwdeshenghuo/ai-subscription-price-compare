@@ -516,6 +516,25 @@ def build_category_reports(data, date_str):
     return urls
 
 
+def plus_entry(rows):
+    """Use the same delivery and warranty labels as the storefront filters."""
+    direct = [r for r in rows if r.get("delivery") == "本人账号直充"]
+    month = [r for r in direct if r.get("warranty") == "30天"]
+    summary = (
+        f"本期 {len(rows)} 条报价中，{len(direct)} 条标为本人账号直充，"
+        f"其中 {len(month)} 条的质保字段明确写了 30 天。"
+        if rows else "本期暂无报价。"
+    )
+    return (
+        "## ChatGPT Plus 充到自己账号，怎么比价？\n\n"
+        f"{summary}按报价计数，同店可能有多款。标注不代表现货或履约保证。\n\n"
+        f"- **首次开通或用过试用** · [核对账号资格]({SITE}/tools/eligibility-checklist/?utm_source=github&utm_campaign=checklist)\n"
+        f"- **想保留原账号续费** · [核对原订阅渠道与续费条件]({SITE}/databases/renewal-compatibility/?utm_source=github&utm_campaign=renewal)\n"
+        f"- **只想比较本人直充** · [查看当日报价和保障范围]({SITE}/products/chatgpt-plus/?utm_source=github&utm_campaign=plus_readme)\n\n"
+        "比价页含数卡星球自营报价。订阅保障和账号保障范围可能不同，请以下单页条款为准。本文由 AI 辅助整理。"
+    )
+
+
 def sync_readme(data):
     """Keep top of GitHub README.md synced with today's live multi-category price table."""
     readme_path = Path(BASE) / "README.md"
@@ -555,7 +574,7 @@ def sync_readme(data):
         "<!-- LIVE_PRICES_START -->\n"
         "# 数卡星球（Shuka Planet）· 海外 AI 订阅每日公开比价数据集\n\n"
         f"> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**{collected}（北京时间）** ｜ GitHub Actions 每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动更新并通过单元测试校验。\n\n"
-        "**准备给自己的 ChatGPT 账号开通 Plus？** [先核对账号条件、当日报价和售后范围](https://shukaplanet.com/products/chatgpt-plus/?utm_source=github&utm_campaign=plus_readme)。半价资格、在订续费和免费账号新开要求不同。页面含数卡星球自营报价，购买前请核对商家说明。本文由 AI 辅助整理。\n\n"
+        f"{plus_entry(rows)}\n\n"
         "## 今日主流 AI 订阅公开报价速览\n\n"
         + "\n".join(table_lines)
         + "\n\n"
