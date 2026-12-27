@@ -28,6 +28,16 @@
 - **开放数据接口（免密钥直读）**：[ChatGPT Plus 明细 JSON](https://shukaplanet.com/api/prices.json) · [多品类实时汇总 JSON](https://shukaplanet.com/api/categories.json) · [逐日历史走势 JSON](https://shukaplanet.com/api/history.json) · [MCP 查价服务](examples/mcp_price_server.py)
 - **中立口径声明**：严格区分「本人账号直充带质保」与「成品号/裸低价」，并对同一商家多 SKU 做按商家去重统计；本站自营商品单独标注，与第三方报价使用同一筛选规则。
 <!-- LIVE_PRICES_END -->
+
+## 分享具体报价与反馈
+
+给朋友比较 Plus 时，可以直接分享[带质保的本人直充表](https://shukaplanet.com/products/chatgpt-plus/#quotes)、[开通资格自查](https://shukaplanet.com/products/chatgpt-plus/#plus-check-v1)或[质保说明](https://shukaplanet.com/products/chatgpt-plus/#warranty)。链接展示打开时的页面，含本站自营报价。
+
+- **下次查价** · 可用 GitHub 的 Star 收藏这个仓库。查看[历史价格](https://shukaplanet.com/guide/price-history/?utm_source=github&utm_campaign=price_report)时，注意同一店铺可能有多个报价。
+- **发现标错** · [提交公开报价纠错](https://github.com/xwdeshenghuo/ai-subscription-price-compare/issues/new?template=quote-report.md)。只填写公开信息，请勿提交账号、订单、凭据或聊天截图。
+- **订阅动态** · [Telegram 综合频道](https://t.me/wzrjjl)也发布其他优惠和副业资讯。只想看本站更新可用 [RSS](https://shukaplanet.com/feed.xml)。
+
+
 ## 推广者 / 引用者工具包（分渠道归因）
 
 引用本站公开价格或推荐自营时，请用带渠道标识的链接并标注「合作推广」，价格与质保以商品页为准，不承诺绝对安全：
