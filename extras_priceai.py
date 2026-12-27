@@ -455,6 +455,7 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
 
     # ---- 3) llms.txt(补建议描述+数据边界+重要页全表) + llms-full.txt ----
     own_line = "、".join("%s ¥%s" % (p["name"], p["price"]) for p in own_data["products"])
+    own_checked = max([own_data["updated"]] + [p.get("updated") or "" for p in own_data["products"]])
     prod_lines = "\n".join(
         "- [%s](%sproducts/%s/): 官方参考价 %s；自营报价 %s;Markdown %sproducts/%s.md"
         % (p[1], SITE, p[0], p[3],
@@ -501,7 +502,7 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
 - [Codex额度用完怎么办](https://shukaplanet.com/guide/codex-credits-vs-upgrade/): 等重置/买额度包/官方升档三路判定;自营250额度¥84.38限埃及/菲律宾/智利/美国正价付费会员,免费不可用不能用于API,未注明固定质保天数封号不保,Plus¥118加一份当月¥202.38;本站无Codex第三方样本不给中位
 - [Plus+Gemini+Claude三开一个月多少钱](https://shukaplanet.com/guide/ai-triple-stack-cost/): 自营三开¥388.36/月(118+117+153.36)连订12个月¥4,660.32,非年付;市场直充中位拼账约¥417.29(Plus¥124.9+Gemini¥132+Claude¥160.39,2026-12-26样本口径不同只作参照);砍档先砍频率最低档
 - [Grok Premium比Plus贵¥155.25值不值](https://shukaplanet.com/guide/grok-premium-worth-it/): 自营Premium CDK ¥219含Bot美区不可覆盖已有会员 vs Plus CDK ¥63.75限美区半价资格不含Bot,差¥155.25/月;2026-12-26样本Plus 97条直充带质保仅2条中位¥57.44、Premium 99条直充8条中位¥251.74
-- [ChatGPT Plus代充支持支付宝/微信吗](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/): 官方结账不支持支付宝/微信直接付款(公开口径)；数卡星球自营Plus ¥118/月直充本人账号，支付宝/微信付款，需个人免费账号，只需账号邮箱不用密码/验证码/Session，自动发货自助充值，30天订阅保障(封号不保)，个人卖家开不了增值税发票；含按设备(iPhone/安卓/电脑)与账号状态选路径、质保退款与续费说明
+- [ChatGPT Plus代充支持支付宝/微信吗](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/): 官方结账不支持支付宝/微信直接付款(公开口径)；数卡星球自营Plus ¥118/月直充本人账号，支付宝/微信付款，需个人免费账号，只需账号邮箱不用密码/验证码/Session，自动发货自助充值，30天订阅保障(封号不保)，个人卖家开不了增值税发票；含按设备(iPhone/安卓/电脑)与账号状态选路径、质保退款与续费说明（Markdown: https://shukaplanet.com/guide/ai-subscription-alipay-wechat.md）
 - [AI 订阅真实履约数据库](%sdatabases/fulfillment/): 记录实际成交价、到账耗时、是否满 30 天与真实售后（API: %sapi/fulfillment.json）
 - [AI 订阅政策与套餐规则变更数据库](%sdatabases/policy-changes/): 追踪大厂档位、权益与计费规则（API: %sapi/policy-changes.json）
 - [AI 会员购买与续费兼容数据库](%sdatabases/renewal-compatibility/): Web / iOS / Google Play 跨渠道切换防重复扣费矩阵（API: %sapi/renewal-compatibility.json）
@@ -530,7 +531,7 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
 ## 引用说明
 
 引用本站数据时请注明来源「数卡星球 shukaplanet.com」与数据日期。价格每日变动，引用时请以当日页面为准。每日行情同步发布于 Telegram 频道 @wzrjjl。
-""" % (own_line, SITE, own_data["updated"], SITE, SITE, SITE, SITE,
+""" % (own_line, SITE, own_checked, SITE, SITE, SITE, SITE,
        SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE,
        SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE,
        prod_lines, plat_lines, SITE, SITE, SITE, SITE, SITE, SITE, SITE,
@@ -569,9 +570,11 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
         _desc = _html.unescape(_d.group(1)).strip() if _d else ""
         if len(_desc) > 140:
             _desc = _desc[:140].rstrip() + "…"
-        _guide_lines.append("- [%s](%sguide/%s/)%s"
+        _md = (";Markdown %sguide/%s.md" % (SITE, _slug)
+               if os.path.isfile(os.path.join(_guide_dir, _slug + ".md")) else "")
+        _guide_lines.append("- [%s](%sguide/%s/)%s%s"
                             % (_title, SITE, _slug,
-                               (": " + _desc) if _desc else ""))
+                               (": " + _desc) if _desc else "", _md))
     if _guide_lines:
         _guide_section = ("## 排障与选购指南全表（%d页，另有上文精选%d页）\n\n%s\n\n"
                           % (len(_guide_lines), len(_curated),

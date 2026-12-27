@@ -222,6 +222,17 @@ class PublicPages(unittest.TestCase):
         self.assertIn('店铺要求提供账号密码',main)
         for gone in ('人工发货只需要账号邮箱','是省事选项'):
             self.assertNotIn(gone,text)
+        # GEO: guide pages carry a same-source Markdown mirror for AI answer
+        # engines, advertised via rel=alternate and llms.txt.
+        hub_md=(ROOT/'guide/ai-subscription-alipay-wechat.md').read_text(encoding='utf8')
+        self.assertIn(money(plus['price'])+'/月',hub_md)
+        self.assertIn(plus['url'],hub_md)
+        self.assertIn('## 常见问题',hub_md)
+        self.assertIn('rel="alternate" type="text/markdown" '
+                      'href="https://shukaplanet.com/guide/ai-subscription-alipay-wechat.md"',
+                      doc('/guide/ai-subscription-alipay-wechat/'))
+        llms=(ROOT/'llms.txt').read_text(encoding='utf8')
+        self.assertIn('guide/ai-subscription-alipay-wechat.md',llms)
         # The home page lists them in its guide list, above the footer.
         home=doc('/')
         picks=home.split('class="paper reading-list"',1)[1].split('</section>',1)[0]

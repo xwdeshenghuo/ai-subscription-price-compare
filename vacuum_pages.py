@@ -169,8 +169,107 @@ def _grok_market():
         return None
 
 
+MD_MIRRORS = {}
+
+
+class _MdParser(__import__("html.parser", fromlist=["HTMLParser"]).HTMLParser):
+    """Controlled body HTML (h2/h3/p/ul/ol/li/table/a/strong) -> Markdown.
+
+    GEO: AI answer engines fetch clean Markdown far more reliably than the
+    full article HTML; the mirror is generated from the same body/faq so
+    prices and wording can never drift from the HTML page."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.buf, self.href = [], [], None
+        self.in_table, self.row, self.cell, self.ordered = False, None, None, False
+        self.table_rows = 0
+
+    def _flush(self, prefix=""):
+        text = "".join(self.buf).strip()
+        self.buf = []
+        if text:
+            self.out.append(prefix + text)
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.href = dict(attrs).get("href", "")
+        elif tag == "strong":
+            self.buf.append("**")
+        elif tag == "table":
+            self._flush(); self.in_table = True; self.table_rows = 0
+        elif tag == "tr" and self.in_table:
+            self.row = []
+        elif tag in ("th", "td") and self.in_table:
+            self.cell = []
+        elif tag == "ol":
+            self.ordered = True
+        elif tag == "br":
+            self.buf.append(" ")
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            text = "".join(self.buf).strip()
+            self.buf = []
+            href = self.href or ""
+            if href.startswith("/"):
+                href = SITE + href
+            self.buf.append(f"[{text}]({href})" if href and text else text)
+            self.href = None
+        elif tag == "strong":
+            self.buf.append("**")
+        elif tag in ("h2", "h3"):
+            self._flush("## " if tag == "h2" else "### ")
+        elif tag == "p":
+            self._flush()
+        elif tag == "li":
+            self._flush("1. " if self.ordered else "- ")
+        elif tag == "ol":
+            self.ordered = False
+        elif tag in ("th", "td") and self.in_table:
+            self.row.append("".join(self.cell).strip().replace("|", "／"))
+            self.cell = None
+        elif tag == "tr" and self.in_table and self.row is not None:
+            self.out.append("| " + " | ".join(self.row) + " |")
+            self.table_rows += 1
+            if self.table_rows == 1:
+                self.out.append("| " + " | ".join(["---"] * len(self.row)) + " |")
+            self.row = None
+        elif tag == "table":
+            self.in_table = False
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+        else:
+            self.buf.append(data)
+
+
+def _body_md(body):
+    parser = _MdParser()
+    parser.feed(body)
+    parser._flush()
+    import re
+    return re.sub(r"\|\n\n\|", "|\n|", "\n\n".join(parser.out))
+
+
 def page(m, f, path, title, answer, body, faq, date_str, kind="指南", related="chatgpt-plus"):
     """One topic page in the article layout, with the own listing for its topic on top."""
+    if path.startswith("guide/"):
+        product = next(p for p in m["products"] if p["id"] == related)
+        buy = (f"\n\n自营购买(利益关系明示):{product['name']} ¥{product['price']}/月,"
+               f"16688店铺下单 {product['url']} ;价格库存以下单页为准。"
+               if product.get("url") and product.get("price") else "")
+        faq_md = "\n\n".join(f"### {q}\n\n{a}" for q, a in faq)
+        MD_MIRRORS[path] = (
+            f"# {title}\n\n> {answer}\n\n"
+            f"来源:数卡星球 {SITE}/{path} · 更新:{date_str} · 自营价核查:{f['checked']}\n\n"
+            f"利益披露:本页由数卡星球编写,数卡星球自营AI订阅直充并运营本站;"
+            f"自营价为自家商品价,第三方中位价来自每日抓取样本,口径不同不要混比。"
+            f"第三方订阅存在封号与质保兑现风险,不要把账号密码或验证码交给商家。{buy}\n\n"
+            f"{_body_md(body)}\n\n## 常见问题\n\n{faq_md}\n\n"
+            f"自营价核查日期:{f['checked']}。官方价为公开来源检索,标注未核实处以官网结账页为准;"
+            f"价格库存随时变化,下单前以店铺页为准。引用请注明来源「数卡星球 shukaplanet.com」与数据日期。\n")
     faq_html = "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in faq)
     markup = (body.replace('<p class="note">', '<p class="vac-note">') + OWN
               + "<h2>常见问题</h2>" + faq_html
@@ -1264,6 +1363,14 @@ def build_pages(date_str):
         path, title, answer, page_html = build(m, f, date_str)
         out_dir = os.path.join(BASE, path)
         os.makedirs(out_dir, exist_ok=True)
+        if path in MD_MIRRORS:
+            md_rel = path.rstrip("/") + ".md"
+            with open(os.path.join(BASE, md_rel), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(MD_MIRRORS[path])
+            alt = (f'<link rel="alternate" type="text/markdown" '
+                   f'href="{SITE}/{md_rel}">')
+            if alt not in page_html and "</head>" in page_html:
+                page_html = page_html.replace("</head>", alt + "</head>", 1)
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(page_html)
         urls.append((SITE + "/" + path, date_str, "weekly", "0.8"))
