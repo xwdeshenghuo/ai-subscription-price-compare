@@ -132,21 +132,50 @@ document.querySelectorAll('select').forEach(function(i){i.addEventListener('chan
               st["bare_n"], st["bare_med"], disclosure), "../../")
 
     # ---- #138 订阅年化成本计算器 ----
+    gemini = catalog.get("gemini-pro", {})
+    duo = ""
+    if price and gemini.get("price"):
+        duo = """
+<section id="plus-gemini" style="scroll-margin-top:90px">
+<h2>ChatGPT Plus 和 Gemini Pro 一起订，每月多少钱？</h2>
+<p>按本站自营月费示例，Plus ¥%s（%s）加 Gemini Pro ¥%s（%s），合计 <strong>¥%s/月</strong>。这是两份独立订阅的预算，不代表有货或组合优惠。</p>
+<button type="button" id="apply-duo" data-plus="%s" data-gemini="%s">只算这两项，其他月费清零</button>
+<p>Gemini 年订阅尚未到期？本站这款自营商品要求当前无订阅。请先核对到期日和原渠道的续订状态。<a href="../../databases/renewal-compatibility/#section-1">核对续费渠道</a></p>
+<p><a href="../../products/chatgpt-plus/#quotes">Plus 直充报价</a> · <a href="../../products/gemini-pro/#market-snapshot">Gemini 报价</a> · <a href="#plus-gemini">双订阅预算链接</a></p>
+</section>
+""" % (price, esc(plus["collected_at"]), gemini["price"], esc(gemini["collected_at"]),
+       format(round(price + gemini["price"], 2), ".2f"), price, gemini["price"])
     page("tools/annual-cost/", "AI 订阅年化成本计算器：一年到底花多少",
          "汇总 ChatGPT、Claude、Gemini、YouTube 等订阅的月费和年费。只在本机计算，不收集输入内容。",
-         TOOL_CSS + """
+         TOOL_CSS + duo + """
 <p>Plus 和 YouTube 的预填月费来自数卡星球 %s 的自营报价。请按自己的实际月费调整，不使用的项目可填 0。</p>
-<label>ChatGPT Plus（元/月）</label><input class="m" type="number" min="0" step="0.01" value="%s">
-<label>ChatGPT Go（元/月）</label><input class="m" type="number" value="0">
-<label>Gemini（元/月）</label><input class="m" type="number" value="0">
-<label>YouTube Premium（元/月）</label><input class="m" type="number" min="0" step="0.01" value="%s">
-<label>Claude / Cursor / 其他（元/月）</label><input class="m" type="number" value="0">
-<div class="out" id="out"></div>
+<label for="plus">ChatGPT Plus（元/月）</label><input id="plus" class="m" type="number" min="0" step="0.01" value="%s">
+<label for="go">ChatGPT Go（元/月）</label><input id="go" class="m" type="number" min="0" step="0.01" value="0">
+<label for="gemini">Gemini（元/月）</label><input id="gemini" class="m" type="number" min="0" step="0.01" value="0">
+<label for="youtube">YouTube Premium（元/月）</label><input id="youtube" class="m" type="number" min="0" step="0.01" value="%s">
+<label for="other">Claude / Cursor / 其他（元/月）</label><input id="other" class="m" type="number" min="0" step="0.01" value="0">
+<div class="out" id="out" aria-live="polite"></div>
 <p>可先检查近期未使用的订阅，再确认年付和家庭组资格。ChatGPT Plus 今日直充带质保中位价 ¥%s，见<a href="../../#quotes">严选报价</a>。</p>
 <script>
-function calc(){var s=0;document.querySelectorAll('.m').forEach(function(i){s+=+i.value||0});
-out.innerHTML='月支出 <b>¥'+s.toFixed(2)+'</b>，年支出 <b>¥'+(s*12).toFixed(2)+'</b>';}
-document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',calc)});calc();
+(function(){
+const fields=document.querySelectorAll('.tool input.m'), result=document.getElementById('out');
+function calc(){
+  let cents=0;
+  for(const field of fields){
+    if(!field.validity.valid){result.textContent='请输入非负金额，最多两位小数。';return;}
+    cents+=Math.round(Number(field.value)*100);
+  }
+  result.textContent='月支出 ¥'+(cents/100).toFixed(2)+'，按相同月费连续 12 个月 ¥'+(cents*12/100).toFixed(2);
+}
+const button=document.getElementById('apply-duo');
+if(button)button.addEventListener('click',function(){
+  fields.forEach(field=>{field.value=button.dataset[field.id] || '0';});
+  calc();
+  result.scrollIntoView({block:'center'});
+});
+fields.forEach(field=>field.addEventListener('input',calc));
+calc();
+})();
 </script>""" % (plus["collected_at"], price or 0, youtube or 0, st["warr_med"]), "../../")
 
     # ---- #142 续费日历 ICS 生成 ----

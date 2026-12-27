@@ -33,6 +33,7 @@
 
 给朋友比较 Plus 时，可以直接分享[带质保的本人直充表](https://shukaplanet.com/products/chatgpt-plus/#quotes)、[开通资格自查](https://shukaplanet.com/products/chatgpt-plus/#plus-check-v1)或[质保说明](https://shukaplanet.com/products/chatgpt-plus/#warranty)。链接展示打开时的页面，含本站自营报价。
 
+- **GPT 和 Gemini 一起订要多少钱？** [按两份月费计算全年预算](https://shukaplanet.com/tools/annual-cost/?utm_source=github#plus-gemini)，也可以[单独比较 Gemini Pro 报价](https://shukaplanet.com/products/gemini-pro/#market-snapshot)。
 - **下次查价** · 可用 GitHub 的 Star 收藏这个仓库。查看[历史价格](https://shukaplanet.com/guide/price-history/?utm_source=github&utm_campaign=price_report)时，注意同一店铺可能有多个报价。
 - **发现标错** · [提交公开报价纠错](https://github.com/xwdeshenghuo/ai-subscription-price-compare/issues/new?template=quote-report.md)。只填写公开信息，请勿提交账号、订单、凭据或聊天截图。
 - **订阅动态** · [Telegram 综合频道](https://t.me/wzrjjl)也发布其他优惠和副业资讯。只想看本站更新可用 [RSS](https://shukaplanet.com/feed.xml)。
