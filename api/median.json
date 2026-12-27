@@ -3,17 +3,17 @@
  "source": "shukaplanet.com",
  "direct_warranty": {
   "n": 11,
-  "median_cny": 128.0,
+  "median_cny": 123.0,
   "lo": 107.0,
   "hi": 155.0
  },
  "bare": {
-  "n": 62,
-  "median_cny": 90.44
+  "n": 61,
+  "median_cny": 82.5
  },
  "finished_account": {
-  "n": 36,
-  "median_cny": 78.98
+  "n": 41,
+  "median_cny": 77.8
  },
  "own_disclosed": {
   "Plus": 128,
