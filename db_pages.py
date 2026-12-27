@@ -338,7 +338,7 @@ def build_fulfillment_db(date_str, root=BASE):
             f'<tr><td>{esc(r.get("order_date",""))}<br><small>{esc(r.get("record_id",""))}</small></td>'
             f'<td><strong>{esc(r.get("merchant",""))}</strong><br><small>{esc(r.get("product",""))} · {esc(r.get("platform",""))}</small></td>'
             f'<td>{money(r.get("paid_price_cny"))}</td>'
-            f'<td>{esc(str(r.get("delivery_minutes","—")))} 分钟</td>'
+            f'<td>{esc(str(r.get("delivery_minutes","—")) + (" 分钟" if isinstance(r.get("delivery_minutes"), (int, float)) else ""))}</td>'
             f'<td>{esc(r.get("survived_30_days","观察中"))}</td>'
             f'<td>{esc(r.get("after_sales_result","无异常"))}<br><small>续费：{esc(r.get("renewal_result","未测"))} · 退款：{esc(r.get("refund_result","未申请"))}</small></td></tr>'
             for r in reversed(records)

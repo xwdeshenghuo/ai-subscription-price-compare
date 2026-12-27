@@ -706,7 +706,7 @@ def product(m,p):
 
     cat_market=None
     if plus:
-        body+=comp(m,False)+trends(m)
+        body+=trust_section(m)+comp(m,False)+trends(m)
     else:
         import v5_data as _v5d
         cat_market=_v5d.load_categories().get(pid)
