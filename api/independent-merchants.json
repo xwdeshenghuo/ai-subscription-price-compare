@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28 00:25",
+ "generated_at": "2026-12-28 14:20",
  "timezone": "Asia/Shanghai",
  "products": [
   "plus",
@@ -23,19 +23,19 @@
     "claude": [
      {
       "price_cny": 149.0,
-      "context": "29 老客户 ¥124 自动发货 已售 3736 份 · 库存 充足 立即购买 Claude Claude Pro / Max · 1 个月 Pro ¥149 Max 100美金·5X ¥900 Ultra 200美金·20X ¥1800"
+      "context": "29 老客户 ¥124 自动发货 已售 3789 份 · 库存 充足 立即购买 Claude Claude Pro / Max · 1 个月 Pro ¥149 Max 100美金·5X ¥900 Ultra 200美金·20X ¥1800"
      }
     ],
     "gemini": [
      {
       "price_cny": 159.0,
-      "context": "¥490 老客户 ¥485 在线开通 已售 68 份 · 库存 充足 立即购买 Gemini Gemini Pro / Ultra Pro 1个月 ¥159 Ultra 5x ¥850 Ultra 20x ¥1600 ¥159 老客户"
+      "context": "¥490 老客户 ¥485 在线开通 已售 69 份 · 库存 充足 立即购买 Gemini Gemini Pro / Ultra Pro 1个月 ¥159 Ultra 5x ¥850 Ultra 20x ¥1600 ¥159 老客户"
      }
     ],
     "grok": [
      {
       "price_cny": 70.0,
-      "context": "159 老客户 ¥154 在线开通 已售 148 份 · 库存 充足 立即购买 Grok Grok 会员 · 1 个月 Plus ¥70 Premium ¥239 Super ¥749 Ultra ¥1499 ¥70"
+      "context": "159 老客户 ¥154 在线开通 已售 152 份 · 库存 充足 立即购买 Grok Grok 会员 · 1 个月 Plus ¥70 Premium ¥239 Super ¥749 Ultra ¥1499 ¥70"
      },
      {
       "price_cny": 239.0,
@@ -295,7 +295,7 @@
     "gemini": [
      {
       "price_cny": 210.0,
-      "context": "/ 月 美区 Youtube 美区 1小时前 📦 其他 有空位 [拼车] 美区 Gemini Ultra 20X 家庭组，缺 2（210/月，agy family ¥ 210 / 月 美区 美区 3小时前 Netflix 🐟 车主 有空位 35 元/月牙"
+      "context": "月 美区 Youtube 美区 15小时前 📦 其他 有空位 [拼车] 美区 Gemini Ultra 20X 家庭组，缺 2（210/月，agy family ¥ 210 / 月 美区 美区 17小时前 Netflix 🐟 车主 有空位 35 元/月"
      },
      {
       "price_cny": 200.0,
@@ -308,8 +308,13 @@
   {
    "name": "AccountShare",
    "url": "https://accountshare.ai/",
-   "error": "HTTP Error 403: Forbidden",
-   "offers": {}
+   "status": 200,
+   "offers": {
+    "plus": [],
+    "claude": [],
+    "gemini": [],
+    "grok": []
+   }
   }
  ]
 }

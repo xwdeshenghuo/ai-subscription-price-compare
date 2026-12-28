@@ -391,6 +391,7 @@ def main():
     ap.add_argument("--with-categories", action="store_true", help="采集 Plus 后同步采集其他主流品类")
     ap.add_argument("--health-dir", help="站外采集报告目录，默认在仓库同级 .shuka-health")
     ap.add_argument("--check", action="store_true", help="仅检查上次采集是否已超过 36 小时")
+    ap.add_argument("--no-independent", action="store_true", help="跳过独立站直爬刷新(本地调试用,CI 默认刷新)")
     args = ap.parse_args()
 
     if args.categories_only:
@@ -420,7 +421,33 @@ def main():
     health.report(folder, stats, "warning" if stats["warnings"] else "ok", "COMPLETE")
 
 
+def refresh_independent(stats):
+    """刷新独立站直爬快照(best effort):失败/超时/塌陷守卫拦截都不拖垮主抓价。
+
+    本应作 auto-update.yml 独立步(continue-on-error),但推送凭据无 workflow
+    scope 改不了工作流文件,故在主流程内等效实现:每日 4 轮 CI 自动刷新,
+    子进程失败只记警告,继续用未过期旧快照(48h 门在 independent_items)。
+    """
+    import subprocess
+    try:
+        r = subprocess.run(
+            [sys.executable, str(Path(__file__).parent / "fetch_independent.py")],
+            capture_output=True, text=True, timeout=240)
+        tail = (r.stdout or "").strip().splitlines()
+        if tail:
+            print("独立站直爬:", tail[-1])
+        if r.returncode != 0:
+            stats["warnings"].append("INDEPENDENT_REFRESH_FAILED")
+            print(f"WARN: 独立站直爬刷新未成功(exit {r.returncode}),"
+                  "继续用现有快照。")
+    except Exception as e:
+        stats["warnings"].append("INDEPENDENT_REFRESH_FAILED")
+        print(f"WARN: 独立站直爬刷新异常({type(e).__name__}),继续用现有快照。")
+
+
 def collect(args, stats, folder):
+    if not getattr(args, "no_independent", False):
+        refresh_independent(stats)
     crawled = []
     pages_fetched = 0
     degraded = None

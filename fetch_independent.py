@@ -37,8 +37,41 @@ EXCLUDE = ("成品号", "Codex", "额度", "Go ", "Go¥", "Go ¥")
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; ShukaPlanetPriceCheck/1.0; +https://shukaplanet.com/)"})
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with urllib.request.urlopen(req, timeout=10) as r:
         return r.status, r.read().decode("utf-8", "ignore")
+
+
+def plus_count(merchants):
+    """Plus 报价条数,镜像站原文相同只计一次(与 fetch_prices 口径一致)。"""
+    seen, count = set(), 0
+    for m in merchants:
+        for o in m.get("offers", {}).get("plus", []):
+            ctx = o.get("context") or ""
+            if ctx and ctx in seen:
+                continue
+            seen.add(ctx)
+            count += 1
+    return count
+
+
+def should_keep_old(new_count, old_data, now):
+    """样本塌陷守卫:旧快照未过期(48h)且本轮 Plus 条数明显塌陷时保留旧快照。
+
+    CI 网络抖动抓差一轮,不许把好样本冲掉;旧快照已过期则用新数据
+    (哪怕少,新鲜优先,过期退出由 fetch_prices 的 48h 门负责)。
+    """
+    if not old_data:
+        return False
+    try:
+        generated = datetime.strptime(
+            old_data["generated_at"], "%Y-%m-%d %H:%M").replace(
+                tzinfo=timezone(timedelta(hours=8)))
+    except Exception:
+        return False
+    if now - generated > timedelta(hours=48):
+        return False
+    old_count = plus_count(old_data.get("merchants", []))
+    return old_count >= 8 and new_count < max(8, old_count * 0.6)
 
 
 PRODUCTS = {
@@ -78,6 +111,19 @@ def main():
             merchants.append({"name": name, "url": url, "error": str(e)[:80],
                               "offers": {}})
         time.sleep(1)
+    # 塌陷守卫:本轮抓差且旧快照未过期,保留旧快照不覆盖,退出码 1 让 CI 标红该步
+    # (workflow 该步 continue-on-error,主抓价继续用旧快照)。
+    old_path = BASE / "data/independent-merchants.json"
+    old_data = None
+    if old_path.is_file():
+        try:
+            old_data = json.loads(old_path.read_text(encoding="utf-8"))
+        except Exception:
+            old_data = None
+    if should_keep_old(plus_count(merchants), old_data, now):
+        print(f"WARN: 本轮 Plus 报价 {plus_count(merchants)} 条明显塌陷,"
+              f"保留未过期旧快照 {old_data['generated_at']} 不覆盖。")
+        raise SystemExit(1)
     data = {"generated_at": now.strftime("%Y-%m-%d %H:%M"), "timezone": "Asia/Shanghai",
             "products": list(PRODUCTS),
             "method": "公开页面直爬,原文片段保留供核验;价格以下单页为准",
