@@ -643,11 +643,12 @@ User-agent: Baiduspider
 User-agent: Sogou web spider
 User-agent: YisouSpider
 Allow: /
+# 仅屏蔽站内筛选/搜索参数的重复页;utm_/ref 推广参数不屏蔽,
+# 让搜索引擎抓到页面 canonical 后归一到干净 URL,避免被 robots 屏蔽的
+# 带参 URL 被单独收录成无内容条目(Search Console 2026-12-28 报警)。
 Disallow: /*?q=
 Disallow: /*?sort=
 Disallow: /*?tags=
-Disallow: /*?utm_
-Disallow: /*?ref=
 
 Sitemap: https://shukaplanet.com/sitemap.xml
 """)
