@@ -410,7 +410,7 @@ def page_payment_failed(m, f, date_str):
     path = "guide/chatgpt-payment-failed/"
     title = "ChatGPT付款失败怎么办2026:Your card has been declined/Payment Was Not Approved排障"
     plus, go = f["plus"], f["go"]
-    answer = ("先看报错原文再动手,别连着重试:Your card has been declined多为发卡行风控或不支持境外线上支付,Payment Was Not Approved多为支付地区与账号地区不符或银行拦截,续费失败多为卡过期、余额不足或银行拦截自动扣款。"
+    answer = ("先看报错原文再动手,别连着重试:Your card has been declined多为发卡行风控或不支持境外线上支付,Payment Was Not Approved多为支付地区与账号地区不符或银行拦截,无法完成验证多为银行3D验证未通过或风控拦截,续费失败多为卡过期、余额不足或银行拦截自动扣款。"
               "官方路径优先:换支持境外支付的卡、联系发卡行放行、核对账单地址后重试。"
               f"实在付不了再考虑直充本人账号:数卡星球自营Plus {f['plus']}/月({f['checked']}核价,自营披露),30天订阅保障(封号不保),只需账号邮箱不用密码、验证码或Session,个人卖家开不了增值税发票;同规格对照瑶瑶¥129、PlusDodo¥169(2026-12-27实访商家自述)。")
     body = f"""
@@ -422,6 +422,9 @@ def page_payment_failed(m, f, date_str):
     ["payment not approved",
      "支付方式地区与账号地区不符、银行拦截",
      "核对账单地址与支付方式地区一致后重试。详见<a href=\"/guide/error-payment-not-approved/\">payment not approved排障</a>"],
+    ["无法完成验证(3D验证失败)",
+     "银行3D Secure验证未通过、短信/APP确认超时或发卡行风控拦截",
+     "在银行APP里确认境外交易并完成验证后只重试一次;仍失败联系发卡行放行,不要连刷"],
     ["续费失败/自动扣款失败",
      "卡过期、余额不足、银行拦截自动扣款",
      "在官网订阅页更新付款方式后重试。详见<a href=\"/guide/renewal-failed/\">续费失败排障</a>"],
@@ -443,6 +446,8 @@ def page_payment_failed(m, f, date_str):
     faq = [
         ("Your card has been declined是什么意思?",
          "银行卡被发卡行拒绝:常见原因是发卡行风控、不支持境外线上支付或额度/币种限制。先联系发卡行开通境外线上支付并放行,或换支持境外支付的卡;不要连着重试,试卡次数多了可能锁账。"),
+        ("无法完成验证怎么办?",
+         "多为银行3D Secure验证未通过或风控拦截:先在银行APP确认境外线上交易开关与待确认交易,完成验证后只重试一次;反复失败先停,联系发卡行放行再试,不要连刷触发锁账。"),
         ("付款失败能改用支付宝或微信买吗?",
          "官网结账不支持支付宝/微信直接付款(公开口径)。只有支付宝/微信的,现实路径是国内渠道代充直充本人账号,核对质保、凭证要求与开票口径再下单,不要把密码、验证码或Session交给商家。"),
         ("续费失败会立刻停Plus吗?",
