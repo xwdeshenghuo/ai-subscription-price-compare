@@ -247,7 +247,7 @@ def build_report(data, date_str):
       <details><summary>逐日查看全部严选样本和低价占比</summary>
       <table><thead><tr><th>日期</th><th>报价</th><th>中位价</th><th>低于 ¥100</th></tr></thead>
       <tbody>{totals}</tbody></table></details>
-      <p>买Plus先看这五页:<a href="/guide/ai-subscription-alipay-wechat/">ChatGPT Plus支付宝怎么买2026</a> · <a href="/guide/chatgpt-payment-failed/">ChatGPT付款失败怎么办</a> · <a href="/reports/chatgpt-plus-price-report/">ChatGPT Plus多少钱一个月</a> · <a href="/guide/plus-renew-early/">Plus没到期能提前续费吗</a> · <a href="/guide/ai-subscription-price-table/">Plus/Claude/Gemini国内各多少钱</a></p>
+      <p>买Plus先看这几页:<a href="/guide/chatgpt-plus-how-to-buy/">ChatGPT Plus怎么买</a> · <a href="/guide/ai-subscription-alipay-wechat/">ChatGPT Plus支付宝怎么买2026</a> · <a href="/guide/chatgpt-payment-failed/">ChatGPT付款失败怎么办</a> · <a href="/reports/chatgpt-plus-price-report/">ChatGPT Plus多少钱一个月</a> · <a href="/guide/plus-renew-early/">Plus没到期能提前续费吗</a> · <a href="/guide/ai-subscription-price-table/">Plus/Claude/Gemini国内各多少钱</a></p>
       <h2>常见问题</h2>
       {faq_html}
       {own_cta}

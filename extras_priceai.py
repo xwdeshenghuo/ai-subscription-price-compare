@@ -486,7 +486,7 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
 - [Claude Pro 报价数据报告](%sreports/claude-pro-price-report/) / [Gemini Pro 报告](%sreports/gemini-pro-price-report/) / [Grok Plus 报告](%sreports/grok-plus-price-report/) / [Grok Premium 报告](%sreports/grok-premium-price-report/) / [Cursor Pro 报告](%sreports/cursor-pro-price-report/)
 - [ChatGPT Plus 成品号、代充直充与拼车避坑指南](%sguide/chatgpt-buy-guide/): 实时 4 路价差、5 步核验清单与报错串联
 - [国内买ChatGPT Plus/Claude Pro/Gemini Pro各多少钱2026:人民币直充对照总表](https://shukaplanet.com/guide/ai-subscription-price-table/): 自营价/交付/质保/核价日总表，自营单独标识，第三方客观报价见各产品页与报告页
-- [ChatGPT Plus没到期能提前续费吗2026:剩余天数怎么算、到期怎么续](https://shukaplanet.com/guide/plus-renew-early/): 不能提前叠加天数，等退回 Free 当天再开，换渠道先关原自动续费防双扣
+- [ChatGPT Plus到期怎么续费2026：不能提前叠加、掉会员当天再续](https://shukaplanet.com/guide/plus-renew-early/): 不能提前叠加天数，等退回 Free 当天再开，换渠道先关原自动续费防双扣
 - [ChatGPT Plus 为什么有的80多有的118](https://shukaplanet.com/guide/chatgpt-plus-price-difference/): 2026-12-26样本82条，90元以下37条0条本人直充，直充中位124.9元/成品号中位82.5元，价差差在账号归属与资格质保
 - [Gemini Pro 为什么有的20多有的117](https://shukaplanet.com/guide/gemini-pro-price-difference/): 2026-12-26样本75条，带质保本人直充仅3条132–138元/成品号中位78元，低价档是成品号、家庭组与待核实CDK
 - [Claude Pro 为什么有的120有的153，还有324](https://shukaplanet.com/guide/claude-pro-price-difference/): 2026-12-26样本89条，带质保本人直充仅4条139.98–179.99元中位160.39元/成品号58条中位324元规格混杂，最低120元是未注明质保成品号

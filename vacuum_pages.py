@@ -440,7 +440,7 @@ def page_payment_failed(m, f, date_str):
 </ul>
 <h2>实在付不了的替代</h2>
 <p>官方路径走不通时,可考虑直充自己号(本站自营Plus {plus}/月,质保30天){f"或先用Go({go}/月,埃及区)过渡" if f["go_available"] else "(本站自营Go暂无在售)"};这是自营商品,利益关系明示。口径写清:30天订阅保障,封号不在质保内,不承诺永不封号;只需账号邮箱,不用提供密码、验证码或Session;个人卖家开不了增值税发票。同规格对照:瑶瑶¥129、PlusDodo¥169(2026-12-27实访商家自述,条款以下单页为准)。下单前核对质保条款与账号资格(个人免费账号、无有效订阅或自动续费)。</p>
-<p>买Plus先看这五页:<a href="/guide/ai-subscription-alipay-wechat/">ChatGPT Plus支付宝怎么买2026</a> · <a href="/guide/chatgpt-payment-failed/">ChatGPT付款失败怎么办</a> · <a href="/reports/chatgpt-plus-price-report/">ChatGPT Plus多少钱一个月</a> · <a href="/guide/plus-renew-early/">Plus没到期能提前续费吗</a> · <a href="/guide/ai-subscription-price-table/">Plus/Claude/Gemini国内各多少钱</a></p>
+<p>买Plus先看这几页:<a href="/guide/chatgpt-plus-how-to-buy/">ChatGPT Plus怎么买</a> · <a href="/guide/ai-subscription-alipay-wechat/">ChatGPT Plus支付宝怎么买2026</a> · <a href="/guide/chatgpt-payment-failed/">ChatGPT付款失败怎么办</a> · <a href="/reports/chatgpt-plus-price-report/">ChatGPT Plus多少钱一个月</a> · <a href="/guide/plus-renew-early/">Plus没到期能提前续费吗</a> · <a href="/guide/ai-subscription-price-table/">Plus/Claude/Gemini国内各多少钱</a></p>
 <p>延伸阅读:<a href="/products/chatgpt-plus/">Plus实时比价</a> · <a href="/guide/chatgpt-go-vs-plus/">Go和Plus区别</a> · <a href="/guide/error-codes/">报错代码总表</a></p>
 """
     faq = [
@@ -553,7 +553,7 @@ def page_alipay_wechat(m, f, date_str):
 <li>没到期能不能提前续、续费怎么续:<a href="/guide/plus-renew-early/">Plus没到期能提前续费吗</a></li>
 <li>Plus一个月多少钱、各家报价差在哪:<a href="/reports/chatgpt-plus-price-report/">ChatGPT Plus多少钱一个月2026价格报告</a></li>
 </ol>
-<p>买Plus先看这五页:<a href="/guide/ai-subscription-alipay-wechat/">ChatGPT Plus支付宝怎么买2026</a> · <a href="/guide/chatgpt-payment-failed/">ChatGPT付款失败怎么办</a> · <a href="/reports/chatgpt-plus-price-report/">ChatGPT Plus多少钱一个月</a> · <a href="/guide/plus-renew-early/">Plus没到期能提前续费吗</a> · <a href="/guide/ai-subscription-price-table/">Plus/Claude/Gemini国内各多少钱</a></p>
+<p>买Plus先看这几页:<a href="/guide/chatgpt-plus-how-to-buy/">ChatGPT Plus怎么买</a> · <a href="/guide/ai-subscription-alipay-wechat/">ChatGPT Plus支付宝怎么买2026</a> · <a href="/guide/chatgpt-payment-failed/">ChatGPT付款失败怎么办</a> · <a href="/reports/chatgpt-plus-price-report/">ChatGPT Plus多少钱一个月</a> · <a href="/guide/plus-renew-early/">Plus没到期能提前续费吗</a> · <a href="/guide/ai-subscription-price-table/">Plus/Claude/Gemini国内各多少钱</a></p>
 <p>延伸阅读:<a href="/tools/subscription-calculator/">订阅回本计算器</a> · <a href="/guide/ai-subscription-price-table/">AI订阅价格总表</a></p>
 """
     faq = [

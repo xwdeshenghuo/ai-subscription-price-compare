@@ -28,7 +28,8 @@
     ['channel_click', ['telegram', 'unknown']],
     ['renewal_reminder', ['reminder', 'renewal']],
     ['price_alert_create', ['alert', 'alert']],
-    ['search_query', ['search', 'all']]
+    ['search_query', ['search', 'all']],
+    ['landing_view', ['site', 'guide']]
   ]);
 
   // Only a public static canonical path can identify a source page. From the
@@ -52,7 +53,7 @@
   const utmSources = new Set([
     'telegram', 'zhihu', 'bilibili', 'xiaohongshu', 'toutiao', 'github',
     'ruanyf', 'content', 'dataset', 'tool', 'guide', 'search', 'direct',
-    'share', 'wechat'
+    'share', 'wechat', 'juejin', 'csdn', 'x', 'skill', 'pair', 'embed', 'devto', 'v2ex', 'ai'
   ]);
   // Placements we do not control (e.g. a weekly's link to us) carry no UTM.
   // Derive the entry source from the referrer host, allowlist only, so a
@@ -60,11 +61,27 @@
   const referrerSources = new Map([
     ['github.com', 'github'],
     ['www.ruanyifeng.com', 'ruanyf'],
-    ['ruanyifeng.com', 'ruanyf']
+    ['ruanyifeng.com', 'ruanyf'],
+    ['juejin.cn', 'juejin'],
+    ['blog.csdn.net', 'csdn'],
+    ['www.zhihu.com', 'zhihu'],
+    ['zhihu.com', 'zhihu'],
+    ['x.com', 'x'],
+    ['twitter.com', 'x'],
+    ['t.me', 'telegram'],
+    ['chatgpt.com', 'ai'],
+    ['www.perplexity.ai', 'ai'],
+    ['perplexity.ai', 'ai']
   ]);
+  function referrerSource(host) {
+    if (referrerSources.has(host)) return referrerSources.get(host);
+    if (/^(www\.)?google\./.test(host) || /^(www\.)?bing\./.test(host) || host === 'cn.bing.com' || /^(www\.)?baidu\.com$/.test(host)) return 'search';
+    return '';
+  }
   const utmCampaigns = new Set([
     'daily_price', 'brand_search', 'price_report', 'error_dict',
-    'renewal', 'asset_sample', 'checklist', 'weekly', 'referral', 'creator', 'plus_readme'
+    'renewal', 'asset_sample', 'checklist', 'weekly', 'referral', 'creator', 'plus_readme',
+    'pair_share', 'shuka_price', 'shuka-price', 'payfail-20261228'
   ]);
   function entrySource() {
     try {
@@ -74,22 +91,23 @@
       const found = {};
       if (utmSources.has(src)) found.src = src;
       if (utmCampaigns.has(camp)) found.campaign = camp;
+      const saved = JSON.parse(localStorage.getItem('shuka_src') || '{}');
+      const savedOk = saved.exp && saved.exp >= Date.now();
+      if (!found.src && savedOk && utmSources.has(saved.src)) {
+        found.src = saved.src;
+        if (!found.campaign && utmCampaigns.has(saved.campaign)) found.campaign = saved.campaign;
+      }
       if (!found.src && document.referrer) {
         try {
-          const fromReferrer = referrerSources.get(new URL(document.referrer).hostname);
+          const fromReferrer = referrerSource(new URL(document.referrer).hostname);
           if (fromReferrer) found.src = fromReferrer;
         } catch (_) { /* A bad referrer must not affect the UI. */ }
       }
-      if (found.src) {
+      if (found.src || found.campaign) {
         try { localStorage.setItem('shuka_src', JSON.stringify({...found, exp: Date.now() + 30*864e5})); } catch (_) {}
         return found;
       }
-      const saved = JSON.parse(localStorage.getItem('shuka_src') || '{}');
-      if (saved.exp && saved.exp < Date.now()) return {};
-      const kept = {};
-      if (utmSources.has(saved.src)) kept.src = saved.src;
-      if (utmCampaigns.has(saved.campaign)) kept.campaign = saved.campaign;
-      return kept;
+      return {};
     } catch (_) { return {}; }
   }
   const entry = entrySource();
@@ -245,6 +263,12 @@
     ready = true;
     pending.splice(0).forEach(([name, record]) => send(name, record));
     if (pageProduct) window.shukaTrack('product_view');
+    try {
+      if (entry.src && !sessionStorage.getItem('shuka_landing_view')) {
+        sessionStorage.setItem('shuka_landing_view', '1');
+        window.shukaTrack('landing_view');
+      }
+    } catch (_) {}
   }
   if (document.readyState === 'complete') start();
   else document.addEventListener('DOMContentLoaded', start, {once: true});

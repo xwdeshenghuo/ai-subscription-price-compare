@@ -211,7 +211,7 @@ def publish(m,urls,posts,out):
         label=html.unescape(re.search(r'<h1[^>]*>(.*?)</h1>',fixed[route],re.S)[1])
         directory_items[route]=(label,'','',m['asof'][:10],'工具')
     directory_items['/guide/ai-subscription-price-table/']=('国内买ChatGPT Plus/Claude Pro/Gemini Pro各多少钱2026:人民币直充对照总表','','',m['asof'][:10],'指南')
-    directory_items['/guide/plus-renew-early/']=('ChatGPT Plus没到期能提前续费吗2026:剩余天数怎么算、到期怎么续','','',m['asof'][:10],'指南')
+    directory_items['/guide/plus-renew-early/']=('ChatGPT Plus到期怎么续费2026：不能提前叠加、掉会员当天再续','','',m['asof'][:10],'指南')
     directory_items['/guide/chatgpt-plus-price-difference/']=('ChatGPT Plus 为什么有的80多有的118？价差差在哪','','',m['asof'][:10],'指南')
     directory_items['/guide/gemini-pro-price-difference/']=('Gemini Pro 为什么有的20多有的117？价差差在哪','','',m['asof'][:10],'指南')
     directory_items['/guide/claude-pro-price-difference/']=('Claude Pro 为什么有的120有的153，还有324？价差差在哪','','',m['asof'][:10],'指南')
