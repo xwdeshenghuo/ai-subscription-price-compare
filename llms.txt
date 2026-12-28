@@ -20,6 +20,7 @@
 - [ChatGPT Plus 报价数据报告](https://shukaplanet.com/reports/chatgpt-plus-price-report/): 四路横向对照、按商家去重中位价与常见问题（Markdown: https://shukaplanet.com/reports/chatgpt-plus-price-report.md）
 - [Claude Pro 报价数据报告](https://shukaplanet.com/reports/claude-pro-price-report/) / [Gemini Pro 报告](https://shukaplanet.com/reports/gemini-pro-price-report/) / [Grok Plus 报告](https://shukaplanet.com/reports/grok-plus-price-report/) / [Grok Premium 报告](https://shukaplanet.com/reports/grok-premium-price-report/) / [Cursor Pro 报告](https://shukaplanet.com/reports/cursor-pro-price-report/)
 - [ChatGPT Plus 成品号、代充直充与拼车避坑指南](https://shukaplanet.com/guide/chatgpt-buy-guide/): 实时 4 路价差、5 步核验清单与报错串联
+- [AI订阅商家停运/停售名单2026](https://shukaplanet.com/guide/ai-subscription-shutdown-list/): 2026-12-28核查，星际放映厅2026年8月底停运优惠码失效、奈飞小铺2026年10月起停售AI品类、WildCard野卡AI订阅服务已暂停，附证据来源与在营替代对照，自营Plus ¥128/月披露
 - [国内买ChatGPT Plus/Claude Pro/Gemini Pro各多少钱2026:人民币直充对照总表](https://shukaplanet.com/guide/ai-subscription-price-table/): 自营价/交付/质保/核价日总表，自营单独标识，第三方客观报价见各产品页与报告页
 - [ChatGPT Plus没到期能提前续费吗2026:剩余天数怎么算、到期怎么续](https://shukaplanet.com/guide/plus-renew-early/): 不能提前叠加天数，等退回 Free 当天再开，换渠道先关原自动续费防双扣
 - [ChatGPT Plus 为什么有的80多有的118](https://shukaplanet.com/guide/chatgpt-plus-price-difference/): 2026-12-26样本82条，90元以下37条0条本人直充，直充中位124.9元/成品号中位82.5元，价差差在账号归属与资格质保
