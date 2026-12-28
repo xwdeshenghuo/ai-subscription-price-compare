@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28 14:20",
+ "generated_at": "2026-12-28 14:22",
  "timezone": "Asia/Shanghai",
  "products": [
   "plus",
@@ -78,18 +78,8 @@
   {
    "name": "苏哲AI",
    "url": "https://suzhe.ai/store",
-   "status": 200,
-   "offers": {
-    "plus": [
-     {
-      "price_cny": 119.0,
-      "context": "话与 Projects，符合 OpenAI Article 9106926）： ChatGPT Plus ¥119/月（代理 ¥115）、ChatGPT Pro 10X ¥675/月（代理 ¥6"
-     }
-    ],
-    "claude": [],
-    "gemini": [],
-    "grok": []
-   }
+   "error": "HTTP Error 403: Forbidden",
+   "offers": {}
   },
   {
    "name": "GETGPT Pro",
