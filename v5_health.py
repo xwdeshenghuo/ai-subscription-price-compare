@@ -92,6 +92,10 @@ def check(data, target, pages, stats):
             raise Alert("DISPLAYED_SAMPLE_COLLAPSE")
         if old["count"] >= 5 and current["count"] < old["count"] * 0.35:
             raise Alert("COMPARABLE_SAMPLE_COLLAPSE")
+    # 主源整轮故障时 pages=0,上面的守卫不触发,会把 76 条样本塌到十几条
+    # 还照常发布。上一轮样本够大时,新样本塌到 35% 以下一律保留旧文件。
+    if len(previous["items"]) >= 50 and len(data["items"]) < len(previous["items"]) * 0.35:
+        raise Alert("DISPLAYED_SAMPLE_COLLAPSE")
     if old["count"] >= 5 and current["count"] >= 5:
         drift = abs(current["median"] / old["median"] - 1)
         stats["median_change_pct"] = round(drift * 100, 2)

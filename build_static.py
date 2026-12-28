@@ -304,7 +304,10 @@ def whitelist_filter(items, date_str, return_stats=False):
             m = hist.get(key, {})
             # 今日库存已确知有货的不踢:历史未知可能源于解析故障,不是商家问题
             cur_sk, _ = parse_stock(it.get("stock"))
-            if not is_own(it) and cur_sk == "unknown" and all(m.get(d) == "unknown" for d in last3):
+            # 独立站快照库存未知是常态且有 48 小时新鲜度门(见 fetch_prices),
+            # 不按日更爬取的连续未知规则踢出,页面如实显示库存未知。
+            if (not is_own(it) and it.get("source") != "independent"
+                    and cur_sk == "unknown" and all(m.get(d) == "unknown" for d in last3)):
                 log.append("  [红线2-3天未知] %s | %s" % (it.get("shop"), (it.get("title") or "")[:40]))
                 continue
             kept2.append(it)

@@ -79,6 +79,35 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class PriceAILowStock(unittest.TestCase):
+    def test_low_stock_kept_with_count(self):
+        product = {"top_offers": [
+            {"status": "low_stock", "url": "https://a.example/1", "source_id": "x",
+             "source_store_name": "A", "title": "Plus 直充", "price": 108,
+             "stock_count": 1},
+            {"status": "out_of_stock", "url": "https://a.example/2", "source_id": "y",
+             "source_store_name": "B", "title": "Plus 直充", "price": 109,
+             "stock_count": 0}]}
+        items = fetch.priceai_items(product, "ChatGPT Plus 正价代充")
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["stock"], "1")
+
+
+class IndependentItems(unittest.TestCase):
+    def test_fresh_snapshot_merged_and_mirror_deduped(self):
+        from datetime import datetime, timedelta
+        now = datetime.now(fetch.CST)
+        items, at = fetch.independent_items(now=now)
+        # 仓库内快照若已超 48h 则为空;新鲜时镜像原文只计一次
+        if items:
+            self.assertTrue(all(i["source"] == "independent" for i in items))
+            shops = [i["shop"] for i in items]
+            self.assertFalse("瑶瑶ai训练师" in shops and "奶糖小店" in shops
+                             and len(items) > 10)
+        stale, _ = fetch.independent_items(now=now + timedelta(days=30))
+        self.assertEqual(stale, [])
+
+
 class StockBadgeNumeric(unittest.TestCase):
     def test_numeric_stock_count_parsed(self):
         # 2026-12-23 源站改版:库存徽标显示数字量而非有货文案

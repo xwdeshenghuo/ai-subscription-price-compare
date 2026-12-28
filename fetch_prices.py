@@ -161,7 +161,8 @@ def priceai_items(product, variant):
     """把 PriceAI Top 报价对齐 prices.json 字段,逐条标注 source=priceai."""
     items = []
     for offer in product.get("top_offers", []):
-        if offer.get("status") != "in_stock" or not offer.get("url"):
+        # low_stock 仍可购买(常为余1件),丢弃会白白缩小样本;缺货才剔。
+        if offer.get("status") not in ("in_stock", "low_stock") or not offer.get("url"):
             continue
         source_id = offer.get("source_id") or ""
         platform = ("16688" if source_id.startswith("16688")
@@ -179,7 +180,8 @@ def priceai_items(product, variant):
             "variant": variant,
             "price": float(offer["price"]),
             "currency": offer.get("currency") or "CNY",
-            "stock": "有货",
+            "stock": (str(offer["stock_count"]) if offer.get("stock_count")
+                      else "有货"),
             "score": None,
             "score_type": "product",
             "platform": platform,
@@ -188,6 +190,53 @@ def priceai_items(product, variant):
             "refreshed": refreshed,
         })
     return items
+
+
+def independent_items(now=None):
+    """并入独立站商家直爬的 Plus 报价(data/independent-merchants.json)。
+
+    聚合站不收独立自建卡网,这批是本站独有样本;CardNav 分页被 403 时
+    靠它扩样本,不去重试/绕过 CardNav。快照超过 48 小时不用(宁缺毋造),
+    规格/质保未逐项核实,标题如实标注,不进直充带质保中位样本。
+    返回 (items, generated_at)。
+    """
+    path = Path(__file__).parent / "data" / "independent-merchants.json"
+    if not path.is_file():
+        return [], ""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        generated = datetime.strptime(data["generated_at"], "%Y-%m-%d %H:%M").replace(tzinfo=CST)
+    except Exception:
+        return [], ""
+    if (now or datetime.now(CST)) - generated > timedelta(hours=48):
+        print(f"WARN: 独立站快照 {data['generated_at']} 超 48 小时,本轮不并入。")
+        return [], data["generated_at"]
+    items, seen_context = [], set()
+    for merchant in data.get("merchants", []):
+        for offer in merchant.get("offers", {}).get("plus", []):
+            context = offer.get("context") or ""
+            # 同一运营方镜像站原文完全相同,只计一次,不虚增样本。
+            if context and context in seen_context:
+                continue
+            seen_context.add(context)
+            price = float(offer["price_cny"])
+            items.append({
+                "rank": None,
+                "shop": merchant.get("name") or "",
+                "shop_url": "",
+                "title": f"ChatGPT Plus 月付 ¥{price:g}档（独立站公开页标价，规格以商家页为准）",
+                "variant": "独立站",
+                "price": price,
+                "currency": "CNY",
+                "stock": "充足" if "库存充足" in context else "",
+                "score": None,
+                "score_type": "product",
+                "platform": "独立站",
+                "source": "independent",
+                "url": merchant.get("url") or "",
+                "refreshed": generated.isoformat(timespec="seconds"),
+            })
+    return items, data["generated_at"]
 
 
 def strip_utm(url):
@@ -423,6 +472,13 @@ def collect(args, stats, folder):
         if not crawled:
             raise
 
+    # 第三源:独立站直爬快照(48 小时内),CardNav 分页降级时扩样本。
+    independent, independent_at = independent_items()
+    known_urls = {it["url"] for it in crawled}
+    independent = [it for it in independent if it["url"] not in known_urls]
+    crawled.extend(independent)
+    independent_count = len(independent)
+
     # 去重(按商品链接+规格+标题，避免同页不同规格或低于地板价的日卡误触发冲突)
     seen, uniq = {}, []
     for it in crawled:
@@ -476,7 +532,9 @@ def collect(args, stats, folder):
                 + (f"，{degraded}，样本小于全量" if degraded else "") + ")",
             ] if pages_fetched else []) + ([
                 f"PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 {priceai_count} 条",
-            ] if priceai_count else []) + [
+            ] if priceai_count else []) + ([
+                f"独立站商家直爬快照 {independent_at} Plus报价 {independent_count} 条",
+            ] if independent_count else []) + [
                 "数卡星球自营清单 own_products.json",
             ] + (["人工台账 bijia-tracker.md"] if tracker["date"] else []),
             "cardnav_total_items": None,
@@ -484,6 +542,7 @@ def collect(args, stats, folder):
             "pages_fetched": pages_fetched,
             "degraded": degraded,
             "priceai_items": priceai_count,
+            "independent_items": independent_count,
             "crawled": len(uniq),
             "dropped": dropped,
             "listed": len(kept),
