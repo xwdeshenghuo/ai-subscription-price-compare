@@ -158,3 +158,9 @@ git add prices.json && git commit -m "prices 2026-12-07" && git push
 - **更新频率**：每日自动抓取构建（北京时间约 11:02，Actions 另有校验），价格为抓取时快照，以下单时店内价为准。
 - **自营披露**：站长自营商品在数据与页面中单独标注，与第三方报价同一筛选规则，不在比价中获得不真实优势；第三方售后承诺未经本站核验。
 - **引用方式**：注明「数卡星球 shukaplanet.com」及数据日期即可。
+
+## Agent Skill / MCP 查价
+
+- Skill：`skills/ai-subscription-price-check/SKILL.md`，安装：`npx skills add xwdeshenghuo/ai-subscription-price-compare --skill ai-subscription-price-check`
+- 远程 MCP：`https://shukaplanet.com/mcp`（Streamable HTTP，免密钥；工具 `get_price` / `compare_prices` / `list_products`），源码仓 https://github.com/xwdeshenghuo/shuka-price
+- 披露：本仓与 Skill 由数卡星球维护，数卡星球同时经营 AI 订阅店铺；自营价在数据中标注、仅为样本之一，不代表最低价。
