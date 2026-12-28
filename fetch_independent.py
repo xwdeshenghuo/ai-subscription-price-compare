@@ -13,6 +13,8 @@ import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+import analytics
+
 BASE = pathlib.Path(__file__).parent
 SITES = [
     ("瑶瑶ai训练师", "https://kw.yaoyao.chat/"),
@@ -160,7 +162,9 @@ def main():
 <p>本轮未抓到任何月付报价的商家：{'、'.join(failed) if failed else '无'}（页面未公开标价或提取规则未命中，如实记录）。
 机器可读数据：<a href="/api/independent-merchants.json">/api/independent-merchants.json</a>。
 <a href="/merchants/">商家报价档案</a> · <a href="/">数卡星球首页</a></p>
-</main></body></html>"""
+</main><script defer src="/assets/market-v5.js"></script></body></html>"""
+    # 与全站一致注入统计标记,否则 CI 安全门(test_checked_in_pages)会拦下整轮更新
+    page = analytics.inject(page)
     out = BASE / "merchants/independent"
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page, encoding="utf-8")

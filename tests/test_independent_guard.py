@@ -2,6 +2,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 
 import fetch_independent as fi
+import fetch_prices
 
 CST = timezone(timedelta(hours=8))
 
@@ -37,6 +38,25 @@ class IndependentGuard(unittest.TestCase):
 
     def test_no_old_snapshot(self):
         self.assertFalse(fi.should_keep_old(0, None, self.now))
+
+
+class RefreshGate(unittest.TestCase):
+    def args(self, **kw):
+        base = {"no_independent": False, "with_independent": False,
+                "with_categories": False}
+        base.update(kw)
+        return type("A", (), base)()
+
+    def test_test_invocation_does_not_crawl(self):
+        self.assertFalse(fetch_prices.should_refresh_independent(self.args()))
+
+    def test_ci_full_round_refreshes(self):
+        self.assertTrue(fetch_prices.should_refresh_independent(
+            self.args(with_categories=True)))
+
+    def test_no_independent_overrides(self):
+        self.assertFalse(fetch_prices.should_refresh_independent(
+            self.args(with_categories=True, no_independent=True)))
 
 
 if __name__ == "__main__":

@@ -391,7 +391,8 @@ def main():
     ap.add_argument("--with-categories", action="store_true", help="采集 Plus 后同步采集其他主流品类")
     ap.add_argument("--health-dir", help="站外采集报告目录，默认在仓库同级 .shuka-health")
     ap.add_argument("--check", action="store_true", help="仅检查上次采集是否已超过 36 小时")
-    ap.add_argument("--no-independent", action="store_true", help="跳过独立站直爬刷新(本地调试用,CI 默认刷新)")
+    ap.add_argument("--no-independent", action="store_true", help="跳过独立站直爬刷新")
+    ap.add_argument("--with-independent", action="store_true", help="刷新独立站直爬快照(CI 的 --with-categories 轮次自动刷新)")
     args = ap.parse_args()
 
     if args.categories_only:
@@ -445,8 +446,20 @@ def refresh_independent(stats):
         print(f"WARN: 独立站直爬刷新异常({type(e).__name__}),继续用现有快照。")
 
 
+def should_refresh_independent(args):
+    """只在 CI 全量轮次(--with-categories)或显式 --with-independent 时刷新。
+
+    单元测试以临时 --out 调用 main(),不带这两个标志,不会真爬 16 家独立站
+    污染仓库/拖慢测试门;CI 测试步同理不重复刷新。
+    """
+    if getattr(args, "no_independent", False):
+        return False
+    return bool(getattr(args, "with_independent", False)
+                or getattr(args, "with_categories", False))
+
+
 def collect(args, stats, folder):
-    if not getattr(args, "no_independent", False):
+    if should_refresh_independent(args):
         refresh_independent(stats)
     crawled = []
     pages_fetched = 0
