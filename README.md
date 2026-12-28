@@ -28,6 +28,25 @@
 - **开放数据接口（免密钥直读）**：[ChatGPT Plus 明细 JSON](https://shukaplanet.com/api/prices.json) · [多品类实时汇总 JSON](https://shukaplanet.com/api/categories.json) · [逐日历史走势 JSON](https://shukaplanet.com/api/history.json) · [MCP 查价服务](examples/mcp_price_server.py)
 - **中立口径声明**：严格区分「本人账号直充带质保」与「成品号/裸低价」，并对同一商家多 SKU 做按商家去重统计；本站自营商品单独标注，与第三方报价使用同一筛选规则。
 <!-- LIVE_PRICES_END -->
+## 自营披露
+
+本站运营方自营 ChatGPT Plus 本人账号直充，**¥128/月**（2026-12-28 核价，30 天订阅保障，封号不保）。自营条目在比价结果中有明确标识，按价格排序、不置顶，无付费排名；第三方报价为公开采集样本，不代表现货或履约保证。
+
+## 快速开始（免密钥）
+
+```bash
+# 多品类汇总 / Plus 明细 / 历史走势
+curl https://shukaplanet.com/api/categories.json
+curl https://shukaplanet.com/api/prices.json
+curl https://shukaplanet.com/api/history.json
+```
+
+远程 MCP 查价服务（免认证）：`https://shukaplanet.com/mcp`，说明页 https://shukaplanet.com/developers/mcp/ 。AI 助手也可直接读 https://shukaplanet.com/llms.txt 。
+
+## 许可证
+
+代码以 MIT 许可证开源，见 [LICENSE](LICENSE)；价格数据为第三方公开报价快照，仅供参考。
+
 
 ## 分享具体报价与反馈
 
