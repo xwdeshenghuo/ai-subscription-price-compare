@@ -21,10 +21,10 @@
    "displayed": 114,
    "groups": {
     "本人账号直充": {
-     "count": 7,
+     "count": 6,
      "min": 110.0,
-     "max": 128.0,
-     "median": 124.9
+     "max": 127.0,
+     "median": 119.95
     },
     "成品账号": {
      "count": 101,
@@ -51,10 +51,10 @@
      "median": null
     },
     "待核实商品": {
-     "count": 5,
+     "count": 6,
      "min": 118.25,
      "max": 130.0,
-     "median": 124.9
+     "median": 124.95
     }
    },
    "bare": {
@@ -76,10 +76,10 @@
    "displayed": 119,
    "groups": {
     "本人账号直充": {
-     "count": 7,
+     "count": 6,
      "min": 110.0,
-     "max": 128.0,
-     "median": 124.9
+     "max": 127.0,
+     "median": 119.95
     },
     "成品账号": {
      "count": 106,
@@ -106,10 +106,10 @@
      "median": null
     },
     "待核实商品": {
-     "count": 5,
+     "count": 6,
      "min": 108.0,
      "max": 1476.0,
-     "median": 120.0
+     "median": 122.45
     }
    },
    "bare": {
@@ -131,10 +131,10 @@
    "displayed": 110,
    "groups": {
     "本人账号直充": {
-     "count": 7,
+     "count": 6,
      "min": 110.0,
      "max": 147.0,
-     "median": 124.99
+     "median": 124.95
     },
     "成品账号": {
      "count": 83,
@@ -161,10 +161,10 @@
      "median": null
     },
     "待核实商品": {
-     "count": 17,
+     "count": 18,
      "min": 108.0,
      "max": 1550.0,
-     "median": 125.0
+     "median": 126.5
     }
    },
    "bare": {
@@ -186,10 +186,10 @@
    "displayed": 104,
    "groups": {
     "本人账号直充": {
-     "count": 8,
+     "count": 7,
      "min": 110.0,
      "max": 147.0,
-     "median": 123.45
+     "median": 122.0
     },
     "成品账号": {
      "count": 77,
@@ -216,10 +216,10 @@
      "median": null
     },
     "待核实商品": {
-     "count": 17,
+     "count": 18,
      "min": 108.0,
      "max": 1280.0,
-     "median": 120.0
+     "median": 120.01
     }
    },
    "bare": {
@@ -241,10 +241,10 @@
    "displayed": 74,
    "groups": {
     "本人账号直充": {
-     "count": 13,
+     "count": 12,
      "min": 106.0,
      "max": 150.0,
-     "median": 119.89
+     "median": 118.95
     },
     "成品账号": {
      "count": 34,
@@ -271,10 +271,10 @@
      "median": null
     },
     "待核实商品": {
-     "count": 25,
+     "count": 26,
      "min": 107.0,
      "max": 1550.0,
-     "median": 118.0
+     "median": 118.5
     }
    },
    "bare": {
@@ -296,10 +296,10 @@
    "displayed": 82,
    "groups": {
     "本人账号直充": {
-     "count": 19,
+     "count": 18,
      "min": 106.7,
      "max": 150.0,
-     "median": 119.89
+     "median": 118.95
     },
     "成品账号": {
      "count": 28,
@@ -326,10 +326,10 @@
      "median": null
     },
     "待核实商品": {
-     "count": 32,
+     "count": 33,
      "min": 66.0,
      "max": 150.0,
-     "median": 118.5
+     "median": 119.0
     }
    },
    "bare": {
@@ -350,7 +350,7 @@
    "displayed": 70,
    "groups": {
     "本人账号直充": {
-     "count": 13,
+     "count": 12,
      "min": 106.0,
      "max": 134.9,
      "median": 118.0
@@ -380,10 +380,10 @@
      "median": null
     },
     "待核实商品": {
-     "count": 27,
+     "count": 28,
      "min": 105.2,
      "max": 150.0,
-     "median": 119.97
+     "median": 119.99
     }
    },
    "bare": {
@@ -404,10 +404,10 @@
    "displayed": 75,
    "groups": {
     "本人账号直充": {
-     "count": 14,
+     "count": 13,
      "min": 107.38,
      "max": 135.0,
-     "median": 117.19
+     "median": 117.0
     },
     "成品账号": {
      "count": 27,
@@ -434,10 +434,10 @@
      "median": null
     },
     "待核实商品": {
-     "count": 31,
+     "count": 32,
      "min": 105.2,
      "max": 150.0,
-     "median": 119.0
+     "median": 119.45
     }
    },
    "bare": {
@@ -1045,17 +1045,17 @@
    "date": "2026-12-28",
    "source": "/prices.json",
    "asof": "2026-12-28T16:29:29+08:00",
-   "count": 12,
+   "count": 11,
    "min": 107.0,
    "max": 155.0,
-   "median": 118.7,
+   "median": 123.0,
    "displayed": 87,
    "groups": {
     "本人账号直充": {
-     "count": 14,
+     "count": 13,
      "min": 107.0,
      "max": 155.0,
-     "median": 121.03
+     "median": 123.0
     },
     "成品账号": {
      "count": 41,
@@ -1082,17 +1082,17 @@
      "median": null
     },
     "待核实商品": {
-     "count": 28,
+     "count": 29,
      "min": 75.0,
      "max": 178.0,
-     "median": 117.23
+     "median": 114.45
     }
    },
    "bare": {
-    "count": 75,
+    "count": 76,
     "min": 60.0,
     "max": 328.0,
-    "median": 91.0
+    "median": 91.1
    }
   }
  ]

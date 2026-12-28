@@ -81,7 +81,7 @@ def classify(item):
     # Shop-level labels may list many services. Only a single clear variant
     # may disambiguate a sparse title, never silently override a contradiction.
     single = not re.search(r"[/、,与+]", v)
-    own = item.get("source") == "tracker"  # 16688店+链动店同为自营
+    own = item.get("source") == "tracker" and item.get("platform") == "16688"
     shared = r"拼车|共享|合租|车位|家庭组|多人共用|共享号|拼团"
     credit = r"额度包|点数包|积分包|额度充值|充值额度|codex(?:\d+额度|额度|积分)|\d+(?:点数|积分)"
     finished = r"成品|成号|现成账号|带邮箱|账号密码|账密发货|全新账号"

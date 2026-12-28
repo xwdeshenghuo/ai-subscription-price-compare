@@ -184,8 +184,8 @@
      "platform": "链动小铺",
      "stock": "有货",
      "url": "https://wzyp.cn/item/eflspy",
-     "source": "tracker",
-     "own": true
+     "source": "shop_listing",
+     "own": false
     },
     {
      "shop": "123",
@@ -632,8 +632,8 @@
      "platform": "链动小铺",
      "stock": "低库存",
      "url": "https://wzyp.cn/shop/VJX8A2B1",
-     "source": "tracker",
-     "own": true
+     "source": "shop_listing",
+     "own": false
     }
    ]
   },
