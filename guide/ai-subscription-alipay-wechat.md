@@ -30,7 +30,7 @@
 | --- | --- | --- | --- | --- | --- |
 | OpenAI官网订阅 | $20/月(美区) | 境外银行卡等,不支持支付宝/微信直接付款(公开口径) | 本人账号自助 | 官方订阅;发票以官网为准 | 公开信息整理,以官网结账页为准 |
 | 数卡星球自营(本站,利益关系明示) | ¥128/月直充本人账号 | 支付宝、微信(以16688结账页为准) | 只需账号邮箱,不用密码/验证码/Session | 30天订阅保障(封号不保);开不了增值税发票 | 2026-12-28自家店铺实核 |
-| 市场直充带质保(第三方样本中位) | ¥123/月中位;按商家去重中位¥114.4(9店,低于自营价,如实并列) | 各店不同,下单前看结账页 | 各店不同,要Session的慎选 | 各店不同,逐字核对质保条款 | 2026-12-28站内11条样本,来源见Plus比价页 |
+| 市场直充带质保(第三方样本中位) | ¥118.7/月中位;按商家去重中位¥113.35(10店,低于自营价,如实并列) | 各店不同,下单前看结账页 | 各店不同,要Session的慎选 | 各店不同,逐字核对质保条款 | 2026-12-28站内12条样本,来源见Plus比价页 |
 | 成品号/共享号 | 常见低于直充价 | 各店不同 | 账号归属不在自己手里 | 质保口径与直充不同,找回/封号风险高 | 与直充不是同一规格,不混比 |
 
 ## 点名对比:数卡星球、瑶瑶、GPT-Buy、星桥订阅、PlusDodo
@@ -111,7 +111,7 @@
 
 1. [Plus一个月多少钱、各家报价差在哪:ChatGPT Plus多少钱一个月2026价格报告](https://shukaplanet.com/reports/chatgpt-plus-price-report/)
 
-[[[[[买Plus先看这五页:ChatGPT Plus支付宝怎么买2026](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/) · ChatGPT付款失败怎么办](https://shukaplanet.com/guide/chatgpt-payment-failed/) · ChatGPT Plus多少钱一个月](https://shukaplanet.com/reports/chatgpt-plus-price-report/) · Plus没到期能提前续费吗](https://shukaplanet.com/guide/plus-renew-early/) · Plus/Claude/Gemini国内各多少钱](https://shukaplanet.com/guide/ai-subscription-price-table/)
+[[[[[[买Plus先看这几页:ChatGPT Plus怎么买](https://shukaplanet.com/guide/chatgpt-plus-how-to-buy/) · ChatGPT Plus支付宝怎么买2026](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/) · ChatGPT付款失败怎么办](https://shukaplanet.com/guide/chatgpt-payment-failed/) · ChatGPT Plus多少钱一个月](https://shukaplanet.com/reports/chatgpt-plus-price-report/) · Plus没到期能提前续费吗](https://shukaplanet.com/guide/plus-renew-early/) · Plus/Claude/Gemini国内各多少钱](https://shukaplanet.com/guide/ai-subscription-price-table/)
 
 [[延伸阅读:订阅回本计算器](https://shukaplanet.com/tools/subscription-calculator/) · AI订阅价格总表](https://shukaplanet.com/guide/ai-subscription-price-table/)
 

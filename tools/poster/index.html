@@ -28,14 +28,14 @@
 
 <p>生成一张今日行情海报（PNG），图上带数卡星球水印，可转发到群里。全部在你的浏览器本地生成，不上传。</p>
 <button id="dl">下载海报 PNG</button>
-<div class="out">今日（2026-12-28）直充带质保中位价 ¥123.0。</div>
+<div class="out">今日（2026-12-28）直充带质保中位价 ¥118.7。</div>
 <canvas id="cv" width="1200" height="630" style="max-width:100%;border:1px solid #ddd"></canvas>
 <script>
 var cv=document.getElementById('cv'),x=cv.getContext('2d');
 x.fillStyle='#f7f5ef';x.fillRect(0,0,1200,630);
 x.fillStyle='#1c2b21';x.font='54px sans-serif';x.fillText('数卡星球 · 今日行情',70,130);
 x.fillStyle='#333';x.font='40px sans-serif';x.fillText('2026-12-28 ChatGPT Plus 直充带质保',70,230);
-x.fillStyle='#1c2b21';x.font='96px sans-serif';x.fillText('中位价 ¥123.0',70,360);
+x.fillStyle='#1c2b21';x.font='96px sans-serif';x.fillText('中位价 ¥118.7',70,360);
 x.fillStyle='#555';x.font='36px sans-serif';x.fillText('样本来自公开报价，质保按商家标注统计',70,450);
 x.fillStyle='#888';x.font='32px sans-serif';x.fillText('shukaplanet.com',70,560);
 document.getElementById('dl').onclick=function(){var a=document.createElement('a');
@@ -49,7 +49,7 @@ a.download='shukaplanet-2026-12-28.png';a.href=cv.toDataURL('image/png');a.click
 <section><h2>数据与方法</h2><a href="/support/#method">来源与分类</a><a href="/merchants/">商家报价档案</a><a href="/merchants/independent/">独立站直爬报价</a><a href="/support/#disclosure">利益披露</a><a href="/api/schema/">行情数据接口</a><a href="/submit/">报价纠错</a></section>
 <section><h2>帮助中心</h2><a href="/guide/">排障与工具</a><a href="/posts/">文章列表</a><a href="/accounts/">防骗核验</a><a href="/support/#terms" data-event="support_click">售后与退款规则</a><a href="/support/#privacy">隐私政策</a></section>
 </div><div class="legal"><span>© 2026 数卡星球　Shuka Planet</span><span>价格与库存以原页面为准</span>
-<a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="noopener" data-event="own_product_click" data-channel="16688">16688 店铺信息 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+<a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="noopener" data-event="own_product_click" data-channel="16688" data-category="shop">16688 店铺信息 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
 <a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">Telegram 免费额度雷达 @wzrjjl <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
 </div></footer>
 <dialog class="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><h2 id="sheet-title">报价详情</h2><button aria-label="关闭" data-close><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div id="sheet-content"></div></dialog>

@@ -32,9 +32,9 @@
 <option value="stable">稳定优先（样本多、中位价附近）</option>
 <option value="cheap">便宜优先（中位价低）</option></select>
 <div class="out" id="out"></div>
-<p>直充带质保今日中位价 ¥123.0。完整报价见<a href="../../#quotes">严选报价</a>。</p>
+<p>直充带质保今日中位价 ¥118.7。完整报价见<a href="../../#quotes">严选报价</a>。</p>
 <script>
-var R=[{"name": "美区", "n": 6, "med": 116.5, "lo": 75.0, "hi": 155.0}, {"name": "菲区", "n": 18, "med": 107.0, "lo": 63.8, "hi": 124.9}];
+var R=[{"name": "美区", "n": 6, "med": 116.5, "lo": 75.0, "hi": 155.0}, {"name": "菲区", "n": 20, "med": 107.0, "lo": 63.8, "hi": 128.0}];
 function calc(){var b=+budget.value||0,p=pref.value;
 var list=R.filter(function(r){return r.med<=b;});
 list.sort(function(a,c){return p==='cheap'?a.med-c.med:c.n-a.n;});
@@ -52,7 +52,7 @@ budget.addEventListener('input',calc);pref.addEventListener('change',calc);calc(
 <section><h2>数据与方法</h2><a href="/support/#method">来源与分类</a><a href="/merchants/">商家报价档案</a><a href="/merchants/independent/">独立站直爬报价</a><a href="/support/#disclosure">利益披露</a><a href="/api/schema/">行情数据接口</a><a href="/submit/">报价纠错</a></section>
 <section><h2>帮助中心</h2><a href="/guide/">排障与工具</a><a href="/posts/">文章列表</a><a href="/accounts/">防骗核验</a><a href="/support/#terms" data-event="support_click">售后与退款规则</a><a href="/support/#privacy">隐私政策</a></section>
 </div><div class="legal"><span>© 2026 数卡星球　Shuka Planet</span><span>价格与库存以原页面为准</span>
-<a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="noopener" data-event="own_product_click" data-channel="16688">16688 店铺信息 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+<a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="noopener" data-event="own_product_click" data-channel="16688" data-category="shop">16688 店铺信息 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
 <a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">Telegram 免费额度雷达 @wzrjjl <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
 </div></footer>
 <dialog class="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><h2 id="sheet-title">报价详情</h2><button aria-label="关闭" data-close><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div id="sheet-content"></div></dialog>

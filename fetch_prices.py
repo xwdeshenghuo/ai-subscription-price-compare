@@ -381,6 +381,37 @@ def load_tracker(path=None):
     return {"items": records, "date": "", "catalog_date": catalog["updated"]}
 
 
+def chain_store_items(category=None):
+    """链动自营店「AI订阅补给站」报价(data/own_chain_store.json 人工核价清单)。
+
+    与16688自营同规则:source=tracker 带自营标识、纯价格排序不置顶。
+    清单缺失/损坏时返回空,不拖垮抓价;价格库存以清单核价日为准,不冒充实时。
+    """
+    path = Path(__file__).parent / "data" / "own_chain_store.json"
+    if not path.is_file():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        print("WARN: own_chain_store.json 读取失败,本轮不并入链动自营报价。")
+        return []
+    items = []
+    for row in data.get("items", []):
+        if category and row.get("category") != category:
+            continue
+        items.append({
+            "rank": None, "shop": data["shop"], "shop_url": data["shop_url"],
+            "title": row["title"], "variant": row.get("variant") or "",
+            "price": float(row["price"]), "currency": "CNY",
+            "stock": str(row.get("stock") or ""), "verified_live": False,
+            "score": None, "score_type": "shop", "platform": data.get("platform") or "链动小铺",
+            "source": "tracker", "own": True, "url": row["url"],
+            "refreshed": data.get("updated", ""), "product_id": row.get("category"),
+            "note": row.get("note") or "",
+        })
+    return items
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tracker", help="人工台账路径，默认台账不存在时仅使用自营清单")
@@ -560,6 +591,11 @@ def collect(args, stats, folder):
             continue
         kept.append(t)
         merged += 1
+    # 并入链动自营店 Plus 报价(同规格爬取条以清单为准,不重复占位)
+    for t in chain_store_items("chatgpt-plus"):
+        kept = [k for k in kept if not (k["shop"] == t["shop"] and k["title"] == t["title"])]
+        kept.append(t)
+        merged += 1
 
     now = datetime.now(CST).isoformat(timespec="seconds")
     data = {
@@ -575,7 +611,7 @@ def collect(args, stats, folder):
             ] if priceai_count else []) + ([
                 f"独立站商家直爬快照 {independent_at} Plus报价 {independent_count} 条",
             ] if independent_count else []) + [
-                "数卡星球自营清单 own_products.json",
+                "数卡星球自营清单 own_products.json + 链动自营店清单 data/own_chain_store.json",
             ] + (["人工台账 bijia-tracker.md"] if tracker["date"] else []),
             "cardnav_total_items": None,
             "cardnav_total_shops": None,
@@ -702,6 +738,9 @@ def collect_categories(out_path=None):
                 continue
             classified = v5_data.classify(it)
             kept.append({**it, **classified, "product_id": pid})
+        for t in chain_store_items(pid):
+            kept = [k for k in kept if not (k["shop"] == t["shop"] and k["title"] == t["title"])]
+            kept.append({**t, **v5_data.classify(t), "product_id": pid})
         kept.sort(key=lambda r: r["price"])
         direct = [r for r in kept if r["direct"]]
         finished = [r for r in kept if r["delivery"] == v5_data.FINISHED]
@@ -731,8 +770,11 @@ def collect_categories(out_path=None):
             "delivery_counts": dict(Counter(r["delivery"] for r in kept)),
             "platform_counts": dict(Counter(r.get("platform") or "未注明" for r in kept).most_common()),
             "top_quotes": [
-                {k: r.get(k) for k in ("shop", "title", "price", "delivery", "warranty", "mode", "platform", "stock", "url")}
-                for r in (direct[:5] + [x for x in kept if x not in direct[:5]])[:10]
+                {k: r.get(k) for k in ("shop", "title", "price", "delivery", "warranty", "mode", "platform", "stock", "url", "source")}
+                | {"own": r.get("source") == "tracker"}
+                for r in sorted({id(x): x for x in direct[:5] + [x for x in kept if x not in direct[:5]][:5]
+                                 + [x for x in kept if x.get("source") == "tracker"]}.values(),
+                                key=lambda r: r["price"])[:12]  # 自营行须保留在top_quotes内供标识展示
             ],
         }
         time.sleep(2)

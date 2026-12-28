@@ -72,14 +72,14 @@ class PublicPages(unittest.TestCase):
             # Independent own entry (hero / own shop) stays above the comparison table.
             self.assertLess(text.index(plus['url']),text.index('id="quotes"'))
             self.assertIn('href="/own/"',text)
-            self.assertEqual(text.count('class="is-own"'),1)
+            self.assertEqual(text.count('class="is-own"'),4)  # 16688主力+链动自营3件
             body=text.split('id="qBody"',1)[1].split('</tbody>',1)[0]
             rows=re.findall(r'<tr([^>]*)data-price="([0-9.]+)"',body)
             prices=[float(price) for _,price in rows]
             self.assertEqual(prices,sorted(prices))
             own_rows=[i for i,(attrs,_) in enumerate(rows) if 'is-own' in attrs]
-            self.assertEqual(len(own_rows),1)
-            own_at=own_rows[0]
+            self.assertEqual(len(own_rows),4)
+            own_at=own_rows[-1]  # 最贵自营行(16688 ¥128)位置仍由价格决定
             # Position is decided by price alone: every cheaper quote ranks above it.
             self.assertTrue(all(price<=prices[own_at] for price in prices[:own_at]))
             self.assertTrue(all(price>=prices[own_at] for price in prices[own_at+1:]))

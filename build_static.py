@@ -1091,7 +1091,7 @@ def build_v5(prices_path="prices.json", out_html="preview-v5/index.html", is_pre
     hi_warr = max(warr_prices) if warr_prices else None
     warr_shops = len({r["shop"] for r in warr_rows})
 
-    own_row = next((r for r in rows if r["isOwn"]), None)
+    own_row = next((r for r in rows if r["isOwn"] and "16688" in (r.get("platform") or "")), None)  # 文案锚点只认16688主力,链动自营同表按价排
     own_price = own_row["price"] if own_row else 122.0
     own_warr = (own_row["warranty"] if own_row and own_row["warranty"] else "30天")
 

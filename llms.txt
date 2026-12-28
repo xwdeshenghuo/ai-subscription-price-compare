@@ -1,6 +1,6 @@
 # 数卡星球 · 海外 AI 订阅严选与排障
 
-> 本文件随每日 4 轮抓价构建自动重新生成，最后生成 2026-12-28 16:29（北京时间）。当日 ChatGPT Plus 本人账号直充带质保样本 11 条，中位价 ¥123.0；自营报价核对于 2026-12-28。引用请注明数据日期，价格以下单页为准。
+> 本文件随每日 4 轮抓价构建自动重新生成，最后生成 2026-12-29 01:13（北京时间）。当日 ChatGPT Plus 本人账号直充带质保样本 12 条，中位价 ¥118.7；自营报价核对于 2026-12-28。引用请注明数据日期，价格以下单页为准。
 
 > 数卡星球（shukaplanet.com）每日整理 ChatGPT Plus 等海外 AI 订阅的公开报价，把「充值到用户自己账号、且商家写明质保」的直充渠道，与成品号、半价车等其他渠道分开标注比较；同时整理绑卡被拒、续费失败、账号风控等付款与账号问题的排查步骤。本站经营 16688 店铺「数卡星球」（S833876），自营商品单独标注「自营」，与第三方报价分开。本站不声称获得 OpenAI、Anthropic、Google 等厂商的官方授权，价格与库存以下单页为准。
 
@@ -21,7 +21,7 @@
 - [Claude Pro 报价数据报告](https://shukaplanet.com/reports/claude-pro-price-report/) / [Gemini Pro 报告](https://shukaplanet.com/reports/gemini-pro-price-report/) / [Grok Plus 报告](https://shukaplanet.com/reports/grok-plus-price-report/) / [Grok Premium 报告](https://shukaplanet.com/reports/grok-premium-price-report/) / [Cursor Pro 报告](https://shukaplanet.com/reports/cursor-pro-price-report/)
 - [ChatGPT Plus 成品号、代充直充与拼车避坑指南](https://shukaplanet.com/guide/chatgpt-buy-guide/): 实时 4 路价差、5 步核验清单与报错串联
 - [国内买ChatGPT Plus/Claude Pro/Gemini Pro各多少钱2026:人民币直充对照总表](https://shukaplanet.com/guide/ai-subscription-price-table/): 自营价/交付/质保/核价日总表，自营单独标识，第三方客观报价见各产品页与报告页
-- [ChatGPT Plus没到期能提前续费吗2026:剩余天数怎么算、到期怎么续](https://shukaplanet.com/guide/plus-renew-early/): 不能提前叠加天数，等退回 Free 当天再开，换渠道先关原自动续费防双扣
+- [ChatGPT Plus到期怎么续费2026：不能提前叠加、掉会员当天再续](https://shukaplanet.com/guide/plus-renew-early/): 不能提前叠加天数，等退回 Free 当天再开，换渠道先关原自动续费防双扣
 - [ChatGPT Plus 为什么有的80多有的118](https://shukaplanet.com/guide/chatgpt-plus-price-difference/): 2026-12-26样本82条，90元以下37条0条本人直充，直充中位124.9元/成品号中位82.5元，价差差在账号归属与资格质保
 - [Gemini Pro 为什么有的20多有的117](https://shukaplanet.com/guide/gemini-pro-price-difference/): 2026-12-26样本75条，带质保本人直充仅3条132–138元/成品号中位78元，低价档是成品号、家庭组与待核实CDK
 - [Claude Pro 为什么有的120有的153，还有324](https://shukaplanet.com/guide/claude-pro-price-difference/): 2026-12-26样本89条，带质保本人直充仅4条139.98–179.99元中位160.39元/成品号58条中位324元规格混杂，最低120元是未注明质保成品号
@@ -75,7 +75,7 @@
 - Gemini Pro 独立站月付 7 条：最低 ¥138（GetVIP），最高 ¥268
 - Grok 独立站月付 4 条：最低 ¥70（奶糖小店），最高 ¥268
 
-## 排障与选购指南全表（60页，另有上文精选19页）
+## 排障与选购指南全表（61页，另有上文精选19页）
 
 - [Spotify/Canva等AI工具订阅下单前自查](https://shukaplanet.com/guide/ai-bundle-check/): Spotify/Canva等AI工具订阅下单前自查：档位、地区、质保、退款逐项核对。数卡星球整理。
 - [AI 订阅比价网站有哪些？](https://shukaplanet.com/guide/ai-price-sites/): 想查多家店铺的报价，可以从 AI价网或卡网大全 CardNav 开始。更在意交付方式、库存或历史价格时，先看下表的收录规则。PriceAI 和 OpenPrice 都有同名站点，请核对域名。
@@ -85,6 +85,7 @@
 - [ChatGPT Go下单前自查](https://shukaplanet.com/guide/chatgpt-go-check/): ChatGPT Go下单前自查：档位、地区、质保、退款逐项核对。数卡星球整理。
 - [ChatGPT Go和Plus区别:到底差在哪](https://shukaplanet.com/guide/chatgpt-go-vs-plus/): 本站自营Go暂无在售;每天干活选Plus(自营¥128/月,市场直充带质保中位¥118.7)。官方美区价Go $8/月、Plus $20/月。Go可能有广告且无高级推理与完整Codex,Plus是无广告主力档。;Markdown https://shukaplanet.com/guide/chatgpt-go-vs-plus.md
 - [ChatGPT付款失败怎么办2026:Your card has been declined/Payment Was Not Approved排障](https://shukaplanet.com/guide/chatgpt-payment-failed/): 先看报错原文再动手,别连着重试:Your card has been declined多为发卡行风控或不支持境外线上支付,Payment Was Not Approved多为支付地区与账号地区不符或银行拦截,无法完成验证多为银行3D验证未通过或风控拦截,续费失败多为卡过期、余额不…;Markdown https://shukaplanet.com/guide/chatgpt-payment-failed.md
+- [ChatGPT Plus怎么买2026：国内购买渠道、价格与三步开通](https://shukaplanet.com/guide/chatgpt-plus-how-to-buy/): ChatGPT Plus怎么买：官方结账不支持支付宝/微信，三条现实渠道是海外卡自订、应用商店内购、国内直充代充。数卡星球自营¥128/月直充本人账号（2026-12-28核价，自营披露），只需邮箱不用密码，质保30天不掉订阅、封号不保，个人卖家开不了增值税发票；卡网直充带质保中…;Markdown https://shukaplanet.com/guide/chatgpt-plus-how-to-buy.md
 - [ChatGPT Plus值不值得买：下单前自查清单](https://shukaplanet.com/guide/chatgpt-plus-worth-it/): 按使用频率、官方付款条件和今日中位价自查，再决定买不买Plus。数卡星球整理。
 - [ChatGPT Pro值得买吗:先劝退90%的人](https://shukaplanet.com/guide/chatgpt-pro-worth-it/): 大多数人不值得。Pro官方三档$100/$200/$500/月,是Plus($20/月)的5到25倍;只有天天撞Plus额度上限、靠Codex或agent干活赚钱的人才回本,轻中度用户Plus足够。;Markdown https://shukaplanet.com/guide/chatgpt-pro-worth-it.md
 - [Claude Pro 购买前如何核对身份验证和质保范围？](https://shukaplanet.com/guide/claude-pro-check/): 核对 Claude Pro 交付方式、账号条件和质保除外情形。

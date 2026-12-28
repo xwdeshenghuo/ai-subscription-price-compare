@@ -98,50 +98,6 @@
    },
    "top_quotes": [
     {
-     "shop": "小咪AI直营",
-     "title": "Claude Pro 月卡质保30天订阅（iOS直充）下单前先看说明！",
-     "price": 139.98,
-     "delivery": "本人账号直充",
-     "warranty": "30天",
-     "mode": "直充带质保",
-     "platform": "16688",
-     "stock": "有货",
-     "url": "https://www.16688.com.cn/goods/G30002247"
-    },
-    {
-     "shop": "AI订阅补给站",
-     "title": "Claude Pro直充 卡密自助充值 账号须已完成KYC 质保订阅封号无售后",
-     "price": 158.9,
-     "delivery": "本人账号直充",
-     "warranty": "有质保，期限未明",
-     "mode": "直充带质保",
-     "platform": "链动小铺",
-     "stock": "8",
-     "url": "https://wzyp.cn/item/eflspy"
-    },
-    {
-     "shop": "123",
-     "title": "Claude Pro 稳定正规渠道直充 4（质保订阅，封号无售后，请您同意再购买）",
-     "price": 161.88,
-     "delivery": "本人账号直充",
-     "warranty": "有质保，期限未明",
-     "mode": "直充带质保",
-     "platform": "链动小铺",
-     "stock": "9",
-     "url": "https://wzyp.cn/item/ry8aj6"
-    },
-    {
-     "shop": "云三省AI会员速充铺",
-     "title": "Claude Pro代充直充1个月 质保30天不掉订 干净环境充",
-     "price": 179.99,
-     "delivery": "本人账号直充",
-     "warranty": "30天",
-     "mode": "直充带质保",
-     "platform": "卡密小店",
-     "stock": "有货",
-     "url": "https://www.kmdian.com/item/KM22649854"
-    },
-    {
      "shop": "Esfine",
      "title": "Claude Pro IOS|谷歌 充值|成品号 · 亚洲过K",
      "price": 120.0,
@@ -206,6 +162,52 @@
      "platform": "16688",
      "stock": "20",
      "url": "https://www.16688.com.cn/goods/G43609172"
+    },
+    {
+     "shop": "小咪AI直营",
+     "title": "Claude Pro 月卡质保30天订阅（iOS直充）下单前先看说明！",
+     "price": 139.98,
+     "delivery": "本人账号直充",
+     "warranty": "30天",
+     "mode": "直充带质保",
+     "platform": "16688",
+     "stock": "有货",
+     "url": "https://www.16688.com.cn/goods/G30002247"
+    },
+    {
+     "shop": "AI订阅补给站",
+     "title": "Claude Pro直充 卡密自助充值 账号须已完成KYC 质保订阅封号无售后",
+     "price": 158.9,
+     "delivery": "本人账号直充",
+     "warranty": "有质保，期限未明",
+     "mode": "直充带质保",
+     "platform": "链动小铺",
+     "stock": "有货",
+     "url": "https://wzyp.cn/item/eflspy",
+     "source": "tracker",
+     "own": true
+    },
+    {
+     "shop": "123",
+     "title": "Claude Pro 稳定正规渠道直充 4（质保订阅，封号无售后，请您同意再购买）",
+     "price": 161.88,
+     "delivery": "本人账号直充",
+     "warranty": "有质保，期限未明",
+     "mode": "直充带质保",
+     "platform": "链动小铺",
+     "stock": "9",
+     "url": "https://wzyp.cn/item/ry8aj6"
+    },
+    {
+     "shop": "云三省AI会员速充铺",
+     "title": "Claude Pro代充直充1个月 质保30天不掉订 干净环境充",
+     "price": 179.99,
+     "delivery": "本人账号直充",
+     "warranty": "30天",
+     "mode": "直充带质保",
+     "platform": "卡密小店",
+     "stock": "有货",
+     "url": "https://www.kmdian.com/item/KM22649854"
     }
    ]
   },
@@ -423,8 +425,8 @@
    "source_url": "https://cardnav.xyz/market/category/grok-plus",
    "fetched_at": "2026-12-26T14:54:50+08:00",
    "crawled": 100,
-   "count": 97,
-   "shops": 96,
+   "count": 98,
+   "shops": 97,
    "all": {
     "count": 97,
     "min": 25.0,
@@ -450,7 +452,7 @@
     "median": 61.21
    },
    "bare": {
-    "count": 95,
+    "count": 96,
     "min": 25.0,
     "max": 654.9,
     "median": 62.4
@@ -481,7 +483,7 @@
      "q3": 81.4
     },
     "bare": {
-     "count": 95,
+     "count": 96,
      "min": 25.0,
      "max": 654.9,
      "median": 62.4,
@@ -489,7 +491,7 @@
      "q3": 70.2
     },
     "all": {
-     "count": 97,
+     "count": 98,
      "min": 25.0,
      "max": 654.9,
      "median": 62.0,
@@ -510,28 +512,6 @@
     "云猫寄售": 6
    },
    "top_quotes": [
-    {
-     "shop": "代理猫",
-     "title": "【官方直充】Grok Plus 1个月 质保订阅",
-     "price": 56.0,
-     "delivery": "本人账号直充",
-     "warranty": "1个月",
-     "mode": "直充带质保",
-     "platform": "云猫寄售",
-     "stock": "224",
-     "url": "https://catfk.com/item/nkxh4f"
-    },
-    {
-     "shop": "像素柜台",
-     "title": "【官方正价直充】 Grok Plus 会员，美区订阅30天丨质保全程，实付订阅/可开发票 · Gork Plus 会员 一个月\n【官方正价直充丨质保订阅】",
-     "price": 58.88,
-     "delivery": "本人账号直充",
-     "warranty": "全程（标题标注）",
-     "mode": "直充带质保",
-     "platform": "自建站",
-     "stock": "1",
-     "url": "https://guitai.cc/products/grok-plus"
-    },
     {
      "shop": "RuiLao的ai小店",
      "title": "Grok plus 1个月（成品号）",
@@ -619,6 +599,41 @@
      "platform": "自建站",
      "stock": "175",
      "url": "https://aisou.pro/item/14"
+    },
+    {
+     "shop": "代理猫",
+     "title": "【官方直充】Grok Plus 1个月 质保订阅",
+     "price": 56.0,
+     "delivery": "本人账号直充",
+     "warranty": "1个月",
+     "mode": "直充带质保",
+     "platform": "云猫寄售",
+     "stock": "224",
+     "url": "https://catfk.com/item/nkxh4f"
+    },
+    {
+     "shop": "像素柜台",
+     "title": "【官方正价直充】 Grok Plus 会员，美区订阅30天丨质保全程，实付订阅/可开发票 · Gork Plus 会员 一个月\n【官方正价直充丨质保订阅】",
+     "price": 58.88,
+     "delivery": "本人账号直充",
+     "warranty": "全程（标题标注）",
+     "mode": "直充带质保",
+     "platform": "自建站",
+     "stock": "1",
+     "url": "https://guitai.cc/products/grok-plus"
+    },
+    {
+     "shop": "AI订阅补给站",
+     "title": "Grok Plus月卡代充 1个月",
+     "price": 79.0,
+     "delivery": "本人账号直充",
+     "warranty": "未注明",
+     "mode": "裸低价",
+     "platform": "链动小铺",
+     "stock": "低库存",
+     "url": "https://wzyp.cn/shop/VJX8A2B1",
+     "source": "tracker",
+     "own": true
     }
    ]
   },

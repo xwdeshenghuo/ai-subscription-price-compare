@@ -583,6 +583,22 @@ def usage_note(p):
     note=p.get('usage_note') or ''
     return f'<p class="usage-note">{icon("Info")}<span>{esc(note)}</span></p>' if note else ''
 
+def chain_section():
+    """链动自营店「AI订阅补给站」清单(data/own_chain_store.json),与16688同披露。"""
+    import json as _json
+    try:
+        data=_json.loads((HERE/'data/own_chain_store.json').read_text(encoding='utf8'))
+    except Exception:
+        return ''
+    rows=''.join(
+        f'<tr><td><a href="{esc(r["url"])}" target="_blank" rel="nofollow sponsored noopener" data-event="own_product_click" data-channel="wzyp" data-category="{esc(r["category"])}">{esc(r["title"])}</a> <b>自营</b></td>'
+        f'<td class="quote-price">{money(r["price"])}</td><td>{esc(str(r.get("stock") or ""))}</td><td>{esc(r.get("note") or "")}</td></tr>'
+        for r in sorted(data['items'],key=lambda x:x['price']))
+    return (f'<section class="paper" id="chain-store"><h2>链动小铺自营店「{esc(data["shop"])}」</h2>'
+            f'<p>{esc(data["disclosure"])}核价日期 {esc(data["updated"])}。</p>'
+            f'<table class="quotes"><thead><tr><th>商品</th><th>报价（元）</th><th>库存</th><th>说明</th></tr></thead><tbody>{rows}</tbody></table>'
+            f'<p><a href="{esc(data["shop_url"])}" target="_blank" rel="nofollow sponsored noopener">进入链动店铺选购</a></p></section>')
+
 def own(m):
     cards=[]
     for p in m['own']:
@@ -612,6 +628,7 @@ def own(m):
      <button aria-pressed="false" data-show="plans">订阅服务</button><button aria-pressed="false" data-show="credits">额度包</button></div>
      {btn("利益披露","/support/#disclosure",i="ChevronRight")}</div>
      <div class="listings">{''.join(cards)}</div>
+     {chain_section()}
      <section class="paper"><h2>购买前确认</h2><dl><div><dt>账号资格</dt><dd>先看每件商品适用账号；已有有效订阅、自动续费或资格不符时不要下单</dd></div><div><dt>交付与库存</dt><dd>交付方式见商品卡，价格与库存以16688商品页为准</dd></div><div><dt>保障分档</dt><dd>保障范围见商品卡；封号、额度、登录与网络问题通常不在保障内</dd></div><div><dt>续费确认</dt><dd>到期前3天确认是否续费，可用<a href="/tools/renewal-reminder/">续费提醒</a>；Plus不能提前叠加，掉会员后再买</dd></div></dl></section>
      <section class="paper"><h2>能不能拼车共享？先分流再买</h2><dl><div><dt>ChatGPT Plus / Claude Pro</dt><dd>个人订阅，无独立席位。共享登录会共用对话、设置与额度，不要把账号密码给他人；要独享选下方直充到自己账号。</dd></div><div><dt>Gemini / Google AI Pro</dt><dd>家庭组权益以 Google 官方资格与地区为准，成员用各自账号；下单前核对家庭组状态，已有订阅不要叠加。</dd></div><div><dt>多人办公</dt><dd>选官方 Team/Business，每人独立账号；个人拼车省的钱抵不过封号与隐私风险。</dd></div></dl></section>
      <section class="paper"><h2>2人同行，各自独立开通</h2><p>不是合租拼车：两人各自用自己的账号独立下单、独立交付。把下面这段发给朋友或群里，对方从链接进来选品，你不用垫付、不用共享账号。拼单优惠以16688商品页当时活动为准，无活动时按商品页价格下单。</p><button class="btn primary" type="button" onclick="copyPair(this)">复制同行邀请文案</button> <span id="pairMsg" aria-live="polite"></span><script>function copyPair(b){{var t='我准备开AI订阅，数卡星球自营Plus ¥128/月、Gemini ¥117/月、Claude Pro ¥153.36/月，各自独立账号开通不是合租，价格质保以商品页为准，一起看看：https://shukaplanet.com/own/?utm_source=pair&utm_campaign=pair_share';navigator.clipboard.writeText(t).then(function(){{document.getElementById('pairMsg').textContent='已复制，发给朋友即可。'}}).catch(function(){{document.getElementById('pairMsg').textContent=t}})}}</script></section>
@@ -722,10 +739,11 @@ def product(m,p):
             cm_ds=cat_market['direct_by_shop']
             cm_f=cat_market['finished']
             cm_rows=''.join(
-                f'<tr><td>{esc(seller_name(q["shop"]))}</td><td class="quote-price">{money(q["price"])}</td>'
+                f'<tr><td>' + (f'<a href="{esc(q.get("url") or "#")}" target="_blank" rel="nofollow sponsored noopener">{esc(seller_name(q["shop"]))}</a> <b>自营</b>' if q.get('own') else esc(seller_name(q["shop"])))
+                + f'</td><td class="quote-price">{money(q["price"])}</td>'
                 f'<td>{esc(q["delivery"])}</td><td>{esc(q["warranty"])}</td>'
-                f'<td>CardNav / {esc(q.get("platform") or "未注明")}</td></tr>'
-                for q in cat_market.get('top_quotes',[])[:8]
+                f'<td>{"自营清单" if q.get("own") else "CardNav"} / {esc(q.get("platform") or "未注明")}</td></tr>'
+                for q in sorted(cat_market.get('top_quotes',[])[:8]+[x for x in cat_market.get('top_quotes',[]) if x.get('own')],key=lambda x:x['price'])
             )
             direct_txt=(f'中位价 {money(cm_d["median"])}（{cm_d["count"]} 条 / {cm_ds["shops"]} 家独立商家，去重中位 {money(cm_ds["median"])}，区间 {money(cm_d["min"])}–{money(cm_d["max"])}）'
                         if cm_d.get('count') else '本期暂无明确标注质保的本人号直充样本')

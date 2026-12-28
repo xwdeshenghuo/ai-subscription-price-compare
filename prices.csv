@@ -87,3 +87,6 @@ rank,shop,title,variant,price,currency,stock,platform,source,url,refreshed
 ,PayForGPT,ChatGPT Plus 月付 ¥160档（独立站公开页标价，规格以商家页为准）,独立站,160.0,CNY,,独立站,independent,https://payforgpt.com/,2026-12-28T16:28:00+08:00
 ,AIXiamo,ChatGPT Plus 月付 ¥148.8档（独立站公开页标价，规格以商家页为准）,独立站,148.8,CNY,,独立站,independent,https://aixiamo.com/,2026-12-28T16:28:00+08:00
 ,数卡星球(16688店),Plus 1个月|本人账号直充，质保30天,直充,128,CNY,,16688,tracker,https://www.16688.com.cn/goods/G36650209,2026-12-28
+,AI订阅补给站,Plus菲区卡充 1个月 30天质保 自动发放卡密 带账单,正价充值,112.3,CNY,26,链动小铺,tracker,https://wzyp.cn/shop/VJX8A2B1,2026-12-29
+,AI订阅补给站,Plus半价资格 1个月（限有半价资格的账号）,半价,69.0,CNY,有货,链动小铺,tracker,https://wzyp.cn/shop/VJX8A2B1,2026-12-29
+,AI订阅补给站,Codex Plus菲区 CDK 1个月,Codex,128.0,CNY,有货,链动小铺,tracker,https://wzyp.cn/shop/VJX8A2B1,2026-12-29

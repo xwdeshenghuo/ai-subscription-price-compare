@@ -30,7 +30,7 @@
 
 官方路径走不通时,可考虑直充自己号(本站自营Plus ¥128/月,质保30天)(本站自营Go暂无在售);这是自营商品,利益关系明示。口径写清:30天订阅保障,封号不在质保内,不承诺永不封号;只需账号邮箱,不用提供密码、验证码或Session;个人卖家开不了增值税发票。同规格对照:瑶瑶¥129、PlusDodo¥169(2026-12-27实访商家自述,条款以下单页为准)。下单前核对质保条款与账号资格(个人免费账号、无有效订阅或自动续费)。
 
-[[[[[买Plus先看这五页:ChatGPT Plus支付宝怎么买2026](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/) · ChatGPT付款失败怎么办](https://shukaplanet.com/guide/chatgpt-payment-failed/) · ChatGPT Plus多少钱一个月](https://shukaplanet.com/reports/chatgpt-plus-price-report/) · Plus没到期能提前续费吗](https://shukaplanet.com/guide/plus-renew-early/) · Plus/Claude/Gemini国内各多少钱](https://shukaplanet.com/guide/ai-subscription-price-table/)
+[[[[[[买Plus先看这几页:ChatGPT Plus怎么买](https://shukaplanet.com/guide/chatgpt-plus-how-to-buy/) · ChatGPT Plus支付宝怎么买2026](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/) · ChatGPT付款失败怎么办](https://shukaplanet.com/guide/chatgpt-payment-failed/) · ChatGPT Plus多少钱一个月](https://shukaplanet.com/reports/chatgpt-plus-price-report/) · Plus没到期能提前续费吗](https://shukaplanet.com/guide/plus-renew-early/) · Plus/Claude/Gemini国内各多少钱](https://shukaplanet.com/guide/ai-subscription-price-table/)
 
 [[[延伸阅读:Plus实时比价](https://shukaplanet.com/products/chatgpt-plus/) · Go和Plus区别](https://shukaplanet.com/guide/chatgpt-go-vs-plus/) · 报错代码总表](https://shukaplanet.com/guide/error-codes/)
 
