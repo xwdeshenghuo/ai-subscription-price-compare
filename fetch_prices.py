@@ -45,6 +45,12 @@ EXTRA_CATEGORIES = [
     ("grok-plus", "grok-plus", "Grok Plus", 20.0),
     ("grok-premium", "grok-premium", "Grok Premium", 30.0),
     ("cursor-pro", "cursor-pro", "Cursor Pro", 30.0),
+    # 2026-12-30 X线数据规模扩张:站内已有产品页/报告位、此前未采集的品类,
+    # 每品类 CardNav 公开页约 46-100 条带商品级 URL 报价。
+    ("chatgpt-go", "gpt-go", "ChatGPT Go", 15.0),
+    ("claude-max", "claude-max-20x", "Claude Max 20x", 300.0),
+    ("codex-credits", "gpt-codex-credits", "Codex 额度", 20.0),
+    ("perplexity-pro", "perplexity", "Perplexity Pro", 15.0),
 ]
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                     "(KHTML, like Gecko) Chrome/120.0 Safari/537.36",
@@ -57,6 +63,10 @@ PRICEAI_CATEGORY_SLUGS = {
     "grok-plus": "super-grok-lite",
     "grok-premium": "super-grok",
     "cursor-pro": "cursor-account",
+    "chatgpt-go": "chatgpt-go",
+    "claude-max": "claude-max-20x",
+    "codex-credits": "chatgpt-codex-credits",
+    "perplexity-pro": "perplexity-account",
 }
 CST = timezone(timedelta(hours=8))
 
@@ -751,6 +761,19 @@ def _collect_one_category(pid, slug, name, floor, now, holder):
         source_name = "PriceAI"
         url = f"https://priceai.cc/products/{product['slug']}"
         print(f"WARN: {pid} CardNav 抓取失败，改用 PriceAI feed {len(rows)} 条。")
+    if source_name == "CardNav":
+        # PriceAI 官方公开 feed 的 Top 报价并入扩样本(逐条 source=priceai,
+        # 按商品 URL 去重);feed 挂了只跳过并入,不拖垮本品类。
+        try:
+            if holder.get("products") is None:
+                holder["products"] = fetch_priceai_products()
+            product = holder["products"].get(PRICEAI_CATEGORY_SLUGS.get(pid, ""))
+            if product:
+                known = {r["url"] for r in rows}
+                rows = rows + [r for r in priceai_items(product, name)
+                               if r["url"] not in known]
+        except Exception:
+            print(f"WARN: {pid} PriceAI feed 并入失败，本轮仅用 CardNav。")
     seen, kept = {}, []
     for it in rows:
         if it["url"] in seen:
@@ -843,9 +866,10 @@ def collect_categories(out_path=None):
     dest = Path(out_path) if out_path else (base_dir / "data/multi-category-prices.json")
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(text, encoding="utf-8")
-    api_dest = base_dir / "api/categories.json"
-    api_dest.parent.mkdir(parents=True, exist_ok=True)
-    api_dest.write_text(text, encoding="utf-8")
+    if out_path is None:  # 自定义输出(测试)不污染线上 api/categories.json
+        api_dest = base_dir / "api/categories.json"
+        api_dest.parent.mkdir(parents=True, exist_ok=True)
+        api_dest.write_text(text, encoding="utf-8")
     summary = ", ".join(f"{k}:{v['count']}条/{v['shops']}店" for k, v in categories.items())
     print(f"multi-category updated: {summary}")
     return payload

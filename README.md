@@ -20,11 +20,15 @@
 | AI 订阅品类 | 官方参考价 | 本人号直充带质保（按商家去重） | 成品账号中位价 | 当日严选样本 | 详细报告与复算 |
 |---|---|---|---|---|---|
 | **ChatGPT Plus** | $20/月 | **¥123**（9 店 / 10 条） | ¥77.8（45 条） | 89 条 / 81 店 | [Plus 报价报告](https://shukaplanet.com/reports/chatgpt-plus-price-report/) |
-| **Claude Pro** | $20/月 | **¥158.9**（1 店 / 1 条） | ¥300（56 条） | 90 条 / 86 店 | [Claude Pro 报告](https://shukaplanet.com/reports/claude-pro-price-report/) |
-| **Gemini Google AI Pro** | $19.99/月 | **¥138**（5 店 / 5 条） | ¥94.9（24 条） | 74 条 / 72 店 | [Gemini Google AI Pro 报告](https://shukaplanet.com/reports/gemini-pro-price-report/) |
-| **Grok Plus** | 见官网 | **¥63.84**（2 店 / 2 条） | ¥79.92（12 条） | 99 条 / 98 店 | [Grok Plus 报告](https://shukaplanet.com/reports/grok-plus-price-report/) |
-| **Grok Premium** | $30/月 | **¥241.5**（8 店 / 8 条） | ¥151.94（10 条） | 98 条 / 97 店 | [Grok Premium 报告](https://shukaplanet.com/reports/grok-premium-price-report/) |
+| **Claude Pro** | $20/月 | **¥158.9**（1 店 / 1 条） | ¥300（56 条） | 93 条 / 88 店 | [Claude Pro 报告](https://shukaplanet.com/reports/claude-pro-price-report/) |
+| **Gemini Google AI Pro** | $19.99/月 | **¥138**（5 店 / 5 条） | ¥94.9（24 条） | 79 条 / 76 店 | [Gemini Google AI Pro 报告](https://shukaplanet.com/reports/gemini-pro-price-report/) |
+| **Grok Plus** | 见官网 | **¥63.84**（2 店 / 2 条） | ¥73.45（16 条） | 103 条 / 101 店 | [Grok Plus 报告](https://shukaplanet.com/reports/grok-plus-price-report/) |
+| **Grok Premium** | $30/月 | **¥241.5**（8 店 / 8 条） | ¥113.88（13 条） | 103 条 / 102 店 | [Grok Premium 报告](https://shukaplanet.com/reports/grok-premium-price-report/) |
 | **Cursor Pro** | $20/月 | 暂无直充带质保样本 | ¥284.95（2 条） | 40 条 / 21 店 | [Cursor Pro 报告](https://shukaplanet.com/reports/cursor-pro-price-report/) |
+| **ChatGPT Go** | 见官网 | **¥38**（17 店 / 17 条） | ¥1,500（1 条） | 104 条 / 103 店 | [ChatGPT Go 报告](https://shukaplanet.com/reports/chatgpt-go-price-report/) |
+| **Claude Max 20x** | 见官网 | **¥2,090**（3 店 / 3 条） | ¥2,327.5（52 条） | 98 条 / 90 店 | [Claude Max 20x 报告](https://shukaplanet.com/reports/claude-max-price-report/) |
+| **Codex 额度** | 见官网 | 暂无直充带质保样本 | ¥302.5（1 条） | 105 条 / 96 店 | [Codex 额度 报告](https://shukaplanet.com/reports/codex-credits-price-report/) |
+| **Perplexity Pro** | $20/月 | 暂无直充带质保样本 | ¥376.71（2 条） | 46 条 / 30 店 | [Perplexity Pro 报告](https://shukaplanet.com/reports/perplexity-pro-price-report/) |
 
 - **原创结构化数据库（差异化信源）**：[AI 订阅真实履约库](https://shukaplanet.com/databases/fulfillment/) · [AI 订阅政策变更库](https://shukaplanet.com/databases/policy-changes/) · [跨渠道续费兼容库](https://shukaplanet.com/databases/renewal-compatibility/) · [商家质保条款历史档案](https://shukaplanet.com/databases/warranty-history/) · [买号与代充避坑指南](https://shukaplanet.com/guide/chatgpt-buy-guide/)
 - **开放数据接口（免密钥直读）**：[ChatGPT Plus 明细 JSON](https://shukaplanet.com/api/prices.json) · [多品类实时汇总 JSON](https://shukaplanet.com/api/categories.json) · [逐日历史走势 JSON](https://shukaplanet.com/api/history.json) · [MCP 查价服务](examples/mcp_price_server.py) · [Plus 价格问答（每日数据驱动）](qa/README.md)
