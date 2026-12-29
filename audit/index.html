@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI订阅重复扣费侦探 · 本地查账单三账本重复扣款 | 数卡星球</title>
+<meta name="description" content="把银行或信用卡账单CSV粘进来，在浏览器本地查ChatGPT等AI订阅在Web、Apple、Google Play三个账本是否重复扣款，以及悄悄涨价和试用转正价。账单不上传、不注册、断网可用。">
+<link rel="canonical" href="https://shukaplanet.com/audit/">
+<meta property="og:site_name" content="数卡星球">
+<meta property="og:title" content="AI订阅重复扣费侦探 · 本地查账单三账本重复扣款">
+<meta property="og:description" content="账单只在你的浏览器本地解析，查重复扣费、涨价、试用转正价。零上传。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shukaplanet.com/audit/">
+<meta property="og:image" content="https://shukaplanet.com/assets/og-card.png">
+<style>
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:24px 16px;line-height:1.65;color:#111}
+h1{font-size:26px}.sub{color:#555}a{color:#111}
+textarea{width:100%;height:180px;font-family:monospace;font-size:13px;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:8px}
+button{padding:10px 18px;font-size:15px;cursor:pointer;margin:8px 8px 8px 0;border:1px solid #111;border-radius:8px;background:#111;color:#fff}
+button.secondary{background:#fff;color:#111}
+button:disabled{opacity:.45;cursor:default}
+.card{border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin:12px 0}
+.warn{border-left:5px solid #d97706;background:#fffbeb}.bad{border-left:5px solid #dc2626;background:#fef2f2}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #eee;padding:6px 8px;text-align:left;font-size:14px}
+.privacy{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px 16px}
+small{color:#666}
+</style>
+  <!-- shuka-analytics -->
+  <script defer src="/assets/v5-metrics.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab" data-domains="shukaplanet.com,www.shukaplanet.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="shukaBeforeSend" referrerpolicy="no-referrer"></script>
+  <!-- /shuka-analytics -->
+</head><body>
+<p><a href="/?utm_source=audit">← 数卡星球 AI 订阅比价</a></p>
+<h1>AI 订阅重复扣费侦探</h1>
+<p class="sub">ChatGPT 在网页、Apple、Google Play 是<b>三个独立账本</b>，在一边取消不会取消另一边，很多人就这样每月被扣两次。把账单导出来粘进来，这里帮你查：重复扣费、悄悄涨价、试用转正价、同月付了几个 AI。</p>
+<div class="privacy"><b>隐私口径：账单数据只在你的浏览器本地处理，零上传。</b>本页不需要连银行、不需要注册，解析和判定全部由你设备上的脚本完成，账单内容不会发送到本站或任何服务器，断网也能用。本站统计只记录页面访问和按钮步骤次数，不记录账单内容、金额或商户名。</div>
+<p><small>怎么导出账单：银行或信用卡 App 打开交易记录，导出 CSV，建议至少 3 个月。支持中、英、印尼、越南、西语表头。没账单在手边，先点「看示例」一键体验，示例是虚构数据。</small></p>
+<textarea id="in" placeholder="Date,Description,Amount&#10;2026-10-05,OPENAI *CHATGPT,-20.00&#10;..."></textarea>
+<p><input type="file" id="file" accept=".csv,.txt">
+<button id="go" type="button">开始体检</button><button id="demo" type="button" class="secondary">看示例</button>
+<button id="dl" type="button" class="secondary" disabled>下载结果 JSON</button></p>
+<div id="out"></div>
+<div class="card">
+<b>查完之后下一步</b><br>
+查出重复扣费，先保留一个账本，在另一个账本的平台里取消，再确认它不再续费。之后续费前先比价，或者给到期日设个提醒，避免下次又被自动扣款打个措手不及。<br>
+<a href="/?utm_source=audit"><b>看 AI 订阅今日比价 →</b></a>　·　<a href="/remind/?utm_source=audit"><b>设到期提醒 →</b></a>　·　<a href="/en/cancel-chatgpt-plus/?utm_source=audit"><b>英文版：三账本分别在哪取消 →</b></a>
+</div>
+<p><small>结果是提示不是定论：商店打包扣款（APPLE.COM/BILL 等）看不出具体是哪个 App，需到对应商店的订阅页逐个核对；金额按账单原币显示，不做汇率换算。利益披露：本站运营方自营 ChatGPT Plus ¥128/月有售，与本页承接链接存在利益关系，比价池中自营不置顶，价格以店铺页为准。本站非 OpenAI、Apple 或 Google 官方。</small></p>
+<script>
+// AI subscription double-billing detective — pure local logic, no network.
+// Works in browser (window.SubAudit) and Node (module.exports) for tests.
+(function (root) {
+  'use strict';
+
+  // Merchant descriptor -> {service, channel, ai}
+  // channel matters: web / apple / google are separate billing ledgers that
+  // do NOT cancel each other (OpenAI official double-charge article).
+  var RULES = [
+    // Channel-specific descriptors FIRST, else GOOGLE *CHATGPT is swallowed
+    // by the generic web rule and double-billing becomes invisible.
+    [/GOOGLE\s*\*\s*(CHATGPT|OPENAI)/i, 'ChatGPT', 'google', true],
+    [/GOOGLE\s*\*\s*(CLAUDE|ANTHROPIC)/i, 'Claude', 'google', true],
+    [/OPENAI|CHATGPT/i, 'ChatGPT', 'web', true],
+    [/ANTHROPIC|CLAUDE\.AI/i, 'Claude', 'web', true],
+    [/GOOGLE\s*\*\s*GEMINI|GEMINI\s*ADVANCED|GOOGLE\s*AI/i, 'Gemini', 'google', true],
+    [/GOOGLE\s*\*\s*YOUTUBE|YOUTUBE\s*PREMIUM/i, 'YouTube', 'google', false],
+    [/APPLE\.COM\/BILL|APPLE\s*SERVICES/i, 'Apple bundle (unknown app)', 'apple', false],
+    [/GOOGLE\s*PLAY|GOOGLE\s*\*/i, 'Google bundle (unknown app)', 'google', false],
+    [/CURSOR/i, 'Cursor', 'web', true],
+    [/GITHUB.*COPILOT|COPILOT/i, 'GitHub Copilot', 'web', true],
+    [/PERPLEXITY/i, 'Perplexity', 'web', true],
+    [/XAI|GROK/i, 'Grok', 'web', true],
+    [/MIDJOURNEY/i, 'Midjourney', 'web', true],
+    [/NOTION/i, 'Notion', 'web', false],
+    [/NETFLIX/i, 'Netflix', 'web', false],
+    [/SPOTIFY/i, 'Spotify', 'web', false],
+    [/MICROSOFT|MSFT/i, 'Microsoft 365/Copilot', 'web', true],
+  ];
+
+  var DATE_KEYS = ['date', 'transaction date', 'posting date', '日期', '交易日期', '记账日期', 'tanggal', 'ngày', 'ngay', 'fecha'];
+  var DESC_KEYS = ['description', 'merchant', 'payee', 'name', '描述', '商户', '摘要', '交易摘要', 'keterangan', 'uraian', 'mô tả', 'mo ta', 'descripción', 'descripcion', 'concepto'];
+  var AMT_KEYS = ['amount', 'charge', 'debit', '金额', '交易金额', '支出', 'jumlah', 'nominal', 'số tiền', 'so tien', 'importe', 'monto'];
+  var REFUND_RE = /refund|退款|返还|pengembalian|hoàn tiền|reembolso|reversal/i;
+
+  function splitCSVLine(line) {
+    var out = [], cur = '', q = false;
+    for (var i = 0; i < line.length; i++) {
+      var c = line[i];
+      if (q) {
+        if (c === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+        else if (c === '"') q = false;
+        else cur += c;
+      } else if (c === '"') q = true;
+      else if (c === ',' || c === ';' || c === '\t') { out.push(cur); cur = ''; }
+      else cur += c;
+    }
+    out.push(cur);
+    return out.map(function (s) { return s.trim(); });
+  }
+
+  function parseAmount(raw) {
+    if (raw == null) return NaN;
+    var s = String(raw).trim();
+    var neg = /^\(.*\)$/.test(s) || /-$/.test(s);
+    s = s.replace(/[¥$€£₫]|Rp|VND|CNY|USD|PHP|IDR/gi, '').replace(/[()]/g, '').trim();
+    // 1.234.567,89 (id/vi/es) vs 1,234.56 (en/zh)
+    if (/,\d{1,2}$/.test(s) && s.indexOf('.') !== -1) s = s.replace(/\./g, '').replace(',', '.');
+    else if (/,\d{1,2}$/.test(s) && (s.match(/,/g) || []).length === 1 && !/\.\d/.test(s)) s = s.replace(',', '.');
+    else s = s.replace(/,/g, '');
+    var n = parseFloat(s);
+    if (isNaN(n)) return NaN;
+    return neg ? -Math.abs(n) : n;
+  }
+
+  function parseDate(raw) {
+    if (!raw) return null;
+    var s = String(raw).trim();
+    var m = s.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    m = s.match(/(\d{1,2})[-/](\d{1,2})[-/](\d{4})/); // DD/MM/YYYY (id/vi/es) assumed
+    if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+    m = s.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    var d = new Date(s);
+    return isNaN(d) ? null : d;
+  }
+
+  function pickIndex(headers, keys) {
+    var lower = headers.map(function (h) { return h.toLowerCase().trim(); });
+    for (var i = 0; i < keys.length; i++) {
+      var idx = lower.indexOf(keys[i]);
+      if (idx !== -1) return idx;
+    }
+    for (var j = 0; j < lower.length; j++)
+      for (var k = 0; k < keys.length; k++)
+        if (lower[j].indexOf(keys[k]) !== -1) return j;
+    return -1;
+  }
+
+  // Returns [{date:Date, desc, amount(abs charge), rawAmount}]
+  function parseStatement(text) {
+    var lines = String(text || '').split(/\r?\n/).filter(function (l) { return l.trim(); });
+    if (!lines.length) return { rows: [], skipped: 0 };
+    var headers = splitCSVLine(lines[0]);
+    var di = pickIndex(headers, DATE_KEYS), mi = pickIndex(headers, DESC_KEYS), ai = pickIndex(headers, AMT_KEYS);
+    var start = 1;
+    if (di === -1 || mi === -1 || ai === -1) { di = 0; mi = 1; ai = 2; start = 0; } // headerless: date,desc,amount
+    var parsed = [], skipped = 0;
+    for (var i = start; i < lines.length; i++) {
+      var cols = splitCSVLine(lines[i]);
+      var date = parseDate(cols[di]), amt = parseAmount(cols[ai]), desc = cols[mi] || '';
+      if (!date || isNaN(amt) || amt === 0 || !desc || REFUND_RE.test(desc)) { skipped++; continue; }
+      parsed.push({ date: date, desc: desc, rawAmount: amt });
+    }
+    // Sign convention: if most rows negative, charges are negative; else positive.
+    var negCount = parsed.filter(function (r) { return r.rawAmount < 0; }).length;
+    var chargesNegative = negCount > parsed.length / 2;
+    var rows = parsed
+      .filter(function (r) { return chargesNegative ? r.rawAmount < 0 : r.rawAmount > 0; })
+      .map(function (r) { return { date: r.date, desc: r.desc, amount: Math.abs(r.rawAmount) }; });
+    return { rows: rows, skipped: skipped + (parsed.length - rows.length) };
+  }
+
+  function classify(desc) {
+    for (var i = 0; i < RULES.length; i++)
+      if (RULES[i][0].test(desc)) return { service: RULES[i][1], channel: RULES[i][2], ai: RULES[i][3] };
+    var cleaned = desc.toUpperCase().replace(/[^A-Z ]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 28);
+    return { service: cleaned || 'UNKNOWN', channel: 'web', ai: false };
+  }
+
+  function cadenceOf(dates) {
+    if (dates.length < 2) return 'single';
+    var gaps = [];
+    for (var i = 1; i < dates.length; i++) gaps.push((dates[i] - dates[i - 1]) / 86400000);
+    var med = gaps.slice().sort(function (a, b) { return a - b; })[Math.floor(gaps.length / 2)];
+    if (med >= 25 && med <= 35) return 'monthly';
+    if (med >= 350 && med <= 380) return 'yearly';
+    if (med >= 6 && med <= 8) return 'weekly';
+    if (med >= 84 && med <= 98) return 'quarterly';
+    return 'irregular';
+  }
+  var PER_YEAR = { monthly: 12, yearly: 1, weekly: 52, quarterly: 4, single: 0, irregular: 0 };
+
+  function monthKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+
+  function audit(text) {
+    var parsed = parseStatement(text);
+    var groups = {};
+    parsed.rows.forEach(function (r) {
+      var c = classify(r.desc);
+      var key = c.service + '|' + c.channel;
+      (groups[key] = groups[key] || { service: c.service, channel: c.channel, ai: c.ai, charges: [] })
+        .charges.push({ date: r.date, amount: r.amount, desc: r.desc });
+    });
+    var subs = Object.values(groups).map(function (g) {
+      g.charges.sort(function (a, b) { return a.date - b.date; });
+      var dates = g.charges.map(function (c) { return c.date; });
+      var cadence = cadenceOf(dates);
+      var last = g.charges[g.charges.length - 1];
+      return {
+        service: g.service, channel: g.channel, ai: g.ai, cadence: cadence,
+        count: g.charges.length, lastAmount: last.amount,
+        lastDate: last.date.toISOString().slice(0, 10),
+        months: Array.from(new Set(dates.map(monthKey))),
+        annualized: Math.round(last.amount * (PER_YEAR[cadence] || 0) * 100) / 100,
+        charges: g.charges.map(function (c) { return { date: c.date.toISOString().slice(0, 10), amount: c.amount }; }),
+      };
+    }).sort(function (a, b) { return b.annualized - a.annualized; });
+
+    var findings = [];
+    // 1) Same service billed via 2+ channels in overlapping months = double-billing suspect
+    var byService = {};
+    subs.forEach(function (s) { (byService[s.service] = byService[s.service] || []).push(s); });
+    Object.keys(byService).forEach(function (svc) {
+      var list = byService[svc];
+      if (list.length < 2 || /bundle/.test(svc)) return;
+      var overlap = list[0].months.filter(function (m) {
+        return list.slice(1).some(function (s) { return s.months.indexOf(m) !== -1; });
+      });
+      if (overlap.length) findings.push({
+        type: 'duplicate_channel', service: svc, months: overlap,
+        channels: list.map(function (s) { return s.channel; }),
+        wastePerYear: Math.round(Math.min.apply(null, list.map(function (s) { return s.annualized; })) * 100) / 100,
+        action: 'Web/Apple/Google 是三个独立账本，取消一个不会取消另一个。保留一个，在另一个的平台里取消（Apple: 设置→订阅；Google: Play→订阅；Web: chatgpt.com 设置→账单）。',
+      });
+    });
+    // 2) Price hikes
+    subs.forEach(function (s) {
+      for (var i = 1; i < s.charges.length; i++) {
+        var prev = s.charges[i - 1].amount, cur = s.charges[i].amount;
+        if (prev > 1 && cur > prev * 1.03 && cur - prev > 0.5) {
+          findings.push({ type: 'price_hike', service: s.service, channel: s.channel,
+            from: prev, to: cur, pct: Math.round((cur / prev - 1) * 1000) / 10, date: s.charges[i].date,
+            action: '涨价已自动扣款，核对是否仍值得续。' });
+          break;
+        }
+      }
+      // 3) Trial conversion: tiny first charge then full price
+      if (s.charges.length >= 2 && s.charges[0].amount <= 1 && s.charges[1].amount > 5)
+        findings.push({ type: 'trial_converted', service: s.service, channel: s.channel,
+          first: s.charges[0].amount, then: s.charges[1].amount,
+          action: '疑似免费/低价试用已转正价，确认是不是你主动续的。' });
+      // 4) Opaque store bundle
+      if (/bundle/.test(s.service) && s.count >= 2)
+        findings.push({ type: 'opaque_bundle', service: s.service, channel: s.channel, count: s.count,
+          lastAmount: s.lastAmount,
+          action: '账单只写商店名、看不出是哪个 App。到对应商店的订阅页逐个核对，里面可能藏着已不用的订阅。' });
+    });
+    // 5) Overlapping AI assistants in same month
+    var aiByMonth = {};
+    subs.filter(function (s) { return s.ai; }).forEach(function (s) {
+      s.months.forEach(function (m) { (aiByMonth[m] = aiByMonth[m] || new Set()).add(s.service); });
+    });
+    Object.keys(aiByMonth).sort().forEach(function (m) {
+      if (aiByMonth[m].size >= 3) findings.push({
+        type: 'ai_overlap', month: m, services: Array.from(aiByMonth[m]),
+        action: '同月同时付 3 个以上 AI 助手。不是说必须砍，但值得问一句：每个都每周在用吗？' });
+    });
+
+    return {
+      rowsParsed: parsed.rows.length, rowsSkipped: parsed.skipped,
+      subscriptions: subs, findings: findings,
+      totalAnnualized: Math.round(subs.reduce(function (a, s) { return a + s.annualized; }, 0) * 100) / 100,
+      aiAnnualized: Math.round(subs.filter(function (s) { return s.ai; })
+        .reduce(function (a, s) { return a + s.annualized; }, 0) * 100) / 100,
+    };
+  }
+
+  var api = { parseStatement: parseStatement, parseAmount: parseAmount, parseDate: parseDate, classify: classify, audit: audit };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.SubAudit = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+var SAMPLE_CSV = "Date,Description,Amount\n2026-09-05,OPENAI *CHATGPT SUBSCRIPTION,-20.00\n2026-10-05,OPENAI *CHATGPT SUBSCRIPTION,-20.00\n2026-11-05,OPENAI *CHATGPT SUBSCRIPTION,-20.00\n2026-10-12,GOOGLE *CHATGPT,-20.00\n2026-11-12,GOOGLE *CHATGPT,-20.00\n2026-12-12,GOOGLE *CHATGPT,-20.00\n2026-09-08,ANTHROPIC CLAUDE.AI,-20.00\n2026-10-08,ANTHROPIC CLAUDE.AI,-20.00\n2026-11-08,ANTHROPIC CLAUDE.AI,-22.00\n2026-09-15,GOOGLE *GEMINI,-19.99\n2026-10-15,GOOGLE *GEMINI,-19.99\n2026-11-15,GOOGLE *GEMINI,-19.99\n2026-09-20,APPLE.COM/BILL,-9.99\n2026-10-20,APPLE.COM/BILL,-9.99\n2026-11-20,APPLE.COM/BILL,-12.99\n2026-10-01,CURSOR,-0.50\n2026-11-01,CURSOR,-20.00\n2026-11-03,SUPERMARKET GROCERY,-43.21\n2026-11-09,OPENAI REFUND,20.00\n";
+var last = null;
+function trackStep(name){ try{ if(window.umami && window.umami.track) window.umami.track(name); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(r){
+  last=r; document.getElementById('dl').disabled=false;
+  var h='<div class="card"><b>体检结果</b>：解析 '+r.rowsParsed+' 笔扣款（跳过 '+r.rowsSkipped+' 行），识别 '+r.subscriptions.length+' 个订阅，年化总支出约 <b>'+r.totalAnnualized+'</b>，其中 AI 订阅约 <b>'+r.aiAnnualized+'/年</b>（币种按账单原币，不换算）。</div>';
+  var names={duplicate_channel:'疑似重复扣费',price_hike:'悄悄涨价',trial_converted:'试用已转正价',opaque_bundle:'商店打包扣款看不出是啥',ai_overlap:'同月多个 AI 在付费'};
+  if(!r.findings.length)h+='<div class="card">没查出重复扣费、涨价或试用转正。账单月份太少时查不全，建议用 3 个月以上账单。</div>';
+  r.findings.forEach(function(f){
+    h+='<div class="card '+(f.type==='duplicate_channel'?'bad':'warn')+'"><b>'+names[f.type]+'</b> ';
+    if(f.type==='duplicate_channel')h+=esc(f.service)+' 同时在 '+f.channels.join(' + ')+' 扣款，重叠月份 '+f.months.join(', ')+'，多付的那份约 <b>'+f.wastePerYear+'/年</b>。';
+    if(f.type==='price_hike')h+=esc(f.service)+'（'+f.channel+'）'+f.from+' → '+f.to+'（+'+f.pct+'%，'+f.date+' 起）。';
+    if(f.type==='trial_converted')h+=esc(f.service)+' 首扣 '+f.first+' 后变为 '+f.then+'。';
+    if(f.type==='opaque_bundle')h+=esc(f.service)+' 已扣 '+f.count+' 次，最近 '+f.lastAmount+'。';
+    if(f.type==='ai_overlap')h+=f.month+' 同时付：'+f.services.map(esc).join('、')+'。';
+    h+='<br><small>'+esc(f.action)+'</small></div>';
+  });
+  h+='<table><tr><th>订阅</th><th>账本</th><th>周期</th><th>次数</th><th>最近一笔</th><th>年化</th></tr>';
+  r.subscriptions.forEach(function(s){h+='<tr><td>'+esc(s.service)+(s.ai?'（AI）':'')+'</td><td>'+s.channel+'</td><td>'+s.cadence+'</td><td>'+s.count+'</td><td>'+s.lastAmount+'（'+s.lastDate+'）</td><td>'+s.annualized+'</td></tr>'});
+  h+='</table>';
+  h+='<div class="card">下一步：<a href="/?utm_source=audit"><b>续费前先比价 →</b></a>　·　<a href="/remind/?utm_source=audit"><b>给到期日设提醒 →</b></a></div>';
+  document.getElementById('out').innerHTML=h;
+  trackStep('audit_result_shown');
+}
+document.getElementById('go').onclick=function(){
+  trackStep('audit_run');
+  render(SubAudit.audit(document.getElementById('in').value));
+};
+document.getElementById('demo').onclick=function(){
+  trackStep('audit_sample_click');
+  document.getElementById('in').value=SAMPLE_CSV;
+  render(SubAudit.audit(SAMPLE_CSV));
+};
+document.getElementById('file').onchange=function(e){
+  var f=e.target.files[0]; if(!f)return;
+  trackStep('audit_file_load');
+  f.text().then(function(t){document.getElementById('in').value=t; render(SubAudit.audit(t))});
+};
+document.getElementById('dl').onclick=function(){
+  trackStep('audit_download');
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));
+  a.download='subscription-audit.json'; a.click();
+};
+</script>
+<script defer src="/assets/market-v5.js"></script>
+</body></html>

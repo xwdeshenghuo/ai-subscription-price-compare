@@ -307,4 +307,8 @@
   <url><loc>https://shukaplanet.com/remind/privacy/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shukaplanet.com/self-deploy/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shukaplanet.com/verify/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shukaplanet.com/audit/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shukaplanet.com/bid/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://shukaplanet.com/merchant/feed-check/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shukaplanet.com/en/cancel-chatgpt-plus/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>

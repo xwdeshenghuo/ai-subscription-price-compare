@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI订阅出价墙（需求信号收集）· 数卡星球</title>
+<meta name="description" content="觉得标价贵？留下你愿意出的价格。同一规格凑满10人触发团信号，站方评估是否降价组团。这是需求信号收集，不承诺成交价、履约与时限，不收款。">
+<link rel="canonical" href="https://shukaplanet.com/bid/"><link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
+<meta property="og:site_name" content="数卡星球"><meta property="og:title" content="AI订阅出价墙（需求信号收集）">
+<meta property="og:description" content="留下你愿意出的价格，同规格凑满10人触发团信号。这是需求信号收集，不承诺成交价、履约与时限，不收款。"><meta property="og:type" content="website">
+<meta property="og:url" content="https://shukaplanet.com/bid/"><meta property="og:image" content="https://shukaplanet.com/assets/og-card.png">
+<style>body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#17202a;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:24px 18px 48px}h1{font-size:26px;margin:8px 0}h2{font-size:18px;margin:28px 0 8px}
+a{color:#0b5cad}.note{background:#f7fafc;border:1px solid #d9e2ec;border-radius:10px;padding:12px 16px}
+.card{border:1px solid #d9e2ec;border-radius:12px;padding:16px;margin:18px 0}
+label{display:block;margin:14px 0 4px;font-weight:600}
+input,select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d9e2ec;border-radius:8px;font-size:15px}
+button{margin-top:16px;padding:10px 20px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-size:15px;cursor:pointer}
+button.ghost{background:#fff;color:#0b5cad;border:1px solid #d9e2ec;margin-left:8px}
+.small{color:#52606d;font-size:13px}.err{color:#b91c1c}.ok{color:#047857}</style>
+  <!-- shuka-analytics -->
+  <script defer src="/assets/v5-metrics.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab" data-domains="shukaplanet.com,www.shukaplanet.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="shukaBeforeSend" referrerpolicy="no-referrer"></script>
+  <!-- /shuka-analytics -->
+</head>
+<body><div class="wrap">
+<p><a href="/">数卡星球</a> / 出价墙</p>
+<h1>AI 订阅出价墙</h1>
+<p>固定价店铺只看得见卖家标价，看不见「愿意出多少」的买家：觉得贵的人直接走掉，
+卖家不知道他愿意出 118 还是 90，也不知道有多少个这样的人。
+出价墙把这部分需求变成可数的信号，凑满人数，站方才有依据评估降价组团。</p>
+<div class="note"><ul style="margin:0;padding-left:20px">
+<li><strong>这是需求信号收集，不是下单</strong>：不收款、不预订、<strong>不承诺成交价、履约与时限</strong>。</li>
+<li>规则：同一规格下，愿意出某个价格或更高的人数<strong>达到 10 人</strong>，触发团信号；
+触发后<strong>是否降价组团、降到多少、何时开团，由站方评估决定</strong>，不保证降价。</li>
+<li>出价低于现行售价<strong>不保证成交</strong>；想现在就买，请直接看比价或购买入口。</li>
+<li>本站同时经营自营店：ChatGPT Plus 本人账号直充（质保30天）自营当前售价 <strong>¥128</strong>，
+已披露，自营报价在比价池中不置顶、不加分，价格以店铺页为准。</li>
+</ul></div>
+
+<div class="card">
+<h2 style="margin-top:0">留下你的出价</h2>
+<p class="small"><strong>当前为信号收集测试期</strong>：本站后端存储尚未开通，你的出价<strong>只保存在你自己的浏览器里，不上传</strong>，
+站方看不到你的个人出价与联系方式；我们只能通过匿名统计看到出价区间的计数（例如有多少人出价落在 100 到 110 元区间），
+不含精确金额与联系方式。想让站方明确知道你的需求，请走
+<a href="/submit/">站内提交通道</a>或 <a href="https://t.me/wzrjjl" target="_blank" rel="noopener">Telegram 频道</a>留言。
+本页不预置任何出价与人数，墙面计数从 0 开始、只显示你本机的记录，不代表全站人数。</p>
+<form id="bid-form" novalidate>
+<label for="spec">产品规格（锁规格，不同规格分开计数，不混比）</label>
+<select id="spec">
+<option value="plus-direct-30d">ChatGPT Plus 本人账号直充 · 质保30天</option>
+<option value="plus-finished-30d">ChatGPT Plus 成品账号 · 质保30天</option>
+<option value="claude-pro-direct-30d">Claude Pro 本人账号直充 · 质保30天</option>
+</select>
+<p class="small" id="spec-note"></p>
+<label for="price">你的出价（元，愿意为该规格支付的最高价）</label>
+<input type="number" id="price" min="1" max="10000" step="1" placeholder="例如 118">
+<label for="days">出价有效期</label>
+<select id="days"><option value="7">7 天</option><option value="14" selected>14 天</option><option value="30">30 天</option></select>
+<label for="contact">联系方式（可选，测试期不上传）</label>
+<input type="text" id="contact" autocomplete="off" placeholder="可留空；测试期只存本机，站方看不到，请勿填敏感信息">
+<p class="small">联系方式字段为后续开通后端时预留的设计：届时只用于团信号触发后的通知。
+当前测试期填写与否不影响信号计数，留空完全可以。</p>
+<p id="msg" aria-live="polite"></p>
+<button type="submit" id="submit">提交出价信号</button>
+<button type="button" class="ghost" id="clear">清空本机记录</button>
+</form>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">你本机的出价记录</h2>
+<div id="mine"><p class="small">暂无记录（计数从 0 开始）。</p></div>
+<p class="small">同一规格在本机只保留最新一条有效出价，新出价顶替旧的，避免重复计数。
+全站同规格人数需后端开通后才有汇总，测试期不显示全站人数，更不会编造。</p>
+</div>
+
+<h2>现在就能买的</h2>
+<p>出价是等信号，买现货不用等：先<a href="/products/chatgpt-plus/">看 ChatGPT Plus 今日比价</a>，
+或<a href="/">回比价首页看全部报价</a>。数卡星球自营 Plus 当前售价 ¥128（本人账号直充，质保30天）：
+<a href="https://www.16688.com.cn/goods/G36650209" target="_blank" rel="noopener">自营购买入口</a>，价格以店铺页为准。</p>
+<p>不想错过到期与降价：<a href="/remind/">到期提醒</a>（日历提醒本地生成，不用留邮箱）。
+商家想认领或自检价格 feed：<a href="/merchant/">商家认领</a> · <a href="/merchant/feed-check/">feed 免费自检</a>。</p>
+<p class="small">© 2026 数卡星球 Shuka Planet · 价格与库存以商家原页面为准 · 本站与 OpenAI、Anthropic 等厂商无隶属关系</p>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function track(name) { try { if (window.umami && window.umami.track) window.umami.track(name); } catch (e) {} }
+  var SPECS = {
+    "plus-direct-30d": { label: "ChatGPT Plus 本人账号直充 · 质保30天",
+      note: "自营当前售价 ¥128（已披露）。2026年12月30日比价池同规格快照：最低标价 ¥107；" +
+        "低于最低标价 60%（约 ¥64）的出价按防刷规则拒绝。快照会过时，实时标价看比价页。",
+      floor: 64 },
+    "plus-finished-30d": { label: "ChatGPT Plus 成品账号 · 质保30天",
+      note: "成品账号与本人账号直充是不同规格，分开计数。实时标价看比价页，本规格暂无自营售价公示。",
+      floor: 1 },
+    "claude-pro-direct-30d": { label: "Claude Pro 本人账号直充 · 质保30天",
+      note: "实时标价看比价页，本规格暂无自营售价公示。", floor: 1 }
+  };
+  var KEY = "shuka-bidwall-local-v1";
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; }
+  }
+  function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+  function band(p) {
+    if (p < 90) return "bid_band_lt90";
+    if (p < 100) return "bid_band_90_100";
+    if (p < 110) return "bid_band_100_110";
+    if (p < 120) return "bid_band_110_120";
+    if (p <= 128) return "bid_band_120_128";
+    return "bid_band_gt128";
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function renderMine() {
+    var now = Date.now();
+    var list = load().filter(function (b) { return b.expiresAt > now; });
+    save(list);
+    if (!list.length) {
+      $("mine").innerHTML = "<p class=\"small\">暂无记录（计数从 0 开始）。</p>";
+      return;
+    }
+    var html = "<p>本机有效出价 " + list.length + " 条（只代表这台设备，不是全站人数）：</p><ul style=\"padding-left:20px\">";
+    list.forEach(function (b) {
+      html += "<li>" + esc(SPECS[b.spec] ? SPECS[b.spec].label : b.spec) + " · 出价 ¥" + esc(b.price) +
+        " · 有效期至 " + esc(new Date(b.expiresAt).toISOString().slice(0, 10)) + "</li>";
+    });
+    $("mine").innerHTML = html + "</ul>";
+  }
+  function specNote() { $("spec-note").textContent = SPECS[$("spec").value].note; }
+  $("spec").addEventListener("change", function () { track("bid_spec_select"); specNote(); });
+  specNote(); renderMine();
+  $("clear").onclick = function () {
+    save([]); renderMine();
+    $("msg").className = "ok"; $("msg").textContent = "本机记录已清空。";
+  };
+  $("bid-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    track("bid_submit_attempt");
+    var spec = $("spec").value;
+    var price = Number($("price").value);
+    var days = Number($("days").value);
+    var msg = $("msg");
+    if (!price || price <= 0 || price > 10000) {
+      msg.className = "err"; msg.textContent = "请填一个合理的出价金额（元）。"; return;
+    }
+    if (price < SPECS[spec].floor) {
+      msg.className = "err";
+      msg.textContent = "出价 ¥" + price + " 低于防刷下限 ¥" + SPECS[spec].floor + "，已拒绝。想清楚再出一个真实价格。";
+      return;
+    }
+    var list = load().filter(function (b) { return b.spec !== spec; });
+    list.push({ spec: spec, price: price,
+      contact: $("contact").value.trim(),
+      createdAt: Date.now(), expiresAt: Date.now() + days * 86400000 });
+    save(list);
+    track(band(price));
+    renderMine();
+    msg.className = "ok";
+    msg.textContent = "已记录到本机：规格「" + SPECS[spec].label + "」，出价 ¥" + price + "，有效期 " + days + " 天。" +
+      "再提醒一次：测试期不上传，站方只看到匿名区间计数；不承诺成交价、履约与时限，" +
+      "同规格达到 10 人触发团信号后，是否降价组团由站方评估决定。";
+  });
+})();
+</script>
+<script defer src="/assets/market-v5.js"></script></body></html>

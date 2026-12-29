@@ -238,6 +238,10 @@ def render_index(merchants, fetched_at, claimed):
 <li>报价错了走<a href="/submit/">纠错通道</a>附公开证据，我们核对后修正采集口径。</li>
 <li>本站同时经营自营店（目录中标注「自营」），自营报价不置顶、不加分，与其他商家同一口径。</li>
 </ul></div>
+<h2>免费 feed 自检（不用认领也能用）</h2>
+<p>把你的报价 feed（JSON 或 CSV）粘贴到<a href="/merchant/feed-check/">feed 自检页</a>，立刻得到逐行 errors/warnings：
+商品级购买链接、价格、交付模式、质保口径是否齐全。纯浏览器本地运行、不上传；
+自检不承诺排名与流量，认领不加分口径不变；本站自营店同标准自检，结果照实公示在自检页。</p>
 <h2>怎么认领（三步）</h2>
 <ol>
 <li>在下方目录找到你的店，打开商家页；</li>
@@ -279,7 +283,7 @@ def generate(data, base="."):
             os.remove(os.path.join(badge_dir, name))
     for name in os.listdir(page_dir):
         path = os.path.join(page_dir, name)
-        if os.path.isdir(path) and name not in live:
+        if os.path.isdir(path) and name not in live and name not in ("feed-check",):  # feed-check为手工工具页,非商家目录,日更勿删
             shutil.rmtree(path)
     for m in merchants:
         with open(os.path.join(badge_dir, m["slug"] + ".json"), "w", encoding="utf-8") as f:

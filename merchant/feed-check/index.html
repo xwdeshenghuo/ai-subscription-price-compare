@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>商家 feed 免费自检 · 数卡星球</title>
+<meta name="description" content="AI订阅商家价格库存 feed 免费自检：粘贴 JSON 或 CSV，本地检查必填字段、占位价、库存、链接、新鲜度与质保标注。不上传数据，认领不加分，不承诺排名与流量。">
+<link rel="canonical" href="https://shukaplanet.com/merchant/feed-check/"><link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
+<meta property="og:site_name" content="数卡星球"><meta property="og:title" content="商家 feed 免费自检">
+<meta property="og:description" content="粘贴价格库存 feed，本地自检字段、占位价、库存、链接与新鲜度。不上传数据，认领不加分，不承诺排名与流量。"><meta property="og:type" content="website">
+<meta property="og:url" content="https://shukaplanet.com/merchant/feed-check/"><meta property="og:image" content="https://shukaplanet.com/assets/og-card.png">
+<style>body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#17202a;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 48px}h1{font-size:26px;margin:8px 0}h2{font-size:18px;margin:28px 0 8px}
+a{color:#0b5cad}code,pre{background:#f0f4f8;border-radius:6px}code{padding:1px 5px}pre{padding:14px;overflow-x:auto;font-size:13px}
+.note{background:#f7fafc;border:1px solid #d9e2ec;border-radius:10px;padding:12px 16px}
+button{padding:8px 16px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-size:15px;cursor:pointer}
+button.ghost{background:#fff;color:#0b5cad;border:1px solid #d9e2ec}</style>
+  <!-- shuka-analytics -->
+  <script defer src="/assets/v5-metrics.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab" data-domains="shukaplanet.com,www.shukaplanet.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="shukaBeforeSend" referrerpolicy="no-referrer"></script>
+  <!-- /shuka-analytics -->
+</head>
+<body><div class="wrap">
+<p><a href="/">数卡星球</a> / <a href="/merchant/">商家认领</a> / feed 自检</p>
+<h1>商家 feed 免费自检</h1>
+<!--FC-SECTION-START-->
+<style>
+.fc-box{border:1px solid #d9e2ec;border-radius:12px;padding:16px;margin:18px 0}
+.fc-box textarea{width:100%;min-height:150px;box-sizing:border-box;padding:10px;border:1px solid #d9e2ec;border-radius:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.fc-box input[type=url]{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d9e2ec;border-radius:8px;font-size:14px;margin:6px 0}
+.fc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.fc-verdict{font-size:18px;font-weight:700;padding:10px 14px;border-radius:10px;margin:12px 0}
+.fc-pass{background:#ecfdf5;border:1px solid #a7f3d0}.fc-warn{background:#fffbeb;border:1px solid #fde68a}.fc-fail{background:#fef2f2;border:1px solid #fecaca}
+.fc-item{border-top:1px solid #e5e7eb;padding:8px 0;font-size:14px}
+.fc-err{color:#b91c1c}.fc-warn-t{color:#b45309}.fc-small{color:#52606d;font-size:13px}
+.fc-box button{padding:8px 16px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-size:15px;cursor:pointer}
+.fc-box button.ghost{background:#fff;color:#0b5cad;border:1px solid #d9e2ec}
+.fc-box .note{background:#f7fafc;border:1px solid #d9e2ec;border-radius:10px;padding:12px 16px}
+</style>
+<section class="fc-box" id="feedcheck">
+<h2 style="margin-top:0">价格库存 feed 自检（免费，本地运行）</h2>
+<p>把你的价格库存 feed 粘贴进来，立即检查必填字段、占位价、库存、购买链接、新鲜度与质保标注。
+检查全部在你的浏览器本地完成，<strong>不上传到本站服务器</strong>，我们看不到你粘贴的内容。</p>
+<div class="note"><ul style="margin:0;padding-left:20px">
+<li><strong>免费自检</strong>，不用认领、不用注册，任何商家都能用。</li>
+<li>自检通过<strong>不承诺排名、曝光或流量</strong>；<strong>认领不加分</strong>，比价排名只按公开报价价格。</li>
+<li>自检只核字段、新鲜度、链接格式与池内价一致性，不核货源授权、封号风险与质保兑现。</li>
+<li>本站自营店与所有商家用同一套标准：2026年12月30日自营条目自检结果为提醒级（warn），
+0 个错误、2 项提醒（库存为空、更新时间约49小时未更新），不是满分，照实公示。</li>
+</ul></div>
+<p class="fc-small">支持 JSON（数组，或含 items 数组的对象；兼容本站 prices.json 字段名）与 CSV。
+每行建议含 product、price、currency、stock、url、updated_at、warranty；
+购买链接请给商品级 https 链接，不要多件商品共用店铺首页链接。</p>
+<label for="fc-input"><strong>粘贴 feed 内容</strong></label>
+<textarea id="fc-input" placeholder="把 JSON 或 CSV 粘贴到这里"></textarea>
+<div class="fc-row">
+<button type="button" id="fc-run">开始自检</button>
+<button type="button" class="ghost" id="fc-own">载入自营示例（2026年12月30日快照）</button>
+<label class="fc-small"><input type="checkbox" id="fc-pool" checked> 与比价池同链接价格交叉核对（偏差超过2%报错）</label>
+</div>
+<label for="fc-url"><strong>或填 feed 的 https 地址尝试抓取</strong></label>
+<input type="url" id="fc-url" placeholder="https://你的域名/feed.json">
+<div class="fc-row"><button type="button" class="ghost" id="fc-fetch">抓取并自检</button>
+<span class="fc-small">抓取由你的浏览器直接向该地址发起；若对方站点未开放跨域（CORS），浏览器会拦截，
+届时请打开该地址复制全文，改用上面的粘贴方式。</span></div>
+<div id="fc-out" aria-live="polite"></div>
+</section>
+<script src="/merchant/feed-check/feedcheck.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function track(name) { try { if (window.umami && window.umami.track) window.umami.track(name); } catch (e) {} }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  var OWN_SAMPLE = JSON.stringify({ items: [{
+    product: "Plus 1个月|本人账号直充，质保30天", price: 128, currency: "CNY", stock: "",
+    url: "https://www.16688.com.cn/goods/G36650209", refreshed: "2026-12-28", warranty: "30天"
+  }] }, null, 1);
+  $("fc-own").onclick = function () {
+    $("fc-input").value = OWN_SAMPLE;
+    $("fc-out").innerHTML = "<p class=\"fc-small\">已载入自营示例：这是2026年12月30日的快照数据，" +
+      "更新时间距今越久越会触发新鲜度提醒甚至报错，这正是自检规则本身，自营不例外。点「开始自检」看结果。</p>";
+  };
+  function render(rep, poolNote) {
+    var label = { pass: "通过（pass）", warn: "提醒级（warn）：无错误，有提醒项",
+      fail: "未通过（fail）：先修复错误项" }[rep.verdict];
+    var html = "<div class=\"fc-verdict fc-" + rep.verdict + "\">" + label +
+      " · 共 " + rep.rows + " 行 · 错误 " + rep.errors + " 项 · 提醒 " + rep.warnings + " 项</div>";
+    if (poolNote) html += "<p class=\"fc-small\">" + esc(poolNote) + "</p>";
+    rep.items.forEach(function (it) {
+      if (!it.errors.length && !it.warnings.length) return;
+      html += "<div class=\"fc-item\"><strong>第 " + (it.row + 1) + " 行</strong> " + esc(it.product || "（无 product）") + "<ul style=\"margin:4px 0;padding-left:20px\">";
+      it.errors.forEach(function (m) { html += "<li class=\"fc-err\">错误：" + esc(m) + "</li>"; });
+      it.warnings.forEach(function (m) { html += "<li class=\"fc-warn-t\">提醒：" + esc(m) + "</li>"; });
+      html += "</ul></div>";
+    });
+    if (rep.verdict === "pass") html += "<p>全部行无错误无提醒。提醒一句：自检通过不代表排名或流量承诺，认领也不加分。</p>";
+    html += "<p class=\"fc-small\">" + esc(rep.note) + "。链接可达性未在浏览器端探测，只查了格式。</p>";
+    $("fc-out").innerHTML = html;
+  }
+  function runCheck(text) {
+    track("feedcheck_run");
+    var rows;
+    try {
+      rows = window.FeedCheck.loadFeed(text);
+    } catch (e) {
+      track("feedcheck_fail");
+      $("fc-out").innerHTML = "<div class=\"fc-verdict fc-fail\">解析失败</div><p>" + esc(e.message) +
+        "</p><p class=\"fc-small\">请确认粘贴的是完整 JSON（数组或含 items 数组）或带表头的 CSV。</p>";
+      return;
+    }
+    var finish = function (poolByUrl, poolNote) {
+      var rep = window.FeedCheck.checkFeed(rows, { poolByUrl: poolByUrl });
+      if (rep.verdict === "pass") track("feedcheck_pass");
+      else if (rep.verdict === "fail") track("feedcheck_fail");
+      render(rep, poolNote);
+    };
+    if ($("fc-pool").checked) {
+      fetch("/api/prices.json").then(function (r) { return r.json(); }).then(function (d) {
+        var pool = {};
+        (d.items || []).forEach(function (it) {
+          if (it.url && it.price !== null && it.price !== undefined) pool[it.url] = Number(it.price);
+        });
+        finish(pool, "已与比价池同链接价格交叉核对（池内价为本站最近一次采集，可能与你刚改的价格有时间差）。");
+      }).catch(function () {
+        finish({}, "比价池价格本次没取到，已跳过交叉核对，其余检查照常。");
+      });
+    } else {
+      finish({}, "已按你的选择跳过与比价池的交叉核对。");
+    }
+  }
+  $("fc-run").onclick = function () {
+    var text = $("fc-input").value.trim();
+    if (!text) {
+      $("fc-out").innerHTML = "<p class=\"fc-err\">先粘贴 feed 内容，或点「载入自营示例」试一下。</p>";
+      return;
+    }
+    runCheck(text);
+  };
+  $("fc-fetch").onclick = function () {
+    var url = $("fc-url").value.trim();
+    if (!/^https:\/\//.test(url)) {
+      $("fc-out").innerHTML = "<p class=\"fc-err\">请填 https 开头的 feed 地址。</p>";
+      return;
+    }
+    $("fc-out").innerHTML = "<p>正在由你的浏览器抓取……</p>";
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function (text) {
+      $("fc-input").value = text;
+      runCheck(text);
+    }).catch(function (e) {
+      $("fc-out").innerHTML = "<div class=\"fc-verdict fc-fail\">抓取失败</div>" +
+        "<p>浏览器没能读到这个地址（" + esc(e.message) + "）。最常见原因是对方站点未开放跨域（CORS）" +
+        "或地址不可达，这不代表你的 feed 有问题。</p>" +
+        "<p>改用粘贴方式：用浏览器打开该地址，复制全文，粘贴到上面的输入框再点「开始自检」。" +
+        "若你是该站点运营者，可为 feed 地址加跨域响应头 Access-Control-Allow-Origin 后再试。</p>";
+    });
+  };
+})();
+</script>
+<!--FC-SECTION-END-->
+<h2>自检查什么</h2>
+<p>必填字段是否齐全；价格是否落在合理区间（低于1元或高于10万元按占位价或单位错误报错）；
+库存是否为空、为零、为负或只有定性词；购买链接是否为商品级 https 链接；是否有重复行；
+更新时间是否新鲜（超过24小时提醒、超过72小时报错）；质保是否注明；
+可选与比价池同链接价格交叉核对（偏差超过2%报错）。</p>
+<h2>之后呢</h2>
+<p>想认领自己的商家页、领取实时价格徽章，去<a href="/merchant/">商家认领页</a>；
+报价被采集错了，走<a href="/submit/">纠错通道</a>附公开证据。
+再说一遍口径：免费自检，不承诺排名与流量，认领不加分，自营同标准。</p>
+<p>© 2026 数卡星球 Shuka Planet · 价格与库存以商家原页面为准 · 本站与各产品厂商无隶属关系</p>
+</div><script defer src="/assets/market-v5.js"></script></body></html>

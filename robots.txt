@@ -1,28 +1,140 @@
-# 搜索与 AI 引用爬虫明确放行(GEO:让 AI 回答时能引用本站报价与排障页);
-# 所有 UA 共用一组规则,避免具名组覆盖 * 组后丢失参数防重 Disallow。
+# 数卡星球 shukaplanet.com robots.txt
+# 逐爬虫具名规则(2026-12-30 精细化): 具名组会覆盖 * 组,
+# 故每个放行组都自带站内筛选/搜索参数防重三条 Disallow。
+# 推广参数不屏蔽: 让搜索引擎抓到页面 canonical 后归一到干净 URL,
+# 避免被屏蔽的带参 URL 被单独收录成无内容条目(2026-12-28 修正, 勿回退)。
+
+# ---- 通用组: 未具名的爬虫(含未单列的 AI 爬虫)默认放行 ----
 User-agent: *
-User-agent: OAI-SearchBot
-User-agent: ChatGPT-User
-User-agent: PerplexityBot
-User-agent: Perplexity-User
-User-agent: Claude-SearchBot
-User-agent: ClaudeBot
-User-agent: CCBot
-User-agent: Bingbot
-User-agent: Google-Extended
-User-agent: Googlebot
-User-agent: GPTBot
-User-agent: DeepSeekBot
-User-agent: Bytespider
-User-agent: Baiduspider
-User-agent: Sogou web spider
-User-agent: YisouSpider
-Allow: /
-# 仅屏蔽站内筛选/搜索参数的重复页;utm_/ref 推广参数不屏蔽,
-# 让搜索引擎抓到页面 canonical 后归一到干净 URL,避免被 robots 屏蔽的
-# 带参 URL 被单独收录成无内容条目(Search Console 2026-12-28 报警)。
 Disallow: /*?q=
 Disallow: /*?sort=
 Disallow: /*?tags=
+Allow: /
+
+# ---- AI 搜索引用型: 放行且不设 Crawl-delay, 报价日更需被及时抓取引用(GEO) ----
+User-agent: OAI-SearchBot
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Allow: /
+
+User-agent: ChatGPT-User
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Allow: /
+
+User-agent: PerplexityBot
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Allow: /
+
+User-agent: Perplexity-User
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Allow: /
+
+User-agent: Claude-SearchBot
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Allow: /
+
+# ---- AI 训练/通用型: 放行核心页(公开报价无版权资产损失, 进语料利品牌与 GEO);
+#      设 Crawl-delay 限速防抓取压力(Google-Extended 是权限令牌非真实抓取器, 不设 delay) ----
+User-agent: GPTBot
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Allow: /
+Crawl-delay: 5
+
+User-agent: ClaudeBot
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Allow: /
+Crawl-delay: 5
+
+User-agent: CCBot
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Allow: /
+Crawl-delay: 5
+
+User-agent: Google-Extended
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Allow: /
+
+User-agent: Bytespider
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Allow: /
+Crawl-delay: 10
+
+User-agent: DeepSeekBot
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Allow: /
+Crawl-delay: 5
+
+# ---- 传统搜索引擎: 放行(Googlebot 不支持 Crawl-delay, 故全组不设) ----
+User-agent: Googlebot
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Allow: /
+
+User-agent: Bingbot
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Allow: /
+
+User-agent: Baiduspider
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Allow: /
+
+User-agent: Sogou web spider
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Allow: /
+
+User-agent: YisouSpider
+Disallow: /*?q=
+Disallow: /*?sort=
+Disallow: /*?tags=
+Allow: /
+
+# ---- 纯 SEO 扒站爬虫: 全站屏蔽, 防同行扒外链与关键词(对标 aitest123 做法) ----
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+LLM-Content: https://shukaplanet.com/llms.txt
 
 Sitemap: https://shukaplanet.com/sitemap.xml
