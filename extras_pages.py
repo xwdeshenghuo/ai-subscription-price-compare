@@ -249,12 +249,19 @@ a.download='renewal.ics';a.click();out.textContent='已生成 renewal.ics，导�
         ("Payment method not supported", "支付方式不被接受。换支持境外线上支付的卡，或走直充渠道。"),
         ("Payment was not approved（付款未获批准）", "只说明付款没完成，看不出是谁拒的。先查银行有没有记录，再查地区、卡片信息、3DS 验证和试用资格，详解见本站「付款未获批准」排障页。"),
         ("Too many subscriptions associated with this card or device / Device limit reached", "ChatGPT 自己的卡/设备限制，不是银行拒付。同一张卡关联太多订阅或同一设备用太多付费账号会触发；别为了腾名额先取消原订阅，取消后可能买不回来，详解见本站同名排障页。"),
+        # 中文故障词条（Gemini出稿 2026-12-30，事实底座为站内既有排障口径）
+        ("您无法购买所选的订阅内容", "Plus无法提前叠加，已有有效订阅充不进去，等掉回免费版再买。"),
+        ("订阅被撤销 / 变回免费版（掉订阅）", "先核对登录账号和到期日，留好截图联系原店铺按质保核查（不保封号）。"),
+        ("开通后没到账 / 套餐页仍显示免费版", "先查账号、套餐页及开通状态，切勿重复付款。"),
+        ("自动续费失败 / 付款方式被移除", "常见于付款方式失效，请更新支付方式或等到期后重新订阅。"),
+        ("账号已停用或受限（account deactivated / restricted）", "先走官方申诉渠道，代充质保通常不保封号。"),
+        ("无法完成购买，请稍后再试", "多为风控或地区支付问题，请停一段时间再试，切勿连刷换卡。"),
     ]
     err_html = "<table><tr><th>报错原文</th><th>什么意思 / 先查什么</th></tr>" + "".join(
         "<tr><td><code>%s</code></td><td>%s</td></tr>" % (esc(e), esc(x)) for e, x in errors) + "</table>"
-    page("guide/error-codes/", "ChatGPT 付款报错词典：英文报错对照与排查",
-         "card declined、insufficient funds、3DS、地区不支持等常见英文付款报错是什么意思、先查什么。数卡星球整理。",
-         TOOL_CSS + err_html + '<p>分步排查见<a href="../../posts/">排障文章</a>；付不了可选直充到自己账号，今日中位价 ¥%s，见<a href="../../#quotes">严选报价</a>。</p>' % st["warr_med"],
+    page("guide/error-codes/", "ChatGPT 付款与订阅故障报错词典：中英文报错对照与排查",
+         "card declined、insufficient funds、3DS、您无法购买所选的订阅内容、掉订阅、开通没到账等中英文报错是什么意思、先查什么。数卡星球整理。",
+         TOOL_CSS + err_html + '<p>分步排查见<a href="../../posts/">排障文章</a>；掉订阅见<a href="../chatgpt-plus-subscription-lost/">掉订阅怎么办</a>，没到账见<a href="../chatgpt-plus-not-activated/">开通没到账怎么办</a>，退款见<a href="../chatgpt-plus-refund/">退款怎么申请</a>；付不了可选直充到自己账号，今日中位价 ¥%s，见<a href="../../#quotes">严选报价</a>。</p>' % st["warr_med"],
          "../../")
     _write("docs/error-codes.md",
            "# ChatGPT 付款报错词典\n\n整理：数卡星球 https://shukaplanet.com/guide/error-codes/\n\n"

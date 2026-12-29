@@ -114,7 +114,53 @@ def classify(item):
     comparable = (delivery == DIRECT and cover not in ("未注明", "无质保", "1天", "24小时")
                   and "不退不换" not in t)
     evidence = "数卡星球自营" if own else "商品标题及规格"
+    # Field base (2026-12-30 peer crawl): delivery label, compensation grade and
+    # fee caliber are read only from explicit title/note wording; anything the
+    # listing does not state stays 未知 instead of being inferred from price.
+    text = _clean((item.get("title") or "") + " " + (item.get("note") or ""))
+    if "session" in text:
+        delivery_label = "卡密+Session兑换"
+    elif re.search(r"卡密|cdk|兑换码|激活码", text):
+        delivery_label = "卡密自助兑换"
+    elif delivery == DIRECT:
+        delivery_label = "本人账号直充"
+    elif delivery == FINISHED:
+        delivery_label = "成品账号交付"
+    elif delivery == CONDITIONAL:
+        delivery_label = "资格型商品"
+    elif delivery == CREDITS:
+        delivery_label = "额度包"
+    elif delivery == SHARED:
+        delivery_label = "共享账号"
+    else:
+        delivery_label = "未知"
+    if cover == "无质保" or re.search(r"掉订阅无售后|不补发|不退款", text):
+        compensation = "无质保/不赔付（商家标注）"
+    elif re.search(r"保封|质保封号|封号质保|封号包赔", text):
+        compensation = "保封号（商家标注）"
+    elif re.search(r"补时长|保满|补满", text):
+        compensation = "补时长（商家标注）"
+    elif "退差价" in text:
+        compensation = "掉订阅退差价（商家标注）"
+    elif cover not in ("未注明", "无质保"):
+        compensation = ("保掉订阅·封号不保（商家标注）" if re.search(r"封号(?:不保|不质保|无售后)|不保封号", text)
+                        else "保掉订阅（商家标注，封号口径未明）")
+    else:
+        compensation = "未知"
+    if re.search(r"免(?:支付)?手续费|手续费(?:我们出|商家出|全免)", text):
+        fee_note = "免手续费（商家标注）"
+    elif re.search(r"手续费(?:另计|自理|买家出)|另加手续费", text):
+        fee_note = "手续费另计（商家标注）"
+    elif "实付" in text:
+        fee_note = "标价为实付口径（商家标注）"
+    else:
+        fee_note = "实付口径未明，以下单页为准"
+    # Explicit listing fields (own/chain catalogs, hand-verified) win over derivation.
+    delivery_label = item.get("delivery_label") or delivery_label
+    compensation = item.get("compensation") or compensation
+    fee_note = item.get("fee_note") or fee_note
     return {"delivery": delivery, "warranty": cover, "direct": comparable, "evidence": evidence,
+            "delivery_label": delivery_label, "compensation": compensation, "fee_note": fee_note,
             "mode": "直充带质保" if comparable else "裸低价", "risk": RISKS[delivery],
             "verification": "站内台账" if own else "待核实" if delivery == UNKNOWN else "商家标注",
             "verified": False, "authorization": OWN_AUTH if own else PENDING, "authorized": False}
@@ -190,6 +236,8 @@ def _catalog(own):
                  requirement=r.get("requirement",conditions), fulfillment=r.get("fulfillment",category),
                  limits=r.get("limits",""), credentials_required=r.get("credentials_required",False),
                  usage_note=r.get("usage_note",""),
+                 delivery_label=r.get("delivery_label","未知"), compensation=r.get("compensation","未知"),
+                 fee_note=r.get("fee_note","实付口径未明，以下单页为准"),
                  highlights=[h for h in r.get("highlights",[]) if isinstance(h,str) and h.strip()],
                  conditions=conditions, stock=stock, stock_count=n, shop=own["shop"] if r else "",
                  url=r.get("url", ""), source="数卡星球自营" if r else "站内参考",

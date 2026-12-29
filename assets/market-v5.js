@@ -97,7 +97,8 @@
     $('#sheet-title').textContent=q.own?'自营报价':'报价详情';
     box.replaceChildren(tag('h3',q.own?'数卡星球自营 · ¥'+q.price:q.shop+' · ¥'+q.price),tag('p',q.title));
     const fields=tag('dl','');
-    const facts=[['交付方式',q.delivery],['商家标注质保',q.warranty],['库存',q.stock_text],
+    const facts=[['交付方式',q.delivery],['交付标签',q.delivery_label||'未知'],['赔付分级',q.compensation||'未知'],
+      ['实付口径',q.fee_note||'实付口径未明，以下单页为准'],['商家标注质保',q.warranty],['库存',q.stock_text],
       ['记录来源',(q.own?'数卡星球自营':'CardNav')+' / '+q.platform],['数据时间',(q.collected_at||'待核实').slice(0,16).replace('T',' ')],
       ['商品授权',q.authorization]];
     for (const [key,val] of facts){const d=tag('div','');d.append(tag('dt',key),tag('dd',val));fields.append(d)}

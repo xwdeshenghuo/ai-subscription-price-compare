@@ -410,6 +410,9 @@ def chain_store_items(category=None):
             "source": "shop_listing", "own": False, "url": row["url"],
             "refreshed": data.get("updated", ""), "product_id": row.get("category"),
             "note": row.get("note") or "",
+            "delivery_label": row.get("delivery_label") or "",
+            "compensation": row.get("compensation") or "",
+            "fee_note": row.get("fee_note") or "",
         })
     return items
 

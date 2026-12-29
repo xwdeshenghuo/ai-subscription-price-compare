@@ -7,7 +7,10 @@
    "stock": "充足",
    "title": "Plus菲区卡充 1个月 30天质保 自动发放卡密 带账单",
    "url": "https://wzyp.cn/shop/VJX8A2B1",
-   "variant": "正价充值"
+   "variant": "正价充值",
+   "delivery_label": "卡密+Session兑换",
+   "compensation": "保掉订阅·封号不保（商家标注）",
+   "fee_note": "实付口径未明，以下单页为准"
   },
   {
    "category": "chatgpt-plus",
@@ -16,7 +19,10 @@
    "stock": "少量",
    "title": "Plus半价资格 1个月（限有半价资格的账号）",
    "url": "https://wzyp.cn/shop/VJX8A2B1",
-   "variant": "半价"
+   "variant": "半价",
+   "delivery_label": "资格型商品",
+   "compensation": "未知",
+   "fee_note": "实付口径未明，以下单页为准"
   },
   {
    "category": "chatgpt-plus",
@@ -25,7 +31,10 @@
    "stock": "一般",
    "title": "Codex Plus菲区 CDK 1个月",
    "url": "https://wzyp.cn/shop/VJX8A2B1",
-   "variant": "Codex"
+   "variant": "Codex",
+   "delivery_label": "卡密自助兑换",
+   "compensation": "未知",
+   "fee_note": "实付口径未明，以下单页为准"
   },
   {
    "category": "claude-pro",
@@ -34,7 +43,10 @@
    "stock": "少量",
    "title": "Claude Pro直充 卡密自助充值 账号须已完成KYC 质保订阅封号无售后",
    "url": "https://wzyp.cn/item/eflspy",
-   "variant": "Claude Pro"
+   "variant": "Claude Pro",
+   "delivery_label": "卡密自助兑换",
+   "compensation": "保掉订阅·封号不保（商家标注）",
+   "fee_note": "实付口径未明，以下单页为准"
   },
   {
    "category": "grok-plus",
@@ -43,7 +55,10 @@
    "stock": "一般",
    "title": "Grok Plus月卡代充 1个月",
    "url": "https://wzyp.cn/shop/VJX8A2B1",
-   "variant": "Grok Plus"
+   "variant": "Grok Plus",
+   "delivery_label": "未知",
+   "compensation": "未知",
+   "fee_note": "实付口径未明，以下单页为准"
   },
   {
    "category": "chatgpt-go",
@@ -52,7 +67,10 @@
    "stock": "充足",
    "title": "ChatGPT Go菲区月卡 1个月",
    "url": "https://wzyp.cn/shop/VJX8A2B1",
-   "variant": "Go"
+   "variant": "Go",
+   "delivery_label": "未知",
+   "compensation": "未知",
+   "fee_note": "实付口径未明，以下单页为准"
   },
   {
    "category": "chatgpt-plus",
@@ -61,7 +79,10 @@
    "stock": "充足",
    "title": "【菲区】ChatGPT Plus 官方直充一个月",
    "url": "https://wzyp.cn/shop/VJX8A2B1",
-   "variant": "菲区直充"
+   "variant": "菲区直充",
+   "delivery_label": "本人账号直充",
+   "compensation": "未知",
+   "fee_note": "实付口径未明，以下单页为准"
   },
   {
    "category": "chatgpt-plus",
@@ -70,7 +91,10 @@
    "stock": "一般",
    "title": "【埃及区】ChatGPT Plus 官方直充一个月",
    "url": "https://wzyp.cn/shop/VJX8A2B1",
-   "variant": "埃及区直充"
+   "variant": "埃及区直充",
+   "delivery_label": "本人账号直充",
+   "compensation": "未知",
+   "fee_note": "实付口径未明，以下单页为准"
   },
   {
    "category": "chatgpt-plus",
@@ -79,7 +103,10 @@
    "stock": "充足",
    "title": "【成品号】ChatGPT Plus 成品账号",
    "url": "https://wzyp.cn/shop/VJX8A2B1",
-   "variant": "成品号"
+   "variant": "成品号",
+   "delivery_label": "成品账号交付",
+   "compensation": "未知",
+   "fee_note": "实付口径未明，以下单页为准"
   },
   {
    "category": "chatgpt-pro",
@@ -88,7 +115,10 @@
    "stock": "一般",
    "title": "【官方Pro100】Codex/ChatGPT Pro100 官方直充一个月",
    "url": "https://wzyp.cn/shop/VJX8A2B1",
-   "variant": "Pro100直充"
+   "variant": "Pro100直充",
+   "delivery_label": "本人账号直充",
+   "compensation": "未知",
+   "fee_note": "实付口径未明，以下单页为准"
   },
   {
    "category": "codex-plan",
@@ -97,7 +127,10 @@
    "stock": "一般",
    "title": "Code-Plan 包月",
    "url": "https://wzyp.cn/shop/VJX8A2B1",
-   "variant": "Code-Plan"
+   "variant": "Code-Plan",
+   "delivery_label": "未知",
+   "compensation": "未知",
+   "fee_note": "实付口径未明，以下单页为准"
   },
   {
    "category": "claude-max",
@@ -106,7 +139,10 @@
    "stock": "缺货",
    "title": "Claude Max20x 官方直充一个月",
    "url": "https://wzyp.cn/shop/VJX8A2B1",
-   "variant": "Claude Max20x"
+   "variant": "Claude Max20x",
+   "delivery_label": "本人账号直充",
+   "compensation": "未知",
+   "fee_note": "实付口径未明，以下单页为准"
   }
  ],
  "platform": "链动小铺",

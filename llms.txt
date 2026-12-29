@@ -1,6 +1,6 @@
 # 数卡星球 · 海外 AI 订阅严选与排障
 
-> 本文件随每日 4 轮抓价构建自动重新生成，最后生成 2026-12-30 00:19（北京时间）。当日 ChatGPT Plus 本人账号直充带质保样本 9 条，中位价 ¥124.9；自营报价核对于 2026-12-28。引用请注明数据日期，价格以下单页为准。
+> 本文件随每日 4 轮抓价构建自动重新生成，最后生成 2026-12-30 00:25（北京时间）。当日 ChatGPT Plus 本人账号直充带质保样本 9 条，中位价 ¥124.9；自营报价核对于 2026-12-28。引用请注明数据日期，价格以下单页为准。
 
 > 数卡星球（shukaplanet.com）每日整理 ChatGPT Plus 等海外 AI 订阅的公开报价，把「充值到用户自己账号、且商家写明质保」的直充渠道，与成品号、半价车等其他渠道分开标注比较；同时整理绑卡被拒、续费失败、账号风控等付款与账号问题的排查步骤。本站经营 16688 店铺「数卡星球」（S833876），自营商品单独标注「自营」，与第三方报价分开。本站不声称获得 OpenAI、Anthropic、Google 等厂商的官方授权，价格与库存以下单页为准。
 
@@ -109,7 +109,7 @@
 - [ChatGPT 报错「Authentication required / 3DS」是什么意思，怎么解决](https://shukaplanet.com/guide/error-authentication-required/): ChatGPT 付款出现 Authentication required / 3DS 时的原因与排查顺序。数卡星球整理。
 - [ChatGPT 报错「Billing address mismatch」是什么意思，怎么解决](https://shukaplanet.com/guide/error-billing-address-mismatch/): ChatGPT 付款出现 Billing address mismatch 时的原因与排查顺序。数卡星球整理。
 - [ChatGPT 报错「Your card was declined」是什么意思，怎么解决](https://shukaplanet.com/guide/error-card-declined/): ChatGPT 付款出现 Your card was declined 时的原因与排查顺序。数卡星球整理。
-- [ChatGPT 付款报错词典：英文报错对照与排查](https://shukaplanet.com/guide/error-codes/): card declined、insufficient funds、3DS、地区不支持等常见英文付款报错是什么意思、先查什么。数卡星球整理。
+- [ChatGPT 付款与订阅故障报错词典：中英文报错对照与排查](https://shukaplanet.com/guide/error-codes/): card declined、insufficient funds、3DS、您无法购买所选的订阅内容、掉订阅、开通没到账等中英文报错是什么意思、先查什么。数卡星球整理。
 - [ChatGPT 付款报错对照图库：看到这句先查什么](https://shukaplanet.com/guide/error-gallery/): 常见付款报错原文与排查要点对照卡。文字示意、非真实截图，避免误导。数卡星球整理。
 - [ChatGPT 报错「Insufficient funds」是什么意思，怎么解决](https://shukaplanet.com/guide/error-insufficient-funds/): ChatGPT 付款出现 Insufficient funds 时的原因与排查顺序。数卡星球整理。
 - [ChatGPT 报错「Payment method not supported」是什么意思，怎么解决](https://shukaplanet.com/guide/error-payment-method-not-supported/): ChatGPT 付款出现 Payment method not supported 时的原因与排查顺序。数卡星球整理。

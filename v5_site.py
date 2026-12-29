@@ -38,6 +38,7 @@ ITEMS = [
     ('RefreshCw','ChatGPT Plus自动续费怎么取消？','网页/苹果/安卓三条路，代充无自动续费','/guide/chatgpt-plus-cancel-renewal/'),
     ('CircleAlert','Plus开通后没到账怎么办？','五步自查账号/套餐页/开通状态','/guide/chatgpt-plus-not-activated/'),
     ('CircleDollarSign','ChatGPT Plus退款怎么申请？','网页/苹果/安卓/代充四条路，取消不等于退款','/guide/chatgpt-plus-refund/'),
+    ('CircleAlert','付款与订阅故障报错词典','您无法购买所选的订阅内容、掉订阅、card declined 对照排查','/guide/error-codes/'),
 ]
 def esc(s):
     return html.escape(str(s), quote=True)
@@ -275,7 +276,7 @@ def comp(m,all_products=True):
         # matching only the literal 有货 hid 66/78 rows (incl. the own row) behind 仅看有货.
         in_stock=stock in ('有货','现货','充足','库存很多') or bool(re.fullmatch(r'余\s*[1-9]\d*',stock))
         source='数卡星球' if q['own'] else 'CardNav'
-        details={k:q.get(k,'') for k in ('shop','title','warranty','stock_text','url','platform','collected_at','delivery','risk','authorization','own','merchant_id','price','product_id','mode','verification')}
+        details={k:q.get(k,'') for k in ('shop','title','warranty','stock_text','url','platform','collected_at','delivery','delivery_label','compensation','fee_note','risk','authorization','own','merchant_id','price','product_id','mode','verification')}
         details["position"]=position
         # The dialog offers the shop link as a purchase only while the listing may be bought.
         details["offer"]=bool(q['own'] and own and buyable(own))
@@ -604,7 +605,8 @@ def listing_rows(pid):
     if not rows:
         return ''
     trs=''.join(f'<tr><td><a href="{esc(r["url"])}" target="_blank" rel="nofollow sponsored noopener">{esc(data["shop"])}</a></td>'
-                f'<td class="quote-price">{money(r["price"])}</td><td>{esc(r["title"])}</td>'
+                f'<td class="quote-price">{money(r["price"])}</td><td>{esc(r["title"])}'
+                f'<span class="stock">交付：{esc(r.get("delivery_label") or "未知")} · 赔付：{esc(r.get("compensation") or "未知")} · {esc(r.get("fee_note") or "实付口径未明，以下单页为准")}</span></td>'
                 f'<td>{esc(str(r.get("stock") or ""))}</td><td>{esc(data["platform"])}</td></tr>'
                 for r in sorted(rows,key=lambda x:x['price']))
     return (f'<section class="block" id="market-snapshot"><div class="sec-head"><h2>公开报价</h2>'
@@ -630,7 +632,7 @@ def own(m):
         <div class="named">{logo(pid)}<h2>{esc(p["name"])}</h2></div>
         <div class="listing-value">{money(p["price"])} <small>/ {esc(p['period'])}</small></div>
         <p>{esc(desc)}{conflict(p)}</p>
-        <dl><div><dt>交付方式</dt><dd>{esc(p['fulfillment'])}</dd></div><div><dt>售后保障</dt><dd>{esc(p['warranty'])}</dd></div>
+        <dl><div><dt>交付方式</dt><dd>{esc(p['fulfillment'])}</dd></div><div><dt>交付标签</dt><dd>{esc(p.get('delivery_label') or '未知')}</dd></div><div><dt>赔付分级</dt><dd>{esc(p.get('compensation') or '未知')}</dd></div><div><dt>实付口径</dt><dd>{esc(p.get('fee_note') or '实付口径未明，以下单页为准')}</dd></div><div><dt>售后保障</dt><dd>{esc(p['warranty'])}</dd></div>
         <div><dt>库存状态</dt><dd>{esc(p['stock'])}</dd></div>
         <div><dt>核价日期</dt><dd>{esc(p['collected_at'][:10])}</dd></div></dl>{usage}{more}
         <div class="spread">{detail}{store_link(p,True,with_price=True)}</div></article>''')
