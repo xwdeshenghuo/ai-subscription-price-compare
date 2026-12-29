@@ -26,6 +26,18 @@
     "direct_median": 160.39,
     "bare_count": 85,
     "bare_median": 280.0
+   },
+   {
+    "date": "2026-12-30",
+    "fetched_at": "2026-12-30T01:44:16+08:00",
+    "source": "CardNav",
+    "count": 90,
+    "shops": 86,
+    "all_median": 277.5,
+    "direct_count": 1,
+    "direct_median": 158.9,
+    "bare_count": 89,
+    "bare_median": 280.0
    }
   ],
   "cursor-pro": [
@@ -52,6 +64,18 @@
     "direct_median": null,
     "bare_count": 49,
     "bare_median": 119.9
+   },
+   {
+    "date": "2026-12-30",
+    "fetched_at": "2026-12-30T01:44:16+08:00",
+    "source": "CardNav",
+    "count": 40,
+    "shops": 21,
+    "all_median": 119.45,
+    "direct_count": 0,
+    "direct_median": null,
+    "bare_count": 40,
+    "bare_median": 119.45
    }
   ],
   "gemini-pro": [
@@ -78,6 +102,18 @@
     "direct_median": 132.0,
     "bare_count": 72,
     "bare_median": 110.0
+   },
+   {
+    "date": "2026-12-30",
+    "fetched_at": "2026-12-30T01:44:16+08:00",
+    "source": "CardNav",
+    "count": 74,
+    "shops": 72,
+    "all_median": 120.5,
+    "direct_count": 5,
+    "direct_median": 138.0,
+    "bare_count": 69,
+    "bare_median": 120.0
    }
   ],
   "grok-plus": [
@@ -97,13 +133,25 @@
     "date": "2026-12-26",
     "fetched_at": "2026-12-26T14:54:50+08:00",
     "source": "CardNav",
-    "count": 97,
-    "shops": 96,
+    "count": 98,
+    "shops": 97,
     "all_median": 62.0,
     "direct_count": 2,
     "direct_median": 57.44,
-    "bare_count": 95,
+    "bare_count": 96,
     "bare_median": 62.4
+   },
+   {
+    "date": "2026-12-30",
+    "fetched_at": "2026-12-30T01:44:16+08:00",
+    "source": "CardNav",
+    "count": 99,
+    "shops": 98,
+    "all_median": 63.0,
+    "direct_count": 2,
+    "direct_median": 63.84,
+    "bare_count": 97,
+    "bare_median": 63.0
    }
   ],
   "grok-premium": [
@@ -130,6 +178,18 @@
     "direct_median": 251.74,
     "bare_count": 91,
     "bare_median": 225.5
+   },
+   {
+    "date": "2026-12-30",
+    "fetched_at": "2026-12-30T01:44:16+08:00",
+    "source": "CardNav",
+    "count": 98,
+    "shops": 97,
+    "all_median": 230.0,
+    "direct_count": 8,
+    "direct_median": 241.5,
+    "bare_count": 90,
+    "bare_median": 230.0
    }
   ]
  }

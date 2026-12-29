@@ -1,6 +1,6 @@
 {
  "source": "数卡星球 https://shukaplanet.com",
- "fetched_at": "2026-12-30 00:56",
+ "fetched_at": "2026-12-30 01:44",
  "note": "商家主报价=直充带质保内最低价（无则全模式最低）；排名为同模式样本内按价排序，不代表质量背书；认领免费且不加分。",
  "merchants": [
   {
@@ -762,7 +762,7 @@
    "page": "https://shukaplanet.com/merchant/wzyp-ai-university/",
    "badge_svg": "https://shukaplanet.com/badge/merchant/wzyp-ai-university.svg",
    "badge_json": "https://shukaplanet.com/badge/merchant/wzyp-ai-university.json",
-   "price": 85.8,
+   "price": 86.0,
    "mode": "裸低价",
    "rank_in_mode": 38,
    "mode_sample": 81,
@@ -924,23 +924,6 @@
    "claimed": false
   },
   {
-   "slug": "catfk-wanghaha",
-   "shop": "王哈哈Ai",
-   "platforms": [
-    "云猫寄售"
-   ],
-   "page": "https://shukaplanet.com/merchant/catfk-wanghaha/",
-   "badge_svg": "https://shukaplanet.com/badge/merchant/catfk-wanghaha.svg",
-   "badge_json": "https://shukaplanet.com/badge/merchant/catfk-wanghaha.json",
-   "price": 107.0,
-   "mode": "裸低价",
-   "rank_in_mode": 49,
-   "mode_sample": 81,
-   "listings": 2,
-   "own": false,
-   "claimed": false
-  },
-  {
    "slug": "m-834576a7ab",
    "shop": "熊猫卡网",
    "platforms": [],
@@ -948,6 +931,21 @@
    "badge_svg": "https://shukaplanet.com/badge/merchant/m-834576a7ab.svg",
    "badge_json": "https://shukaplanet.com/badge/merchant/m-834576a7ab.json",
    "price": 107.0,
+   "mode": "裸低价",
+   "rank_in_mode": 49,
+   "mode_sample": 81,
+   "listings": 1,
+   "own": false,
+   "claimed": false
+  },
+  {
+   "slug": "m-8c256a81f9",
+   "shop": "购物 - DN发卡网",
+   "platforms": [],
+   "page": "https://shukaplanet.com/merchant/m-8c256a81f9/",
+   "badge_svg": "https://shukaplanet.com/badge/merchant/m-8c256a81f9.svg",
+   "badge_json": "https://shukaplanet.com/badge/merchant/m-8c256a81f9.json",
+   "price": 108.0,
    "mode": "裸低价",
    "rank_in_mode": 50,
    "mode_sample": 81,
@@ -1012,6 +1010,23 @@
    "price": 109.0,
    "mode": "裸低价",
    "rank_in_mode": 54,
+   "mode_sample": 81,
+   "listings": 1,
+   "own": false,
+   "claimed": false
+  },
+  {
+   "slug": "catfk-wanghaha",
+   "shop": "王哈哈Ai",
+   "platforms": [
+    "云猫寄售"
+   ],
+   "page": "https://shukaplanet.com/merchant/catfk-wanghaha/",
+   "badge_svg": "https://shukaplanet.com/badge/merchant/catfk-wanghaha.svg",
+   "badge_json": "https://shukaplanet.com/badge/merchant/catfk-wanghaha.json",
+   "price": 110.0,
+   "mode": "裸低价",
+   "rank_in_mode": 55,
    "mode_sample": 81,
    "listings": 1,
    "own": false,

@@ -1,6 +1,6 @@
 # 为什么有些 Plus 报价低得离谱？
 
-> 数据更新：2026-12-30T00:56:39+08:00（Asia/Shanghai）· 样本 89 条在售报价（站内展示口径，原始采集 91 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
+> 数据更新：2026-12-30T01:44:16+08:00（Asia/Shanghai）· 样本 89 条在售报价（站内展示口径，原始采集 91 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
 
 本池过滤规则：剔除缺货;剔除标题含'首登'(只保首登);剔除标价<60元。也就是说，标价过低、只保首登、缺货的条目已被剔除，池外还有更低的标价，但通常对应：只保首登、资格限制、成品号、短质保或无质保。
 
