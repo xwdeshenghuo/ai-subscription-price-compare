@@ -688,6 +688,18 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
         build_price_feed()
     except Exception as _e:  # 价格变更 feed 失败不拖垮每日构建
         print("价格变更 feed 生成失败(已跳过): %s" % _e)
+    try:  # 价格徽章随抓价刷新(widget 分发),失败不拖垮每日构建
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location("make_badge", os.path.join(BASE, "tools", "make_badge.py"))
+        _mb = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_mb)
+        _s = _mb.summarize(data)
+        os.makedirs(os.path.join(BASE, "badge"), exist_ok=True)
+        with open(os.path.join(BASE, "badge", "plus.json"), "w", encoding="utf-8") as _f:
+            _f.write(json.dumps(_mb.badge_json(_s), ensure_ascii=False, indent=1))
+        with open(os.path.join(BASE, "badge", "plus.svg"), "w", encoding="utf-8") as _f:
+            _f.write(_mb.badge_svg(_s))
+    except Exception as _e:
+        print("价格徽章生成失败(已跳过): %s" % _e)
     publish(market, all_urls, _posts, out_html)
     try:
         from report_page import build_report, build_category_reports, sync_readme, build_buy_guide
