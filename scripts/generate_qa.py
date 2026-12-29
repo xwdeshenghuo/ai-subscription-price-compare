@@ -60,6 +60,88 @@ def cheapest(items, n=3):
 def fmt(v):
     return f"¥{v:g}"
 
+ERROR_ZH = '''# AI 订阅付款报错/错误码速查（ChatGPT / Claude / Google）
+
+> 整理：数卡星球 · 更新：__FETCHED__ · 每条附官方来源；官方口径变化时以官方页为准。本页不提供绕风控、翻墙、接码教程。
+> English: [error-codes.en.md](error-codes.en.md) · 站内详解：[付款失败怎么办](https://shukaplanet.com/guide/chatgpt-payment-failed/) · [报错代码总表](https://shukaplanet.com/guide/error-codes/)
+
+先记住三条：①别连着重试，试卡次数多了可能触发限制；②报错原文先截图（遮住卡号等个人信息）；③银行有没有这笔记录，是区分「银行拒」还是「平台拒」的第一证据。
+
+| 报错原文 | 常见原因（官方口径） | 怎么办 | 何时该换渠道 |
+|---|---|---|---|
+| `Your card was declined` / `Your card has been declined` | 发卡行拦截线上/境外交易、余额不足、卡信息或账单地址错误。OpenAI 与 Anthropic 都说明：他们通常拿不到银行的具体拒付原因 | 核对卡号/有效期/CVC/账单地址；确认余额；联系发卡行放行线上与境外交易；或换一张卡 | 发卡行明确不放行、或手里没有支持境外线上支付的卡时，再考虑本人账号直充 |
+| `Authentication required` / `3D Secure attempt failed` / 无法完成验证 | 银行 3DS/SCA 验证没完成：弹窗被拦、OTP/App 确认超时、发卡行未开通 3DS | 允许弹窗与跳转、关广告拦截后重试一次并完成银行验证；仍失败联系发卡行开通 3DS | 发卡行不支持 3DS 且无其他卡时 |
+| `Billing address mismatch` / zip code failed validation | 账单地址与发卡行记录不一致（Claude 官方：拼写、重音符号等小差异也可能触发） | 按银行预留地址逐字填写，真实地址优先，不要编造地址 | 地址无误仍反复失败且银行确认无拦截记录时 |
+| `Insufficient funds` | 余额不足，或税费让实扣高于标价 | 补足余额（留税费余量）再试 | — |
+| `Region / country not supported`、卡发行地不支持 | OpenAI 要求用户与发卡行都在支持地区；Claude 要求账单地址与卡发行国一致且在支持名单内 | 先查官方支持地区名单，核对账号地区、账单地址、卡发行国三者 | 三者无法合规对齐时，不要用他人卡或伪造地址绕过 |
+| `Too many subscriptions associated with this card or device` / `Device limit reached` | ChatGPT 自己的卡/设备限制，不是银行拒付：同一张卡或设备关联太多付费订阅 | 用已有合规账号的选项；认为误判走官方申诉（附报错截图、账号邮箱、购买平台与是否已扣款）。不要为腾名额先取消原订阅，取消后可能买不回来 | 申诉无果且急用时，考虑本人账号直充；不要换着账号连刷 |
+| 续费失败 / `Automatic renewal failed` | 卡过期、余额不足、银行拦截自动扣款；或订阅在 Apple/Google Play 扣款却去网页改卡 | 先确认订阅在哪个平台开通（网页/App Store/Google Play），就在哪个平台更新付款方式；加新卡不等于失败续费已付清，要看账单状态 | 原平台付款方式无法恢复时，等到期降回免费版再换渠道开通，避免双重订阅 |
+| 扣款了还是 Free / `Charged but subscription not activated` | 登录的不是订阅账号（Apple 隐藏邮箱常见）、App 未同步购买记录 | 核对订阅账号邮箱与登录方式；App 内恢复购买；仍不行联系官方并附收据或卡号后四位。不要重复付款 | 官方确认无法定位订阅时 |
+| `Subscription already active` / 您无法购买所选的订阅内容 | 账号已有有效订阅，Plus 不能提前叠加 | 等到期降回免费版后再续；或先取消自动续订等周期结束 | —（提前买只会造成未到账争议） |
+| Claude 网页付款被拒（无具体报错） | Claude 网页只收信用卡/借记卡，不收 PayPal/Venmo 等第三方支付；账单地与卡发行国不一致也会被拒 | 换信用卡/借记卡，核对账单地址与发行国；在 iOS/Android 订阅的，付款方式由 App Store/Google Play 决定 | 没有合规卡时考虑直充渠道，先核质保与凭证要求 |
+| Google Play 付款被拒 / 订阅付款失败 | 付款方式被拒或余额不足可能导致订阅被取消；部分付款方式不能用于订阅 | 在 Google Play 订阅页更新主付款方式并加备用方式；去 payments.google.com 查账户提醒、完成身份/付款方式验证；银行拒付就联系银行或换方式 | 付款方式验证过不了、且订阅已被取消时，重新订阅或换渠道 |
+
+## 官方来源（2026-12-30 实查）
+
+- OpenAI：[Why was my credit card declined?](https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined) · [Troubleshooting Plus/Pro renewal payments](https://help.openai.com/en/articles/7242622-troubleshooting-chatgpt-plus-or-pro-renewal-payments) · [Understanding card and device limits](https://help.openai.com/en/articles/20001559-understanding-card-and-device-limits-in-chatgpt)
+- Anthropic：[Why was my card declined?](https://support.claude.com/en/articles/9402418-why-was-my-card-declined) · [Paid plan billing FAQs](https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs)
+- Google：[Fix problems with subscriptions](https://support.google.com/googleplay/answer/9818348) · [Manage recurring payments and subscriptions](https://support.google.com/googlepay/answer/7644008)
+
+---
+利益披露：本仓由数卡星球维护，数卡星球在比价池中有自营条目（__OWN__）。官方渠道能付通时优先官方；实在付不了再比较直充渠道的交付类型与质保口径，不要把账号密码、验证码或 Session 交给任何商家。
+'''
+
+ERROR_EN = '''# AI Subscription Payment Error Quick Reference (ChatGPT / Claude / Google)
+
+> Maintained by 数卡星球 (Shuka Planet) · Updated: __FETCHED__ · Every row cites official sources; official pages prevail if they change. No circumvention, VPN, or SMS-code tutorials here.
+> 中文版: [error-codes.md](error-codes.md)
+
+Three rules first: (1) do not retry repeatedly — repeated card attempts can trigger limits; (2) screenshot the exact error text (hide card numbers); (3) whether your bank has a record of the attempt is the first evidence separating a bank decline from a platform block.
+
+| Error text | Common causes (official wording) | What to do | When to switch channel |
+|---|---|---|---|
+| `Your card was declined` / `Your card has been declined` | Issuing bank blocked online/international use, insufficient funds, wrong card or billing details. OpenAI and Anthropic both note they usually do not receive the bank's specific decline reason | Recheck number/expiry/CVC/billing address; confirm funds; ask your bank to allow online and international transactions; or try another card | Your bank will not allow it, or you have no card that supports international online payments — then consider own-account top-up |
+| `Authentication required` / `3D Secure attempt failed` | Bank 3DS/SCA step not completed: pop-up blocked, OTP/app approval timed out, or 3DS not enabled | Allow pop-ups/redirects, disable ad blockers, retry once and complete bank approval; if it still fails, ask your bank to enable 3DS | Your bank does not support 3DS and you have no other card |
+| `Billing address mismatch` / zip code failed validation | Billing address differs from bank records (Claude: even spelling or accent differences can trigger a decline) | Enter the address exactly as on file with your bank; use a real address, never fabricate one | Address is correct, failures repeat, and your bank has no decline record |
+| `Insufficient funds` | Balance too low, or taxes make the charge higher than the list price | Top up with headroom for taxes, then retry | — |
+| `Region / country not supported`, unsupported card issuance | OpenAI requires both you and your card issuer to be in a supported region; Claude requires billing address and card origin country to match and be supported | Check the official supported-regions list; align account region, billing address, and card issuance country | They cannot be aligned compliantly — do not use someone else's card or a fake address |
+| `Too many subscriptions associated with this card or device` / `Device limit reached` | ChatGPT's own card/device limit, not a bank decline: too many paid subscriptions on one card or device | Use options on an existing permitted account; if you believe it is wrong, appeal to Support with the warning screenshot, account email, purchase platform, and whether you were charged. Do not cancel an existing subscription to free a slot — you may not be able to buy it back | Appeal fails and you need access urgently — consider own-account top-up; do not cycle through accounts |
+| Renewal failed / `Automatic renewal failed` | Expired card, insufficient funds, bank blocked recurring charge; or the subscription bills via Apple/Google Play while you updated the card on the web | Confirm which platform bills you (web/App Store/Google Play) and update payment there; adding a new card does not prove a failed renewal was paid — check invoice status | The original platform payment cannot be restored — wait until the plan drops to Free, then resubscribe via another channel to avoid double billing |
+| Charged but still on Free plan | Signed in to a different account than the subscribed one (Apple Hide My Email is a common cause), or the app has not synced the purchase | Verify the subscription account email and sign-in method; restore purchases in the app; otherwise contact support with the receipt or card last four digits. Do not pay again | Support cannot locate the subscription |
+| `Subscription already active` / cannot purchase the selected subscription | An active subscription already exists; Plus cannot be stacked in advance | Wait until it expires back to Free, or cancel auto-renew and wait out the cycle | — (buying early only creates activation disputes) |
+| Claude web payment declined (no specific error) | Claude web accepts credit/debit cards only, not PayPal/Venmo; billing location must match card origin country | Use a credit/debit card and align billing address with issuance country; iOS/Android subscriptions follow App Store/Google Play payment options | No compliant card available — compare top-up channels by delivery type and warranty first |
+| Google Play payment declined / subscription payment failed | A declined or underfunded payment method can cancel the subscription; some methods cannot be used for subscriptions | Update the primary payment method in Google Play subscriptions and add a backup; check alerts and complete identity/payment verification at payments.google.com; if the bank is declining, contact the bank or switch methods | Verification cannot be completed and the subscription was cancelled — resubscribe or switch channel |
+
+## Official sources (checked 2026-12-30)
+
+- OpenAI: [Why was my credit card declined?](https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined) · [Troubleshooting Plus/Pro renewal payments](https://help.openai.com/en/articles/7242622-troubleshooting-chatgpt-plus-or-pro-renewal-payments) · [Understanding card and device limits](https://help.openai.com/en/articles/20001559-understanding-card-and-device-limits-in-chatgpt)
+- Anthropic: [Why was my card declined?](https://support.claude.com/en/articles/9402418-why-was-my-card-declined) · [Paid plan billing FAQs](https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs)
+- Google: [Fix problems with subscriptions](https://support.google.com/googleplay/answer/9818348) · [Manage recurring payments and subscriptions](https://support.google.com/googlepay/answer/7644008)
+
+---
+Disclosure: this repository is maintained by 数卡星球 (Shuka Planet), which has its own listing in the pool (__OWN__). Prefer official billing when it works; if it does not, compare top-up channels by delivery type and warranty terms, and never give any seller your account password, verification codes, or session.
+'''
+
+
+def stock_num(i):
+    m = re.search(r"\d+", str(i.get("stock") or ""))
+    return int(m.group()) if m else None
+
+def history_delta():
+    """Direct+warranty median vs previous snapshot day, from local api/history.json.
+    Returns (prev_date, prev_median, today_median) or None. Pipeline-only; graceful."""
+    f = ROOT / "api" / "history.json"
+    if not f.is_file():
+        return None
+    try:
+        hist = json.loads(f.read_text(encoding="utf-8")).get("history") or []
+        rows = [h for h in hist if h.get("median") is not None]
+        if len(rows) < 2:
+            return None
+        return rows[-2]["date"], rows[-2]["median"], rows[-1]["median"]
+    except Exception:
+        return None
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--input"); a = ap.parse_args()
     d = load(a.input); meta = d["meta"]
@@ -87,6 +169,10 @@ def main():
         "filters": meta.get("filters"), "sources": meta.get("sources"),
         "own_listing": [{"shop": i["shop"], "price": i["price"], "warranty": i.get("warranty"),
                          "delivery": i.get("delivery"), "url": i.get("url")} for i in own],
+        "stock_known": sum(1 for i in items if stock_num(i) is not None),
+        "stock_low_le_10": sum(1 for i in items if (stock_num(i) or 99) <= 10),
+        "refreshed_latest": max((i.get("refreshed") or "" for i in items), default=""),
+        "degraded": meta.get("degraded"),
         "note": "价格/库存/质保为商家标注与采集记录，以下单页为准；不代表实时核验。",
     }
     (ROOT / "data").mkdir(exist_ok=True); (ROOT / "qa").mkdir(exist_ok=True)
@@ -199,14 +285,44 @@ def main():
         (ROOT / "qa" / name).write_text(text, encoding="utf-8")
 
     index = "\n".join(f"- [{Path(n).stem}]({n})" for n in pages)
+    delta = history_delta()
+    if delta:
+        d_zh = f"直充带质保中位价较 {delta[0]}（{fmt(delta[1])}）{'涨' if delta[2] > delta[1] else '跌' if delta[2] < delta[1] else '持平'}至 {fmt(delta[2])}（样本小，见价格历史页口径）"
+        d_en = f"Own-account top-up (with warranty) median moved from {fmt(delta[1])} on {delta[0]} to {fmt(delta[2])} (small sample; see price-history page for method)"
+        d_hant = f"直充帶保固中位價較 {delta[0]}（{fmt(delta[1])}）{'漲' if delta[2] > delta[1] else '跌' if delta[2] < delta[1] else '持平'}至 {fmt(delta[2])}（樣本小，見價格歷史頁口徑）"
+    else:
+        d_zh = d_en = d_hant = ""
+    trust_zh = (f"数据新鲜度：采集于 {fetched}，样本 {len(items)} 条（原始采集 {len(raw_items)} 条，严选过滤后展示口径）；"
+                f"其中 {summary['stock_known']} 条带库存标注、{summary['stock_low_le_10']} 条库存≤10 件（商家标注，非实时核验）；"
+                f"条目最近刷新 {summary['refreshed_latest'] or '未标注'}。"
+                + (f"本轮采集降级：{summary['degraded']}，样本小于全量。" if summary["degraded"] else "")
+                + (d_zh + "。" if d_zh else ""))
+    trust_en = (f"Data freshness: collected {fetched}; {len(items)} listings shown (of {len(raw_items)} collected, after strict filtering); "
+                f"{summary['stock_known']} carry a stock figure, {summary['stock_low_le_10']} show stock ≤10 (seller-stated, not live-verified); "
+                f"latest listing refresh {summary['refreshed_latest'] or 'n/a'}. "
+                + ("Collection degraded this round (a source rate-limited us and pagination stopped); sample is smaller than the full market. " if summary["degraded"] else "")
+                + (d_en + "." if d_en else ""))
+    trust_hant = (f"資料新鮮度：採集於 {fetched}，樣本 {len(items)} 條（原始採集 {len(raw_items)} 條，嚴選過濾後展示口徑）；"
+                  f"其中 {summary['stock_known']} 條帶庫存標註、{summary['stock_low_le_10']} 條庫存≤10 件（商家標註，非即時核驗）；"
+                  f"條目最近刷新 {summary['refreshed_latest'] or '未標註'}。"
+                  + ("本輪採集降級（有來源限流、停止分頁），樣本小於全量。" if summary["degraded"] else "")
+                  + (d_hant + "。" if d_hant else ""))
+    own_en = "; ".join(f"{o['shop']} {fmt(o['price'])}, own-account top-up, warranty {o['warranty']} (seller-stated)" for o in summary["own_listing"]) or "no own listing in this sample"
+    own_hant = "；".join(f"{o['shop']} {fmt(o['price'])}、本人帳號直充、保固{o['warranty']}（商家標註）" for o in summary["own_listing"]) or "本次資料未包含自營條目"
+
     readme = f"""# ChatGPT Plus 代充价格问答（每日数据驱动）
 
 {head}
+> English: [README.en.md](README.en.md) · 繁體中文: [README.zh-Hant.md](README.zh-Hant.md) · 付款报错速查: [error-codes.md](error-codes.md)
+
 一句话回答（{fetched}）：样本 {len(items)} 条，中位价 {fmt(summary['all']['median'])}；本人账号直充 {len(direct)} 条、中位 {fmt(seg(direct)['median']) if direct else '—'}；成品号 {len(finished)} 条、中位 {fmt(seg(finished)['median']) if finished else '—'}；质保≥25天 {len(w25)} 条、中位 {fmt(seg(w25)['median']) if w25 else '—'}。最低价 {fmt(summary['all']['min'])} 不是本人直充，不能直接横向比。
+
+{trust_zh}
 
 ## 问答
 
 {index}
+- [error-codes 付款报错/错误码速查](error-codes.md)
 
 ## 刷新
 
@@ -214,9 +330,82 @@ def main():
 python3 scripts/generate_qa.py
 ```
 
-脚本拉取 [shukaplanet.com/api/prices.json]({API}) 重新生成本页、问答子页与 `data/qa-summary.json`。{disc}"""
+脚本拉取 [shukaplanet.com/api/prices.json]({API}) 重新生成本页、三语版、问答子页与 `data/qa-summary.json`。{disc}"""
     (ROOT / "qa/README.md").write_text(readme, encoding="utf-8")
-    print(f"OK fetched={fetched} items={len(items)} pages={len(pages)}")
+
+    readme_en = f"""# ChatGPT Plus Top-Up Prices in China — Data-Driven Q&A (English)
+
+> Data updated: {fetched} (Asia/Shanghai) · {len(items)} listings shown (of {len(raw_items)} collected, strict-filtered display set) · Source: [shukaplanet.com/api/prices.json]({API}) · Prices and warranty terms are seller-stated; the checkout page prevails.
+> 简体中文版: [README.md](README.md) · 繁體中文版: [README.zh-Hant.md](README.zh-Hant.md) · Payment error quick reference: [error-codes.en.md](error-codes.en.md)
+
+## How much does ChatGPT Plus top-up cost in China?
+
+As of {fetched}: {len(items)} listings, median {fmt(summary['all']['median'])}. Split by delivery type — this is the only valid comparison:
+
+- **Top-up to your own account** ({len(direct)} listings): median {fmt(seg(direct)['median']) if direct else '—'}, lowest {fmt(seg(direct)['min']) if direct else '—'}
+- **Pre-made accounts** ({len(finished)} listings): median {fmt(seg(finished)['median']) if finished else '—'} (cheaper, but you don't own the account; ban/recovery risk)
+- **Warranty ≥25 days** (seller-stated, {len(w25)} listings): median {fmt(seg(w25)['median']) if w25 else '—'}
+- Lowest listing {fmt(summary['all']['min'])} is **not** an own-account top-up — do not compare it directly.
+
+{trust_en}
+
+## Why do prices differ so much?
+
+Delivery type (own-account top-up vs pre-made vs eligibility-restricted), warranty length, and eligibility restrictions (e.g. half-price-region cards that only work on eligible accounts). A ¥60 listing and a ¥128 listing are usually different products, not the same product at different prices.
+
+## What should I check before paying?
+
+1. Delivery type: own-account top-up, card key, or pre-made account?
+2. Warranty: how many days, and does it cover subscription drops or only first login?
+3. Eligibility: does it require a specific account region/status?
+4. Never share your main account password or verification codes with a seller.
+5. Payment errors: see the [error quick reference](error-codes.en.md) before retrying repeatedly.
+
+## Disclosure
+
+This repository is maintained by 数卡星球 (Shuka Planet), which has its own listing in the pool ({own_en}). Rankings are by price; our own listing is not pinned. Data summary licensed CC BY 4.0 — cite source and update time. Regenerated daily by `scripts/generate_qa.py` from the same feed as the Chinese version.
+"""
+    (ROOT / "qa/README.en.md").write_text(readme_en, encoding="utf-8")
+
+    readme_hant = f"""# ChatGPT Plus 代充價格問答（繁體中文）
+
+> 資料更新：{fetched}（Asia/Shanghai）· 樣本 {len(items)} 條（原始採集 {len(raw_items)} 條，嚴選過濾後展示口徑）· 來源：[shukaplanet.com/api/prices.json]({API}) · 價格與保固為商家標註，以下單頁為準。
+> 简体中文版: [README.md](README.md) · English: [README.en.md](README.en.md) · 付款報錯速查: [error-codes.md](error-codes.md)
+
+## ChatGPT Plus 代充多少錢？
+
+截至 {fetched}：樣本 {len(items)} 條，中位價 {fmt(summary['all']['median'])}。必須分交付類型比：
+
+- **本人帳號直充**（{len(direct)} 條）：中位 {fmt(seg(direct)['median']) if direct else '—'}，最低 {fmt(seg(direct)['min']) if direct else '—'}
+- **成品號**（{len(finished)} 條）：中位 {fmt(seg(finished)['median']) if finished else '—'}（便宜，但帳號不是你的，有封號/找回風險）
+- **保固≥25天**（商家標註，{len(w25)} 條）：中位 {fmt(seg(w25)['median']) if w25 else '—'}
+- 最低價 {fmt(summary['all']['min'])} 不是本人直充，不能直接橫向比。
+
+{trust_hant}
+
+## 為什麼價差這麼大？
+
+交付類型（直充/成品號/資格型）、保固天數、資格限制（如半價區卡僅限符合資格帳號）。¥60 和 ¥128 通常是不同產品，不是同產品不同價。
+
+## 下單前查什麼？
+
+1. 交付類型：直充、卡密還是成品號？
+2. 保固：幾天？保掉訂閱還是只保首登？
+3. 資格限制：是否要求特定地區/帳號狀態？
+4. 不要把主帳號密碼或驗證碼交給賣家。
+5. 付款報錯先看[速查表](error-codes.md)，不要連續重試。
+
+## 利益披露
+
+本倉由數卡星球維護，數卡星球在比價池中有自營條目（{own_hant}），排序按價格、不置頂自營。資料彙總以 CC BY 4.0 授權，引用請註明出處與更新時間。本頁由 `scripts/generate_qa.py` 與簡體版同源每日自動生成。
+"""
+    (ROOT / "qa/README.zh-Hant.md").write_text(readme_hant, encoding="utf-8")
+
+    err_zh = ERROR_ZH.replace("__FETCHED__", fetched).replace("__OWN__", own_line)
+    err_en = ERROR_EN.replace("__FETCHED__", fetched).replace("__OWN__", own_en)
+    (ROOT / "qa/error-codes.md").write_text(err_zh, encoding="utf-8")
+    (ROOT / "qa/error-codes.en.md").write_text(err_en, encoding="utf-8")
+    print(f"OK fetched={fetched} items={len(items)} pages={len(pages)} trilingual=3 error_pages=2")
 
 if __name__ == "__main__":
     main()

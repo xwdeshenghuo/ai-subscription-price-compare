@@ -94,5 +94,9 @@
    "url": "https://www.16688.com.cn/goods/G36650209"
   }
  ],
+ "stock_known": 57,
+ "stock_low_le_10": 13,
+ "refreshed_latest": "2026-12-30T00:48:00+08:00",
+ "degraded": "CardNav 第2页抓取失败(403)，停止分页",
  "note": "价格/库存/质保为商家标注与采集记录，以下单页为准；不代表实时核验。"
 }
