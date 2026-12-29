@@ -141,6 +141,7 @@
 - [ChatGPT Plus 直充价格历史与中位价指数](https://shukaplanet.com/guide/price-history/): 数卡星球每日快照归档的直充带质保中位价历史，数据随每日抓取增长，可引用注明来源。
 - [中位价怎么看：为什么不只看最低价](https://shukaplanet.com/guide/price-median-explained/): 了解中位价的计算方法，以及如何对照交付方式和质保期限比较价格。数卡星球整理。
 - [数卡星球推广者联盟招募：推荐ChatGPT Plus，每单佣金¥8](https://shukaplanet.com/guide/promoter-alliance/): 数卡星球推广者联盟30天试点招募3-5名推广者：只限ChatGPT Plus正价代充一件，买家用专属券券后¥123（日常价¥128省¥5），推广者佣金¥8/单，佣金总上限¥500到顶暂停；一人一券归因，货款解冻后计佣、每周结算满¥20起付、退款扣回。商家本人发布，个人卖家开不出增…;Markdown https://shukaplanet.com/guide/promoter-alliance.md
+- [ChatGPT代充违法吗？分清三件事：资金来源、平台规则、账号风险](https://shukaplanet.com/guide/chatgpt-daichong-legal-risk/): 黑卡盗刷是资金雷区，第三方代充可能违反平台条款面临订阅撤销或封号；自营¥128本人账号直充、30天保掉不保封、开不出增值税发票。;Markdown https://shukaplanet.com/guide/chatgpt-daichong-legal-risk.md
 - [比价排序与利益披露：纯价格排序、自营不置顶](https://shukaplanet.com/guide/ranking-disclosure/): 数卡星球比价站排序与利益披露：报价纯价格排序、自营有标识独立入口不置顶、不收付费置顶费；数据来自公开比价与商家公开页每日多轮更新；推广者专属券可能产生佣金但不增加买家价格；不承诺绝对安全永不封号。;Markdown https://shukaplanet.com/guide/ranking-disclosure.md
 - [Recraft下单前自查](https://shukaplanet.com/guide/recraft-check/): Recraft下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
 - [AI订阅续费失败排查顺序](https://shukaplanet.com/guide/renewal-failed/): 续费扣款失败先查余额、卡过期、自动续费开关和官方账单页，别连刷。数卡星球整理。

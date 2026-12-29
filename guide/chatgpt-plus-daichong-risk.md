@@ -83,4 +83,4 @@ ChatGPT Plus官方定价为$20/月，第三方代充的运作需要承担支付�
 ## 数据与口径说明
 本页所述数卡星球自营价格¥128/月为本站公开价，质保与发票口径如上文所述；文中风险分级均为基于服务机制的客观判断，并不包含任何公开的封号概率数据；具体价格与条款以下单页实时展示为准。
 
-[成品号、代充直充与拼车避坑](/guide/chatgpt-buy-guide/) · [ChatGPT Plus代充平台对比](/guide/chatgpt-plus-platform-compare/) · [ChatGPT Plus怎么买](/guide/chatgpt-plus-how-to-buy/) · [Plus实时比价](/products/chatgpt-plus/)
+[代充违法吗](/guide/chatgpt-daichong-legal-risk/) · [成品号、代充直充与拼车避坑](/guide/chatgpt-buy-guide/) · [ChatGPT Plus代充平台对比](/guide/chatgpt-plus-platform-compare/) · [ChatGPT Plus怎么买](/guide/chatgpt-plus-how-to-buy/) · [Plus实时比价](/products/chatgpt-plus/)
