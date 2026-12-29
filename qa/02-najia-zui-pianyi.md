@@ -1,6 +1,6 @@
 # ChatGPT Plus 哪家最便宜？为什么最便宜的不能直接买？
 
-> 数据更新：2026-12-30T02:16:11+08:00（Asia/Shanghai）· 样本 105 条在售报价（站内展示口径，原始采集 107 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
+> 数据更新：2026-12-30T04:56:50+08:00（Asia/Shanghai）· 样本 106 条在售报价（站内展示口径，原始采集 108 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
 
 全池最低 3 条：
 
