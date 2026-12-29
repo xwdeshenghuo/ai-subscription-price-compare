@@ -53,7 +53,8 @@
   const utmSources = new Set([
     'telegram', 'zhihu', 'bilibili', 'xiaohongshu', 'toutiao', 'github',
     'ruanyf', 'content', 'dataset', 'tool', 'guide', 'search', 'direct',
-    'share', 'wechat', 'juejin', 'csdn', 'x', 'skill', 'pair', 'embed', 'devto', 'v2ex', 'ai'
+    'share', 'wechat', 'juejin', 'csdn', 'x', 'skill', 'pair', 'embed', 'devto', 'v2ex', 'ai',
+    'compare'
   ]);
   // Placements we do not control (e.g. a weekly's link to us) carry no UTM.
   // Derive the entry source from the referrer host, allowlist only, so a
@@ -71,9 +72,30 @@
     ['t.me', 'telegram'],
     ['chatgpt.com', 'ai'],
     ['www.perplexity.ai', 'ai'],
-    ['perplexity.ai', 'ai']
+    ['perplexity.ai', 'ai'],
+    // Chinese price-compare pools that verifiably list our shop/site
+    // (channel ledger, 2026-12-29). Their referrers were previously dropped.
+    ['dingyuejia.com', 'compare'],
+    ['airate.vip', 'compare'],
+    ['aizz123.vip', 'compare'],
+    ['aitest123.com', 'compare'],
+    ['priceai.io', 'compare'],
+    ['aicheap.pro', 'compare'],
+    ['aibj1.cc', 'compare'],
+    ['emilyxy.com', 'compare'],
+    ['mozhenzhen.com', 'compare'],
+    ['hmd.ngo', 'compare'],
+    ['wisdomstar.site', 'compare'],
+    ['parity.sirhao.top', 'compare'],
+    ['lowb.cc', 'compare'],
+    ['cardnav.xyz', 'compare'],
+    ['taofai.com', 'compare'],
+    ['chaaijia.com', 'compare'],
+    ['price.yufu.pub', 'compare'],
+    ['jxsite.github.io', 'compare']
   ]);
   function referrerSource(host) {
+    host = host.replace(/^www\./, '');
     if (referrerSources.has(host)) return referrerSources.get(host);
     if (/^(www\.)?google\./.test(host) || /^(www\.)?bing\./.test(host) || host === 'cn.bing.com' || /^(www\.)?baidu\.com$/.test(host)) return 'search';
     return '';
