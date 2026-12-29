@@ -29,7 +29,7 @@ const TOOLS = [
   {
     name: 'get_price',
     description:
-      '查单个 AI 订阅的当前报价：自营价（数卡星球 16688 店，含披露）与市场样本分开标注来源和核价日期。支持别名：plus/gemini/claude/grok/youtube/cursor/perplexity/midjourney/codex。',
+      '查单个 AI 订阅的当前报价：自营价（数卡星球 16688 店，含披露）与市场样本分开标注来源和核价日期；自营带交付标签/赔付分级/实付口径三字段，Plus 市场样本带三标签分布（只从标题明文派生，无据标未知）。支持别名：plus/gemini/claude/grok/youtube/cursor/perplexity/midjourney/codex。',
     inputSchema: {
       type: 'object',
       properties: { product: { type: 'string', description: '产品名或别名，如 plus、claude-pro、Gemini' } },
@@ -39,7 +39,7 @@ const TOOLS = [
   {
     name: 'compare_prices',
     description:
-      '中立对比：自营价 vs 市场直充带质保样本中位/区间（自营不置顶不加权），标注样本量、来源与核价日期，并说明不同质保/交付条件不可直接等同。',
+      '中立对比：自营价 vs 市场直充带质保样本中位/区间（自营不置顶不加权），标注样本量、来源与核价日期，自营三字段（交付/赔付/实付口径）与 Plus 市场三标签分布一并给出，并说明不同质保/交付条件不可直接等同。',
     inputSchema: {
       type: 'object',
       properties: { product: { type: 'string', description: '产品名或别名，如 plus' } },
@@ -74,7 +74,7 @@ async function loadData(context) {
   if (memo && Date.now() - memo.at < CACHE_MS) return memo.data;
 
   // Cache API layer (survives isolate recycling): store normalized payload.
-  const cacheKey = new Request('https://shukaplanet.com/mcp-cache/v1');
+  const cacheKey = new Request('https://shukaplanet.com/mcp-cache/v2');
   let cache = null;
   try {
     cache = caches.default;
@@ -86,11 +86,12 @@ async function loadData(context) {
     }
   } catch (_) { /* cache unavailable (local dev) — fall through */ }
 
-  const [latest, categories] = await Promise.all([
+  const [latest, categories, prices] = await Promise.all([
     fetchJson(context, '/api/latest.json'),
     fetchJson(context, '/api/categories.json'),
+    fetchJson(context, '/api/prices.json').catch(() => null), // 三标签分布可选，失败不拖垮查价
   ]);
-  const data = normalize(latest, categories);
+  const data = normalize(latest, categories, prices);
   memo = { at: Date.now(), data };
   if (cache) {
     const stored = new Response(JSON.stringify(data), {
@@ -101,7 +102,27 @@ async function loadData(context) {
   return data;
 }
 
-function normalize(latest, categories) {
+// 市场三标签分布：只统计 api/prices.json 明文派生字段，无据即「未知/未明」，不推断。
+function labelDistribution(prices) {
+  const items = (prices && prices.items) || [];
+  if (!items.length) return null;
+  const dist = (key) => {
+    const out = {};
+    for (const i of items) { const v = i[key] || '未知'; out[v] = (out[v] || 0) + 1; }
+    return out;
+  };
+  return {
+    sample_count: items.length,
+    delivery_label: dist('delivery_label'),
+    compensation: dist('compensation'),
+    fee_note: dist('fee_note'),
+    source_url: 'https://shukaplanet.com/api/prices.json',
+    fetched_at: (prices.meta && prices.meta.fetched_at) || null,
+    note: 'ChatGPT Plus 公开报价样本三标签分布，只从商品标题明文派生，无据标未知/未明；分布不代表各家真实履约。',
+  };
+}
+
+function normalize(latest, categories, prices) {
   const ownByName = {};
   for (const p of (latest.own_shop && latest.own_shop.products) || []) ownByName[p.name] = p;
 
@@ -129,6 +150,9 @@ function normalize(latest, categories) {
         note: own ? own.note : p.standard_answer,
         warranty: own ? own.warranty_label : null,
         fulfillment: own ? own.fulfillment : null,
+        delivery_label: (own && own.delivery_label) || '未知',
+        compensation: (own && own.compensation) || '未知',
+        fee_note: (own && own.fee_note) || '实付口径未明，以下单页为准',
         buy_url: own ? own.url : null,
         checked_at: own ? own.updated : latest.generated_at,
         authorization: p.authorization,
@@ -150,6 +174,7 @@ function normalize(latest, categories) {
         note: '直充带质保样本（严选口径，非全网全部报价）',
       };
     }
+    if (p.slug === 'chatgpt-plus') item.market.label_distribution = labelDistribution(prices);
     if (catBySlug[p.slug]) item.market.category_stats = catBySlug[p.slug];
     return item;
   });
@@ -227,6 +252,7 @@ async function callTool(context, name, args) {
     own: p.own,
     market: {
       summary: p.market.summary, direct_warranty: dw,
+      label_distribution: p.market.label_distribution || null,
       category_stats: p.market.category_stats || null,
       source: p.market.source, source_url: p.market.source_url, checked_at: p.market.checked_at,
     },
