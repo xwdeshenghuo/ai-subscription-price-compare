@@ -1,0 +1,96 @@
+{
+ "fetched_at": "2026-12-30T00:04:22+08:00",
+ "category": "ChatGPT Plus 代充",
+ "total": 91,
+ "all": {
+  "count": 91,
+  "min": 60.9,
+  "median": 96.0,
+  "max": 1299.0
+ },
+ "by_delivery": {
+  "共享账号": {
+   "count": 1,
+   "min": 76.0,
+   "median": 76.0,
+   "max": 76.0
+  },
+  "待核实商品": {
+   "count": 28,
+   "min": 96.0,
+   "median": 122.5,
+   "max": 1299.0
+  },
+  "成品账号": {
+   "count": 48,
+   "min": 60.9,
+   "median": 77.0,
+   "max": 328.0
+  },
+  "本人账号直充": {
+   "count": 12,
+   "min": 107.0,
+   "median": 124.9,
+   "max": 150.0
+  },
+  "资格型商品": {
+   "count": 2,
+   "min": 63.8,
+   "median": 66.4,
+   "max": 69.0
+  }
+ },
+ "warranty_ge_25d": {
+  "count": 48,
+  "min": 60.9,
+  "median": 85.4,
+  "max": 328.0
+ },
+ "warranty_ge_30d": {
+  "count": 33,
+  "min": 71.5,
+  "median": 107.0,
+  "max": 328.0
+ },
+ "warranty_distribution": {
+  "未注明": 26,
+  "25天": 13,
+  "全程（标题标注）": 3,
+  "30天": 29,
+  "有质保，期限未明": 9,
+  "5天": 1,
+  "7天": 1,
+  "4个月": 1,
+  "1个月": 3,
+  "无质保": 1,
+  "24小时": 1,
+  "3天": 1,
+  "28天": 2
+ },
+ "platform_distribution": {
+  "16688": 13,
+  "链动小铺": 45,
+  "自建站": 8,
+  "云猫寄售": 6,
+  "卡密小店": 4,
+  "未标注": 5,
+  "独立站": 10
+ },
+ "filters": "剔除缺货;剔除标题含'首登'(只保首登);剔除标价<60元",
+ "sources": [
+  "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
+  "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条",
+  "独立站商家直爬快照 2026-12-30 00:03 Plus报价 10 条",
+  "数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json"
+ ],
+ "own_listing": [
+  {
+   "shop": "数卡星球(16688店)",
+   "price": 128,
+   "warranty": "30天",
+   "delivery": "本人账号直充",
+   "url": "https://www.16688.com.cn/goods/G36650209"
+  }
+ ],
+ "note": "价格/库存/质保为商家标注与采集记录，以下单页为准；不代表实时核验。"
+}
