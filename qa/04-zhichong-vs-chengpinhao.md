@@ -1,6 +1,6 @@
 # 本人账号直充、成品号、资格型商品有什么区别？
 
-> 数据更新：2026-12-30T00:49:00+08:00（Asia/Shanghai）· 样本 89 条在售报价（站内展示口径，原始采集 91 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
+> 数据更新：2026-12-30T00:56:39+08:00（Asia/Shanghai）· 样本 89 条在售报价（站内展示口径，原始采集 91 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
 
 | 类型 | 本次条数 | 中位价 | 你得到什么 | 主要风险 |
 |---|---|---|---|---|

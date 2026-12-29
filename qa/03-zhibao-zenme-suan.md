@@ -1,6 +1,6 @@
 # 代充质保怎么算？25天和30天差在哪？
 
-> 数据更新：2026-12-30T00:49:00+08:00（Asia/Shanghai）· 样本 89 条在售报价（站内展示口径，原始采集 91 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
+> 数据更新：2026-12-30T00:56:39+08:00（Asia/Shanghai）· 样本 89 条在售报价（站内展示口径，原始采集 91 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
 
 质保是商家承诺的保障期（掉订阅补/赔的口径各家不同，以下单页说明为准），不是官方承诺。本次样本质保分布：
 

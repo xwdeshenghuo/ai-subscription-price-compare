@@ -1,6 +1,6 @@
 # ChatGPT Plus 代充多少钱？
 
-> 数据更新：2026-12-30T00:49:00+08:00（Asia/Shanghai）· 样本 89 条在售报价（站内展示口径，原始采集 91 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
+> 数据更新：2026-12-30T00:56:39+08:00（Asia/Shanghai）· 样本 89 条在售报价（站内展示口径，原始采集 91 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
 
 一句话回答：本次样本 89 条报价中位价 ¥106.78，最低 ¥60.9；但最低价通常不是「本人账号直充」，必须按交付类型分开看。
 
