@@ -1,6 +1,6 @@
 # 这份价格数据从哪来？多久更新？能复用吗？
 
-> 数据更新：2026-12-30T00:04:22+08:00（Asia/Shanghai）· 样本 91 条在售报价 · 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
+> 数据更新：2026-12-30T00:04:22+08:00（Asia/Shanghai）· 样本 89 条在售报价（站内展示口径，原始采集 91 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
 
 数据源（采集口径）：
 

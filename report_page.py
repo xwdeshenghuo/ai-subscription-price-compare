@@ -587,6 +587,7 @@ def sync_readme(data):
     block = (
         "<!-- LIVE_PRICES_START -->\n"
         "# 数卡星球（Shuka Planet）· 海外 AI 订阅每日公开比价数据集\n\n"
+        "[![ChatGPT Plus 代充行情](https://shukaplanet.com/badge/plus.svg)](https://shukaplanet.com/embed/?utm_source=badge&utm_medium=github-readme&ref=ai-subscription-price-compare)\n\n"
         f"> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**{collected}（北京时间）** ｜ GitHub Actions 每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动更新并通过单元测试校验。\n\n"
         f"{plus_entry(rows)}\n\n"
         "## 今日主流 AI 订阅公开报价速览\n\n"
@@ -602,7 +603,8 @@ def sync_readme(data):
         f"[ChatGPT Plus 明细 JSON]({SITE}/api/prices.json) · "
         f"[多品类实时汇总 JSON]({SITE}/api/categories.json) · "
         f"[逐日历史走势 JSON]({SITE}/api/history.json) · "
-        f"[MCP 查价服务](examples/mcp_price_server.py)\n"
+        f"[MCP 查价服务](examples/mcp_price_server.py) · "
+        "[Plus 价格问答（每日数据驱动）](qa/README.md)\n"
         "- **中立口径声明**：严格区分「本人账号直充带质保」与「成品号/裸低价」，并对同一商家多 SKU 做按商家去重统计；本站自营商品单独标注，与第三方报价使用同一筛选规则。\n"
         "<!-- LIVE_PRICES_END -->"
     )

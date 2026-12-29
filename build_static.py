@@ -616,8 +616,16 @@ def export_data_files(data, date_str):
     with open(os.path.join(BASE,"api","prices.json"),"w",encoding="utf-8") as f:
         json.dump({"source":"数卡星球 https://shukaplanet.com","meta":data.get("meta",{}),"items":items},f,ensure_ascii=False)
     snap_dir=os.path.join(BASE,"data","snapshots"); os.makedirs(snap_dir,exist_ok=True)
+    # 快照保留 delivery/warranty/mode 分类字段(与 api/prices.json 同口径),
+    # 否则历史指数只能做全池统计、做不了分交付类型走势。
+    try:
+        from v5_data import classify as _classify
+        snap_items=[{**it,**_classify(it)} for it in items]
+    except Exception as _e:
+        print("快照分类字段生成失败(保留原始字段): %s" % _e)
+        snap_items=items
     with open(os.path.join(snap_dir,date_str+".json"),"w",encoding="utf-8",newline="\n") as snapshot:
-        json.dump(data,snapshot,ensure_ascii=False,indent=2)
+        json.dump({**data,"items":snap_items},snapshot,ensure_ascii=False,indent=2)
     print("数据公开导出: prices.csv / api/prices.json / data/snapshots/%s.json"%date_str)
 
 def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap.xml"):
@@ -692,7 +700,10 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
         import importlib.util as _ilu
         _spec = _ilu.spec_from_file_location("make_badge", os.path.join(BASE, "tools", "make_badge.py"))
         _mb = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_mb)
-        _s = _mb.summarize(data)
+        # 徽章要 mode 字段,原始 data 没有;读 export(market) 刚写好的富集版,
+        # 否则 summarize 样本为 0、徽章退化成「查价」。
+        with open(os.path.join(BASE,"api","prices.json"),encoding="utf-8") as _f:
+            _s = _mb.summarize(json.load(_f))
         os.makedirs(os.path.join(BASE, "badge"), exist_ok=True)
         with open(os.path.join(BASE, "badge", "plus.json"), "w", encoding="utf-8") as _f:
             _f.write(json.dumps(_mb.badge_json(_s), ensure_ascii=False, indent=1))
@@ -700,6 +711,14 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
             _f.write(_mb.badge_svg(_s))
     except Exception as _e:
         print("价格徽章生成失败(已跳过): %s" % _e)
+    try:  # GitHub 问答页随每日抓价刷新(搭 auto-update 现有班车,不改 workflow),失败不拖垮构建
+        import subprocess as _sp, sys as _sys
+        _r = _sp.run([_sys.executable, os.path.join(BASE,"scripts","generate_qa.py"),
+                      "--input", os.path.join(BASE,"api","prices.json")],
+                     capture_output=True, text=True, timeout=120)
+        print("问答页刷新: %s" % (_r.stdout.strip() or _r.stderr.strip()[-300:]))
+    except Exception as _e:
+        print("问答页刷新失败(已跳过): %s" % _e)
     publish(market, all_urls, _posts, out_html)
     try:
         from report_page import build_report, build_category_reports, sync_readme, build_buy_guide

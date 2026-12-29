@@ -1,11 +1,13 @@
 {
  "fetched_at": "2026-12-30T00:04:22+08:00",
  "category": "ChatGPT Plus 代充",
- "total": 91,
+ "total": 89,
+ "raw_total": 91,
+ "displayed": 89,
  "all": {
-  "count": 91,
+  "count": 89,
   "min": 60.9,
-  "median": 96.0,
+  "median": 105.0,
   "max": 1299.0
  },
  "by_delivery": {
@@ -22,9 +24,9 @@
    "max": 1299.0
   },
   "成品账号": {
-   "count": 48,
+   "count": 46,
    "min": 60.9,
-   "median": 77.0,
+   "median": 77.4,
    "max": 328.0
   },
   "本人账号直充": {
@@ -41,22 +43,22 @@
   }
  },
  "warranty_ge_25d": {
-  "count": 48,
+  "count": 47,
   "min": 60.9,
-  "median": 85.4,
+  "median": 85.8,
   "max": 328.0
  },
  "warranty_ge_30d": {
-  "count": 33,
+  "count": 32,
   "min": 71.5,
-  "median": 107.0,
+  "median": 107.5,
   "max": 328.0
  },
  "warranty_distribution": {
-  "未注明": 26,
+  "未注明": 25,
   "25天": 13,
   "全程（标题标注）": 3,
-  "30天": 29,
+  "30天": 28,
   "有质保，期限未明": 9,
   "5天": 1,
   "7天": 1,
@@ -68,8 +70,8 @@
   "28天": 2
  },
  "platform_distribution": {
-  "16688": 13,
-  "链动小铺": 45,
+  "16688": 12,
+  "链动小铺": 44,
   "自建站": 8,
   "云猫寄售": 6,
   "卡密小店": 4,

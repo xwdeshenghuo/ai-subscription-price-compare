@@ -64,7 +64,18 @@ def _record(day, q):
 
 
 def _daily(day, origin, rows):
-    direct = summarize(r for r in rows if r["direct"])
+    direct_rows = [r for r in rows if r["direct"]]
+    direct = summarize(direct_rows)
+    # 四分位给价格指数页用:中位之外看分布带宽,样本<2 时退化为中位本身。
+    import statistics
+    prices = sorted(r["price"] for r in direct_rows)
+    if len(prices) >= 2:
+        q1, _, q3 = statistics.quantiles(prices, n=4, method="inclusive")
+        direct = {**direct, "p25": round(q1, 2), "p75": round(q3, 2)}
+    elif prices:
+        direct = {**direct, "p25": prices[0], "p75": prices[0]}
+    else:
+        direct = {**direct, "p25": None, "p75": None}
     groups = {name: summarize(r for r in rows if r["delivery"] == name) for name in GROUPS}
     return {"date": day, **origin, **direct, "displayed": len(rows), "groups": groups,
             "bare": summarize(r for r in rows if not r["direct"])}

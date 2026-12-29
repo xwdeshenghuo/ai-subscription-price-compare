@@ -70,12 +70,12 @@ def render(m):
     </section>'''
 
 def history_page(m):
-    rows=''.join(f'<tr><td>{p["date"]}</td><td>{p["count"]}</td><td>{ui.money(p["median"])}</td><td>{ui.money(p["min"])} – {ui.money(p["max"])}</td></tr>' for p in reversed(m['history']))
+    rows=''.join(f'<tr><td>{p["date"]}</td><td>{p["count"]}</td><td>{ui.money(p["median"])}</td><td>{ui.money(p.get("p25"))} – {ui.money(p.get("p75"))}</td><td>{ui.money(p["min"])} – {ui.money(p["max"])}</td></tr>' for p in reversed(m['history']))
     heading='ChatGPT Plus 历史报价'
     desc='直充带质保的每日样本按同一规则重新统计。不同交付方式分开展示，缺少样本时保留空缺。'
     body=ui.intro(heading,desc)+render(m)+f'''
     <section class="paper full-chart prose"><h2>直充带质保 · 每日明细</h2>
-    <table><thead><tr><th>日期</th><th>条数</th><th>中位价</th><th>最低至最高</th></tr></thead><tbody>{rows}</tbody></table>
-    <p>数据来自每日公开采集快照与版本库中的历史报价。历史筛选规则统一为现行规则，数值可能与当时公布的结果有差异。</p>
+    <table><thead><tr><th>日期</th><th>条数</th><th>中位价</th><th>四分位区间（P25–P75）</th><th>最低至最高</th></tr></thead><tbody>{rows}</tbody></table>
+    <p>数据来自每日公开采集快照与版本库中的历史报价。历史筛选规则统一为现行规则，数值可能与当时公布的结果有差异。四分位区间为中间一半报价的分布带，比最低价更能代表同规格行情。</p>
     <p><a href="/support/#method">分类规则</a>　<a href="/prices.csv">今日 CSV</a>　<a href="/api/history.json">历史 JSON</a>　<a href="/archive/price-timeseries/">价格时间序列档案</a>　<a href="/#quotes">比较当前报价</a></p></section>'''
     return ui.shell('/guide/price-history/',heading,desc,body,'/#trends',[('/guide/','排障与工具')])

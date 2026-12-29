@@ -5,7 +5,7 @@ Usage: python3 scripts/generate_qa.py [--input prices.json]
 No third-party deps. Re-runnable; output qa/README.md + qa/*.md + data/qa-summary.json.
 Only verifiable facts from the feed are written; warranty/stock are merchant-stated.
 """
-import argparse, http.client, json, re, statistics, subprocess, urllib.request
+import argparse, gzip, http.client, json, re, statistics, subprocess, urllib.request
 from collections import Counter
 from pathlib import Path
 
@@ -15,17 +15,25 @@ ROOT = Path(__file__).resolve().parent.parent
 def load(path):
     if path:
         return json.loads(Path(path).read_text(encoding="utf-8"))
+    local = ROOT / "api" / "prices.json"
+    if local.is_file():
+        # Pipeline mode: build_static just regenerated this file; fresher than
+        # the live site and immune to the urllib truncation seen via some proxies.
+        return json.loads(local.read_text(encoding="utf-8"))
     last = None
-    for _ in range(1):
+    for _ in range(3):
         req = urllib.request.Request(API, headers={"User-Agent": "Mozilla/5.0 (shuka-price-qa generator)",
-                                                    "Accept-Encoding": "identity", "Connection": "close"})
+                                                    "Accept-Encoding": "gzip"})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
-                return json.loads(r.read().decode("utf-8"))
-        except (http.client.IncompleteRead, json.JSONDecodeError) as e:
+                body = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    body = gzip.decompress(body)
+                return json.loads(body.decode("utf-8"))
+        except (http.client.IncompleteRead, json.JSONDecodeError, OSError) as e:
             last = e
-    # Fallback: curl (the API truncates some urllib reads; curl is reliable here)
-    out = subprocess.run(["curl", "-s", "--max-time", "30", "-A", "Mozilla/5.0", API],
+    # Fallback: curl (some proxy paths truncate urllib reads; curl is reliable here)
+    out = subprocess.run(["curl", "-s", "--compressed", "--max-time", "30", "-A", "Mozilla/5.0", API],
                          capture_output=True, text=True, timeout=40)
     if out.returncode == 0 and out.stdout.strip():
         return json.loads(out.stdout)
@@ -54,7 +62,11 @@ def fmt(v):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--input"); a = ap.parse_args()
-    d = load(a.input); meta, items = d["meta"], d["items"]
+    d = load(a.input); meta = d["meta"]
+    raw_items = d["items"]
+    # Match the site's displayed subset (严选过滤后); items without the flag
+    # (older feeds) are all counted.
+    items = [i for i in raw_items if i.get("included", True)]
     fetched = meta.get("fetched_at", "未知")
     by_delivery = {}
     for i in items:
@@ -66,6 +78,7 @@ def main():
     own = [i for i in items if "数卡星球" in (i.get("shop") or "")]
     summary = {
         "fetched_at": fetched, "category": meta.get("category"), "total": len(items),
+        "raw_total": len(raw_items), "displayed": meta.get("displayed"),
         "all": seg(items),
         "by_delivery": {k: seg(v) for k, v in sorted(by_delivery.items())},
         "warranty_ge_25d": seg(w25), "warranty_ge_30d": seg(w30),
@@ -86,7 +99,7 @@ def main():
         return "\n".join(out)
 
     own_line = "；".join(f"{o['shop']} {fmt(o['price'])}、{o['delivery']}、质保{o['warranty']}（商家标注）" for o in summary["own_listing"]) or "本次数据未包含自营条目"
-    head = f"> 数据更新：{fetched}（Asia/Shanghai）· 样本 {len(items)} 条在售报价 · 来源：[shukaplanet.com/api/prices.json]({API}) · 价格与质保为商家标注，以下单页为准。\n"
+    head = f"> 数据更新：{fetched}（Asia/Shanghai）· 样本 {len(items)} 条在售报价（站内展示口径，原始采集 {len(raw_items)} 条）· 来源：[shukaplanet.com/api/prices.json]({API}) · 价格与质保为商家标注，以下单页为准。\n"
     disc = (f"\n---\n利益披露：本仓由数卡星球维护，数卡星球在比价池中有自营条目（{own_line}），"
             "排序按价格、不置顶自营。数据汇总以 CC BY 4.0 授权，引用请注明出处与更新时间。\n")
 
