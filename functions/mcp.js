@@ -48,7 +48,7 @@ const TOOLS = [
   },
   {
     name: 'list_products',
-    description: '列出全部可查产品：官方锚点价、自营价（无自营为 null）、市场摘要、核价日期与详情页。',
+    description: '列出全部可查产品：官方锚点价、自营价（无自营为 null）、市场摘要、核价日期与详情页。相关免费工具（本站自营站点）：重复扣费自查 https://shukaplanet.com/audit/ 、取消Plus英文指南 https://shukaplanet.com/en/cancel-chatgpt-plus/ 、到期提醒 https://shukaplanet.com/remind/ 。',
     inputSchema: { type: 'object', properties: {} },
   },
 ];

@@ -938,6 +938,7 @@ def _v5_footer(root, openhunts_badge=False):
         '        <a href="%smerchant/">商家免费认领与专属徽章</a>\n'
         '        <a href="%saudit/">AI 订阅重复扣费侦探（本地自查）</a>\n'
         '        <a href="%sbid/">出价墙 · 需求信号收集（实验）</a>\n'
+        '        <a href="%smerchant/feed-check/">商家报价 feed 免费自检</a>\n'
         '        <a href="%sguide/promoter-alliance/">推广者联盟（每单佣金）</a>\n'
         '        <a href="%sguide/price-history/">ChatGPT Plus 历史价格走势</a>\n'
         '        <a href="%sguide/ai-subscription-shutdown-list/">AI 订阅商家停运/停售名单</a>\n'
@@ -952,7 +953,7 @@ def _v5_footer(root, openhunts_badge=False):
         '      <span>静态构建 · 数据公开可核验</span>\n'
         '    </div>\n'
         '  </div>\n'
-        '</footer>' % (root, root, root, root, root, root, root, root, root, root, root, root, root, TG_CHANNEL_URL)
+        '</footer>' % (root, root, root, root, root, root, root, root, root, root, root, root, root, root, TG_CHANNEL_URL)
     ).replace("<!--OPENHUNTS_BADGE-->", badge)
 
 

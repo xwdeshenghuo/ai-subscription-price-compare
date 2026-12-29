@@ -34,6 +34,13 @@
 
 本站运营方自营 ChatGPT Plus 本人账号直充，**¥128/月**（2026-12-28 核价，30 天订阅保障，封号不保）。自营条目在比价结果中有明确标识，按价格排序、不置顶，无付费排名；第三方报价为公开采集样本，不代表现货或履约保证。
 
+## 免费工具（本站自营站点提供，披露利益关系）
+
+- [AI 订阅重复扣费侦探](https://shukaplanet.com/audit/?utm_source=github)：本地解析账单 CSV，查 Web/Apple/Google 三账本重复扣款、悄悄涨价、试用转正，零上传。
+- [How to cancel ChatGPT Plus](https://shukaplanet.com/en/cancel-chatgpt-plus/?utm_source=github)：英文取消指南，官方来源核查。
+- [商家报价 feed 免费自检](https://shukaplanet.com/merchant/feed-check/?utm_source=github)：商家粘贴 feed 逐行查 errors/warnings，认领不加分。
+- [AI 订阅到期提醒](https://shukaplanet.com/remind/?utm_source=github) · [出价墙实验](https://shukaplanet.com/bid/?utm_source=github)（需求信号收集，不承诺成交价）
+
 ## 快速开始（免密钥）
 
 ```bash

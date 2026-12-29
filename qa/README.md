@@ -26,7 +26,8 @@
 
 - 还没到期：[设到期提醒](https://shukaplanet.com/remind/)（不论在哪买的，到期前3天提醒附比价，也可下载日历不用留邮箱）
 - 看走势：[ChatGPT Plus 历史价格](https://shukaplanet.com/guide/price-history/) · [停运商家名单](https://shukaplanet.com/guide/ai-subscription-shutdown-list/)
-- 有博客/仓库：[贴实时价格徽章](https://shukaplanet.com/embed/)；是商家：[免费认领商家页](https://shukaplanet.com/merchant/)
+- 怀疑重复扣款：[重复扣费侦探](https://shukaplanet.com/audit/?utm_source=github-qa)（本地解析零上传）；取消订阅：[英文取消指南](https://shukaplanet.com/en/cancel-chatgpt-plus/?utm_source=github-qa)
+- 有博客/仓库：[贴实时价格徽章](https://shukaplanet.com/embed/)；是商家：[免费认领商家页](https://shukaplanet.com/merchant/) · [feed免费自检](https://shukaplanet.com/merchant/feed-check/?utm_source=github-qa)
 - 想推荐赚佣金：[推广者联盟](https://shukaplanet.com/guide/promoter-alliance/)
 
 ## 刷新

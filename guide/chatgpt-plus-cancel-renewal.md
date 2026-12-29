@@ -92,3 +92,9 @@
 
 **5. 删除了ChatGPT的App或者注销了账号，能自动停止扣费吗？**
 不能。通过Apple App Store或Google Play进行的订阅，其扣费授权绑定在你的苹果/谷歌账号上，单纯卸载软件或注销OpenAI账号是无法终止扣款的，必须前往对应的应用商店后台手动取消。
+
+### 相关免费工具
+
+- 怀疑被重复扣款（网页/苹果/谷歌三处都扣）：[AI 订阅重复扣费侦探](/audit/?utm_source=guide-cancel)，本地解析账单、不上传。
+- 英文版取消指南：[How to cancel ChatGPT Plus](/en/cancel-chatgpt-plus/?utm_source=guide-cancel)。
+- 怕下次忘记到期：[AI 订阅到期提醒](/remind/?utm_source=guide-cancel)，不论在哪买的都可设。
