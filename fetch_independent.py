@@ -42,6 +42,15 @@ SITES = [
     ("时差商店", "https://www.shichangstore.com/chatgpt-daichong/"),
     ("GPT20X", "https://gpt20x.com/chatgpt-plus"),
     ("2013AI代充网", "https://chatgpt.2013ai.com/"),
+    # 2026-12-30 AC线 SPA 核查:首页原文有价,此前因小写 plus/半价语境漏抓
+    ("扣德斯AI", "https://czdy.codexplus.vip/"),
+    ("码核AI", "https://cwxaichong.com/"),
+]
+# 目录 API 站(2026-12-30 AC线逐站核 robots):只接 robots 明示放行、
+# 公开只读、无需登录的目录接口。GOAIPlus robots: Allow: /api/catalog$。
+API_SITES = [
+    ("GOAIPlus", "https://goaiplus.shop/product/chatgpt",
+     "https://goaiplus.shop/api/catalog"),
 ]
 # 已移除(2026-12-30 AA线):AIchongzhi 与 Ai66 价格线全同(Plus178/Pro880)疑似镜像;
 # 合租俱乐部 ¥96 实为 Google One 拼车假阳性;苏哲AI 403、秒冲ai/AITopUp/
@@ -50,7 +59,10 @@ EXCLUDE = ("成品号", "Codex", "额度", "Go ", "Go¥", "Go ¥")
 # Plus 专属排除:其他产品线(Gemini/Grok/Google AI Plus)的 Plus 字样、
 # 优惠金额(立减¥100)与官方价折合数都不是 Plus 售价。只对 plus 生效,
 # 否则会误杀 gemini/grok 本身的提取。
-EXCLUDE_PLUS = ("Google", "Gemini", "Grok", "拼车", "立减", "折合", "券后")
+EXCLUDE_PLUS = ("Google", "Gemini", "Grok", "拼车", "立减", "折合", "券后", "半价")
+# Plus 备选原文规则:商家 FAQ 明写「正规质保月卡（¥X）」且同段与半价款
+# 对照(码核AI),主规则会被前面的半价 ¥ 挡住;只认这一明确措辞。
+PLUS_ALT = re.compile(r"正规质保月卡[（(][¥￥]\s?(\d{2,4}(?:\.\d+)?)[）)]")
 
 
 def fetch(url):
@@ -105,7 +117,9 @@ def extract(html, product="plus"):
     text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))
     kw, lo, hi = PRODUCTS[product]
     hits, seen = [], set()
-    for m in re.finditer(kw + r"[^¥￥]{0,60}?[¥￥]\s?(\d{2,4}(?:\.\d+)?)", text):
+    # IGNORECASE:商家页有小写「官网plus全部功能…¥180」写法(扣德斯AI)
+    for m in re.finditer(kw + r"[^¥￥]{0,60}?[¥￥]\s?(\d{2,4}(?:\.\d+)?)",
+                         text, flags=re.I):
         price = float(m.group(2))
         ctx = text[max(0, m.start() - 40):m.end() + 40]
         # 宽窗口供交付模式分层判定（直充/质保承诺常写在价格上方几行，
@@ -123,7 +137,53 @@ def extract(html, product="plus"):
         seen.add(price)
         hits.append({"price_cny": price, "context": ctx.strip(),
                      "context_wide": ctx_wide.strip()})
+    if product == "plus" and not hits:
+        for m in PLUS_ALT.finditer(text):
+            price = float(m.group(1))
+            if lo <= price <= hi and price not in seen:
+                seen.add(price)
+                ctx = text[max(0, m.start() - 40):m.end() + 40]
+                ctx_wide = text[max(0, m.start() - 220):m.end() + 220]
+                hits.append({"price_cny": price, "context": ctx.strip(),
+                             "context_wide": ctx_wide.strip()})
     return hits[:4]
+
+
+def parse_goaiplus(data):
+    """GOAIPlus /api/catalog(robots 明示放行) → offers。
+
+    只取 listed+enabled+未归档的套餐;成品号产品跳过(与页面提取同口径);
+    context 由接口原文段拼成,保留模式/质保可判定信息。
+    """
+    products = {p["id"]: p for p in data.get("products", [])}
+    offers = {k: [] for k in PRODUCTS}
+    for plan in data.get("plans", []):
+        if not (plan.get("listed") and plan.get("enabled")
+                and not plan.get("archived")):
+            continue
+        prod = products.get(plan.get("product_id"), {})
+        if not prod.get("visible") or "成品" in prod.get("name", ""):
+            continue
+        name = plan.get("name", "")
+        price = plan.get("price_cents", 0) / 100
+        if "Plus" in name and 80 <= price <= 220:
+            key = "plus"
+        elif prod.get("id") == "gemini" and 60 <= price <= 350:
+            key = "gemini"
+        elif prod.get("id") == "claude" and 80 <= price <= 350:
+            key = "claude"
+        elif prod.get("id") == "grok" and 30 <= price <= 450:
+            key = "grok"
+        else:
+            continue
+        if any(o["price_cny"] == price for o in offers[key]):
+            continue
+        ctx = (f"{prod.get('name','')} {name} ¥{price:g} "
+               f"{prod.get('method','')} {'/'.join(prod.get('homeLabels', []))}"
+               "（商家目录接口 /api/catalog）").strip()
+        offers[key].append({"price_cny": price, "context": ctx,
+                            "context_wide": ctx})
+    return offers
 
 
 def main():
@@ -134,6 +194,15 @@ def main():
             status, html = fetch(url)
             merchants.append({"name": name, "url": url, "status": status,
                               "offers": {k: extract(html, k) for k in PRODUCTS}})
+        except Exception as e:  # 如实记录,不绕过
+            merchants.append({"name": name, "url": url, "error": str(e)[:80],
+                              "offers": {}})
+        time.sleep(1)
+    for name, url, api_url in API_SITES:
+        try:
+            status, body = fetch(api_url)
+            merchants.append({"name": name, "url": url, "status": status,
+                              "offers": parse_goaiplus(json.loads(body))})
         except Exception as e:  # 如实记录,不绕过
             merchants.append({"name": name, "url": url, "error": str(e)[:80],
                               "offers": {}})
