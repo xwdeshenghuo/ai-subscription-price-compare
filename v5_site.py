@@ -35,6 +35,8 @@ ITEMS = [
     ('ShieldCheck','直充和成品号怎么选？','核对账号归属、续费和质保','/tools/direct-vs-account/'),
     ('ShieldCheck','ChatGPT Plus共享拼车靠谱吗？','隐私、额度、翻车与替代方案','/guide/chatgpt-plus-shared-account/'),
     ('ShieldCheck','成品号和直充有什么区别？','账号归属、续费、申诉对照','/guide/chatgpt-ready-account-vs-topup/'),
+    ('RefreshCw','ChatGPT Plus自动续费怎么取消？','网页/苹果/安卓三条路，代充无自动续费','/guide/chatgpt-plus-cancel-renewal/'),
+    ('CircleAlert','Plus开通后没到账怎么办？','五步自查账号/套餐页/开通状态','/guide/chatgpt-plus-not-activated/'),
 ]
 def esc(s):
     return html.escape(str(s), quote=True)
