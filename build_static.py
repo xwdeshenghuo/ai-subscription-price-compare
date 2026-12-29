@@ -730,6 +730,14 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
             _f.write(_mb.badge_svg(_s))
     except Exception as _e:
         print("价格徽章生成失败(已跳过): %s" % _e)
+    try:  # 商家徽章回路随抓价刷新(认领页+专属徽章),失败不拖垮每日构建
+        _spec2 = _ilu.spec_from_file_location("make_merchant_badges", os.path.join(BASE, "tools", "make_merchant_badges.py"))
+        _mm = _ilu.module_from_spec(_spec2); _spec2.loader.exec_module(_mm)
+        with open(os.path.join(BASE,"api","prices.json"),encoding="utf-8") as _f:
+            _ms = _mm.generate(json.load(_f), BASE)
+        print("商家徽章刷新: %d 家" % len(_ms))
+    except Exception as _e:
+        print("商家徽章生成失败(已跳过): %s" % _e)
     try:  # GitHub 问答页随每日抓价刷新(搭 auto-update 现有班车,不改 workflow),失败不拖垮构建
         import subprocess as _sp, sys as _sys
         _r = _sp.run([_sys.executable, os.path.join(BASE,"scripts","generate_qa.py"),
