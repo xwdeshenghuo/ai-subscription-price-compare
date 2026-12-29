@@ -1,12 +1,12 @@
 {
  "independent_layers": {
-  "total": 23,
-  "shops": 22,
+  "total": 26,
+  "shops": 25,
   "all": {
-   "count": 23,
+   "count": 26,
    "min": 118.0,
-   "median": 149.0,
-   "max": 179.0
+   "median": 148.9,
+   "max": 180.0
   },
   "layers": {
    "直充带质保": {
@@ -17,27 +17,27 @@
    },
    "成品号": null,
    "规格未知": {
-    "count": 16,
+    "count": 19,
     "min": 118.0,
-    "median": 156.9,
-    "max": 179.0
+    "median": 148.8,
+    "max": 180.0
    }
   },
-  "unknown_direct_only": 12,
+  "unknown_direct_only": 15,
   "unknown_warranty_only": 0,
   "no_context": 0,
-  "snapshot_at": "2026-12-30 02:07",
+  "snapshot_at": "2026-12-30 02:15",
   "method": "按独立站公开页原文片段明示词分层（直充+质保两项都明示才算直充带质保，成品号只认价格紧邻原文，其余规格未知不猜）；抓取价带 ¥80–220 且排除成品号语境，成品号层天然被截断，样本小，中位只作量级参考，引用须带样本数"
  },
- "fetched_at": "2026-12-30T02:03:36+08:00",
+ "fetched_at": "2026-12-30T02:16:11+08:00",
  "category": "ChatGPT Plus 代充",
- "total": 102,
- "raw_total": 104,
- "displayed": 102,
+ "total": 105,
+ "raw_total": 107,
+ "displayed": 105,
  "all": {
-  "count": 102,
+  "count": 105,
   "min": 60.9,
-  "median": 108.5,
+  "median": 110.0,
   "max": 1299.0
  },
  "by_delivery": {
@@ -48,9 +48,9 @@
    "max": 76.0
   },
   "待核实商品": {
-   "count": 41,
+   "count": 44,
    "min": 106.78,
-   "median": 129.0,
+   "median": 129.5,
    "max": 1299.0
   },
   "成品账号": {
@@ -85,7 +85,7 @@
   "max": 328.0
  },
  "warranty_distribution": {
-  "未注明": 38,
+  "未注明": 41,
   "25天": 13,
   "全程（标题标注）": 3,
   "30天": 28,
@@ -106,13 +106,13 @@
   "云猫寄售": 6,
   "卡密小店": 4,
   "未标注": 5,
-  "独立站": 23
+  "独立站": 26
  },
  "filters": "剔除缺货;剔除标题含'首登'(只保首登);剔除标价<60元",
  "sources": [
   "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
   "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条",
-  "独立站商家直爬快照 2026-12-30 02:02 Plus报价 23 条",
+  "独立站商家直爬快照 2026-12-30 02:15 Plus报价 26 条",
   "数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json"
  ],
  "finished_tiers": {
@@ -164,7 +164,7 @@
  ],
  "stock_known": 79,
  "stock_low_le_10": 14,
- "refreshed_latest": "2026-12-30T02:02:00+08:00",
+ "refreshed_latest": "2026-12-30T02:15:00+08:00",
  "degraded": "CardNav 第2页抓取失败(403)，停止分页",
  "note": "价格/库存/质保为商家标注与采集记录，以下单页为准；不代表实时核验。"
 }

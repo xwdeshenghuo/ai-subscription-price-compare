@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30 02:12",
+ "generated_at": "2026-12-30 02:15",
  "timezone": "Asia/Shanghai",
  "products": [
   "plus",
@@ -52,8 +52,37 @@
   {
    "name": "奶糖小店",
    "url": "https://getai.trade/",
-   "error": "IncompleteRead(37670 bytes read)",
-   "offers": {}
+   "status": 200,
+   "offers": {
+    "plus": [
+     {
+      "price_cny": 129.0,
+      "context": "外信用卡 不要密码·充你自己的号 没开通成功全额退 30 天质保·掉会员补整月 ChatGPT Plus 会员 · 1 个月 1个月 ¥129 3个月 ¥387 6个月 ¥774 1年 ¥1548 ¥129 老客户 ¥12",
+      "context_wide": "代充商品都订阅质保 · 老客户回购每单自动减 ¥5 · 🎁 推荐好友得 ¥20 现金 留言反馈 320万 粉丝博主奶糖小店本人经营 · 开通失败可退 快捷支付付款 · 平均 2 分钟到账 · GPT/Claude 不要密码 🎁 推荐好友得 ¥20 现金 › · 留言反馈 GPT代充 · Plus / Claude 会员充值 320万粉丝博主本人经营 不用海外信用卡 不要密码·充你自己的号 没开通成功全额退 30 天质保·掉会员补整月 ChatGPT Plus 会员 · 1 个月 1个月 ¥129 3个月 ¥387 6个月 ¥774 1年 ¥1548 ¥129 老客户 ¥124 自动发货 · 付款即发卡密 已售 1446 份 · 库存 充足 立即购买 Claude Claude Pro / Max · 1 个月 Pro ¥159 Max 100美金·5X ¥900 Ultra 200美金·20X ¥1800 ¥159 老客户 ¥154 自动发货 · 付款即发卡密 已售 298 份 · 库存 充足 立即购买 ChatGPT Pro"
+     }
+    ],
+    "claude": [
+     {
+      "price_cny": 159.0,
+      "context": "24 自动发货 · 付款即发卡密 已售 1446 份 · 库存 充足 立即购买 Claude Claude Pro / Max · 1 个月 Pro ¥159 Max 100美金·5X ¥900 Ultra 200美金·20X ¥1800",
+      "context_wide": "密码 🎁 推荐好友得 ¥20 现金 › · 留言反馈 GPT代充 · Plus / Claude 会员充值 320万粉丝博主本人经营 不用海外信用卡 不要密码·充你自己的号 没开通成功全额退 30 天质保·掉会员补整月 ChatGPT Plus 会员 · 1 个月 1个月 ¥129 3个月 ¥387 6个月 ¥774 1年 ¥1548 ¥129 老客户 ¥124 自动发货 · 付款即发卡密 已售 1446 份 · 库存 充足 立即购买 Claude Claude Pro / Max · 1 个月 Pro ¥159 Max 100美金·5X ¥900 Ultra 200美金·20X ¥1800 ¥159 老客户 ¥154 自动发货 · 付款即发卡密 已售 298 份 · 库存 充足 立即购买 ChatGPT Pro 会员 · 1 个月 100美金 ¥699 200美金 ¥1399 500美金 ¥3499 ¥699 老客户 ¥694 在线开通 已售 93 份 · 库存 充足 立即购买 ChatGPT Codex 额度 · 官方点数 250 点 ¥6"
+     }
+    ],
+    "gemini": [
+     {
+      "price_cny": 159.0,
+      "context": "9 ¥70 老客户 ¥65 在线开通 已售 39 份 · 库存 充足 立即购买 Gemini Gemini Pro / Ultra Pro 1个月 ¥159 Ultra 5x ¥850 Ultra 20x ¥1600 ¥159 老客户",
+      "context_wide": "库存 充足 立即购买 Claude Claude 成品号 · 已过 KYC Pro ¥490 Max 5X ¥1500 Ultra 20X ¥2600 ¥490 老客户 ¥485 在线开通 已售 48 份 · 库存 充足 立即购买 Grok Grok 会员 · 1 个月 Plus ¥70 Premium ¥239 Super ¥749 Ultra ¥1499 ¥70 老客户 ¥65 在线开通 已售 39 份 · 库存 充足 立即购买 Gemini Gemini Pro / Ultra Pro 1个月 ¥159 Ultra 5x ¥850 Ultra 20x ¥1600 ¥159 老客户 ¥154 在线开通 已售 58 份 · 库存 充足 立即购买 做奶糖小店代理，不收代理费 超低的拿货价 · 全自动发货 售后奶糖小店来管 · 你只管赚钱 了解代理 → 买家评价 98% 好评率 还凑活，之前充只要1分钟，今天3分钟才充好 订单尾号 1421 ★☆☆☆☆ ChatGPT Plus 1 个月 奶糖小店回复： 谢谢反馈！查了这单的记录：10 月 2"
+     }
+    ],
+    "grok": [
+     {
+      "price_cny": 70.0,
+      "context": "¥490 老客户 ¥485 在线开通 已售 48 份 · 库存 充足 立即购买 Grok Grok 会员 · 1 个月 Plus ¥70 Premium ¥239 Super ¥749 Ultra ¥1499 ¥70",
+      "context_wide": "足 立即购买 ChatGPT Codex 额度 · 官方点数 250 点 ¥69 500 点 ¥135 1000 点 ¥265 2500 点 ¥659 ¥69 自动发货 · 付款即发卡密 已售 11 份 · 库存 充足 立即购买 Claude Claude 成品号 · 已过 KYC Pro ¥490 Max 5X ¥1500 Ultra 20X ¥2600 ¥490 老客户 ¥485 在线开通 已售 48 份 · 库存 充足 立即购买 Grok Grok 会员 · 1 个月 Plus ¥70 Premium ¥239 Super ¥749 Ultra ¥1499 ¥70 老客户 ¥65 在线开通 已售 39 份 · 库存 充足 立即购买 Gemini Gemini Pro / Ultra Pro 1个月 ¥159 Ultra 5x ¥850 Ultra 20x ¥1600 ¥159 老客户 ¥154 在线开通 已售 58 份 · 库存 充足 立即购买 做奶糖小店代理，不收代理费 超低的拿货价 · 全自动发货 售后奶糖小店来"
+     }
+    ]
+   }
   },
   {
    "name": "GETGPT Pro",

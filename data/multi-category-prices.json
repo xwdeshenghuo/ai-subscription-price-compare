@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-30T02:03:36+08:00",
+ "fetched_at": "2026-12-30T02:16:11+08:00",
  "source": "CardNav（单品类失败时 PriceAI feed 兜底，见各品类 source）",
  "categories": {
   "claude-pro": {
@@ -8,7 +8,7 @@
    "name": "Claude Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/claude-pro",
-   "fetched_at": "2026-12-30T02:03:36+08:00",
+   "fetched_at": "2026-12-30T02:16:11+08:00",
    "crawled": 103,
    "count": 93,
    "shops": 88,
@@ -183,7 +183,7 @@
    "name": "Gemini Google AI Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gemini-pro",
-   "fetched_at": "2026-12-30T02:03:36+08:00",
+   "fetched_at": "2026-12-30T02:16:11+08:00",
    "crawled": 105,
    "count": 79,
    "shops": 76,
@@ -413,7 +413,7 @@
    "name": "Grok Plus",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/grok-plus",
-   "fetched_at": "2026-12-30T02:03:36+08:00",
+   "fetched_at": "2026-12-30T02:16:11+08:00",
    "crawled": 104,
    "count": 103,
    "shops": 101,
@@ -601,7 +601,7 @@
    "name": "Grok Premium",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/grok-premium",
-   "fetched_at": "2026-12-30T02:03:36+08:00",
+   "fetched_at": "2026-12-30T02:16:11+08:00",
    "crawled": 104,
    "count": 103,
    "shops": 102,
@@ -827,7 +827,7 @@
    "name": "Cursor Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/cursor-pro",
-   "fetched_at": "2026-12-30T02:03:36+08:00",
+   "fetched_at": "2026-12-30T02:16:11+08:00",
    "crawled": 57,
    "count": 40,
    "shops": 21,
@@ -986,7 +986,7 @@
    "name": "ChatGPT Go",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gpt-go",
-   "fetched_at": "2026-12-30T02:03:36+08:00",
+   "fetched_at": "2026-12-30T02:16:11+08:00",
    "crawled": 105,
    "count": 104,
    "shops": 103,
@@ -1214,7 +1214,7 @@
    "name": "Claude Max 20x",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/claude-max-20x",
-   "fetched_at": "2026-12-30T02:03:36+08:00",
+   "fetched_at": "2026-12-30T02:16:11+08:00",
    "crawled": 103,
    "count": 98,
    "shops": 90,
@@ -1414,7 +1414,7 @@
    "name": "Codex 额度",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gpt-codex-credits",
-   "fetched_at": "2026-12-30T02:03:36+08:00",
+   "fetched_at": "2026-12-30T02:16:11+08:00",
    "crawled": 105,
    "count": 105,
    "shops": 96,
@@ -1576,7 +1576,7 @@
    "name": "Perplexity Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/perplexity",
-   "fetched_at": "2026-12-30T02:03:36+08:00",
+   "fetched_at": "2026-12-30T02:16:11+08:00",
    "crawled": 47,
    "count": 46,
    "shops": 30,
@@ -1736,7 +1736,7 @@
    "name": "ChatGPT Pro 100",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gpt-pro-100",
-   "fetched_at": "2026-12-30T02:03:36+08:00",
+   "fetched_at": "2026-12-30T02:16:11+08:00",
    "crawled": 105,
    "count": 102,
    "shops": 96,
@@ -1759,10 +1759,10 @@
     "median": 660.0
    },
    "finished": {
-    "count": 13,
+    "count": 12,
     "min": 500.0,
     "max": 680.0,
-    "median": 600.0
+    "median": 608.5
    },
    "bare": {
     "count": 89,
@@ -1788,11 +1788,11 @@
      "q3": 667.5
     },
     "finished": {
-     "count": 13,
+     "count": 12,
      "min": 500.0,
      "max": 680.0,
-     "median": 600.0,
-     "q1": 580.0,
+     "median": 608.5,
+     "q1": 577.5,
      "q3": 650.0
     },
     "bare": {
@@ -1800,7 +1800,7 @@
      "min": 500.0,
      "max": 990.0,
      "median": 650.0,
-     "q1": 615.0,
+     "q1": 617.0,
      "q3": 678.0
     },
     "all": {
@@ -1808,13 +1808,13 @@
      "min": 500.0,
      "max": 990.0,
      "median": 650.0,
-     "q1": 620.0,
+     "q1": 629.99,
      "q3": 670.75
     }
    },
    "delivery_counts": {
-    "成品账号": 13,
-    "待核实商品": 75,
+    "成品账号": 12,
+    "待核实商品": 76,
     "本人账号直充": 14
    },
    "platform_counts": {
@@ -1963,7 +1963,7 @@
    "name": "ChatGPT Pro 200",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gpt-pro-200",
-   "fetched_at": "2026-12-30T02:03:36+08:00",
+   "fetched_at": "2026-12-30T02:16:11+08:00",
    "crawled": 105,
    "count": 105,
    "shops": 98,
@@ -2192,7 +2192,7 @@
    "name": "Claude Max 5x",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/claude-max-5x",
-   "fetched_at": "2026-12-30T02:03:36+08:00",
+   "fetched_at": "2026-12-30T02:16:11+08:00",
    "crawled": 103,
    "count": 99,
    "shops": 89,
@@ -2215,10 +2215,10 @@
     "median": 883.44
    },
    "finished": {
-    "count": 32,
+    "count": 33,
     "min": 440.0,
     "max": 1695.0,
-    "median": 1309.0
+    "median": 1320.0
    },
    "bare": {
     "count": 93,
@@ -2244,19 +2244,19 @@
      "q3": 967.25
     },
     "finished": {
-     "count": 32,
+     "count": 33,
      "min": 440.0,
      "max": 1695.0,
-     "median": 1309.0,
-     "q1": 1207.5,
-     "q3": 1499.25
+     "median": 1320.0,
+     "q1": 1210.0,
+     "q3": 1499.0
     },
     "bare": {
      "count": 93,
      "min": 440.0,
      "max": 2200.0,
      "median": 950.0,
-     "q1": 820.21,
+     "q1": 825.0,
      "q3": 1265.0
     },
     "all": {
@@ -2264,18 +2264,18 @@
      "min": 440.0,
      "max": 2200.0,
      "median": 950.0,
-     "q1": 820.11,
-     "q3": 1244.25
+     "q1": 822.61,
+     "q3": 1257.5
     }
    },
    "delivery_counts": {
-    "成品账号": 32,
-    "待核实商品": 60,
+    "成品账号": 33,
+    "待核实商品": 59,
     "本人账号直充": 7
    },
    "platform_counts": {
-    "链动小铺": 55,
-    "自建站": 22,
+    "链动小铺": 56,
+    "自建站": 21,
     "16688": 11,
     "云猫寄售": 7,
     "卡密小店": 3,
@@ -2419,7 +2419,7 @@
    "name": "Gemini Ultra 5x",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gemini-ultra-5x",
-   "fetched_at": "2026-12-30T02:03:36+08:00",
+   "fetched_at": "2026-12-30T02:16:11+08:00",
    "crawled": 105,
    "count": 96,
    "shops": 90,
@@ -2646,7 +2646,7 @@
    "name": "Gemini Ultra 20x",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gemini-ultra-20x",
-   "fetched_at": "2026-12-30T02:03:36+08:00",
+   "fetched_at": "2026-12-30T02:16:11+08:00",
    "crawled": 105,
    "count": 92,
    "shops": 88,
@@ -2873,7 +2873,7 @@
    "name": "Gemini Plus",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gemini-plus",
-   "fetched_at": "2026-12-30T02:03:36+08:00",
+   "fetched_at": "2026-12-30T02:16:11+08:00",
    "crawled": 105,
    "count": 105,
    "shops": 99,
