@@ -46,6 +46,20 @@ iframe{border:0;max-width:100%}
 </ul>
 </div>
 
+
+<h2>方式二：JS 查价小组件（博客 / 文档站）</h2>
+<p>贴一行，行情自动更新，无 cookie、无追踪；接口异常时只显示静态链接，不拖垮你的页面。把 <code>你的标识</code> 换成任意来源标识即可统计带来的查价访问（仅统计，不承诺佣金）。</p>
+<div data-shuka-widget data-ref="embed-page"></div>
+<script async src="/widget.js"></script>
+<pre style="background:#f3f4f6;padding:12px;overflow:auto">&lt;div data-shuka-widget data-ref="你的标识"&gt;&lt;/div&gt;
+&lt;script async src="https://shukaplanet.com/widget.js"&gt;&lt;/script&gt;</pre>
+<p>不能贴脚本的平台（Notion 等）用 iframe 版：<code>https://shukaplanet.com/embed/card.html?ref=你的标识</code></p>
+
+<h2>方式三：价格徽章（GitHub README / Markdown）</h2>
+<p><a href="https://shukaplanet.com/?utm_source=badge&amp;ref=embed-page"><img src="/badge/plus.svg" alt="ChatGPT Plus 代充行情徽章"></a></p>
+<pre style="background:#f3f4f6;padding:12px;overflow:auto">[![ChatGPT Plus 代充行情](https://shukaplanet.com/badge/plus.svg)](https://shukaplanet.com/?utm_source=badge&amp;ref=你的标识)</pre>
+<p>徽章随每日抓价自动刷新（中位价 + 自营价披露）；shields.io 动态版：<code>https://img.shields.io/endpoint?url=https://shukaplanet.com/badge/plus.json</code></p>
+
 <h2>相关数据资产</h2>
 <ul>
 <li><a href="/archive/price-timeseries/">ChatGPT Plus 价格时间序列档案</a>（逐日中位/区间/样本数，含 CSV 下载）</li>
