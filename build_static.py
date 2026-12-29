@@ -921,6 +921,13 @@ def _v5_footer(root, openhunts_badge=False):
         '        <a href="%sposts/">排障文章归档</a>\n'
         '        <a href="%s#method">数据来源与过滤方法</a>\n'
         '        <a href="%s#warranty">服务说明与售后边界</a>\n'
+        '        <a href="%sremind/">AI 订阅到期提醒（免费）</a>\n'
+        '        <a href="%sembed/">贴实时价格徽章 / 查价组件</a>\n'
+        '        <a href="%smerchant/">商家免费认领与专属徽章</a>\n'
+        '        <a href="%sguide/promoter-alliance/">推广者联盟（每单佣金）</a>\n'
+        '        <a href="%sguide/price-history/">ChatGPT Plus 历史价格走势</a>\n'
+        '        <a href="%sguide/ai-subscription-shutdown-list/">AI 订阅商家停运/停售名单</a>\n'
+        '        <a href="https://github.com/xwdeshenghuo/ai-subscription-price-compare/blob/main/qa/README.md" target="_blank" rel="noopener noreferrer">GitHub 价格问答与报错速查 ↗</a>\n'
         '        <a href="%s" target="_blank" rel="noopener noreferrer">Telegram AI免费额度雷达｜限免到期提醒 @wzrjjl ↗</a>\n'
         '        <a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="nofollow sponsored noopener noreferrer">站长自营店 · 16688 搜「数卡星球」↗</a>\n'
         '      </div>\n'
@@ -931,7 +938,7 @@ def _v5_footer(root, openhunts_badge=False):
         '      <span>静态构建 · 数据公开可核验</span>\n'
         '    </div>\n'
         '  </div>\n'
-        '</footer>' % (root, root, root, root, root, TG_CHANNEL_URL)
+        '</footer>' % (root, root, root, root, root, root, root, root, root, root, root, TG_CHANNEL_URL)
     ).replace("<!--OPENHUNTS_BADGE-->", badge)
 
 

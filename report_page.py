@@ -227,7 +227,7 @@ def build_report(data, date_str):
       </tbody></table>
       <p>核价日期 2026-12-28，独立站价格来源为各站公开页面，下单前请再核当日售价。自营价在上方比价表中按纯价格排序、不置顶，排序规则对自营与第三方一致。</p>
       <h2>到期提醒（复购入口）</h2>
-      <p>Plus 不能提前叠加：会员没到期时买了也接不上，要等到期掉回免费版后再买才生效。怕忘续费的，关注 TG 频道 <a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer" data-event="channel_click" data-channel="telegram">@wzrjjl</a> 看到期提醒与每日行情，到期后再从本站购买入口下单即可。本站不收集邮箱做订阅，提醒只走 TG 频道。</p>
+      <p>Plus 不能提前叠加：会员没到期时买了也接不上，要等到期掉回免费版后再买才生效。怕忘续费的，可<a href="/remind/">免费设到期提醒</a>（不论在哪买的，到期前3天提醒附比价，也可下载日历不用留邮箱），到期后先对照<a href="/guide/price-history/">历史走势</a>再决定续不续。</p>
       <ul>
         <li><strong>怎么买更稳妥</strong>：有外币卡优先官方渠道（{esc(official_label)}）；若需在本人原号上开通并保留聊天记录，可参考「本人账号直充带质保」价带（{esc(direct_summary)}）；低于 ¥80 的低价样本占比 {s["lt80"]}，多属成品号、资格型或未标质保规格，切勿与直充带质保直接混比。</li>
         <li><strong>月付还是年付</strong>：官方个人版 Plus 以按月计费为主；第三方年卡或多月套餐虽拉高了全样本上限，但预付周期长、商家长期履约风险难以核验，普通用户通常按月订阅更易控风险。</li>

@@ -251,7 +251,7 @@ document.querySelectorAll('#dir tr[data-name]').forEach(function(r){
 r.style.display=r.dataset.name.indexOf(q)>-1?'':'none';});};
 </script>
 <p>机器可读清单：<a href="/merchant/merchants.json">/merchant/merchants.json</a> ·
-通用行情组件：<a href="/embed/">/embed/</a></p>
+通用行情组件：<a href="/embed/">/embed/</a> · 到期提醒：<a href="/remind/">/remind/</a> · 推广者联盟：<a href="/guide/promoter-alliance/">每单佣金</a> · 价格问答：<a href="https://github.com/xwdeshenghuo/ai-subscription-price-compare/blob/main/qa/README.md">GitHub 问答仓</a></p>
 """ % (len(merchants), esc(fetched_at), rows)
     desc = "AI订阅比价商家免费认领：领取实时价格徽章贴到店铺/官网/README，认领不加分、排名只按公开报价。已收录%d家商家。" % len(merchants)
     return page_shell("商家认领与价格徽章", desc, "/merchant/", body, "商家认领与价格徽章")
