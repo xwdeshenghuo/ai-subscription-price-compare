@@ -19,22 +19,38 @@ BASE = pathlib.Path(__file__).parent
 SITES = [
     ("瑶瑶ai训练师", "https://kw.yaoyao.chat/"),
     ("奶糖小店", "https://getai.trade/"),
-    ("苏哲AI", "https://suzhe.ai/store"),
-    ("GETGPT Pro", "https://getgpt.pro/"),
+    # 首页无价、商品页有价的改抓商品页(2026-12-30 AA线实访)
+    ("GETGPT Pro", "https://getgpt.pro/chatgpt-plus"),
     ("Ai66", "https://ai66.org/"),
-    ("AIchongzhi", "https://aichongzhi.org/"),
     ("Pay2GPT", "https://pay2gpt.com/"),
-    ("GetVIP", "https://getvip.pro/"),
+    ("GetVIP", "https://getvip.pro/chatgpt-plus"),
     ("考拉Plus", "https://pluskoala.com/"),
     ("星桥订阅", "https://xingqiaosub.com/"),
     ("PayForGPT", "https://payforgpt.com/"),
     ("AIXiamo", "https://aixiamo.com/"),
-    ("秒冲ai", "https://miaochong.org/"),
-    ("AITopUp", "https://aitopup.io/"),
-    ("合租俱乐部", "https://hezuclubs.com/"),
-    ("AccountShare", "https://accountshare.ai/"),
+    # 2026-12-30 AA线扩站:逐站实访 robots 放行+公开页真价+原文可判定
+    ("HuolalaAI", "https://huolalaopenai.com/"),
+    ("OKSub", "https://oksub.net/"),
+    ("华夏代充", "https://bywpt.cn/"),
+    ("12GPT", "https://12gpt.com/"),
+    ("Plus宇宙", "https://www.pluscosmo.com/"),
+    ("GPTPro Shop", "https://gptpro.shop/"),
+    ("小羊Plus", "https://xiaoyangplus.com/"),
+    ("欧安AI充值", "https://oachong.com/"),
+    ("CGPTPLUS", "https://cgptplus.com/"),
+    ("ProdClub", "https://prodclub.ai/chatgpt-plus"),
+    ("时差商店", "https://www.shichangstore.com/chatgpt-daichong/"),
+    ("GPT20X", "https://gpt20x.com/chatgpt-plus"),
+    ("2013AI代充网", "https://chatgpt.2013ai.com/"),
 ]
+# 已移除(2026-12-30 AA线):AIchongzhi 与 Ai66 价格线全同(Plus178/Pro880)疑似镜像;
+# 合租俱乐部 ¥96 实为 Google One 拼车假阳性;苏哲AI 403、秒冲ai/AITopUp/
+# AccountShare 首页与 sitemap 商品页均无公开价,零产出不占样本数。
 EXCLUDE = ("成品号", "Codex", "额度", "Go ", "Go¥", "Go ¥")
+# Plus 专属排除:其他产品线(Gemini/Grok/Google AI Plus)的 Plus 字样、
+# 优惠金额(立减¥100)与官方价折合数都不是 Plus 售价。只对 plus 生效,
+# 否则会误杀 gemini/grok 本身的提取。
+EXCLUDE_PLUS = ("Google", "Gemini", "Grok", "拼车", "立减", "折合", "券后")
 
 
 def fetch(url):
@@ -93,6 +109,11 @@ def extract(html, product="plus"):
         price = float(m.group(2))
         ctx = text[max(0, m.start() - 40):m.end() + 40]
         if not lo <= price <= hi or any(x in ctx for x in EXCLUDE):
+            continue
+        # 只查关键词前15字到价格后4字:排除词在更远处(如真价后面跟的
+        # 「立减」横幅)不该误杀真价本身。
+        seg = text[max(0, m.start() - 15):m.end() + 4]
+        if product == "plus" and any(x in seg for x in EXCLUDE_PLUS):
             continue
         if price in seen:
             continue

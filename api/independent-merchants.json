@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30 01:43",
+ "generated_at": "2026-12-30 01:59",
  "timezone": "Asia/Shanghai",
  "products": [
   "plus",
@@ -47,46 +47,20 @@
   {
    "name": "奶糖小店",
    "url": "https://getai.trade/",
-   "status": 200,
-   "offers": {
-    "plus": [
-     {
-      "price_cny": 129.0,
-      "context": "外信用卡 不要密码·充你自己的号 没开通成功全额退 30 天质保·掉会员补整月 ChatGPT Plus 会员 · 1 个月 1个月 ¥129 3个月 ¥387 6个月 ¥774 1年 ¥1548 ¥129 老客户 ¥12"
-     }
-    ],
-    "claude": [
-     {
-      "price_cny": 159.0,
-      "context": "24 自动发货 · 付款即发卡密 已售 1446 份 · 库存 充足 立即购买 Claude Claude Pro / Max · 1 个月 Pro ¥159 Max 100美金·5X ¥900 Ultra 200美金·20X ¥1800"
-     }
-    ],
-    "gemini": [
-     {
-      "price_cny": 159.0,
-      "context": "9 ¥70 老客户 ¥65 在线开通 已售 39 份 · 库存 充足 立即购买 Gemini Gemini Pro / Ultra Pro 1个月 ¥159 Ultra 5x ¥850 Ultra 20x ¥1600 ¥159 老客户"
-     }
-    ],
-    "grok": [
-     {
-      "price_cny": 70.0,
-      "context": "¥490 老客户 ¥485 在线开通 已售 48 份 · 库存 充足 立即购买 Grok Grok 会员 · 1 个月 Plus ¥70 Premium ¥239 Super ¥749 Ultra ¥1499 ¥70"
-     }
-    ]
-   }
-  },
-  {
-   "name": "苏哲AI",
-   "url": "https://suzhe.ai/store",
-   "error": "HTTP Error 403: Forbidden",
+   "error": "IncompleteRead(37670 bytes read)",
    "offers": {}
   },
   {
    "name": "GETGPT Pro",
-   "url": "https://getgpt.pro/",
+   "url": "https://getgpt.pro/chatgpt-plus",
    "status": 200,
    "offers": {
-    "plus": [],
+    "plus": [
+     {
+      "price_cny": 179.0,
+      "context": "排查 代充平台对比 博客指南 模型动态与实用攻略 返回首页 用户评价 首页 / ChatGPT Plus 代充 官方直充 · 已服务上万用户 ChatGPT Plus 代充服务 ¥ 179 / 月 起 · 支付宝 / 微信直付 无需海外信用卡、无需苹果礼品卡，2 分钟"
+     }
+    ],
     "claude": [],
     "gemini": [],
     "grok": []
@@ -114,36 +88,6 @@
    }
   },
   {
-   "name": "AIchongzhi",
-   "url": "https://aichongzhi.org/",
-   "status": 200,
-   "offers": {
-    "plus": [
-     {
-      "price_cny": 178.0,
-      "context": "AIchongzhi.org 的 ChatGPT 充值与代充产品页 目前展示 Plus ¥178、Pro 5× ¥880 和 Pro 20× ¥1580 三档，并说明卡密自助或"
-     }
-    ],
-    "claude": [],
-    "gemini": [
-     {
-      "price_cny": 188.0,
-      "context": "作（支持地区）· 代码审查 查看 ChatGPT 充值与代充套餐 Google Gemini Pro / Ultra 月付套餐 ¥ 188 起 Gemini 3.1 Pro · 3.8 Flash 图像创作 · Lyr"
-     },
-     {
-      "price_cny": 268.0,
-      "context": "sh 图像创作 · Lyria 3.5 音乐 三档均为自助卡密，无需密码 查看 Gemini 套餐 xAI Grok Premium · 1 个月 ¥ 268 起 Grok 4.7（Build）· Search Imagine 图像与视频"
-     }
-    ],
-    "grok": [
-     {
-      "price_cny": 268.0,
-      "context": "a 3.5 音乐 三档均为自助卡密，无需密码 查看 Gemini 套餐 xAI Grok Premium · 1 个月 ¥ 268 起 Grok 4.7（Build）· Search Imagine 图像与视频"
-     }
-    ]
-   }
-  },
-  {
    "name": "Pay2GPT",
    "url": "https://pay2gpt.com/",
    "status": 200,
@@ -161,22 +105,17 @@
   },
   {
    "name": "GetVIP",
-   "url": "https://getvip.pro/",
+   "url": "https://getvip.pro/chatgpt-plus",
    "status": 200,
    "offers": {
-    "plus": [],
-    "claude": [
+    "plus": [
      {
-      "price_cny": 138.0,
-      "context": "hatGPT Plus / Pro · 冲量热销 人工代充 ¥ 48 起 火爆 Claude Max Pro / Max 5× / 20× · 个人账号代充 人工代充 ¥ 138 起 火爆 Gemini Ultra 5X / 20X · Antigravit"
+      "price_cny": 118.0,
+      "context": "2026 ChatGPT Plus 国内怎么买？¥118/月本人号代充攻略 · GetVIP 跳转至内容 客服在线 09:00–24:0"
      }
     ],
-    "gemini": [
-     {
-      "price_cny": 138.0,
-      "context": "/ Max 5× / 20× · 个人账号代充 人工代充 ¥ 138 起 火爆 Gemini Ultra 5X / 20X · Antigravity 主推 人工充值 ¥ 138 起 火爆 Muse AI 成品账号 · 绘画 / 视频 10 亿现货 ¥ 16"
-     }
-    ],
+    "claude": [],
+    "gemini": [],
     "grok": []
    }
   },
@@ -254,54 +193,218 @@
    }
   },
   {
-   "name": "秒冲ai",
-   "url": "https://miaochong.org/",
-   "status": 200,
-   "offers": {
-    "plus": [],
-    "claude": [],
-    "gemini": [],
-    "grok": []
-   }
-  },
-  {
-   "name": "AITopUp",
-   "url": "https://aitopup.io/",
-   "status": 200,
-   "offers": {
-    "plus": [],
-    "claude": [],
-    "gemini": [],
-    "grok": []
-   }
-  },
-  {
-   "name": "合租俱乐部",
-   "url": "https://hezuclubs.com/",
+   "name": "HuolalaAI",
+   "url": "https://huolalaopenai.com/",
    "status": 200,
    "offers": {
     "plus": [
      {
-      "price_cny": 96.0,
-      "context": "如何获取车主联系方式 ☁️ Google One 有空位 Google AI Plus 2T , 拼车 ¥ 96 / 年 美区 Google One 土区 美区 2小时前 Apple One"
+      "price_cny": 168.0,
+      "context": "HUOLALAOPENAI.COM 01 选择货品 OpenAI·ChatGPTPlus 爆款直送 30 天 · 官方渠道直充 ¥168 OpenAI·ChatGPTPro 5× 补货中 专业版 30 天 · 官方渠"
      }
     ],
     "claude": [],
+    "gemini": [],
+    "grok": []
+   }
+  },
+  {
+   "name": "OKSub",
+   "url": "https://oksub.net/",
+   "status": 200,
+   "offers": {
+    "plus": [
+     {
+      "price_cny": 139.0,
+      "context": "值到账中位用时 数据来自本站订单系统，每分钟更新，不展示任何买家信息 最受欢迎 ChatGPT Plus 卡付渠道 日常对话、写作、生图、轻度编程 ¥ 139 /月 · 30天 对应官方 $20 /月 查询库存中… 🔥 已售 761 单"
+     }
+    ],
+    "claude": [],
+    "gemini": [],
+    "grok": []
+   }
+  },
+  {
+   "name": "华夏代充",
+   "url": "https://bywpt.cn/",
+   "status": 200,
+   "offers": {
+    "plus": [
+     {
+      "price_cny": 130.0,
+      "context": "比 AI 代充是什么？ AI 订阅套餐价格与库存 套餐 交付方式 库存 参考价 ChatGPT Plus 官方直充月卡 ChatGPT 个人账号官方直充 · 库存 14 个人账号官方直充 14 ¥130.00 ChatGPT Pro 10X 官方直充月卡 ChatGPT 个人账号官方直充"
+     }
+    ],
+    "claude": [
+     {
+      "price_cny": 130.0,
+      "context": "T Plus / Pro、Gemini Pro / Google AI Pro、Claude 等）独立第三方订阅服务商，并非《QQ华夏》等游戏元宝代充。常规月付 ¥130/月起，支持支付宝下单与 24 小时自动发卡自助兑换，全程不交账号主密码、不进他"
+     }
+    ],
     "gemini": [
      {
-      "price_cny": 200.0,
-      "context": "I Ultra 20x 合租,100/150 一个月 ¥ 100 5 【车找人】Gemini Ultra 20x 家庭组 ¥ 200 6 pro20x，4人车，260r极限性价比 ¥ 260 7 日区 Googl"
+      "price_cny": 130.0,
+      "context": "激活） ChatGPT 联系开通 · 未公布 联系开通 未公布 ¥138.00 Gemini Pro 官方直充月卡 Gemini 个人账号官方直充 · 未公布 个人账号官方直充 未公布 ¥130.00 Gemini Ultra 5X 官方直充月卡 Gemini 个人账号官方直充"
      }
     ],
     "grok": []
    }
   },
   {
-   "name": "AccountShare",
-   "url": "https://accountshare.ai/",
+   "name": "12GPT",
+   "url": "https://12gpt.com/",
    "status": 200,
    "offers": {
-    "plus": [],
+    "plus": [
+     {
+      "price_cny": 133.0,
+      "context": "退款政策 处理；符合退款条件时，客服会说明金额、核算依据、退款渠道及处理进度。 Plus、Pro 100、Pro 200、Pro 500 应该怎么选？ Plus（¥133/月）适合日常使用，Pro 100（¥680/月）适合高频使用，Pro 200（"
+     }
+    ],
+    "claude": [],
+    "gemini": [],
+    "grok": []
+   }
+  },
+  {
+   "name": "Plus宇宙",
+   "url": "https://www.pluscosmo.com/",
+   "status": 200,
+   "offers": {
+    "plus": [
+     {
+      "price_cny": 149.0,
+      "context": "ChatGPT 充值代充 — Plus ¥149起，30天质保可开发票 | Plus宇宙 新版上线 双旦跨年特惠开启：全系月付领"
+     }
+    ],
+    "claude": [],
+    "gemini": [],
+    "grok": []
+   }
+  },
+  {
+   "name": "GPTPro Shop",
+   "url": "https://gptpro.shop/",
+   "status": 200,
+   "offers": {
+    "plus": [
+     {
+      "price_cny": 119.98,
+      "context": "信用卡。约 1～3 分钟到账。可用渠道和手续费以收银台为准。 查看支付方式说明 ChatGPT Plus 和 Pro 100、200、500 充值多少钱？ Plus ¥119.98 起，Pro 100 ¥666.66 起，Pro 200 ¥1088.69 起，"
+     }
+    ],
+    "claude": [],
+    "gemini": [],
+    "grok": []
+   }
+  },
+  {
+   "name": "小羊Plus",
+   "url": "https://xiaoyangplus.com/",
+   "status": 200,
+   "offers": {
+    "plus": [
+     {
+      "price_cny": 169.0,
+      "context": "中心 服务正常 选择你需要的服务 ChatGPT Plus ChatGPT · ChatGPT Plus 个人账号充值服务，适合日常对话、写作、学习和轻中度编程；无需提供账号密码，付款后可查询订单进度。 ¥169.00 · 可购买 → ChatGPT Pro 100 ChatGPT · ChatG"
+     }
+    ],
+    "claude": [],
+    "gemini": [],
+    "grok": []
+   }
+  },
+  {
+   "name": "欧安AI充值",
+   "url": "https://oachong.com/",
+   "status": 200,
+   "offers": {
+    "plus": [
+     {
+      "price_cny": 139.0,
+      "context": "号 不用海外信用卡，支持支付宝、微信付款。两分钟开通完成，开通不成功全额退款。 ChatGPT Plus 最常用 ¥139 /月 · 点此开通 → ChatGPT Pro 100 ¥699 /月 · 点"
+     }
+    ],
+    "claude": [],
+    "gemini": [],
+    "grok": []
+   }
+  },
+  {
+   "name": "CGPTPLUS",
+   "url": "https://cgptplus.com/",
+   "status": 200,
+   "offers": {
+    "plus": [
+     {
+      "price_cny": 135.0,
+      "context": "ChatGPT Plus 正规充值 135元/月 — 原号直充·卡密兑换·可开发票 | CGPTPLUS Plus ¥135/月 · Pro 100 ¥660/月 · Pro 200 ¥1,150/月 ·"
+     }
+    ],
+    "claude": [],
+    "gemini": [],
+    "grok": []
+   }
+  },
+  {
+   "name": "ProdClub",
+   "url": "https://prodclub.ai/chatgpt-plus",
+   "status": 200,
+   "offers": {
+    "plus": [
+     {
+      "price_cny": 168.0,
+      "context": "更新于 2026 年 12 月 24 日 · 约 5 分钟读完 ¥ 1 6 8 ChatGPT Plus · 1 个月 实时价格 · 官方价 $20/月 ：¥ 168 去下单 01 买的是哪一种 GPT 代充？ ProdClub 的 ChatGP"
+     }
+    ],
+    "claude": [],
+    "gemini": [],
+    "grok": []
+   }
+  },
+  {
+   "name": "时差商店",
+   "url": "https://www.shichangstore.com/chatgpt-daichong/",
+   "status": 200,
+   "offers": {
+    "plus": [
+     {
+      "price_cny": 128.0,
+      "context": "需会话凭证，不要密码 支付宝 / 微信直付，工作时段 2 小时内到账 最多人选 ChatGPT Plus 代充 GPT-6 / Sora / 日常使用 ¥128 /月 官方 Plus 权益，直充本人账号 提供 sessionToken 即可"
+     }
+    ],
+    "claude": [],
+    "gemini": [],
+    "grok": []
+   }
+  },
+  {
+   "name": "GPT20X",
+   "url": "https://gpt20x.com/chatgpt-plus",
+   "status": 200,
+   "offers": {
+    "plus": [
+     {
+      "price_cny": 168.0,
+      "context": "你自己的账号。 自动发卡密 30 天质保 失败全额退款 无需账号密码 立即开通 Plus 联系客服 ChatGPT Plus 充值 ¥ 168 / 30天 月付 年付 个人效率与专业创作 GPT-6.3 Astra · G"
+     }
+    ],
+    "claude": [],
+    "gemini": [],
+    "grok": []
+   }
+  },
+  {
+   "name": "2013AI代充网",
+   "url": "https://chatgpt.2013ai.com/",
+   "status": 200,
+   "offers": {
+    "plus": [
+     {
+      "price_cny": 121.0,
+      "context": "己账号 ✓ Plus / Pro 可选 ✓ 网页版 / APP ✓ 无效随时退 ChatGPT Plus / Pro 方案 先确认账号状态，再按使用频率选档。 ChatGPT Plus 日常对话、写作、翻译、文件处理 ¥121 起 参考价 立即下单 → ChatGPT 5X 长时间对话、长文和复杂任务 ¥"
+     }
+    ],
     "claude": [],
     "gemini": [],
     "grok": []
