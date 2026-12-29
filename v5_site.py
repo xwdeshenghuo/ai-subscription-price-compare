@@ -502,7 +502,7 @@ def home(m):
     {comp(m)}{shop_section(m)}{trends(m)}
     <section class="block" id="diag">{section('排障与选购指南','全部指南','/guide/')}{reads()}</section>
     <section class="method" id="method">{icon('Info')}<span>行情来自 CardNav 公开报价与本站自营报价，按交付方式和质保分别归类。商家标注不等于本站核验。</span>{btn("了解数据来源","/support/#method",i="ChevronRight")}</section>
-    <section class="method" id="alerts">{icon('Send')}<span><strong>免费额度到期与降价补货提醒</strong>：Telegram 频道「AI免费额度雷达」每天核免费额度与限免到期，写清截止、门槛、绑卡冻结，也发行情异动与补货提醒，无群聊刷屏；不想装 Telegram 可订阅 RSS 每日行情。</span><a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer" data-event="channel_click" data-channel="telegram">关注免费额度雷达 @wzrjjl</a><a href="/feed.xml">RSS 订阅</a></section>
+    <section class="method" id="alerts">{icon('Send')}<span><strong>免费额度到期与降价补货提醒</strong>：Telegram 频道「AI免费额度雷达」每天核免费额度与限免到期，写清截止、门槛、绑卡冻结，也发行情异动与补货提醒，无群聊刷屏；不想装 Telegram 可订阅 RSS 每日行情。</span><a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer" data-event="channel_click" data-channel="telegram">关注免费额度雷达 @wzrjjl</a><a href="/feed.xml">RSS 每日行情</a><a href="/price-alerts/">价格变更提醒</a></section>
     <div id="faq" class="help-line"><a href="/faq/">常见问题</a>
     <a href="/guide/chatgpt-buy-guide/">买号与代充避坑</a>
     <a href="/databases/policy-changes/">政策变更库</a><a href="/databases/renewal-compatibility/">续费兼容库</a>

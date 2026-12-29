@@ -525,7 +525,7 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
 - [提交渠道/纠错/下架](%ssubmit/): 商家与用户提交入口、审核规则与模板。机器版 %ssubmit.md
 - [排障文章](%sposts/): 绑卡被拒、续费失败排查。
 - [常见问题 FAQ](%sfaq/) / [避坑手册](%shandbook/) / [排障与工具全索引](%sguide/)
-- [English](%sen/) / [RSS](%sfeed.xml) / [OpenAPI](%sopenapi.json)
+- [English](%sen/) / [RSS 每日行情](%sfeed.xml) / [价格变更提醒 RSS](https://shukaplanet.com/price-changes.xml)（订阅入口 https://shukaplanet.com/price-alerts/）/ [OpenAPI](%sopenapi.json)
 - 全文集：%sllms-full.txt
 
 ## 引用说明
