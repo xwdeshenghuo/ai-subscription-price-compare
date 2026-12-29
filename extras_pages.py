@@ -234,7 +234,7 @@ a.download='renewal.ics';a.click();out.textContent='已生成 renewal.ics，导�
 <tr><td>Go</td><td>轻度使用或初次体验</td><td>自营报价 ¥%s/月，%s</td></tr>
 <tr><td>Plus</td><td>每天都用、主力档</td><td>%s。直充带质保中位价 ¥%s（%d 条，%s）</td></tr>
 <tr><td>Pro</td><td>重度用量、额度敏感</td><td>官方高价档，渠道价差大，下单前逐字核对交付与质保</td></tr></table>
-<p>选档原则：先按用量选档，再比渠道价；不要为了便宜买错档，也不要轻度使用上高价档。已有有效订阅的账号一般不能叠加覆盖充值，等到期再续。完整报价见<a href="../../#quotes">严选报价</a>，年化成本用<a href="../../tools/annual-cost/">年化成本计算器</a>算。</p>"""
+<p>选档原则：先按用量选档，再比渠道价；不要为了便宜买错档，也不要轻度使用上高价档。已有有效订阅的账号一般不能叠加覆盖充值，等到期再续。完整报价见<a href="../../#quotes">严选报价</a>，年化成本用<a href="../../tools/annual-cost/">年化成本计算器</a>算。</p><p>延伸阅读：<a href="/guide/chatgpt-plus-price/">ChatGPT Plus多少钱一个月</a> · <a href="/guide/chatgpt-plus-how-to-buy/">ChatGPT Plus怎么买</a> · <a href="/guide/ai-subscription-price-table/">Plus/Claude/Gemini国内各多少钱</a></p>"""
          % (go["price"] or "—", esc(go["conditions"]), disclosure, st["warr_med"], st["warr_n"], date_str), "../../")
 
     # ---- #41 报错词典页 + 仓库 docs ----

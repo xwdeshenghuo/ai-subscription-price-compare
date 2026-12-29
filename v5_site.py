@@ -25,6 +25,7 @@ TYPES = {'本人账号直充':'direct','成品账号':'account','共享账号':'
 ITEMS = [
     ('CircleDollarSign','ChatGPT Plus多少钱一个月？','官方$20与国内直充带质保¥107-155样本','/guide/chatgpt-plus-price/'),
     ('RefreshCw','ChatGPT Plus掉订阅了怎么办？','先查状态，掉订后才能重新买','/guide/chatgpt-plus-subscription-lost/'),
+    ('CircleDollarSign','Plus/Claude/Gemini国内各多少钱？','人民币直充对照总表：自营价/交付/质保','/guide/ai-subscription-price-table/'),
     ('CircleDollarSign','ChatGPT Plus能用支付宝/微信买吗？','官方不支持直付；代充价格、凭证、质保与开票','/guide/ai-subscription-alipay-wechat/'),
     ('CreditCard','绑卡被拒，先查哪一步？','Your card has been declined',POST_CARD),
     ('CircleAlert','付款未获批准，如何排查？','Payment was not approved',POST_PAY),

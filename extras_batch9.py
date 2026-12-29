@@ -38,7 +38,7 @@ document.querySelectorAll('input').forEach(function(i){i.addEventListener('input
 <div class="out" id="out"></div><script>
 function c(){var n=document.querySelectorAll('input:checked').length;
 out.textContent=n>=3?'已确认主要需求，可继续核对同类套餐和售后条款。':'条件不足，先用免费版，别为低频使用付费。';}
-document.querySelectorAll('input').forEach(function(i){i.addEventListener('change',c)});c();</script>""", "../../")
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('change',c)});c();</script><p>延伸阅读：<a href="/guide/chatgpt-plus-price/">ChatGPT Plus多少钱一个月</a> · <a href="/guide/chatgpt-plus-how-to-buy/">ChatGPT Plus怎么买</a> · <a href="/guide/ai-subscription-price-table/">Plus/Claude/Gemini国内各多少钱</a></p>""", "../../")
     # 4 长尾:Claude vs Plus对照表(只结构,不编自营价)
     page("guide/claude-pro-vs-plus/", "Claude Pro和ChatGPT Plus怎么选：对照清单",
          "按用途、付款方式、质保写法对照两档订阅，核对交付限制。数卡星球整理。",
