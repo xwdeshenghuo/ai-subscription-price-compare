@@ -1,1 +1,1 @@
-{"exclude":["/assets/*","/api/*","/data/*","/examples/*","/skills/*","/databases/*.json"],"include":["/*"],"version":1}
+{"exclude":["/assets/*","/api/*.json","/data/*","/examples/*","/skills/*","/databases/*.json","/api/schema/*"],"include":["/*"],"version":1}
