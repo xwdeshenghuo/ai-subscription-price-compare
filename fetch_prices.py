@@ -212,6 +212,20 @@ def independent_items(now=None):
         print(f"WARN: 独立站快照 {data['generated_at']} 超 48 小时,本轮不并入。")
         return [], data["generated_at"]
     items, seen_context = [], set()
+
+    def _stock_from_context(context):
+        """只认原文里明示的库存说法,不推断:数字库存/充足/有货/缺货。"""
+        m = re.search(r"(?:库存|剩余)\s*[:：]?\s*(\d+)\s*(?:件|个)?", context)
+        if m:
+            return m.group(1)
+        if "充足" in context:
+            return "充足"
+        if "缺货" in context or "售罄" in context or "无货" in context:
+            return "缺货"
+        if "有货" in context or "现货" in context:
+            return "有货"
+        return ""
+
     for merchant in data.get("merchants", []):
         for offer in merchant.get("offers", {}).get("plus", []):
             context = offer.get("context") or ""
@@ -228,7 +242,7 @@ def independent_items(now=None):
                 "variant": "独立站",
                 "price": price,
                 "currency": "CNY",
-                "stock": "充足" if "库存充足" in context else "",
+                "stock": _stock_from_context(context),
                 "score": None,
                 "score_type": "product",
                 "platform": "独立站",

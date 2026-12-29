@@ -2,7 +2,7 @@
 """比价站静态化构建 v4 (2026-12-09 晚)。
 
 模板:用户贴来的 Gemini Canvas 定稿 template_v2.html
-(全季/亚朵暖白 + 小米黑金 + 6 大厂矩阵 + 成本计算器 + 5 州地址生成器 + 3 篇排障速查)。
+(全季/亚朵暖白 + 小米黑金 + 6 大厂矩阵 + 成本计算器 + 账单地址核对清单 + 3 篇排障速查)。
 本脚本只做数据接线,绝不动样式:
 - 读 prices.json,按 v3 同款分类归一,套用严选过滤(5 条红线)后注入 PRICES_DATA;
 - 动态数字(扫描数/展示数/直充中位价/最后更新/成品号最低有货价)全部由数据算出,不写死;
@@ -613,8 +613,27 @@ def export_data_files(data, date_str):
         w=_csv.DictWriter(f,fieldnames=fields,extrasaction="ignore"); w.writeheader()
         for it in items: w.writerow(it)
     os.makedirs(os.path.join(BASE,"api"),exist_ok=True)
+    # 信任信号(只加字段,不改既有口径):逐条采集时间戳别名 collected_at(=refreshed,
+    # 来源标注的刷新/采集时间,非逐卡实时核验)+ 库存覆盖率统计,供问答页/MCP 消费。
+    items=[{**it,"collected_at":it.get("refreshed") or ""} for it in items]
+    _known=[it for it in items if str(it.get("stock") or "").strip() not in ("","未知","unknown")]
+    _by={}
+    for it in items:
+        _s=str(it.get("source") or "")
+        _by.setdefault(_s,{"known":0,"total":0}); _by[_s]["total"]+=1
+        if str(it.get("stock") or "").strip() not in ("","未知","unknown"): _by[_s]["known"]+=1
+    _refs=sorted(str(it.get("refreshed")) for it in items if it.get("refreshed"))
+    meta={**data.get("meta",{}),
+          "stock_coverage":{"known":len(_known),
+                            "numeric_known":sum(1 for it in items if str(it.get("stock") or "").strip().isdigit()),
+                            "total":len(items),
+                            "rate":round(len(_known)/len(items),4) if items else None,
+                            "by_source":_by,
+                            "note":"库存为商家/来源标注,非逐卡实时核验;未知不等于缺货"},
+          "collected_oldest":_refs[0] if _refs else "",
+          "collected_latest":_refs[-1] if _refs else ""}
     with open(os.path.join(BASE,"api","prices.json"),"w",encoding="utf-8") as f:
-        json.dump({"source":"数卡星球 https://shukaplanet.com","meta":data.get("meta",{}),"items":items},f,ensure_ascii=False)
+        json.dump({"source":"数卡星球 https://shukaplanet.com","meta":meta,"items":items},f,ensure_ascii=False)
     snap_dir=os.path.join(BASE,"data","snapshots"); os.makedirs(snap_dir,exist_ok=True)
     # 快照保留 delivery/warranty/mode 分类字段(与 api/prices.json 同口径),
     # 否则历史指数只能做全池统计、做不了分交付类型走势。

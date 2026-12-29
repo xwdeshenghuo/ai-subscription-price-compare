@@ -18,8 +18,8 @@
       "error_text": "Payment was not approved / Unable to process payment",
       "platforms": "ChatGPT Plus / Pro",
       "trigger": "Stripe 结算页点击 Subscribe 后提示付款未获批准",
-      "causes": "代理节点 IP 风险评分过高、支付卡 BIN 被风控、浏览器指纹或历史失败尝试过多导致网关直接拒付。",
-      "resolution": "1) 检查当前网络节点与账号常用地区是否一致；2) 清理浏览器缓存或更换纯净网络环境；3) 避免在同一小时内反复点击提交；4) 必要时改用 Apple App Store / Google Play 官方应用内购。",
+      "causes": "发卡行或支付网关风控拦截、支付卡 BIN 被风控、或历史失败尝试过多导致拒付。",
+      "resolution": "1) 核对账号地区、账单国家与付款方式归属地是否一致；2) 关闭拦截插件后用本人常用浏览器重试；3) 避免在同一小时内反复点击提交；4) 必要时改用 Apple App Store / Google Play 官方应用内购。",
       "verification_level": "站内实测总结",
       "guide_url": "/guide/error-payment-not-approved/"
     },
@@ -38,8 +38,8 @@
       "error_text": "Your card's zip code / billing address failed validation",
       "platforms": "ChatGPT / Claude / Perplexity",
       "trigger": "AVS（地址验证系统）校验未通过",
-      "causes": "填写的账单地址、邮编与发卡行登记信息不符，或误填免税州地址与实际发卡地冲突。",
-      "resolution": "严格按发卡行账单上的真实英文地址与邮编填写；美区免税州地址仅适用于支持任意 AVS 的卡段，切勿随意乱填。",
+      "causes": "填写的账单地址、邮编与发卡行登记信息不符。",
+      "resolution": "严格按发卡行账单上的真实地址与邮编填写；不要为省税费填写与本人无关的地址，地址不符本身就是常见拒付原因。",
       "verification_level": "官方 AVS 校验规则",
       "guide_url": "/guide/error-billing-address-mismatch/"
     },

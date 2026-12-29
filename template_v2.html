@@ -249,7 +249,7 @@
               onclick="openGuideModal(2)"
               class="py-2 px-3.5 rounded-xl bg-paper border border-line text-ink text-xs font-semibold hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors"
             >
-              看防封自检清单 →
+              看账号安全自检清单 →
             </button>
           </div>
         </div>
@@ -460,7 +460,7 @@
               <span class="font-semibold text-ink tabular-nums">≈ ¥152/月</span>
             </div>
             <p class="text-[11.5px] text-muted leading-relaxed">
-              官价 $20 + 实时汇率与虚拟卡充值损耗，且需自备纯净 IP 与外币卡。
+              官价 $20 + 实时汇率与税费，付款方式须为本人合规支付工具。
             </p>
           </div>
 
@@ -646,38 +646,21 @@
           </div>
         </div>
 
-        <!-- 右侧工具：美区 5 大免税州账单地址一键生成器 -->
+        <!-- 右侧工具：账单地址核对清单 -->
         <div class="bg-white rounded-2xl border border-line p-5 sm:p-6 soft-card flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-1">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-emeraldbrand">0% Sales Tax</span>
-              <span class="text-[11px] text-muted">Stripe 账单专用</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-emeraldbrand">Billing Address</span>
+              <span class="text-[11px] text-muted">官方口径</span>
             </div>
-            <h3 class="font-serif text-lg font-bold text-ink">美区 5 大免税州账单地址生成器</h3>
-            <p class="mt-2 text-[11.5px] leading-relaxed text-red-600">仅供参考：账单地址请优先填写与银行卡一致的真实地址；使用与本人无关的地址可能触发银行或平台风控，导致拒付。5 个州无州级销售税，但阿拉斯加部分地区仍有地方税，税费以实际扣款为准。</p>
-
-            <!-- 5 州切换 -->
-            <div class="mt-3 flex flex-wrap gap-1.5">
-              <button type="button" onclick="selectTaxState('OR')" id="tax-OR" class="tax-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-obsidian text-white transition-colors">俄勒冈 OR</button>
-              <button type="button" onclick="selectTaxState('DE')" id="tax-DE" class="tax-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-paper border border-line text-muted hover:text-ink transition-colors">特拉华 DE</button>
-              <button type="button" onclick="selectTaxState('MT')" id="tax-MT" class="tax-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-paper border border-line text-muted hover:text-ink transition-colors">蒙大拿 MT</button>
-              <button type="button" onclick="selectTaxState('NH')" id="tax-NH" class="tax-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-paper border border-line text-muted hover:text-ink transition-colors">新罕布什尔 NH</button>
-              <button type="button" onclick="selectTaxState('AK')" id="tax-AK" class="tax-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-paper border border-line text-muted hover:text-ink transition-colors">阿拉斯加 AK</button>
-            </div>
-
-            <!-- 地址字段 -->
-            <div id="taxFields" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <!-- JS 渲染 -->
-            </div>
-          </div>
-
-          <div class="mt-4 flex items-center gap-2">
-            <button type="button" onclick="nextTaxAddress()" class="flex-1 py-2 px-3 rounded-xl bg-paper border border-line text-xs font-medium text-ink hover:border-ink/30 transition-colors">
-              换一组地址
-            </button>
-            <button type="button" onclick="copyFullTaxAddress()" class="py-2 px-4 rounded-xl bg-obsidian text-white text-xs font-medium hover:bg-obsidian/85 transition-colors">
-              一键复制整组
-            </button>
+            <h3 class="font-serif text-lg font-bold text-ink">账单地址核对清单</h3>
+            <p class="mt-2 text-[11.5px] leading-relaxed text-muted">账单地址请填发卡行登记的真实地址；不要为省税费填写与本人无关的地址，地址不符本身就是常见拒付原因。</p>
+            <ul class="mt-3 space-y-1.5 text-[11.5px] leading-relaxed text-muted">
+              <li>· 国家、城市、邮编与银行登记信息一致</li>
+              <li>· 卡片已开启境外/线上交易，余额含税费与手续费</li>
+              <li>· 3D Secure 验证在银行 App 或短信里走完</li>
+              <li>· 被拒先问发卡行原因，不要连续反复重试</li>
+            </ul>
           </div>
         </div>
 
@@ -688,19 +671,19 @@
         <button type="button" onclick="openGuideModal(0)" class="text-left bg-white rounded-2xl border border-line p-5 hover:border-ink/30 soft-card transition-all group">
           <div class="text-[11px] font-semibold text-emeraldbrand mb-1.5">排障 01 · Stripe 拒付</div>
           <h4 class="font-serif text-base font-bold text-ink group-hover:text-emeraldbrand transition-colors">Your card has been declined</h4>
-          <p class="text-xs text-muted mt-1.5 leading-relaxed">并非余额不足，多是网络出口被标记或高频重试触发冷却锁。点击看 3 步解法 →</p>
+          <p class="text-xs text-muted mt-1.5 leading-relaxed">并非余额不足，多是发卡行风控或高频重试触发限制。点击看 3 步解法 →</p>
         </button>
 
         <button type="button" onclick="openGuideModal(1)" class="text-left bg-white rounded-2xl border border-line p-5 hover:border-ink/30 soft-card transition-all group">
           <div class="text-[11px] font-semibold text-emeraldbrand mb-1.5">排障 02 · 账单避坑</div>
-          <h4 class="font-serif text-base font-bold text-ink group-hover:text-emeraldbrand transition-colors">美区免税州地址避坑指南</h4>
-          <p class="text-xs text-muted mt-1.5 leading-relaxed">填加州/纽约地址会多扣 8% 州税导致 $20 卡余额不足拒付。点击看 5 州实操 →</p>
+          <h4 class="font-serif text-base font-bold text-ink group-hover:text-emeraldbrand transition-colors">账单地址避坑指南</h4>
+          <p class="text-xs text-muted mt-1.5 leading-relaxed">地址与发卡行登记不符是常见拒付原因。点击看核对清单 →</p>
         </button>
 
         <button type="button" onclick="openGuideModal(2)" class="text-left bg-white rounded-2xl border border-line p-5 hover:border-ink/30 soft-card transition-all group">
           <div class="text-[11px] font-semibold text-red-600 mb-1.5">排障 03 · 封号预警</div>
-          <h4 class="font-serif text-base font-bold text-ink group-hover:text-emeraldbrand transition-colors">Claude 防封环境自检清单</h4>
-          <p class="text-xs text-muted mt-1.5 leading-relaxed">为什么刚充完 Claude Pro 就被封？排查网络环境、浏览器指纹与登录地区变动 →</p>
+          <h4 class="font-serif text-base font-bold text-ink group-hover:text-emeraldbrand transition-colors">Claude 账号安全自检清单</h4>
+          <p class="text-xs text-muted mt-1.5 leading-relaxed">不共享凭据、按官方条款使用，遇验证按官方提示处理 →</p>
         </button>
       </div>
     </section>
@@ -738,7 +721,7 @@
       <h3 id="modalTitle" class="font-serif text-xl font-bold text-ink mt-4"></h3>
       <div id="modalBody" class="mt-4 space-y-3 text-xs sm:text-sm text-ink/85 leading-relaxed"></div>
       <div class="mt-6 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-2">
-        <span class="text-[11px] text-muted">懒得折腾 IP 与绑卡？</span>
+        <span class="text-[11px] text-muted">不想自己折腾绑卡？</span>
         <a href="https://16688.com/shop/S833876" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-obsidian text-white text-xs font-medium hover:bg-obsidian/85 transition-colors">
           直接用站长核验 Plus ¥122 →
         </a>
@@ -928,8 +911,8 @@
     // ================= 2. 出海配套基建严选 =================
     const INFRA_ITEMS = [
       { type: "card", tag: "虚拟卡", name: "美区 Apple 礼品卡通道", useCase: "通过美区 App Store 订阅 Plus 与 Claude 的一种方式，正在核验可用渠道。", url: "#affiliate-card-2" },
-      { type: "ip", tag: "风控检测", name: "IP 纯净度与欺诈值检测", useCase: "绑卡前可自查：查看当前网络出口是否被 Stripe 标记为高风险。", url: "https://scamalytics.com/" },
-      { type: "sms", tag: "接码与AppleID", name: "官方 AI 服务状态实时监控", useCase: "区分是自己网络问题还是 OpenAI / Anthropic 官方服务器宕机。", url: "https://status.openai.com/" }
+      { type: "ip", tag: "官方入口", name: "OpenAI 官方订阅与账单", useCase: "在官方设置里查看当前套餐、续费日与账单记录。", url: "https://chatgpt.com/" },
+      { type: "sms", tag: "服务状态", name: "官方 AI 服务状态实时监控", useCase: "区分是自己网络问题还是 OpenAI / Anthropic 官方服务器宕机。", url: "https://status.openai.com/" }
     ];
 
     function filterInfra(type) {
@@ -980,71 +963,6 @@
       document.getElementById(id).addEventListener("input", updateCalculator);
     });
 
-    // ================= 4. 美区 5 大免税州账单地址生成器 =================
-    const TAX_DATA = {
-      OR: [
-        { street: "1245 NW Flanders St", city: "Portland", state: "OR", zip: "97209" },
-        { street: "820 SW 10th Ave", city: "Portland", state: "OR", zip: "97205" }
-      ],
-      DE: [
-        { street: "1007 N Orange St", city: "Wilmington", state: "DE", zip: "19801" },
-        { street: "8 The Green", city: "Dover", state: "DE", zip: "19901" }
-      ],
-      MT: [
-        { street: "1001 S Higgins Ave", city: "Missoula", state: "MT", zip: "59801" },
-        { street: "212 N Last Chance Gulch", city: "Helena", state: "MT", zip: "59601" }
-      ],
-      NH: [
-        { street: "100 Market St", city: "Portsmouth", state: "NH", zip: "03801" },
-        { street: "1000 Elm St", city: "Manchester", state: "NH", zip: "03101" }
-      ],
-      AK: [
-        { street: "550 W 7th Ave", city: "Anchorage", state: "AK", zip: "99501" },
-        { street: "120 4th St", city: "Juneau", state: "AK", zip: "99801" }
-      ]
-    };
-    let currentTaxState = "OR";
-    let currentTaxIndex = 0;
-
-    function selectTaxState(code) {
-      currentTaxState = code;
-      currentTaxIndex = 0;
-      document.querySelectorAll(".tax-btn").forEach(btn => {
-        btn.className = "tax-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-paper border border-line text-muted hover:text-ink transition-colors";
-      });
-      document.getElementById("tax-" + code).className = "tax-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-obsidian text-white transition-colors";
-      renderTaxFields();
-    }
-
-    function nextTaxAddress() {
-      currentTaxIndex = (currentTaxIndex + 1) % TAX_DATA[currentTaxState].length;
-      renderTaxFields();
-    }
-
-    function renderTaxFields() {
-      const a = TAX_DATA[currentTaxState][currentTaxIndex];
-      const rows = [
-        ["Street", a.street],
-        ["City", a.city],
-        ["State", a.state],
-        ["ZIP Code", a.zip]
-      ];
-      document.getElementById("taxFields").innerHTML = rows.map(([k, v]) => `
-        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-paper border border-line">
-          <div class="min-w-0 pr-2">
-            <div class="text-[10px] text-muted">${k}</div>
-            <div class="text-xs font-semibold text-ink truncate tabular-nums">${v}</div>
-          </div>
-          <button type="button" onclick="copyText('${v}')" class="shrink-0 text-[11px] text-emeraldbrand font-medium hover:underline">复制</button>
-        </div>
-      `).join("");
-    }
-
-    function copyFullTaxAddress() {
-      const a = TAX_DATA[currentTaxState][currentTaxIndex];
-      copyText(`${a.street}, ${a.city}, ${a.state} ${a.zip}`);
-    }
-
     // ================= 5. 排障指南弹窗 =================
     const GUIDES = [
       {
@@ -1058,18 +976,18 @@
       },
       {
         tag: "排障 02 · 账单避坑",
-        title: "美区 5 大免税州账单地址实操指南",
+        title: "账单地址核对指南",
         body: `
-          <p>美国仅有 <strong>俄勒冈 (OR)、特拉华 (DE)、蒙大拿 (MT)、新罕布什尔 (NH)、阿拉斯加 (AK)</strong> 5 个州免征州级消费税；阿拉斯加部分地区仍有地方税，税费以实际扣款为准。</p>
-          <p>账单地址请优先填与银行卡一致的真实地址；使用与本人无关的地址可能触发银行或平台风控，导致拒付。下方地址仅供参考格式，不能保证 0 税费。</p>
+          <p>订阅税费按账单地址所在地区计算，以实际扣款为准。</p>
+          <p>账单地址请填发卡行登记的真实地址；不要为省税费填写与本人无关的地址，地址不符本身就是常见拒付原因，还可能触发风控。</p>
         `
       },
       {
-        tag: "排障 03 · 防封自检",
-        title: "Claude Pro 防封号环境自检清单",
+        tag: "排障 03 · 账号安全",
+        title: "Claude Pro 账号安全自检清单",
         body: `
-          <p><strong>1. 严禁频繁切换登录地区：</strong>今天日本、明天美国、后天新加坡，容易被判定为异常，增加封号风险。</p>
-          <p><strong>2. 优先走美区 iOS 内购：</strong>网页端绑卡时保持网络环境稳定，尽量在稳定、自己常用的网络环境下操作。</p>
+          <p><strong>1. 不共享账号凭据：</strong>不把密码、验证码或 Session 交给他人，不多人共用同一账号。</p>
+          <p><strong>2. 按官方条款使用：</strong>在支持的地区用本人合规支付方式订阅；遇官方验证或限制，按官方提示处理，不要尝试绕过。</p>
         `
       }
     ];

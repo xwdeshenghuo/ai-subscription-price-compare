@@ -690,7 +690,7 @@ def build_buy_guide(data, date_str):
         ("ChatGPT Plus 代充掉订阅或封号怎么办？",
          "先区分是「掉订阅（账号仍可登录但降回免费版）」还是「封号/停用」。多数带质保商家仅覆盖质保期内的掉订阅补发或按剩余天数退款，因网络环境、违规使用引发的封号通常不在质保范围内。"),
         ("付款提示 Your card has been declined 或 Payment was not approved 怎么排查？",
-         "常见原因是发卡行风控拦截、账单地址与节点地区不一致、卡内余额/外币额度不足或短时间重试过多。可按本站排障指南逐项核查，避免连续高频重试触发风控。"),
+         "常见原因是发卡行风控拦截、账单地址与发卡行登记信息不一致、卡内余额/外币额度不足或短时间重试过多。可按本站排障指南逐项核查，避免连续高频重试触发风控。"),
     ]
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq_items)
 
@@ -704,7 +704,7 @@ def build_buy_guide(data, date_str):
       <h2>高频踩坑与官方报错排查</h2>
       <ul>
         <li><strong>绑卡被拒（Your card has been declined）</strong>：检查发卡行跨境扣款开关、余额及账单地址，详见<a href="/posts/2026-12-10-chatgpt-card-declined/">绑卡被拒排查步骤</a>。</li>
-        <li><strong>付款未获批准（Payment was not approved）</strong>：常见于风控拦截或地区/节点不匹配，详见<a href="/guide/error-payment-not-approved/">付款未获批准解法</a>。</li>
+        <li><strong>付款未获批准（Payment was not approved）</strong>：常见于风控拦截或账单地区不匹配，详见<a href="/guide/error-payment-not-approved/">付款未获批准解法</a>。</li>
         <li><strong>自动续费失败</strong>：原付款方式被移除或卡片过期时的恢复路径，详见<a href="/posts/2026-12-10-chatgpt-plus-renewal-failed/">续费失败处理指南</a>。</li>
         <li><strong>只保首登与模糊质保陷阱</strong>：凡标题或详情含「首登」「不退不换」或未写明质保天数的商品，均不应按直充带质保对比，可用<a href="/tools/warranty-checker/">质保条款自检工具</a>快速核对。</li>
       </ul>

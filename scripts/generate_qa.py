@@ -169,7 +169,7 @@ def main():
         "filters": meta.get("filters"), "sources": meta.get("sources"),
         "own_listing": [{"shop": i["shop"], "price": i["price"], "warranty": i.get("warranty"),
                          "delivery": i.get("delivery"), "url": i.get("url")} for i in own],
-        "stock_known": sum(1 for i in items if stock_num(i) is not None),
+        "stock_known": sum(1 for i in items if str(i.get("stock") or "").strip() not in ("", "未知", "unknown")),
         "stock_low_le_10": sum(1 for i in items if (stock_num(i) or 99) <= 10),
         "refreshed_latest": max((i.get("refreshed") or "" for i in items), default=""),
         "degraded": meta.get("degraded"),
