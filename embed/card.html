@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>数卡星球查价卡</title>
+<body style="margin:8px">
+<div data-shuka-widget data-ref=""></div>
+<script>
+  document.querySelector("[data-shuka-widget]").dataset.ref =
+    new URLSearchParams(location.search).get("ref") || "";
+</script>
+<script async src="/widget.js"></script>
+</body></html>
