@@ -657,10 +657,10 @@ def collect(args, stats, folder):
     if args.with_categories:
         try:
             collect_categories()
-        except Exception:
+        except Exception as e:
             # 多品类双源全挂只保留旧品类文件,不拖垮 Plus 本轮保存发布
             stats["warnings"].append("CATEGORIES_FAILED")
-            print("WARN: 多品类采集失败，保留旧品类数据，Plus 照常发布。")
+            print(f"WARN: 多品类采集失败({type(e).__name__}: {e})，保留旧品类数据，Plus 照常发布。")
     health.commit_snapshot(data, target, folder, not args.no_build, stats)
     print(f"crawled={len(uniq)} dropped={dropped} merged_own={merged} listed={len(kept)}")
 
@@ -695,7 +695,15 @@ def _merge_category_history(base_dir, categories):
     history = {}
     if path.is_file():
         try:
-            history = json.loads(path.read_text(encoding="utf-8")).get("categories", {})
+            raw = json.loads(path.read_text(encoding="utf-8")).get("categories", {})
+            # 落盘格式是 {pid: [entry, ...]};合并时先归一成 {pid: {date: entry}}。
+            # 2026-12-26 建文件后此处按 dict 写 list,每轮 TypeError 拖死多品类采集。
+            for pid, days in raw.items():
+                if isinstance(days, list):
+                    history[pid] = {e["date"]: e for e in days
+                                    if isinstance(e, dict) and e.get("date")}
+                elif isinstance(days, dict):
+                    history[pid] = days
         except Exception:
             history = {}
     # Seed from the snapshot being replaced (real prior summary, e.g. 2026-12-25).
@@ -723,80 +731,110 @@ def _merge_category_history(base_dir, categories):
     api_path.write_text(text, encoding="utf-8")
     return out
 
-def collect_categories(out_path=None):
-    """Fetch live public market quotes for non-Plus AI subscriptions from CardNav."""
+def _collect_one_category(pid, slug, name, floor, now, holder):
+    """采集单个品类;失败抛错,由 collect_categories 隔离保留旧数据。"""
     import v5_data
+    url = f"{CARDNAV_HOST}/market/category/{slug}"
+    source_name = "CardNav"
+    try:
+        rows = parse_rows(fetch(url))
+        if not rows:
+            raise ValueError("empty category page")
+    except Exception:
+        # 单品类源挂了切 PriceAI feed 对应标准商品,不拖垮整轮日更
+        if holder.get("products") is None:
+            holder["products"] = fetch_priceai_products()
+        product = holder["products"].get(PRICEAI_CATEGORY_SLUGS.get(pid, ""))
+        if not product:
+            raise
+        rows = priceai_items(product, name)
+        source_name = "PriceAI"
+        url = f"https://priceai.cc/products/{product['slug']}"
+        print(f"WARN: {pid} CardNav 抓取失败，改用 PriceAI feed {len(rows)} 条。")
+    seen, kept = {}, []
+    for it in rows:
+        if it["url"] in seen:
+            continue
+        seen[it["url"]] = it["price"]
+        if it["stock"] == "缺货" or FIRST_LOGIN_WORD in it["title"] or it["price"] < floor:
+            continue
+        classified = v5_data.classify(it)
+        kept.append({**it, **classified, "product_id": pid})
+    for t in chain_store_items(pid):
+        kept = [k for k in kept if not (k["shop"] == t["shop"] and k["title"] == t["title"])]
+        kept.append({**t, **v5_data.classify(t), "product_id": pid})
+    kept.sort(key=lambda r: r["price"])
+    direct = [r for r in kept if r["direct"]]
+    finished = [r for r in kept if r["delivery"] == v5_data.FINISHED]
+    bare = [r for r in kept if not r["direct"]]
+    entry = {
+        "id": pid,
+        "name": name,
+        "source": source_name,
+        "source_url": url,
+        "fetched_at": now,
+        "crawled": len(rows),
+        "count": len(kept),
+        "shops": len({v5_data.shop_key(r) for r in kept if v5_data.shop_key(r)}),
+        "all": v5_data.summarize(kept),
+        "direct": v5_data.summarize(direct),
+        "direct_by_shop": v5_data.summarize_by_shop(direct),
+        "finished": v5_data.summarize(finished),
+        "bare": v5_data.summarize(bare),
+        "distribution": {
+            "direct": {**v5_data.summarize(direct), **_quartile_range(direct)},
+            "direct_by_shop": {**v5_data.summarize_by_shop(direct),
+                               **_quartile_range(v5_data.dedup_by_shop(direct))},
+            "finished": {**v5_data.summarize(finished), **_quartile_range(finished)},
+            "bare": {**v5_data.summarize(bare), **_quartile_range(bare)},
+            "all": {**v5_data.summarize(kept), **_quartile_range(kept)},
+        },
+        "delivery_counts": dict(Counter(r["delivery"] for r in kept)),
+        "platform_counts": dict(Counter(r.get("platform") or "未注明" for r in kept).most_common()),
+        "top_quotes": [
+            {k: r.get(k) for k in ("shop", "title", "price", "delivery", "warranty", "mode", "platform", "stock", "url", "source")}
+            | {"own": r.get("source") == "tracker"}
+            for r in sorted({id(x): x for x in direct[:5] + [x for x in kept if x not in direct[:5]][:5]
+                             + [x for x in kept if x.get("source") == "tracker"]}.values(),
+                            key=lambda r: r["price"])[:12]  # 清单行保留在top_quotes内
+        ],
+    }
+    time.sleep(2)
+    if not kept:
+        raise ValueError(f"{pid} 过滤后无可用报价(源样本全被地板价/缺货/首登过滤)")
+    return entry
+
+
+def collect_categories(out_path=None):
+    """Fetch live public market quotes for non-Plus AI subscriptions.
+
+    单品类失败(源挂/兜底无货/过滤后为空)只保留该品类旧数据并如实披露
+    其 fetched_at,不拖死其余品类与整轮发布。
+    """
     now = datetime.now(CST).isoformat(timespec="seconds")
     base_dir = Path(__file__).resolve().parent
-    categories = {}
-    priceai_products = None
-    for pid, slug, name, floor in EXTRA_CATEGORIES:
-        url = f"{CARDNAV_HOST}/market/category/{slug}"
-        source_name = "CardNav"
+    prior = {}
+    prior_path = base_dir / "data/multi-category-prices.json"
+    if prior_path.is_file():
         try:
-            rows = parse_rows(fetch(url))
-            if not rows:
-                raise ValueError("empty category page")
+            prior = json.loads(prior_path.read_text(encoding="utf-8")).get("categories", {})
         except Exception:
-            # 单品类源挂了切 PriceAI feed 对应标准商品,不拖垮整轮日更
-            if priceai_products is None:
-                priceai_products = fetch_priceai_products()
-            product = priceai_products.get(PRICEAI_CATEGORY_SLUGS.get(pid, ""))
-            if not product:
-                raise
-            rows = priceai_items(product, name)
-            source_name = "PriceAI"
-            url = f"https://priceai.cc/products/{product['slug']}"
-            print(f"WARN: {pid} CardNav 抓取失败，改用 PriceAI feed {len(rows)} 条。")
-        seen, kept = {}, []
-        for it in rows:
-            if it["url"] in seen:
-                continue
-            seen[it["url"]] = it["price"]
-            if it["stock"] == "缺货" or FIRST_LOGIN_WORD in it["title"] or it["price"] < floor:
-                continue
-            classified = v5_data.classify(it)
-            kept.append({**it, **classified, "product_id": pid})
-        for t in chain_store_items(pid):
-            kept = [k for k in kept if not (k["shop"] == t["shop"] and k["title"] == t["title"])]
-            kept.append({**t, **v5_data.classify(t), "product_id": pid})
-        kept.sort(key=lambda r: r["price"])
-        direct = [r for r in kept if r["direct"]]
-        finished = [r for r in kept if r["delivery"] == v5_data.FINISHED]
-        bare = [r for r in kept if not r["direct"]]
-        categories[pid] = {
-            "id": pid,
-            "name": name,
-            "source": source_name,
-            "source_url": url,
-            "fetched_at": now,
-            "crawled": len(rows),
-            "count": len(kept),
-            "shops": len({v5_data.shop_key(r) for r in kept if v5_data.shop_key(r)}),
-            "all": v5_data.summarize(kept),
-            "direct": v5_data.summarize(direct),
-            "direct_by_shop": v5_data.summarize_by_shop(direct),
-            "finished": v5_data.summarize(finished),
-            "bare": v5_data.summarize(bare),
-            "distribution": {
-                "direct": {**v5_data.summarize(direct), **_quartile_range(direct)},
-                "direct_by_shop": {**v5_data.summarize_by_shop(direct),
-                                   **_quartile_range(v5_data.dedup_by_shop(direct))},
-                "finished": {**v5_data.summarize(finished), **_quartile_range(finished)},
-                "bare": {**v5_data.summarize(bare), **_quartile_range(bare)},
-                "all": {**v5_data.summarize(kept), **_quartile_range(kept)},
-            },
-            "delivery_counts": dict(Counter(r["delivery"] for r in kept)),
-            "platform_counts": dict(Counter(r.get("platform") or "未注明" for r in kept).most_common()),
-            "top_quotes": [
-                {k: r.get(k) for k in ("shop", "title", "price", "delivery", "warranty", "mode", "platform", "stock", "url", "source")}
-                | {"own": r.get("source") == "tracker"}
-                for r in sorted({id(x): x for x in direct[:5] + [x for x in kept if x not in direct[:5]][:5]
-                                 + [x for x in kept if x.get("source") == "tracker"]}.values(),
-                                key=lambda r: r["price"])[:12]  # 清单行保留在top_quotes内
-            ],
-        }
+            prior = {}
+    categories = {}
+    holder = {}
+    for pid, slug, name, floor in EXTRA_CATEGORIES:
+        try:
+            categories[pid] = _collect_one_category(pid, slug, name, floor, now, holder)
+        except Exception as e:
+            if pid in prior:
+                categories[pid] = prior[pid]
+                print(f"WARN: {pid} 本轮采集失败({type(e).__name__}: {e}),"
+                      f"保留 {prior[pid].get('fetched_at')} 旧数据。")
+            else:
+                print(f"WARN: {pid} 本轮采集失败({type(e).__name__}: {e}),无旧数据可保留,跳过。")
         time.sleep(2)
+    if not categories:
+        raise ValueError("多品类全部采集失败且无旧数据")
     payload = {"version": 1, "fetched_at": now,
                "source": "CardNav（单品类失败时 PriceAI feed 兜底，见各品类 source）",
                "categories": categories}
@@ -811,7 +849,6 @@ def collect_categories(out_path=None):
     summary = ", ".join(f"{k}:{v['count']}条/{v['shops']}店" for k, v in categories.items())
     print(f"multi-category updated: {summary}")
     return payload
-
 
 if __name__ == "__main__":
     try:
