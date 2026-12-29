@@ -164,3 +164,9 @@ git add prices.json && git commit -m "prices 2026-12-07" && git push
 - Skill：`skills/ai-subscription-price-check/SKILL.md`，安装：`npx skills add xwdeshenghuo/ai-subscription-price-compare --skill ai-subscription-price-check`
 - 远程 MCP：`https://shukaplanet.com/mcp`（Streamable HTTP，免密钥；工具 `get_price` / `compare_prices` / `list_products`），源码仓 https://github.com/xwdeshenghuo/shuka-price
 - 披露：本仓与 Skill 由数卡星球维护，数卡星球同时经营 AI 订阅店铺；自营价在数据中标注、仅为样本之一，不代表最低价。
+
+## 推广者联盟试点
+
+数卡星球自营 ChatGPT Plus 本人账号直充 ¥128/月、质保 30 天。现招募推广者试点：零费用、零囤货，推广者专属优惠券买家券后 ¥123，推广每单佣金 ¥8，满 ¥20 每周结算；试点佣金总上限 ¥500，一人一券。个人卖家，开不出增值税发票；佣金以实际成交为准，不承诺收入。
+
+申请：发邮件至 qiangengshen@gmail.com，写明你的渠道（社群/教程仓/网站等）。详情：https://shukaplanet.com/guide/promoter-alliance/
