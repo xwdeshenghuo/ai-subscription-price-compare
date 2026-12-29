@@ -600,7 +600,7 @@ def listing_rows(pid):
         data=_json.loads((HERE/'data/chain_store_listings.json').read_text(encoding='utf8'))
     except Exception:
         return ''
-    rows=[r for r in data['items'] if r['category']==pid]
+    rows=[r for r in data['items'] if r['category']==pid and str(r.get('stock') or '')!='缺货']
     if not rows:
         return ''
     trs=''.join(f'<tr><td><a href="{esc(r["url"])}" target="_blank" rel="nofollow sponsored noopener">{esc(data["shop"])}</a></td>'

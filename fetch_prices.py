@@ -399,6 +399,8 @@ def chain_store_items(category=None):
     for row in data.get("items", []):
         if category and row.get("category") != category:
             continue
+        if str(row.get("stock") or "") == "缺货":
+            continue  # 缺货件不并入报价,避免当在售展示
         items.append({
             "rank": None, "shop": data["shop"], "shop_url": data["shop_url"],
             "title": row["title"], "variant": row.get("variant") or "",
