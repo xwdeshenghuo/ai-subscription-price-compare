@@ -37,6 +37,7 @@ ITEMS = [
     ('ShieldCheck','成品号和直充有什么区别？','账号归属、续费、申诉对照','/guide/chatgpt-ready-account-vs-topup/'),
     ('RefreshCw','ChatGPT Plus自动续费怎么取消？','网页/苹果/安卓三条路，代充无自动续费','/guide/chatgpt-plus-cancel-renewal/'),
     ('CircleAlert','Plus开通后没到账怎么办？','五步自查账号/套餐页/开通状态','/guide/chatgpt-plus-not-activated/'),
+    ('CircleDollarSign','ChatGPT Plus退款怎么申请？','网页/苹果/安卓/代充四条路，取消不等于退款','/guide/chatgpt-plus-refund/'),
 ]
 def esc(s):
     return html.escape(str(s), quote=True)
