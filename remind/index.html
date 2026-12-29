@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI订阅到期提醒 · 不论在哪买的，到期前提醒你 | 数卡星球</title>
+<meta name="description" content="免费 ChatGPT Plus / Claude Pro / Gemini Pro 到期与降价提醒。不论上次在哪买的，到期前3天、当天、后2天提醒，先比价再决定续不续。可一键退订。">
+<style>
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:640px;margin:0 auto;padding:24px 16px;line-height:1.6;color:#111}
+h1{font-size:26px}.sub{color:#555}label{display:block;margin:14px 0 4px;font-weight:600}
+input,select{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{margin-top:18px;width:100%;padding:12px;border:0;border-radius:8px;background:#111;color:#fff;font-size:16px;cursor:pointer}
+.card{background:#f6f6f6;border-radius:12px;padding:16px;margin:18px 0}
+.err{color:#c00}.ok{color:#087f23}small{color:#666}a{color:#111}
+</style></head><body>
+<p><a href="/">← 数卡星球 AI 订阅比价</a></p>
+<h1>AI 订阅到期提醒</h1>
+<p class="sub">不论你上次在哪买的——官网、App Store、别家店铺——填到期日，<b>到期前3天、当天、后2天</b>各提醒一次，附当时比价。Plus 不能提前叠加，提醒节奏就是按这个设计的。免费，可一键退订。</p>
+<div class="card">不知道到期日？ChatGPT 网页版：头像 → 设置 → 订阅；iPhone：设置 → Apple ID → 订阅；安卓：Google Play → 付款和订阅。代充开通的约为开通日+1个月。</div>
+<form id="f" novalidate>
+<label>订阅产品</label>
+<select id="product"><option value="chatgpt-plus">ChatGPT Plus</option><option value="claude-pro">Claude Pro</option><option value="gemini-pro">Gemini Pro</option><option value="chatgpt-go">ChatGPT Go</option><option value="grok">Grok</option><option value="codex">Codex</option></select>
+<label>到期日期</label><input type="date" id="expiry" required>
+<label>邮箱（只用来发提醒）</label><input type="email" id="email" placeholder="you@example.com" required>
+<label>降价提醒（可选）：自营价低于多少元提醒我</label><input type="number" id="target" min="1" max="9999" placeholder="例如 120">
+<label style="font-weight:400"><input type="checkbox" id="consent" style="width:auto"> 我主动订阅到期/降价提醒，同意收到含比价与购买入口的邮件，可随时一键退订。</label>
+<button type="submit">免费开启提醒</button>
+<p id="msg"></p>
+</form>
+<p><button id="ics" type="button" style="background:#fff;color:#111;border:1px solid #111">不想留邮箱？下载日历提醒 (.ics)</button></p>
+<small>提交后会先发一封确认邮件，点确认才开始提醒；不确认不会收到任何提醒。只收集邮箱、产品、到期日，详见 <a href="/remind/privacy/">隐私说明</a>。本站非 OpenAI / Anthropic / Google 官方。</small>
+<script>
+const $=id=>document.getElementById(id);
+function addDays(iso,n){const d=new Date(iso+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();const msg=$("msg");msg.className="";msg.textContent="提交中…";
+  const body={product:$("product").value,expiry:$("expiry").value,email:$("email").value.trim(),target:$("target").value?Number($("target").value):null,consent:$("consent").checked};
+  try{
+    const r=await fetch("/api/remind/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const d=await r.json();
+    if(d.ok){msg.className="ok";msg.textContent=d.msg+"（提醒日："+addDays(body.expiry,-3)+" / "+body.expiry+" / "+addDays(body.expiry,2)+"）"}
+    else{msg.className="err";msg.textContent=d.error||"提交失败，请稍后再试"}
+  }catch(_){msg.className="err";msg.textContent="网络异常，请稍后再试，或先用下面的日历提醒"}
+});
+$("ics").addEventListener("click",()=>{
+  const expiry=$("expiry").value,product=$("product").selectedOptions[0].textContent;
+  if(!expiry){$("msg").className="err";$("msg").textContent="先填到期日期再下载日历提醒";return}
+  const ev=(date,label)=>["BEGIN:VEVENT","UID:remind-"+date+"-"+label+"@shukaplanet.com","DTSTART;VALUE=DATE:"+date.replaceAll("-",""),"SUMMARY:"+product+" "+label+"（数卡星球提醒）","DESCRIPTION:先比价再决定续不续 https://shukaplanet.com/","END:VEVENT"].join("\r\n");
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//shukaplanet//remind//CN",ev(addDays(expiry,-3),"还有3天到期"),ev(expiry,"今天到期"),ev(addDays(expiry,2),"已到期2天"),"END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="ai-subscription-remind.ics";a.click();
+});
+</script>
+</body></html>
