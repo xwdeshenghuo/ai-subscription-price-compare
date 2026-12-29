@@ -10,7 +10,12 @@ input,select{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;box
 button{margin-top:18px;width:100%;padding:12px;border:0;border-radius:8px;background:#111;color:#fff;font-size:16px;cursor:pointer}
 .card{background:#f6f6f6;border-radius:12px;padding:16px;margin:18px 0}
 .err{color:#c00}.ok{color:#087f23}small{color:#666}a{color:#111}
-</style></head><body>
+</style><link rel="canonical" href="https://shukaplanet.com/remind/">
+  <!-- shuka-analytics -->
+  <script defer src="/assets/v5-metrics.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab" data-domains="shukaplanet.com,www.shukaplanet.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="shukaBeforeSend" referrerpolicy="no-referrer"></script>
+  <!-- /shuka-analytics -->
+</head><body>
 <p><a href="/">← 数卡星球 AI 订阅比价</a></p>
 <h1>AI 订阅到期提醒</h1>
 <p class="sub">不论你上次在哪买的——官网、App Store、别家店铺——填到期日，<b>到期前3天、当天、后2天</b>各提醒一次，附当时比价。Plus 不能提前叠加，提醒节奏就是按这个设计的。免费，可一键退订。</p>
@@ -48,4 +53,4 @@ $("ics").addEventListener("click",()=>{
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="ai-subscription-remind.ics";a.click();
 });
 </script>
-</body></html>
+<script defer src="/assets/market-v5.js"></script></body></html>

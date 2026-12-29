@@ -16,7 +16,7 @@ Data freshness: collected 2026-12-30T00:56:39+08:00; 89 listings shown (of 91 co
 
 ## Why do prices differ so much?
 
-Delivery type (own-account top-up vs pre-made vs eligibility-restricted), warranty length, and eligibility restrictions (e.g. half-price-region cards that only work on eligible accounts). A ¥60 listing and a ¥128 listing are usually different products, not the same product at different prices.
+Delivery type (own-account top-up vs pre-made vs eligibility-restricted), warranty length, and eligibility restrictions (e.g. half-price-region cards that only work on eligible accounts). A ¥60 listing and a ¥128 listing are usually different products, not the same product at different prices. Note the floor effect: this pool filters out listings under ¥60, so a minimum near ¥60 is our filter threshold, not the market floor. Pre-made accounts also mix full-month, remaining-days, and half-price-eligibility specs — see the tier table in the Chinese Q&A. The own-account median comes from a small sample with static listings sitting exactly on the median; cite it with the sample size.
 
 ## What should I check before paying?
 

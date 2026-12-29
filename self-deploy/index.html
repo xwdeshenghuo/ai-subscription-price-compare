@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 订阅查价（自部署版）</title>
+<meta name="description" content="单文件自部署 AI 订阅查价页：接数卡星球公开价格接口，按交付类型与成品号规格分档显示，含过滤口径披露。">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#17202a;line-height:1.7}
+.wrap{max-width:820px;margin:0 auto;padding:24px 18px 48px}h1{font-size:24px}h2{font-size:17px;margin:24px 0 8px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #d9e2ec;padding:6px 10px;text-align:left}
+.note{background:#f7fafc;border:1px solid #d9e2ec;border-radius:10px;padding:12px 16px;font-size:14px}
+a{color:#0b5cad}
+</style><link rel="canonical" href="https://shukaplanet.com/self-deploy/">
+  <!-- shuka-analytics -->
+  <script defer src="/assets/v5-metrics.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab" data-domains="shukaplanet.com,www.shukaplanet.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="shukaBeforeSend" referrerpolicy="no-referrer"></script>
+  <!-- /shuka-analytics -->
+</head>
+<body><div class="wrap">
+<h1>ChatGPT Plus 代充行情（自部署查价页）</h1>
+<p id="meta">加载中…</p>
+<div id="out"></div>
+<div class="note">
+<p><strong>口径披露（请勿删除）：</strong>数据来自数卡星球公开接口，价格/质保为商家标注、以下单页为准。本池剔除标价&lt;¥60 的条目，最低价贴近 ¥60 是过滤地板、不是市场最低价。成品号混含整月/残期/半价资格/多月规格，已按标题明示词分档，分不了标「规格未知」。直充中位来自小样本且含静态挂牌，引用请带样本数。数卡星球在池中有自营条目并单独标注，排序按价格、不置顶自营；与 OpenAI 等厂商无隶属关系。</p>
+</div>
+<p>数据来源：<a href="https://shukaplanet.com/">数卡星球 shukaplanet.com</a> · 本页为开源自部署模板，fork 后改下方 CONFIG 即可。</p>
+</div>
+<script id="core">
+"use strict";
+const CONFIG = {
+  api: "https://shukaplanet.com/api/prices.json",
+  ref: "self-deploy",          // 改成你的来源标识
+  ownShopKeyword: "数卡星球"    // 自营条目标注（披露用，勿删）
+};
+function median(ps){ if(!ps.length) return null; const s=[...ps].sort((a,b)=>a-b);
+  const m=Math.floor(s.length/2); return s.length%2 ? s[m] : (s[m-1]+s[m])/2; }
+function seg(items){ const ps=items.map(i=>i.price); if(!ps.length) return null;
+  return {count:ps.length, min:Math.min(...ps), median:median(ps)}; }
+function finishedTier(i){ const t=i.title||"";
+  if(t.includes("半价")) return "半价资格";
+  if(/残期|已活|挽留|日抛|剩余\s*\d+\s*天/.test(t)) return "残期/短周期";
+  if(/[2-9]\d*\s*个月|年卡|一年/.test(t)) return "多月/其他周期";
+  if(/一个月|整月|月卡/.test(t)) return "整月";
+  return "规格未知"; }
+function summarize(data){
+  const items=(data.items||[]).filter(i=>i.included!==false);
+  const by={}; for(const i of items){ (by[i.delivery||"未标注"] ||= []).push(i); }
+  const fin=by["成品账号"]||[]; const tiers={};
+  for(const k of ["整月","残期/短周期","半价资格","多月/其他周期","规格未知"]){
+    const s=seg(fin.filter(i=>finishedTier(i)===k)); if(s) tiers[k]=s; }
+  return { fetched_at:(data.meta||{}).fetched_at||"未知", total:items.length,
+    by_delivery:Object.fromEntries(Object.entries(by).map(([k,v])=>[k,seg(v)])),
+    finished_tiers:tiers,
+    own:items.filter(i=>(i.shop||"").includes(CONFIG.ownShopKeyword))
+             .map(i=>({shop:i.shop,price:i.price,warranty:i.warranty,delivery:i.delivery})) };
+}
+if (typeof module!=="undefined") module.exports={CONFIG,median,seg,finishedTier,summarize};
+</script>
+<script>
+(function(){
+  const fmt=v=>v==null?"—":"¥"+v;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  fetch(CONFIG.api).then(r=>r.json()).then(d=>{
+    const s=summarize(d);
+    document.getElementById("meta").textContent=
+      `数据更新：${s.fetched_at} · 样本 ${s.total} 条（严选过滤后展示口径）`;
+    const rows=Object.entries(s.by_delivery).map(([k,v])=>
+      `<tr><td>${esc(k)}</td><td>${v.count}</td><td>${fmt(v.min)}</td><td>${fmt(v.median)}</td></tr>`).join("");
+    const trows=Object.entries(s.finished_tiers).map(([k,v])=>
+      `<tr><td>${esc(k)}</td><td>${v.count}</td><td>${fmt(v.min)}</td><td>${fmt(v.median)}</td></tr>`).join("");
+    const own=s.own.map(o=>`${esc(o.shop)} ${fmt(o.price)}、${esc(o.delivery||"")}、质保${esc(o.warranty||"未注明")}（自营披露）`).join("；")||"本次数据未包含自营条目";
+    document.getElementById("out").innerHTML=
+      `<h2>按交付类型</h2><table><tr><th>类型</th><th>条数</th><th>最低</th><th>中位</th></tr>${rows}</table>`+
+      `<h2>成品号规格分档</h2><table><tr><th>规格</th><th>条数</th><th>最低</th><th>中位</th></tr>${trows}</table>`+
+      `<p>自营条目：${own}。完整报价见 <a href="https://shukaplanet.com/?utm_source=self-deploy&ref=${encodeURIComponent(CONFIG.ref)}">shukaplanet.com</a>。</p>`;
+  }).catch(()=>{ document.getElementById("meta").innerHTML=
+    '接口暂时拉不到，请直接看 <a href="https://shukaplanet.com/">shukaplanet.com</a>。'; });
+})();
+</script>
+<script defer src="/assets/market-v5.js"></script></body></html>

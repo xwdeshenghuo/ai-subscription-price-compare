@@ -57,6 +57,25 @@ def seg(items):
 def cheapest(items, n=3):
     return sorted(items, key=lambda i: i["price"])[:n]
 
+def finished_tier(i):
+    """成品号规格分档（仅凭标题明示词，分不了标未知，不猜）。
+
+    背景（Q 线异常1）：成品号混着残期/半价资格/整月/多月四种规格，
+    混算中位与最低价会误导。标题没明示周期的一律「规格未知」。
+    """
+    t = i.get("title") or ""
+    if "半价" in t:
+        return "半价资格"
+    if re.search(r"残期|已活|挽留|日抛|剩余\s*\d+\s*天", t):
+        return "残期/短周期"
+    if re.search(r"[2-9]\d*\s*个月|年卡|一年", t):
+        return "多月/其他周期"
+    if re.search(r"一个月|整月|月卡", t):
+        return "整月"
+    return "规格未知"
+
+TIER_ORDER = ["整月", "残期/短周期", "半价资格", "多月/其他周期", "规格未知"]
+
 def fmt(v):
     return f"¥{v:g}"
 
@@ -158,6 +177,19 @@ def main():
     w25 = [i for i in items if (warranty_days(i.get("warranty")) or 0) >= 25]
     w30 = [i for i in items if (warranty_days(i.get("warranty")) or 0) >= 30]
     own = [i for i in items if "数卡星球" in (i.get("shop") or "")]
+    tiers = {k: seg([i for i in finished if finished_tier(i) == k]) for k in TIER_ORDER}
+    tiers = {k: v for k, v in tiers.items() if v}
+    dropped = meta.get("dropped") or {}
+    below60 = dropped.get("price_below_60")
+    # 直充中位锚定检查：中位价上挂着几条、样本多大（Q 线异常2 假精度）
+    dseg = seg(direct)
+    anchor_n = sum(1 for i in direct if dseg and i["price"] == dseg["median"]) if direct else 0
+    trunc_note = ("最低价受过滤阈值截断：本池剔除标价<¥60 的条目"
+                  + (f"（本轮剔除 {below60} 条）" if below60 is not None else "")
+                  + "，所以池内最低价贴近 ¥60 是过滤地板、不是市场最低价，池外更低标价通常对应只保首登/残期/资格限制等不同规格。")
+    anchor_note = (f"直充中位 {fmt(dseg['median'])} 来自 {len(direct)} 条样本、其中 {anchor_n} 条恰好挂在这个价上，"
+                   "样本小且含多日未刷新的静态挂牌，中位是单点锚定而非精确市场中位，样本构成一变就会跳，引用时请带样本数。"
+                   if dseg else "")
     summary = {
         "fetched_at": fetched, "category": meta.get("category"), "total": len(items),
         "raw_total": len(raw_items), "displayed": meta.get("displayed"),
@@ -167,6 +199,10 @@ def main():
         "warranty_distribution": dict(Counter(i.get("warranty") or "未标注" for i in items)),
         "platform_distribution": dict(Counter(i.get("platform") or "未标注" for i in items)),
         "filters": meta.get("filters"), "sources": meta.get("sources"),
+        "finished_tiers": tiers,
+        "filter_truncation": trunc_note,
+        "direct_median_anchor": {"sample": len(direct), "at_median": anchor_n,
+                                  "note": anchor_note} if dseg else None,
         "own_listing": [{"shop": i["shop"], "price": i["price"], "warranty": i.get("warranty"),
                          "delivery": i.get("delivery"), "url": i.get("url")} for i in own],
         "stock_known": sum(1 for i in items if str(i.get("stock") or "").strip() not in ("", "未知", "unknown")),
@@ -189,6 +225,16 @@ def main():
     disc = (f"\n---\n利益披露：本仓由数卡星球维护，数卡星球在比价池中有自营条目（{own_line}），"
             "排序按价格、不置顶自营。数据汇总以 CC BY 4.0 授权，引用请注明出处与更新时间。\n")
 
+    tier_rows = "\n".join(
+        f"| {k} | {v['count']} | {fmt(v['min'])} | {fmt(v['median'])} |" for k, v in tiers.items())
+    tier_block = f"""成品号内部还要分规格（按标题明示词分档，分不了标未知，不猜）：
+
+| 成品号规格 | 条数 | 最低 | 中位 |
+|---|---|---|---|
+{tier_rows}
+
+残期/短周期与半价资格不是整月规格，与整月成品号、本人直充都不可直接横比；「规格未知」是标题未明示周期，下单前须问清剩余时长。"""
+
     pages = {}
     pages["01-plus-daichong-duoshaoqian.md"] = f"""# ChatGPT Plus 代充多少钱？
 
@@ -202,6 +248,10 @@ def main():
 - 本人账号直充（充到你自己的账号）：{len(direct)} 条，最低 {fmt(seg(direct)['min']) if direct else '—'}，中位 {fmt(seg(direct)['median']) if direct else '—'}。
 - 成品账号（买一个已开通的账号）：{len(finished)} 条，最低 {fmt(seg(finished)['min']) if finished else '—'}，中位 {fmt(seg(finished)['median']) if finished else '—'}。
 - 质保≥25天（商家标注）：{len(w25)} 条，最低 {fmt(seg(w25)['min']) if w25 else '—'}，中位 {fmt(seg(w25)['median']) if w25 else '—'}。
+
+{tier_block}
+
+口径提醒：{trunc_note}{anchor_note}
 
 完整报价见 [shukaplanet.com](https://shukaplanet.com)。{disc}"""
 
@@ -241,12 +291,20 @@ def main():
 | 成品账号 | {len(finished)} | {fmt(seg(finished)['median']) if finished else '—'} | 一个已开通的账号 | 账号归属、找回、续费不在自己手里 |
 | 资格型商品 | {len(by_delivery.get('资格型商品',[]))} | {fmt(seg(by_delivery.get('资格型商品',[]))['median']) if by_delivery.get('资格型商品') else '—'} | 满足特定资格账号的优惠开通 | 资格不符无法使用，下单前先核资格 |
 
-选型顺序：先决定要不要用自己的账号，再比同类型价格与质保。{disc}"""
+选型顺序：先决定要不要用自己的账号，再比同类型价格与质保。
+
+{tier_block}{disc}"""
 
     pages["05-dijia-fengxian.md"] = f"""# 为什么有些 Plus 报价低得离谱？
 
 {head}
 本池过滤规则：{meta.get('filters') or '见数据源说明'}。也就是说，标价过低、只保首登、缺货的条目已被剔除，池外还有更低的标价，但通常对应：只保首登、资格限制、成品号、短质保或无质保。
+
+{trunc_note}成品号低价带内部构成见下表，残期与半价资格拉低了成品号整体中位：
+
+{tier_block}
+
+{anchor_note}
 
 判断低价是否可比，看四项：交付类型、质保天数与补赔口径、账号归属、实付金额（标价与下单实付是否一致）。四项有一项对不上，就不是同规格比价。{disc}"""
 
@@ -319,6 +377,8 @@ def main():
 
 {trust_zh}
 
+口径提醒：{trunc_note}{anchor_note}成品号分档（整月/残期/半价/多月/未知）见 [01 问答页](01-plus-daichong-duoshaoqian.md)。
+
 ## 问答
 
 {index}
@@ -351,7 +411,7 @@ As of {fetched}: {len(items)} listings, median {fmt(summary['all']['median'])}. 
 
 ## Why do prices differ so much?
 
-Delivery type (own-account top-up vs pre-made vs eligibility-restricted), warranty length, and eligibility restrictions (e.g. half-price-region cards that only work on eligible accounts). A ¥60 listing and a ¥128 listing are usually different products, not the same product at different prices.
+Delivery type (own-account top-up vs pre-made vs eligibility-restricted), warranty length, and eligibility restrictions (e.g. half-price-region cards that only work on eligible accounts). A ¥60 listing and a ¥128 listing are usually different products, not the same product at different prices. Note the floor effect: this pool filters out listings under ¥60, so a minimum near ¥60 is our filter threshold, not the market floor. Pre-made accounts also mix full-month, remaining-days, and half-price-eligibility specs — see the tier table in the Chinese Q&A. The own-account median comes from a small sample with static listings sitting exactly on the median; cite it with the sample size.
 
 ## What should I check before paying?
 
@@ -385,7 +445,7 @@ This repository is maintained by 数卡星球 (Shuka Planet), which has its own 
 
 ## 為什麼價差這麼大？
 
-交付類型（直充/成品號/資格型）、保固天數、資格限制（如半價區卡僅限符合資格帳號）。¥60 和 ¥128 通常是不同產品，不是同產品不同價。
+交付類型（直充/成品號/資格型）、保固天數、資格限制（如半價區卡僅限符合資格帳號）。¥60 和 ¥128 通常是不同產品，不是同產品不同價。另注意地板效應：本池剔除標價<¥60 的條目，最低價貼近 ¥60 是過濾門檻、不是市場最低價；成品號還混著整月/殘期/半價規格，分檔見簡體問答頁。直充中位來自小樣本且有靜態掛牌恰好掛在中位上，引用請帶樣本數。
 
 ## 下單前查什麼？
 
