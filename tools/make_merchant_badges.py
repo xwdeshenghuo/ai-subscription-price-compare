@@ -16,7 +16,7 @@
   - 商家数据只用公开报价；本站自营店单独标注。
 用法: python3 tools/make_merchant_badges.py [--input api/prices.json] [--base .]
 """
-import argparse, hashlib, html, json, os, re, shutil
+import argparse, hashlib, html, json, os, re, shutil, urllib.parse
 
 SITE = "https://shukaplanet.com"
 ISSUE_NEW = "https://github.com/xwdeshenghuo/ai-subscription-price-compare/issues/new"
@@ -242,6 +242,42 @@ def render_index(merchants, fetched_at, claimed):
 <p>把你的报价 feed（JSON 或 CSV）粘贴到<a href="/merchant/feed-check/">feed 自检页</a>，立刻得到逐行 errors/warnings：
 商品级购买链接、价格、交付模式、质保口径是否齐全。纯浏览器本地运行、不上传；
 自检不承诺排名与流量，认领不加分口径不变；本站自营店同标准自检，结果照实公示在自检页。</p>
+<h2>提供 catalog feed 入驻（商家主动被聚合）</h2>
+<p>已有商家在 robots.txt 里明示放行只读目录接口、主动要被比价站聚合。
+你也可以这样入驻：给一个公开只读的 JSON feed，我们每日 4 轮拉取，
+报价进比价池并标注来源「商家 feed」。免费、入驻不加分、排名只按价格，
+不承诺排名与曝光；自营店同口径。</p>
+<h3>feed 规格</h3>
+<table><tr><th>字段</th><th>要求</th></tr>
+<tr><td><code>product</code></td><td>商品名，写清产品与规格（如「ChatGPT Plus 月卡 直充带质保」）</td></tr>
+<tr><td><code>price</code></td><td>人民币售价数字；占位价/0.1 元款会被过滤，不入池</td></tr>
+<tr><td><code>currency</code></td><td>只收 <code>CNY</code>，外币不换算（换算即假精度）</td></tr>
+<tr><td><code>url</code></td><td>商品级购买链接（https、与 feed 同域）；平台店铺镜像 feed 不收，避免与平台条重复</td></tr>
+<tr><td><code>mode</code></td><td>交付模式口径：直充带质保 / 直充无质保 / 成品号 / 共享/合租 / 资格型 / 规格未知</td></tr>
+<tr><td><code>warranty</code></td><td>质保口径原文（如「质保30天」「只保首登」）；未注明会标注未注明</td></tr>
+<tr><td><code>stock</code></td><td>库存数或有货/缺货；缺货条目按池口径剔除</td></tr>
+<tr><td><code>updated_at</code></td><td>最后更新时间（ISO 8601）；超 72 小时未更新自动下线，恢复更新后重新入池</td></tr>
+</table>
+<p>形状：<code>{"shop":"你的店名","items":[{...},{...}]}</code>。
+已有目录 API（如 products+plans 形状）也可直接提交，说明商品级 URL 即可。
+提交前先用<a href="/merchant/feed-check/">feed 自检页</a>粘贴检查，逐行 errors 清零再交。</p>
+<h3>robots 放行写法（示例）</h3>
+<pre>User-agent: *
+Disallow: /api/
+Allow: /api/catalog$</pre>
+<p>只放行 feed 这一条路径即可，其余接口照常禁止。robots 未明示放行的 feed 我们不拉取。</p>
+<h3>提交与核验</h3>
+<ol>
+<li>把 feed URL、店名、商品级 URL 示例发邮件或提 Issue（链接见下）；</li>
+<li>我们拉取干跑校验：字段/占位价/同域链接/新鲜度/与池内商品去重，
+并抽查 feed 价格与你的公开商品页是否一致；</li>
+<li>核验通过后入池展示：价格只用 feed 原文、标注「商家 feed」来源与拉取时间，
+排名与采集条目同一口径；</li>
+<li>异常下线：价格与公开页不一致、占位价、超 72 小时未更新、链接失效或冒充他人商品页，
+先下线再通知，修正后可重新提交。</li>
+</ol>
+<p>提交：<a href="mailto:%s?subject=%s&amp;body=%s">发邮件提交 feed</a>（不用注册账号）
+或 <a href="%s?title=%s&amp;body=%s">GitHub Issue 提交</a>。</p>
 <h2>怎么认领（三步）</h2>
 <ol>
 <li>在下方目录找到你的店，打开商家页；</li>
@@ -258,7 +294,13 @@ r.style.display=r.dataset.name.indexOf(q)>-1?'':'none';});};
 </script>
 <p>机器可读清单：<a href="/merchant/merchants.json">/merchant/merchants.json</a> ·
 通用行情组件：<a href="/embed/">/embed/</a> · 到期提醒：<a href="/remind/">/remind/</a> · 推广者联盟：<a href="/guide/promoter-alliance/">每单佣金</a> · 价格问答：<a href="https://github.com/xwdeshenghuo/ai-subscription-price-compare/blob/main/qa/README.md">GitHub 问答仓</a></p>
-""" % (len(merchants), esc(fetched_at), rows)
+""" % (CLAIM_EMAIL,
+           urllib.parse.quote("商家 catalog feed 入驻提交"),
+           urllib.parse.quote("店名：\nfeed URL：\n商品级 URL 示例：\nrobots 是否已明示放行 feed 路径："),
+           ISSUE_NEW,
+           urllib.parse.quote("商家 catalog feed 入驻提交"),
+           urllib.parse.quote("店名：\nfeed URL：\n商品级 URL 示例：\nrobots 是否已明示放行 feed 路径："),
+           len(merchants), esc(fetched_at), rows)
     desc = "AI订阅比价商家免费认领：领取实时价格徽章贴到店铺/官网/README，认领不加分、排名只按公开报价。已收录%d家商家。" % len(merchants)
     return page_shell("商家认领与价格徽章", desc, "/merchant/", body, "商家认领与价格徽章")
 
