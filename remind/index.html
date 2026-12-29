@@ -18,34 +18,25 @@ button{margin-top:18px;width:100%;padding:12px;border:0;border-radius:8px;backgr
 </head><body>
 <p><a href="/">← 数卡星球 AI 订阅比价</a></p>
 <h1>AI 订阅到期提醒</h1>
-<p class="sub">不论你上次在哪买的——官网、App Store、别家店铺——填到期日，<b>到期前3天、当天、后2天</b>各提醒一次，附当时比价。Plus 不能提前叠加，提醒节奏就是按这个设计的。免费，可一键退订。</p>
+<p class="sub">不论你上次在哪买的——官网、App Store、别家店铺——填到期日，生成<b>到期前3天、当天、后2天</b>三段日历提醒。Plus 不能提前叠加，提醒节奏就是按这个设计的。免费，不用留邮箱。</p>
+<div class="card"><b>邮件订阅维护中，暂时不收集邮箱。</b>邮件提醒通道还在开通，期间本页不收集任何数据；请先用下面的日历提醒（.ics，导入手机日历即可），效果一样。已经快到期、等不了的，直接看今日比价或续费：<br>
+<a href="/products/chatgpt-plus/"><b>看 ChatGPT Plus 今日比价 →</b></a>　·　<a href="https://www.16688.com.cn/goods/G36650209?ref=shuka-remind" target="_blank" rel="noopener"><b>数卡星球自营 Plus ¥128/月，本人账号直充（质保30天）→</b></a><br>
+<small>自营入口为本站自家店铺，已披露；比价池中自营不置顶，价格以店铺页为准。</small></div>
 <div class="card">不知道到期日？ChatGPT 网页版：头像 → 设置 → 订阅；iPhone：设置 → Apple ID → 订阅；安卓：Google Play → 付款和订阅。代充开通的约为开通日+1个月。</div>
+<!-- 邮件订阅恢复时:恢复邮箱/降价/同意表单与订阅提交逻辑(见 I/M 线报告) -->
 <form id="f" novalidate>
 <label>订阅产品</label>
 <select id="product"><option value="chatgpt-plus">ChatGPT Plus</option><option value="claude-pro">Claude Pro</option><option value="gemini-pro">Gemini Pro</option><option value="chatgpt-go">ChatGPT Go</option><option value="grok">Grok</option><option value="codex">Codex</option></select>
 <label>到期日期</label><input type="date" id="expiry" required>
-<label>邮箱（只用来发提醒）</label><input type="email" id="email" placeholder="you@example.com" required>
-<label>降价提醒（可选）：自营价低于多少元提醒我</label><input type="number" id="target" min="1" max="9999" placeholder="例如 120">
-<label style="font-weight:400"><input type="checkbox" id="consent" style="width:auto"> 我主动订阅到期/降价提醒，同意收到含比价与购买入口的邮件，可随时一键退订。</label>
-<button type="submit">免费开启提醒</button>
 <p id="msg"></p>
 </form>
-<p><button id="ics" type="button" style="background:#fff;color:#111;border:1px solid #111">不想留邮箱？下载日历提醒 (.ics)</button></p>
+<p><button id="ics" type="button">下载日历提醒 (.ics)</button></p>
 <p class="sub">提醒之外：<a href="/">看今日比价</a> · <a href="/guide/price-history/">历史价格走势</a> · <a href="/guide/ai-subscription-shutdown-list/">停运商家名单</a> · <a href="/embed/">贴价格徽章</a> · <a href="/merchant/">商家认领</a> · <a href="/guide/promoter-alliance/">推广者联盟</a> · <a href="https://github.com/xwdeshenghuo/ai-subscription-price-compare/blob/main/qa/README.md">GitHub 价格问答</a></p>
-<small>提交后会先发一封确认邮件，点确认才开始提醒；不确认不会收到任何提醒。只收集邮箱、产品、到期日，详见 <a href="/remind/privacy/">隐私说明</a>。本站非 OpenAI / Anthropic / Google 官方。</small>
+<small>邮件订阅维护期间本页不收集任何数据，日历提醒在本地生成。邮件提醒恢复后收集口径见 <a href="/remind/privacy/">隐私说明</a>。本站非 OpenAI / Anthropic / Google 官方。</small>
 <script>
 const $=id=>document.getElementById(id);
 function addDays(iso,n){const d=new Date(iso+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
-$("f").addEventListener("submit",async e=>{
-  e.preventDefault();const msg=$("msg");msg.className="";msg.textContent="提交中…";
-  const body={product:$("product").value,expiry:$("expiry").value,email:$("email").value.trim(),target:$("target").value?Number($("target").value):null,consent:$("consent").checked};
-  try{
-    const r=await fetch("/api/remind/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-    const d=await r.json();
-    if(d.ok){msg.className="ok";msg.textContent=d.msg+"（提醒日："+addDays(body.expiry,-3)+" / "+body.expiry+" / "+addDays(body.expiry,2)+"）"}
-    else{msg.className="err";msg.textContent=d.error||"提交失败，请稍后再试"}
-  }catch(_){msg.className="err";msg.textContent="网络异常，请稍后再试，或先用下面的日历提醒"}
-});
+$("f").addEventListener("submit",e=>{e.preventDefault();$("ics").click()});
 $("ics").addEventListener("click",()=>{
   const expiry=$("expiry").value,product=$("product").selectedOptions[0].textContent;
   if(!expiry){$("msg").className="err";$("msg").textContent="先填到期日期再下载日历提醒";return}

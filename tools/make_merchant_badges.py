@@ -20,6 +20,7 @@ import argparse, hashlib, html, json, os, re, shutil
 
 SITE = "https://shukaplanet.com"
 ISSUE_NEW = "https://github.com/xwdeshenghuo/ai-subscription-price-compare/issues/new"
+CLAIM_EMAIL = "qiangengshen@gmail.com"  # 与推广者申请同一公开邮箱,低摩擦认领通道(卡网商家多无 GitHub)
 ANALYTICS = """<script defer src="/assets/market-v5.js"></script>
 <!-- shuka-analytics -->
 <script defer src="/assets/v5-metrics.js"></script>
@@ -152,7 +153,7 @@ def claim_block(m):
   <li>平台店（16688/链动小铺/云猫等）：店铺公告或简介临时放验证码，遵守平台规则，核验完立刻删；</li>
   <li>GitHub：你的仓库里放一个含验证码的文件。</li>
   </ul></li>
-<li><a id="issue" href="%s" target="_blank" rel="noopener">提交认领（GitHub Issue）</a>，写明商家标识 <code>%s</code>、验证码与证明链接。我们核对无误后加「已认领」标识。</li>
+<li>提交认领（二选一）：<a id="mailclaim" href="mailto:%s?subject=%s">发邮件认领（不用注册，推荐）</a> 或 <a id="issue" href="%s" target="_blank" rel="noopener">GitHub Issue 认领</a>，写明商家标识 <code>%s</code>、验证码与证明链接。我们核对无误后加「已认领」标识，一般 1-3 天内邮件回复。</li>
 </ol>
 <p>报价有误？走<a href="/submit/">商家与报价纠错</a>，附公开证据链接。</p>
 </div>
@@ -163,8 +164,9 @@ document.getElementById('gen').onclick=function(){
   var t=encodeURIComponent('商家认领 %s');
   var b=encodeURIComponent('商家标识: %s\\n验证码: '+c+'\\n证明链接(公告/DNS/文件): \\n店铺链接: ');
   document.getElementById('issue').href='%s?title='+t+'&body='+b;
+  document.getElementById('mailclaim').href='mailto:%s?subject='+t+'&body='+b;
 };
-</script>""" % (ISSUE_NEW, esc(slug), esc(slug), esc(slug), ISSUE_NEW)
+</script>""" % (CLAIM_EMAIL, "商家认领 " + slug, ISSUE_NEW, esc(slug), esc(slug), esc(slug), ISSUE_NEW, CLAIM_EMAIL)
 
 
 def render_merchant_page(m, fetched_at, claimed):
@@ -240,7 +242,7 @@ def render_index(merchants, fetched_at, claimed):
 <ol>
 <li>在下方目录找到你的店，打开商家页；</li>
 <li>生成一次性验证码，放到店铺公告（临时，核验后删）/ 域名 DNS TXT / GitHub 仓文件，证明你控制这家店；</li>
-<li>提交认领 Issue，我们核对后加「已认领」标识，你贴徽章即可。</li>
+<li>在商家页点「发邮件认领」（不用注册任何账号）或提交 GitHub Issue，我们核对后加「已认领」标识，你贴徽章即可。</li>
 </ol>
 <h2>已收录商家目录（%d 家，数据 %s）</h2>
 <p><input type="search" id="q" placeholder="搜商家名…" aria-label="搜商家名"></p>

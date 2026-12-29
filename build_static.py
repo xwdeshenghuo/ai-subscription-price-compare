@@ -819,6 +819,18 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
             all_urls.append((_url, date_str, "weekly", "0.7"))
     open(_search_path, "w", encoding="utf-8").write(
         _json.dumps(_entries, ensure_ascii=False, separators=(",", ":")))
+    # 商家子页显式补进 sitemap(2026-12-30 W线:提交版 sitemap 曾过期只剩目录页,
+    # 80 子页靠内链发现;以 merchants.json 为准逐家补,防再次漏掉)
+    try:
+        _merchants = _json.loads(open(os.path.join(BASE, "merchant/merchants.json"),
+                                      encoding="utf-8").read())
+        _have = {u[0] for u in all_urls}
+        for _m in _merchants.get("merchants", []):
+            _u = SITE_URL.rstrip("/") + "/merchant/%s/" % _m["slug"]
+            if _u not in _have:
+                all_urls.append((_u, date_str, "weekly", "0.6"))
+    except Exception as _e:
+        print("商家子页 sitemap 补入失败(已跳过): %s" % _e)
     # sitemap全量提交(2026-12-23恢复):收缩28页未带来收录,全量页面提交,靠真实数据页吃长尾
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

@@ -12,7 +12,7 @@ As of 2026-12-30T00:56:39+08:00: 89 listings, median ¥106.78. Split by delivery
 - **Warranty ≥25 days** (seller-stated, 47 listings): median ¥85.8
 - Lowest listing ¥60.9 is **not** an own-account top-up — do not compare it directly.
 
-Data freshness: collected 2026-12-30T00:56:39+08:00; 89 listings shown (of 91 collected, after strict filtering); 58 carry a stock figure, 14 show stock ≤10 (seller-stated, not live-verified); latest listing refresh 2026-12-30T00:56:00+08:00. Collection degraded this round (a source rate-limited us and pagination stopped); sample is smaller than the full market. Own-account top-up (with warranty) median moved from ¥113.2 on 2026-12-29 to ¥123.95 (small sample; see price-history page for method).
+Data freshness: collected 2026-12-30T00:56:39+08:00; 89 listings shown (of 91 collected, after strict filtering); 78 carry a stock figure, 14 show stock ≤10 (seller-stated, not live-verified); latest listing refresh 2026-12-30T00:56:00+08:00. Collection degraded this round (a source rate-limited us and pagination stopped); sample is smaller than the full market. Own-account top-up (with warranty) median moved from ¥113.2 on 2026-12-29 to ¥123.95 (small sample; see price-history page for method).
 
 ## Why do prices differ so much?
 

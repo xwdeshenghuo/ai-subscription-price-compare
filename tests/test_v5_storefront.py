@@ -301,6 +301,19 @@ class PublicPages(unittest.TestCase):
         # 2026-12-23 sitemap 已恢复全量(168 条),featured 只是其中强页子集
         self.assertGreaterEqual(len(urls), len(featured))
         self.assertTrue({origin + route for route in featured} <= set(urls))
+        # 2026-12-30 W线:商家子页必须逐家进 sitemap(曾过期只剩目录页)
+        merchants = json.loads((ROOT/'merchant/merchants.json').read_text(encoding='utf8'))['merchants']
+        missing = [m['slug'] for m in merchants
+                   if origin + '/merchant/' + m['slug'] + '/' not in set(urls)]
+        self.assertEqual(missing, [])
+        # kit 渲染页与提醒页承接出口
+        self.assertIn(origin + '/guide/promoter-alliance/kit/', set(urls))
+        kit = doc('/guide/promoter-alliance/kit/')
+        self.assertNotIn('**', kit)
+        remind = doc('/remind/')
+        self.assertIn('邮件订阅维护中', remind)
+        self.assertIn('/products/chatgpt-plus/', remind)
+        self.assertNotIn('/api/remind/subscribe', remind)
         routes = {item[1] for item in index}
         self.assertEqual(len(routes), len(index))
         published = {
