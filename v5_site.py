@@ -33,6 +33,8 @@ ITEMS = [
     ('CircleAlert','付款未获批准，如何排查？','Payment was not approved',POST_PAY),
     ('RefreshCw','自动续费失败怎么办？','付款方式被移除与重新订阅',POST_RENEW),
     ('ShieldCheck','直充和成品号怎么选？','核对账号归属、续费和质保','/tools/direct-vs-account/'),
+    ('ShieldCheck','ChatGPT Plus共享拼车靠谱吗？','隐私、额度、翻车与替代方案','/guide/chatgpt-plus-shared-account/'),
+    ('ShieldCheck','成品号和直充有什么区别？','账号归属、续费、申诉对照','/guide/chatgpt-ready-account-vs-topup/'),
 ]
 def esc(s):
     return html.escape(str(s), quote=True)
