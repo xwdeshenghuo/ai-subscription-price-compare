@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30 01:59",
+ "generated_at": "2026-12-30 02:02",
  "timezone": "Asia/Shanghai",
  "products": [
   "plus",
@@ -47,8 +47,33 @@
   {
    "name": "奶糖小店",
    "url": "https://getai.trade/",
-   "error": "IncompleteRead(37670 bytes read)",
-   "offers": {}
+   "status": 200,
+   "offers": {
+    "plus": [
+     {
+      "price_cny": 129.0,
+      "context": "外信用卡 不要密码·充你自己的号 没开通成功全额退 30 天质保·掉会员补整月 ChatGPT Plus 会员 · 1 个月 1个月 ¥129 3个月 ¥387 6个月 ¥774 1年 ¥1548 ¥129 老客户 ¥12"
+     }
+    ],
+    "claude": [
+     {
+      "price_cny": 159.0,
+      "context": "24 自动发货 · 付款即发卡密 已售 1446 份 · 库存 充足 立即购买 Claude Claude Pro / Max · 1 个月 Pro ¥159 Max 100美金·5X ¥900 Ultra 200美金·20X ¥1800"
+     }
+    ],
+    "gemini": [
+     {
+      "price_cny": 159.0,
+      "context": "9 ¥70 老客户 ¥65 在线开通 已售 39 份 · 库存 充足 立即购买 Gemini Gemini Pro / Ultra Pro 1个月 ¥159 Ultra 5x ¥850 Ultra 20x ¥1600 ¥159 老客户"
+     }
+    ],
+    "grok": [
+     {
+      "price_cny": 70.0,
+      "context": "¥490 老客户 ¥485 在线开通 已售 48 份 · 库存 充足 立即购买 Grok Grok 会员 · 1 个月 Plus ¥70 Premium ¥239 Super ¥749 Ultra ¥1499 ¥70"
+     }
+    ]
+   }
   },
   {
    "name": "GETGPT Pro",
@@ -244,7 +269,7 @@
     "gemini": [
      {
       "price_cny": 130.0,
-      "context": "激活） ChatGPT 联系开通 · 未公布 联系开通 未公布 ¥138.00 Gemini Pro 官方直充月卡 Gemini 个人账号官方直充 · 未公布 个人账号官方直充 未公布 ¥130.00 Gemini Ultra 5X 官方直充月卡 Gemini 个人账号官方直充"
+      "context": "激活） ChatGPT 联系开通 · 未公布 联系开通 未公布 ¥138.00 Gemini Pro 官方直充月卡 Gemini 自动发货 · 未公布 自动发货 未公布 ¥130.00 Gemini Ultra 5X 官方直充月卡 Gemini 联系开通 · 未公"
      }
     ],
     "grok": []

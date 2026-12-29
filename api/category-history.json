@@ -5,7 +5,7 @@
   "chatgpt-go": [
    {
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T01:52:06+08:00",
+    "fetched_at": "2026-12-30T02:03:36+08:00",
     "source": "CardNav",
     "count": 104,
     "shops": 103,
@@ -19,7 +19,7 @@
   "chatgpt-pro-100": [
    {
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T01:52:06+08:00",
+    "fetched_at": "2026-12-30T02:03:36+08:00",
     "source": "CardNav",
     "count": 102,
     "shops": 96,
@@ -33,7 +33,7 @@
   "chatgpt-pro-200": [
    {
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T01:52:06+08:00",
+    "fetched_at": "2026-12-30T02:03:36+08:00",
     "source": "CardNav",
     "count": 105,
     "shops": 98,
@@ -47,7 +47,7 @@
   "claude-max": [
    {
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T01:52:06+08:00",
+    "fetched_at": "2026-12-30T02:03:36+08:00",
     "source": "CardNav",
     "count": 98,
     "shops": 90,
@@ -61,7 +61,7 @@
   "claude-max-5x": [
    {
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T01:52:06+08:00",
+    "fetched_at": "2026-12-30T02:03:36+08:00",
     "source": "CardNav",
     "count": 99,
     "shops": 89,
@@ -99,7 +99,7 @@
    },
    {
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T01:52:06+08:00",
+    "fetched_at": "2026-12-30T02:03:36+08:00",
     "source": "CardNav",
     "count": 93,
     "shops": 88,
@@ -113,7 +113,7 @@
   "codex-credits": [
    {
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T01:52:06+08:00",
+    "fetched_at": "2026-12-30T02:03:36+08:00",
     "source": "CardNav",
     "count": 105,
     "shops": 96,
@@ -151,7 +151,7 @@
    },
    {
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T01:52:06+08:00",
+    "fetched_at": "2026-12-30T02:03:36+08:00",
     "source": "CardNav",
     "count": 40,
     "shops": 21,
@@ -165,7 +165,7 @@
   "gemini-plus": [
    {
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T01:52:06+08:00",
+    "fetched_at": "2026-12-30T02:03:36+08:00",
     "source": "CardNav",
     "count": 105,
     "shops": 99,
@@ -203,7 +203,7 @@
    },
    {
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T01:52:06+08:00",
+    "fetched_at": "2026-12-30T02:03:36+08:00",
     "source": "CardNav",
     "count": 79,
     "shops": 76,
@@ -217,7 +217,7 @@
   "gemini-ultra-20x": [
    {
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T01:52:06+08:00",
+    "fetched_at": "2026-12-30T02:03:36+08:00",
     "source": "CardNav",
     "count": 92,
     "shops": 88,
@@ -231,7 +231,7 @@
   "gemini-ultra-5x": [
    {
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T01:52:06+08:00",
+    "fetched_at": "2026-12-30T02:03:36+08:00",
     "source": "CardNav",
     "count": 96,
     "shops": 90,
@@ -269,7 +269,7 @@
    },
    {
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T01:52:06+08:00",
+    "fetched_at": "2026-12-30T02:03:36+08:00",
     "source": "CardNav",
     "count": 103,
     "shops": 101,
@@ -307,7 +307,7 @@
    },
    {
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T01:52:06+08:00",
+    "fetched_at": "2026-12-30T02:03:36+08:00",
     "source": "CardNav",
     "count": 103,
     "shops": 102,
@@ -321,7 +321,7 @@
   "perplexity-pro": [
    {
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T01:52:06+08:00",
+    "fetched_at": "2026-12-30T02:03:36+08:00",
     "source": "CardNav",
     "count": 46,
     "shops": 30,

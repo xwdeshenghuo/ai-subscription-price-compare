@@ -1,6 +1,6 @@
 # 买 ChatGPT Plus 代充前检查什么？
 
-> 数据更新：2026-12-30T01:44:16+08:00（Asia/Shanghai）· 样本 89 条在售报价（站内展示口径，原始采集 91 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
+> 数据更新：2026-12-30T02:03:36+08:00（Asia/Shanghai）· 样本 102 条在售报价（站内展示口径，原始采集 104 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
 
 1. 交付类型：本人直充 / 成品号 / 资格型，先选对再比价。
 2. 质保：天数 + 掉订阅怎么处理（补时长、退款还是换号），只写天数不写口径的先问客服。
