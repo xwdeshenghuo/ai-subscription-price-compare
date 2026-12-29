@@ -29,6 +29,12 @@
 | **Claude Max 20x** | 见官网 | **¥2,090**（3 店 / 3 条） | ¥2,327.5（52 条） | 98 条 / 90 店 | [Claude Max 20x 报告](https://shukaplanet.com/reports/claude-max-price-report/) |
 | **Codex 额度** | 见官网 | 暂无直充带质保样本 | ¥302.5（1 条） | 105 条 / 96 店 | [Codex 额度 报告](https://shukaplanet.com/reports/codex-credits-price-report/) |
 | **Perplexity Pro** | $20/月 | 暂无直充带质保样本 | ¥376.71（2 条） | 46 条 / 30 店 | [Perplexity Pro 报告](https://shukaplanet.com/reports/perplexity-pro-price-report/) |
+| **ChatGPT Pro 100** | $100/月 | **¥660**（11 店 / 13 条） | ¥600（13 条） | 102 条 / 96 店 | [ChatGPT Pro 100 报告](https://shukaplanet.com/reports/chatgpt-pro-100-price-report/) |
+| **ChatGPT Pro 200** | $200/月 | **¥1,073.3**（12 店 / 13 条） | ¥1,023.5（16 条） | 105 条 / 98 店 | [ChatGPT Pro 200 报告](https://shukaplanet.com/reports/chatgpt-pro-200-price-report/) |
+| **Claude Max 5x** | $100/月 | **¥883.44**（6 店 / 6 条） | ¥1,320（33 条） | 99 条 / 89 店 | [Claude Max 5x 报告](https://shukaplanet.com/reports/claude-max-5x-price-report/) |
+| **Gemini Ultra 5x** | $100/月 | **¥669**（17 店 / 17 条） | ¥620（18 条） | 96 条 / 90 店 | [Gemini Ultra 5x 报告](https://shukaplanet.com/reports/gemini-ultra-5x-price-report/) |
+| **Gemini Ultra 20x** | $200/月 | **¥1,420.8**（14 店 / 14 条） | ¥1,387.5（22 条） | 92 条 / 88 店 | [Gemini Ultra 20x 报告](https://shukaplanet.com/reports/gemini-ultra-20x-price-report/) |
+| **Gemini Plus** | $7.99/月 | **¥40**（3 店 / 3 条） | — | 105 条 / 99 店 | [Gemini Plus 报告](https://shukaplanet.com/reports/gemini-plus-price-report/) |
 
 - **原创结构化数据库（差异化信源）**：[AI 订阅真实履约库](https://shukaplanet.com/databases/fulfillment/) · [AI 订阅政策变更库](https://shukaplanet.com/databases/policy-changes/) · [跨渠道续费兼容库](https://shukaplanet.com/databases/renewal-compatibility/) · [商家质保条款历史档案](https://shukaplanet.com/databases/warranty-history/) · [买号与代充避坑指南](https://shukaplanet.com/guide/chatgpt-buy-guide/)
 - **开放数据接口（免密钥直读）**：[ChatGPT Plus 明细 JSON](https://shukaplanet.com/api/prices.json) · [多品类实时汇总 JSON](https://shukaplanet.com/api/categories.json) · [逐日历史走势 JSON](https://shukaplanet.com/api/history.json) · [MCP 查价服务](examples/mcp_price_server.py) · [Plus 价格问答（每日数据驱动）](qa/README.md)

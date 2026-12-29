@@ -25,6 +25,18 @@ class CategoryExpansionTest(unittest.TestCase):
             self.assertIn(pid, pids)
             self.assertIn(pid, fp.PRICEAI_CATEGORY_SLUGS)
 
+    def test_ab_categories_have_product_definition_and_fallback(self):
+        # AB线:采集品类必须同时有产品定义(报告页/产品页不404)与 PriceAI fallback
+        import v5_data
+        pids = {c[0] for c in fp.EXTRA_CATEGORIES}
+        catalog_ids = {p["id"] for p in v5_data.load()["products"]}
+        for pid in ("chatgpt-pro-100", "chatgpt-pro-200", "claude-max-5x",
+                    "gemini-ultra-5x", "gemini-ultra-20x", "gemini-plus"):
+            self.assertIn(pid, pids)
+            self.assertIn(pid, fp.PRICEAI_CATEGORY_SLUGS)
+            self.assertIn(pid, catalog_ids)
+            self.assertIn(pid, v5_data.BRANDS)
+
     def test_priceai_top_merged_and_deduped_by_url(self):
         cardnav_rows = [_row("https://wzyp.cn/item/a"), _row("https://wzyp.cn/item/b", "店B", 110.0)]
         product = {"slug": "chatgpt-go", "top_offers": [

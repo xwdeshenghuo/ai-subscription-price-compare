@@ -664,7 +664,13 @@ GUIDANCE={
 REFERENCES={
     'cursor-pro':'请确认套餐在个人 Cursor 账号上开通。API 用量另行计费，不能直接与 Pro 月费比较。',
     'perplexity-pro':'确认 Pro 权益是否包含所需的积分，并核对积分重置时间和订阅周期。',
-    'midjourney':'比较 Basic 与 Standard 时，请一并核对快速生成时长和续费周期。'
+    'midjourney':'比较 Basic 与 Standard 时，请一并核对快速生成时长和续费周期。',
+    'chatgpt-pro-100':'Pro 100 与 Pro 200 是不同档位，标题里的 5x/10x 写法各商家不一，下单前按官方档位与到期日核对。',
+    'chatgpt-pro-200':'Pro 200 与 Pro 100 是不同档位，临期续费专用商品只适用于已有 Pro 账号，先核账号状态。',
+    'claude-max-5x':'Max 5x 与 Max 20x 是不同档位，成品号交付的是他人注册账号，与本人账号代充不是一回事。',
+    'gemini-ultra-5x':'Ultra 5x 与 Ultra 20x 是不同档位，家庭组席位不是自己账号开通，先核形态。',
+    'gemini-ultra-20x':'Ultra 20x 与 Ultra 5x 是不同档位，家庭组席位不是自己账号开通，先核形态。',
+    'gemini-plus':'Google AI Plus 是地区定价档，激活链接类商品与直充月卡形态不同，先核账号地区与交付方式。'
 }
 
 def product(m,p):

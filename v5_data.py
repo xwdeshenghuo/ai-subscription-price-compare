@@ -35,6 +35,12 @@ BRANDS = {
     "codex-credits": ("OpenAI", "https://learn.chatgpt.com/docs/pricing", CREDITS),
     "cursor-pro": ("Cursor", "https://cursor.com/", UNKNOWN),
     "perplexity-pro": ("Perplexity", "https://www.perplexity.ai/pro", UNKNOWN),
+    "chatgpt-pro-100": ("OpenAI", "https://chatgpt.com/pricing/", "下单前核对"),
+    "chatgpt-pro-200": ("OpenAI", "https://chatgpt.com/pricing/", "下单前核对"),
+    "claude-max-5x": ("Anthropic", "https://claude.com/pricing", "下单前核对"),
+    "gemini-ultra-5x": ("Google", "https://one.google.com/about/google-ai-plans/", "下单前核对"),
+    "gemini-ultra-20x": ("Google", "https://one.google.com/about/google-ai-plans/", "下单前核对"),
+    "gemini-plus": ("Google", "https://one.google.com/about/google-ai-plans/", "下单前核对"),
     "midjourney": ("Midjourney", "https://www.midjourney.com/", UNKNOWN),
     "bundle-premium": ("Grok / X / Cursor", "", CONDITIONAL),
 }
@@ -222,6 +228,14 @@ def _catalog(own):
     definitions = [(p[0], p[1], p[5]) for p in PRODUCTS]
     definitions.append(("bundle-premium", "三合一 Premium 半价", "三合一Premium半价"))
     definitions.append(("claude-max", "Claude Max 20x", "Claude Max 20x"))
+    # 2026-12-30 AB线:无自营报价的比价品类,own_name 不命中台账即未上架,
+    # 只提供产品页/报告位承接采集数据,防矩阵链接 404。
+    definitions.append(("chatgpt-pro-100", "ChatGPT Pro 100", "ChatGPT Pro 100"))
+    definitions.append(("chatgpt-pro-200", "ChatGPT Pro 200", "ChatGPT Pro 200"))
+    definitions.append(("claude-max-5x", "Claude Max 5x", "Claude Max 5x"))
+    definitions.append(("gemini-ultra-5x", "Gemini Ultra 5x", "Gemini Ultra 5x"))
+    definitions.append(("gemini-ultra-20x", "Gemini Ultra 20x", "Gemini Ultra 20x"))
+    definitions.append(("gemini-plus", "Gemini Plus", "Gemini Plus"))
     for key, name, own_name in definitions:
         brand, official, category = BRANDS[key]
         r = by_name.get(own_name, {})

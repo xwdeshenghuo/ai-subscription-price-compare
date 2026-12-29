@@ -51,6 +51,14 @@ EXTRA_CATEGORIES = [
     ("claude-max", "claude-max-20x", "Claude Max 20x", 300.0),
     ("codex-credits", "gpt-codex-credits", "Codex 额度", 20.0),
     ("perplexity-pro", "perplexity", "Perplexity Pro", 15.0),
+    # 2026-12-30 AB线品类广度续扩:与自营货盘相邻的高需求档位,
+    # CardNav 公开页实测各约 99-100 条/90+ 店;地板价按实测中位与异常低价定。
+    ("chatgpt-pro-100", "gpt-pro-100", "ChatGPT Pro 100", 300.0),
+    ("chatgpt-pro-200", "gpt-pro-200", "ChatGPT Pro 200", 500.0),
+    ("claude-max-5x", "claude-max-5x", "Claude Max 5x", 300.0),
+    ("gemini-ultra-5x", "gemini-ultra-5x", "Gemini Ultra 5x", 300.0),
+    ("gemini-ultra-20x", "gemini-ultra-20x", "Gemini Ultra 20x", 600.0),
+    ("gemini-plus", "gemini-plus", "Gemini Plus", 10.0),
 ]
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                     "(KHTML, like Gecko) Chrome/120.0 Safari/537.36",
@@ -67,6 +75,12 @@ PRICEAI_CATEGORY_SLUGS = {
     "claude-max": "claude-max-20x",
     "codex-credits": "chatgpt-codex-credits",
     "perplexity-pro": "perplexity-account",
+    "chatgpt-pro-100": "chatgpt-pro-5x",
+    "chatgpt-pro-200": "chatgpt-pro-20x",
+    "claude-max-5x": "claude-max-5x",
+    "gemini-ultra-5x": "gemini-ultra-5x",
+    "gemini-ultra-20x": "gemini-ultra",
+    "gemini-plus": "gemini-plus",
 }
 CST = timezone(timedelta(hours=8))
 
