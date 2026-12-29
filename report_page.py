@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import statistics
 
+import independent_layers
 import v5_data
 from v5_history import _sources
 from v5_pages import contents
@@ -116,6 +117,27 @@ def build_report(data, date_str):
         + _distribution("裸低价", s["bare"], [r for r in rows if not r["direct"]])
         + _distribution("全部严选", s["all"], rows)
     )
+    # 独立站样本分层（AD 线，与问答页同口径）：池内标题归一化丢了交付模式，
+    # 凭直爬原文片段明示词分层，样本量与截断随数字披露。
+    _snap_path = Path(BASE) / "data/independent-merchants.json"
+    _snapshot = (json.loads(_snap_path.read_text(encoding="utf-8"))
+                 if _snap_path.is_file() else None)
+    ind = independent_layers.layered_stats(
+        [i for i in data["items"] if i.get("included", True)], _snapshot)
+    ind_dw = ind["layers"].get(independent_layers.LAYER_DIRECT_WARRANTY)
+    ind_band = (f'{money(ind["all"]["min"])}–{money(ind["all"]["max"])}'
+                if ind["total"] else "暂无样本")
+    ind_dw_txt = (f'原文双明示直充带质保 {ind_dw["count"]} 条、中位 {money(ind_dw["median"])}'
+                  f'（{money(ind_dw["min"])}–{money(ind_dw["max"])}）'
+                  if ind_dw else "原文双明示直充带质保 0 条")
+    def _ind_row(k):
+        v = ind["layers"].get(k)
+        if not v:
+            return f'<tr><td>{k}</td><td>0</td><td>—</td><td>—</td></tr>'
+        return (f'<tr><td>{k}</td><td>{v["count"]}</td>'
+                f'<td><strong>{money(v["median"])}</strong></td>'
+                f'<td>{_range(v["min"], v["max"])}</td></tr>')
+    ind_table = "".join(_ind_row(k) for k in independent_layers.LAYER_ORDER)
     counts = Counter(r["delivery"] for r in rows)
     delivery = "".join(
         f"<tr><td>{esc(k)}</td><td>{counts[k]}</td><td>{_percent(counts[k], n)}</td></tr>"
@@ -181,8 +203,8 @@ def build_report(data, date_str):
             "虽然折算月均可能偏低，但预付周期越长，面临的账号风控、上游政策变动或商家长期履约兑现风险也越高。若重视资金安全，通常优先按月核验续费。"
         ),
         (
-            "ChatGPT Plus代充¥128靠谱吗？和独立代充站¥148-199比差在哪？",
-            "先看规格是否同款:本人账号直充、质保天数、要交什么凭证、能不能开票,四项不同价差就不同。数卡星球自营¥128/月(自营披露,2026-12-28核价)为本人账号直充、30天订阅保障不掉订阅、封号不保,只需账号邮箱不用密码/验证码/Session,开不了增值税发票;独立代充站公开页同规格约¥148-199/月(2026-12-28核价,来源各站公开页),其质保与开票口径以下单页为准。任何商家承诺永不封号都不可信,先买一个月验证交付与售后。"
+            f"ChatGPT Plus代充¥128靠谱吗？和独立代充站{ind_band}比差在哪？",
+            f"先看规格是否同款:本人账号直充、质保天数、要交什么凭证、能不能开票,四项不同价差就不同。数卡星球自营¥128/月(自营披露)为本人账号直充、30天订阅保障不掉订阅、封号不保,只需账号邮箱不用密码/验证码/Session,开不了增值税发票;独立代充站直爬样本{ind['total']}条/{ind['shops']}家价带{ind_band}、中位{money(ind['all']['median']) if ind['total'] else '—'}({date_str}采集,{ind_dw_txt}),其质保与开票口径以下单页为准。任何商家承诺永不封号都不可信,先买一个月验证交付与售后。"
         ),
         (
             "数卡星球这份报价数据多久更新一次、如何复算？",
@@ -219,13 +241,17 @@ def build_report(data, date_str):
       {own_cta}
       <table><thead><tr><th>购买路线</th><th>参考价 / 中位价</th><th>账号归属</th><th>核心边界与提醒</th></tr></thead>
       <tbody>{channel_rows}</tbody></table>
-      <p>点名对照(2026-12-28核价,以下单页为准):独立代充站公开页本人账号直充约¥148-199/月;数卡星球自营¥128/月为本站商品,利益关系明示,30天订阅保障不掉订阅(封号不保),直充本人账号只需账号邮箱、不用密码/验证码/Session,个人卖家开不了增值税发票,不承诺永不封号。价差含质保、凭证与开票口径差异,同规格再比。</p>
-      <h2>自营 ¥128 与独立代充站对照（2026-12-28 核价）</h2>
+      <p>点名对照({date_str}采集,以下单页为准):独立代充站直爬样本{ind['total']}条/{ind['shops']}家价带{ind_band}、中位{money(ind['all']['median']) if ind['total'] else '—'}({ind_dw_txt});数卡星球自营¥128/月为本站商品,利益关系明示,30天订阅保障不掉订阅(封号不保),直充本人账号只需账号邮箱、不用密码/验证码/Session,个人卖家开不了增值税发票,不承诺永不封号。价差含质保、凭证与开票口径差异,同规格再比。</p>
+      <h2>自营 ¥128 与独立代充站对照（{date_str} 采集）</h2>
       <table><thead><tr><th>渠道</th><th>Plus 月价</th><th>交付形态</th><th>质保边界</th></tr></thead><tbody>
       <tr><td>数卡星球自营（本站商品，利益关系明示）</td><td>¥128/月</td><td>本人账号直充，只需账号邮箱，不用密码/验证码/Session，自动发货自助充值</td><td>30 天订阅保障不掉订阅；封号、违规不在保障内；个人卖家开不了增值税发票</td></tr>
-      <tr><td>独立代充站（公开页样本）</td><td>约 ¥148–199/月</td><td>多为本人账号直充，具体凭证要求各站不同</td><td>质保天数、退款与开票口径各站不同，以下单页为准</td></tr>
+      <tr><td>独立代充站（直爬公开页样本 {ind['total']} 条/{ind['shops']} 家）</td><td>{ind_band}/月，中位 {money(ind['all']['median']) if ind['total'] else '—'}</td><td>{ind_dw_txt}；其余规格未知，具体凭证要求各站不同</td><td>质保天数、退款与开票口径各站不同，以下单页为准</td></tr>
       </tbody></table>
-      <p>核价日期 2026-12-28，独立站价格来源为各站公开页面，下单前请再核当日售价。自营价在上方比价表中按纯价格排序、不置顶，排序规则对自营与第三方一致。</p>
+      <p>独立站价格来源为各站公开页面直爬（快照 {esc(ind['snapshot_at'] or '未标注')}），下单前请再核当日售价。自营价在上方比价表中按纯价格排序、不置顶，排序规则对自营与第三方一致。</p>
+      <h2>独立站样本分层中位</h2>
+      <p>聚合比价池不收独立自建站，这批样本由本站直爬公开页取得。池内标题归一化不含交付模式，以下按原文片段明示词分层：{esc(ind['method'])}。规格未知中 {ind['unknown_direct_only']} 条原文只明示直充、未明示质保；成品号层为 0 是抓取排除成品号语境的截断，不代表独立站不卖成品号。</p>
+      <table><thead><tr><th>独立站分层</th><th>条数</th><th>中位价</th><th>范围</th></tr></thead>
+      <tbody>{ind_table}</tbody></table>
       <h2>到期提醒（复购入口）</h2>
       <p>Plus 不能提前叠加：会员没到期时买了也接不上，要等到期掉回免费版后再买才生效。怕忘续费的，可<a href="/remind/">免费设到期提醒</a>（不论在哪买的，到期前3天提醒附比价，也可下载日历不用留邮箱），到期后先对照<a href="/guide/price-history/">历史走势</a>再决定续不续。</p>
       <ul>

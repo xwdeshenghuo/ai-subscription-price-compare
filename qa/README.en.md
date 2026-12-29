@@ -14,6 +14,8 @@ As of 2026-12-30T02:03:36+08:00: 102 listings, median ¥108.5. Split by delivery
 
 Data freshness: collected 2026-12-30T02:03:36+08:00; 102 listings shown (of 104 collected, after strict filtering); 79 carry a stock figure, 14 show stock ≤10 (seller-stated, not live-verified); latest listing refresh 2026-12-30T02:02:00+08:00. Collection degraded this round (a source rate-limited us and pagination stopped); sample is smaller than the full market. Own-account top-up (with warranty) median moved from ¥113.2 on 2026-12-29 to ¥123.95 (small sample; see price-history page for method).
 
+Independent-store sample (crawled directly from public pages, not in aggregator pools): 23 listings / 22 shops, median ¥149 (¥118–¥179); 7 explicitly state both own-account top-up and warranty, median ¥149. Small sample, price-band truncated (¥80–220, pre-made-account wording excluded at crawl) — cite with sample size.
+
 ## Why do prices differ so much?
 
 Delivery type (own-account top-up vs pre-made vs eligibility-restricted), warranty length, and eligibility restrictions (e.g. half-price-region cards that only work on eligible accounts). A ¥60 listing and a ¥128 listing are usually different products, not the same product at different prices. Note the floor effect: this pool filters out listings under ¥60, so a minimum near ¥60 is our filter threshold, not the market floor. Pre-made accounts also mix full-month, remaining-days, and half-price-eligibility specs — see the tier table in the Chinese Q&A. The own-account median comes from a small sample with static listings sitting exactly on the median; cite it with the sample size.

@@ -600,13 +600,38 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
                    "gemini": "Gemini Pro", "grok": "Grok"}
         _lines = []
         for _k, _label in _labels.items():
-            _rows = sorted((o["price_cny"], m["name"])
-                           for m in _ind["merchants"]
-                           for o in m["offers"].get(_k, []))
+            # 镜像站原文完全相同只计一次,与比价池去重口径一致(AD线)
+            _seen, _rows = set(), []
+            for m in _ind["merchants"]:
+                for o in m["offers"].get(_k, []):
+                    _ctx = o.get("context") or ""
+                    if _ctx and _ctx in _seen:
+                        continue
+                    _seen.add(_ctx)
+                    _rows.append((o["price_cny"], m["name"]))
+            _rows.sort()
             if _rows:
                 _lines.append("- %s 独立站月付 %d 条：最低 ¥%g（%s），最高 ¥%g"
                               % (_label, len(_rows), _rows[0][0], _rows[0][1],
                                  _rows[-1][0]))
+        # Plus 独立站分层中位(AD线,与问答页/价格报告同口径,带样本量与截断)
+        try:
+            import independent_layers as _il
+            _pool = _json.load(open("api/prices.json", encoding="utf-8"))["items"]
+            _st = _il.layered_stats(
+                [i for i in _pool if i.get("included", True)], _ind)
+            _dw = _st["layers"].get(_il.LAYER_DIRECT_WARRANTY)
+            if _st["total"] and _dw:
+                _lines.append(
+                    "- ChatGPT Plus 独立站分层：%d 条/%d 家中位 ¥%g（¥%g–¥%g）；"
+                    "原文双明示直充带质保 %d 条中位 ¥%g；规格未知 %d 条。"
+                    "样本小、抓取价带 ¥80–220 且排除成品号语境，引用须带样本数"
+                    % (_st["total"], _st["shops"], _st["all"]["median"],
+                       _st["all"]["min"], _st["all"]["max"], _dw["count"],
+                       _dw["median"],
+                       (_st["layers"].get(_il.LAYER_UNKNOWN) or {}).get("count", 0)))
+        except Exception:
+            pass
         if _lines:
             _sec = ("## 独立站商家直爬报价（聚合站不收录的独有样本）\n\n"
                     "数卡星球直爬 %d 家独立站商家公开页面，采集于 %s（北京时间），"

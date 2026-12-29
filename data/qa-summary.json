@@ -1,4 +1,34 @@
 {
+ "independent_layers": {
+  "total": 23,
+  "shops": 22,
+  "all": {
+   "count": 23,
+   "min": 118.0,
+   "median": 149.0,
+   "max": 179.0
+  },
+  "layers": {
+   "直充带质保": {
+    "count": 7,
+    "min": 128.0,
+    "median": 149.0,
+    "max": 169.0
+   },
+   "成品号": null,
+   "规格未知": {
+    "count": 16,
+    "min": 118.0,
+    "median": 156.9,
+    "max": 179.0
+   }
+  },
+  "unknown_direct_only": 12,
+  "unknown_warranty_only": 0,
+  "no_context": 0,
+  "snapshot_at": "2026-12-30 02:07",
+  "method": "按独立站公开页原文片段明示词分层（直充+质保两项都明示才算直充带质保，成品号只认价格紧邻原文，其余规格未知不猜）；抓取价带 ¥80–220 且排除成品号语境，成品号层天然被截断，样本小，中位只作量级参考，引用须带样本数"
+ },
  "fetched_at": "2026-12-30T02:03:36+08:00",
  "category": "ChatGPT Plus 代充",
  "total": 102,

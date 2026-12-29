@@ -5,12 +5,14 @@ Usage: python3 scripts/generate_qa.py [--input prices.json]
 No third-party deps. Re-runnable; output qa/README.md + qa/*.md + data/qa-summary.json.
 Only verifiable facts from the feed are written; warranty/stock are merchant-stated.
 """
-import argparse, gzip, http.client, json, re, statistics, subprocess, urllib.request
+import argparse, gzip, http.client, json, re, statistics, subprocess, sys, urllib.request
 from collections import Counter
 from pathlib import Path
 
 API = "https://shukaplanet.com/api/prices.json"
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import independent_layers  # noqa: E402  独立站样本分层（AD 线，与价格报告同口径）
 
 def load(path):
     if path:
@@ -190,7 +192,12 @@ def main():
     anchor_note = (f"直充中位 {fmt(dseg['median'])} 来自 {len(direct)} 条样本、其中 {anchor_n} 条恰好挂在这个价上，"
                    "样本小且含多日未刷新的静态挂牌，中位是单点锚定而非精确市场中位，样本构成一变就会跳，引用时请带样本数。"
                    if dseg else "")
+    # 独立站样本分层：池内标题归一化丢了交付模式，凭直爬原文片段明示词分层
+    snap_path = ROOT / "data/independent-merchants.json"
+    snapshot = json.loads(snap_path.read_text(encoding="utf-8")) if snap_path.is_file() else None
+    ind_layers = independent_layers.layered_stats(items, snapshot)
     summary = {
+        "independent_layers": ind_layers,
         "fetched_at": fetched, "category": meta.get("category"), "total": len(items),
         "raw_total": len(raw_items), "displayed": meta.get("displayed"),
         "all": seg(items),
@@ -235,6 +242,35 @@ def main():
 
 残期/短周期与半价资格不是整月规格，与整月成品号、本人直充都不可直接横比；「规格未知」是标题未明示周期，下单前须问清剩余时长。"""
 
+    # 独立站分层块（AD 线）：聚合池不收独立自建站，这批是直爬公开页的独有样本
+    il = ind_layers
+    def _il_row(k):
+        v = il["layers"].get(k)
+        return (f"| {k} | {v['count']} | {fmt(v['min'])} | {fmt(v['median'])} | {fmt(v['max'])} |"
+                if v else f"| {k} | 0 | — | — | — |")
+    ind_block = f"""独立站样本单独分层（聚合比价池不收独立自建站，本站直爬公开页 {il['total']} 条/{il['shops']} 家，价带 {fmt(il['all']['min'])}–{fmt(il['all']['max'])}、中位 {fmt(il['all']['median'])}；按原文片段明示词分层）：
+
+| 独立站分层 | 条数 | 最低 | 中位 | 最高 |
+|---|---|---|---|---|
+""" + "\n".join(_il_row(k) for k in independent_layers.LAYER_ORDER) + f"""
+
+口径：{il['method']}。规格未知里 {il['unknown_direct_only']} 条原文只明示直充、未明示质保，下单前须问清质保口径；成品号层为 0 是抓取规则排除成品号语境的截断结果，不代表独立站不卖成品号。独立站价带整体高于卡网池，含开票、客服与品牌溢价，不能与池内裸低价直接横比。""" if il["total"] else ""
+    _ild = il["layers"].get(independent_layers.LAYER_DIRECT_WARRANTY)
+    ind_line_zh = (f"独立站直爬样本 {il['total']} 条/{il['shops']} 家中位 {fmt(il['all']['median'])}"
+                   f"（{fmt(il['all']['min'])}–{fmt(il['all']['max'])}），其中原文双明示直充带质保 "
+                   f"{_ild['count']} 条中位 {fmt(_ild['median'])}，分层口径与截断说明见 [01 问答页](01-plus-daichong-duoshaoqian.md)。"
+                   if il["total"] and _ild else "")
+    ind_line_en = (f"Independent-store sample (crawled directly from public pages, not in aggregator pools): "
+                   f"{il['total']} listings / {il['shops']} shops, median {fmt(il['all']['median'])} "
+                   f"({fmt(il['all']['min'])}–{fmt(il['all']['max'])}); {_ild['count']} explicitly state both own-account "
+                   f"top-up and warranty, median {fmt(_ild['median'])}. Small sample, price-band truncated (¥80–220, "
+                   f"pre-made-account wording excluded at crawl) — cite with sample size."
+                   if il["total"] and _ild else "")
+    ind_line_hant = (f"獨立站直爬樣本 {il['total']} 條/{il['shops']} 家中位 {fmt(il['all']['median'])}"
+                     f"（{fmt(il['all']['min'])}–{fmt(il['all']['max'])}），其中原文雙明示直充帶保固 "
+                     f"{_ild['count']} 條中位 {fmt(_ild['median'])}；樣本小且抓取價帶截斷（¥80–220、排除成品號語境），引用須帶樣本數。"
+                     if il["total"] and _ild else "")
+
     pages = {}
     pages["01-plus-daichong-duoshaoqian.md"] = f"""# ChatGPT Plus 代充多少钱？
 
@@ -250,6 +286,8 @@ def main():
 - 质保≥25天（商家标注）：{len(w25)} 条，最低 {fmt(seg(w25)['min']) if w25 else '—'}，中位 {fmt(seg(w25)['median']) if w25 else '—'}。
 
 {tier_block}
+
+{ind_block}
 
 口径提醒：{trunc_note}{anchor_note}
 
@@ -293,7 +331,9 @@ def main():
 
 选型顺序：先决定要不要用自己的账号，再比同类型价格与质保。
 
-{tier_block}{disc}"""
+{tier_block}
+
+{ind_block}{disc}"""
 
     pages["05-dijia-fengxian.md"] = f"""# 为什么有些 Plus 报价低得离谱？
 
@@ -377,7 +417,7 @@ def main():
 
 {trust_zh}
 
-口径提醒：{trunc_note}{anchor_note}成品号分档（整月/残期/半价/多月/未知）见 [01 问答页](01-plus-daichong-duoshaoqian.md)。
+口径提醒：{trunc_note}{anchor_note}成品号分档（整月/残期/半价/多月/未知）见 [01 问答页](01-plus-daichong-duoshaoqian.md)。{ind_line_zh}
 
 ## 问答
 
@@ -417,6 +457,8 @@ As of {fetched}: {len(items)} listings, median {fmt(summary['all']['median'])}. 
 
 {trust_en}
 
+{ind_line_en}
+
 ## Why do prices differ so much?
 
 Delivery type (own-account top-up vs pre-made vs eligibility-restricted), warranty length, and eligibility restrictions (e.g. half-price-region cards that only work on eligible accounts). A ¥60 listing and a ¥128 listing are usually different products, not the same product at different prices. Note the floor effect: this pool filters out listings under ¥60, so a minimum near ¥60 is our filter threshold, not the market floor. Pre-made accounts also mix full-month, remaining-days, and half-price-eligibility specs — see the tier table in the Chinese Q&A. The own-account median comes from a small sample with static listings sitting exactly on the median; cite it with the sample size.
@@ -450,6 +492,8 @@ This repository is maintained by 数卡星球 (Shuka Planet), which has its own 
 - 最低價 {fmt(summary['all']['min'])} 不是本人直充，不能直接橫向比。
 
 {trust_hant}
+
+{ind_line_hant}
 
 ## 為什麼價差這麼大？
 

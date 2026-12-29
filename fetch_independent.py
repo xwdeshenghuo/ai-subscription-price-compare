@@ -108,6 +108,9 @@ def extract(html, product="plus"):
     for m in re.finditer(kw + r"[^¥￥]{0,60}?[¥￥]\s?(\d{2,4}(?:\.\d+)?)", text):
         price = float(m.group(2))
         ctx = text[max(0, m.start() - 40):m.end() + 40]
+        # 宽窗口供交付模式分层判定（直充/质保承诺常写在价格上方几行，
+        # 窄窗口截不到）；排除词判定仍用窄窗口/seg，不因扩窗误杀真价。
+        ctx_wide = text[max(0, m.start() - 220):m.end() + 220]
         if not lo <= price <= hi or any(x in ctx for x in EXCLUDE):
             continue
         # 只查关键词前15字到价格后4字:排除词在更远处(如真价后面跟的
@@ -118,7 +121,8 @@ def extract(html, product="plus"):
         if price in seen:
             continue
         seen.add(price)
-        hits.append({"price_cny": price, "context": ctx.strip()})
+        hits.append({"price_cny": price, "context": ctx.strip(),
+                     "context_wide": ctx_wide.strip()})
     return hits[:4]
 
 
