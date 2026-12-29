@@ -1,6 +1,8 @@
 <!-- LIVE_PRICES_START -->
 # 数卡星球（Shuka Planet）· 海外 AI 订阅每日公开比价数据集
 
+[![ChatGPT Plus 代充行情](https://shukaplanet.com/badge/plus.svg)](https://shukaplanet.com/embed/?utm_source=badge&utm_medium=github-readme&ref=ai-subscription-price-compare)
+
 > 官网：https://shukaplanet.com/ ｜ 最近自动采集：**2026-12-30 00:04（北京时间）** ｜ GitHub Actions 每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动更新并通过单元测试校验。
 
 ## ChatGPT Plus 充到自己账号，怎么比价？
