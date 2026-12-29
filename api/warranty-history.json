@@ -1,12 +1,22 @@
 {
  "version": 1,
- "updated_at": "2026-12-29",
+ "updated_at": "2026-12-30",
  "archive_started": "2026-12-19",
- "days_recorded": 10,
- "tracked_quotes_today": 82,
- "tracked_shops_today": 81,
- "clause_changes_count": 10,
+ "days_recorded": 11,
+ "tracked_quotes_today": 83,
+ "tracked_shops_today": 78,
+ "clause_changes_count": 11,
  "changes": [
+  {
+   "date": "2026-12-30",
+   "prev_date": "2026-12-29",
+   "shop": "AI订阅补给站",
+   "prev_warranty": "未注明",
+   "curr_warranty": "未注明",
+   "prev_delivery": "待核实商品",
+   "curr_delivery": "本人账号直充",
+   "price": 140.0
+  },
   {
    "date": "2026-12-29",
    "prev_date": "2026-12-28",

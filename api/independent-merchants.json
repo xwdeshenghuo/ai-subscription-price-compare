@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29 10:32",
+ "generated_at": "2026-12-30 00:03",
  "timezone": "Asia/Shanghai",
  "products": [
   "plus",
@@ -23,7 +23,7 @@
     "claude": [
      {
       "price_cny": 149.0,
-      "context": "29 老客户 ¥124 自动发货 已售 3873 份 · 库存 充足 立即购买 Claude Claude Pro / Max · 1 个月 Pro ¥149 Max 100美金·5X ¥900 Ultra 200美金·20X ¥1800"
+      "context": "29 老客户 ¥124 自动发货 已售 3932 份 · 库存 充足 立即购买 Claude Claude Pro / Max · 1 个月 Pro ¥149 Max 100美金·5X ¥900 Ultra 200美金·20X ¥1800"
      }
     ],
     "gemini": [
@@ -35,7 +35,7 @@
     "grok": [
      {
       "price_cny": 70.0,
-      "context": "159 老客户 ¥154 在线开通 已售 160 份 · 库存 充足 立即购买 Grok Grok 会员 · 1 个月 Plus ¥70 Premium ¥239 Super ¥749 Ultra ¥1499 ¥70"
+      "context": "159 老客户 ¥154 在线开通 已售 165 份 · 库存 充足 立即购买 Grok Grok 会员 · 1 个月 Plus ¥70 Premium ¥239 Super ¥749 Ultra ¥1499 ¥70"
      },
      {
       "price_cny": 239.0,
@@ -228,8 +228,8 @@
    "offers": {
     "plus": [
      {
-      "price_cny": 160.0,
-      "context": "lus/Pro 充值 · 代充 免密开通到自己的账号 · 支付宝 / 微信付款 Plus 付款后自动发卡密，Go、Pro 付款后由客服帮你充值。 购买 Plus 月卡 ¥160 看全部 ChatGPT 套餐 观看 Plus 充值视频 “ 天才就是 1% 的"
+      "price_cny": 166.4,
+      "context": "lus/Pro 充值 · 代充 免密开通到自己的账号 · 支付宝 / 微信付款 Plus 付款后自动发卡密，Go、Pro 付款后由客服帮你充值。 购买 Plus 月卡 ¥166.40 月卡 ¥160 + 在线支付手续费 ¥6.40 看全部 ChatGPT 套餐"
      }
     ],
     "claude": [],
@@ -280,7 +280,12 @@
    "url": "https://hezuclubs.com/",
    "status": 200,
    "offers": {
-    "plus": [],
+    "plus": [
+     {
+      "price_cny": 96.0,
+      "context": "如何获取车主联系方式 ☁️ Google One 有空位 Google AI Plus 2T , 拼车 ¥ 96 / 年 美区 Google One 土区 美区 刚刚 Apple One 有空"
+     }
+    ],
     "claude": [],
     "gemini": [
      {
