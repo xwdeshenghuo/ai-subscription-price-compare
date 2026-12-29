@@ -647,6 +647,104 @@ def export_data_files(data, date_str):
         json.dump({**data,"items":snap_items},snapshot,ensure_ascii=False,indent=2)
     print("数据公开导出: prices.csv / api/prices.json / data/snapshots/%s.json"%date_str)
 
+def regen_price_timeseries():
+    """价格时间序列档案随构建再生(2026-12-30 Y线:原为手工页,数据停在
+    2026-12-23 而 history.json 已更新到当日,属提交产物过期)。
+    数据源 api/history.json(publish 内 v5_history.enrich 刚写好),
+    同步再生 archive/price-timeseries/index.html 与 plus.csv。"""
+    import statistics as _st
+    hist = json.load(open(os.path.join(BASE, "api", "history.json"), encoding="utf-8"))
+    rows = [r for r in hist.get("history", []) if r.get("count")]
+    if not rows:
+        print("价格时间序列档案: history 为空,跳过再生")
+        return
+    rows.sort(key=lambda r: r["date"])
+    first, last = rows[0], rows[-1]
+    medians = [r["median"] for r in rows]
+    def _n(v):
+        return ("%g" % v) if isinstance(v, (int, float)) else str(v)
+    desc = ("ChatGPT Plus 本人号直充带质保报价逐日档案：%s 至 %s 共 %d 个采集日，"
+            "中位价 ¥%s–¥%s，最新 %s 中位 ¥%s（n=%d，区间 ¥%s–¥%s）。含 CSV 下载与统计口径。"
+            % (first["date"], last["date"], len(rows), _n(min(medians)), _n(max(medians)),
+               last["date"], _n(last["median"]), last["count"], _n(last["min"]), _n(last["max"])))
+    missing = hist.get("missing_dates") or []
+    missing_note = ("、".join(missing) + " 无同口径采集快照，表中直接缺行，不插值、不估算。"
+                    if missing else "采集日连续，无缺行。")
+    trs = "\n".join(
+        "<tr><td>%s</td><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>"
+        % (r["date"], r["count"], _n(r["min"]), _n(r["median"]), _n(r["max"]))
+        for r in reversed(rows))
+    page = """<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChatGPT Plus 价格时间序列档案 · 数卡星球</title>
+<meta name="description" content="%(desc)s">
+<link rel="canonical" href="https://shukaplanet.com/archive/price-timeseries/"><link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
+<meta property="og:site_name" content="数卡星球"><meta property="og:title" content="ChatGPT Plus 价格时间序列档案 · 数卡星球">
+<meta property="og:description" content="逐日中位价、区间与样本数档案，缺失日期不插值，CSV 可下载。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://shukaplanet.com/archive/price-timeseries/">
+<meta property="og:image" content="https://shukaplanet.com/assets/og-card.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"ChatGPT Plus 本人号直充带质保报价时间序列","description":"数卡星球每日采集的 ChatGPT Plus 本人账号直充且标注质保报价，按采集日统计样本数、最低价、中位价与最高价。缺失日期不插值。","url":"https://shukaplanet.com/archive/price-timeseries/","creator":{"@type":"Organization","name":"数卡星球","url":"https://shukaplanet.com/"},"temporalCoverage":"%(first)s/%(last)s","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://shukaplanet.com/archive/price-timeseries/plus.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://shukaplanet.com/api/history.json"}]}</script>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#17202a;line-height:1.7}
+.wrap{max-width:820px;margin:0 auto;padding:24px 18px 48px}
+h1{font-size:26px;margin:8px 0}h2{font-size:18px;margin:28px 0 8px}
+a{color:#0b5cad}
+table{border-collapse:collapse;width:100%%;font-size:14px}
+th,td{border:1px solid #d9e2ec;padding:7px 10px;text-align:right}
+th{background:#f0f4f8}td:first-child,th:first-child{text-align:left}
+.note{background:#f7fafc;border:1px solid #d9e2ec;border-radius:10px;padding:12px 16px}
+</style>
+<script defer src="/assets/market-v5.js"></script>
+</head>
+<body><div class="wrap">
+<p><a href="/">数卡星球</a> / 价格时间序列档案</p>
+<h1>ChatGPT Plus 价格时间序列档案</h1>
+<p><strong>结论句（带日期与样本）：%(last)s，ChatGPT Plus 本人号直充带质保报价中位价 ¥%(last_median)s，样本 n=%(last_count)d，区间 ¥%(last_min)s–¥%(last_max)s。</strong>%(first)s 至 %(last)s 共 %(days)d 个采集日，日中位价落在 ¥%(med_lo)s–¥%(med_hi)s，%(days)d 日中位价的中位数为 ¥%(med_med)s。样本量逐日不同（n=%(n_lo)d–%(n_hi)d），单日小样本只作参考。本页随每日抓价构建自动再生，数据源 history.json。</p>
+
+<h2>逐日档案（直充带质保口径）</h2>
+<table>
+<thead><tr><th>采集日期</th><th>样本数 n</th><th>最低价 ¥</th><th>中位价 ¥</th><th>最高价 ¥</th></tr></thead>
+<tbody>
+%(trs)s
+</tbody></table>
+<p>下载：<a href="/archive/price-timeseries/plus.csv">plus.csv</a>（本表同口径）· <a href="/api/history.json">history.json</a>（含按交付类型分组的完整逐日数据，每日更新）</p>
+
+<h2>统计口径与缺失说明</h2>
+<div class="note"><ul>
+<li>只统计「本人账号直充且标注质保」的公开报价；成品号、共享号、资格型商品、待核实商品不进入本表，分组数据见 <a href="/guide/price-history/">历史报价页</a> 与 history.json。</li>
+<li>%(missing_note)s</li>
+<li>历史数值按现行筛选规则对当日快照重算，可能与当时页面公布值有差异。</li>
+<li>引用请注明来源「数卡星球 shukaplanet.com」、数据日期与样本数；本站同时经营自营店，与厂商无隶属关系。</li>
+</ul></div>
+
+<h2>相关页面</h2>
+<ul>
+<li><a href="/reports/chatgpt-plus-price-report/">ChatGPT Plus 今日报价报告</a></li>
+<li><a href="/embed/">嵌入式价格组件</a>（把今日行情嵌到你的页面）</li>
+<li><a href="/api/median.json">今日中位 JSON</a></li>
+</ul>
+<p>© 2026 数卡星球 Shuka Planet · 价格与库存以原页面为准</p>
+</div></body></html>
+""" % dict(desc=desc, first=first["date"], last=last["date"], days=len(rows),
+           last_median=_n(last["median"]), last_count=last["count"],
+           last_min=_n(last["min"]), last_max=_n(last["max"]),
+           med_lo=_n(min(medians)), med_hi=_n(max(medians)),
+           med_med=_n(_st.median(medians)),
+           n_lo=min(r["count"] for r in rows), n_hi=max(r["count"] for r in rows),
+           trs=trs, missing_note=missing_note)
+    from analytics import inject as _inject
+    out_dir = os.path.join(BASE, "archive", "price-timeseries")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(_inject(page))
+    with open(os.path.join(out_dir, "plus.csv"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("date,count,min,median,max\n")
+        for r in rows:
+            f.write("%s,%d,%s,%s,%s\n" % (r["date"], r["count"], r["min"], r["median"], r["max"]))
+    print("价格时间序列档案再生: %s 至 %s 共 %d 日" % (first["date"], last["date"], len(rows)))
+
+
 def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap.xml"):
     """主构建入口(由 fetch_prices.py 每日自动触发):用 v5 模板构建正式首页 + /posts/ + sitemap.xml。"""
     prices_path = os.path.join(BASE, prices_path) if not os.path.isabs(prices_path) else prices_path
@@ -696,9 +794,23 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     all_urls.append((SITE_URL+"archive/price-timeseries/", date_str, "daily", "0.7"))
     all_urls.append((SITE_URL+"support/", date_str, "monthly", "0.7"))
     # Include every rendered product, even when it has no legacy landing page.
+    # lastmod 用数据日期不用构建日期(2026-12-30 Y线:多品类采集失败时
+    # 品类数据停在旧日,sitemap 却报今日更新,属虚增新鲜度)。
     from v5_site import path as product_route
+    _cat_dates = {}
+    try:
+        _cats = json.load(open(os.path.join(BASE, "data", "multi-category-prices.json"),
+                               encoding="utf-8")).get("categories", {})
+        _cat_dates = {pid: (c.get("fetched_at") or "")[:10] for pid, c in _cats.items()}
+    except Exception:
+        pass
     for product in market["products"]:
-        updated = max(date_str, product["collected_at"][:10])
+        if product["id"] == "chatgpt-plus":
+            updated = date_str
+        else:
+            updated = max(_cat_dates.get(product["id"], ""),
+                          (product["collected_at"] or "")[:10]) or date_str
+            updated = min(updated, date_str)
         all_urls.append((SITE_URL.rstrip("/") + product_route(product), updated, "daily", "0.8"))
     _seen={}
     for _u in all_urls: _seen[_u[0]]=_u  # sitemap去重:覆盖页只留一条
@@ -747,6 +859,10 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     except Exception as _e:
         print("问答页刷新失败(已跳过): %s" % _e)
     publish(market, all_urls, _posts, out_html)
+    try:  # 价格时间序列档案随构建再生,失败不拖垮每日构建
+        regen_price_timeseries()
+    except Exception as _e:
+        print("价格时间序列档案再生失败(已跳过): %s" % _e)
     try:
         from report_page import build_report, build_category_reports, sync_readme, build_buy_guide
         _report_url = build_report(data, date_str)
@@ -793,6 +909,13 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     _search_path = os.path.join(BASE, "assets/search-v5.json")
     _entries = _json.loads(open(_search_path, encoding="utf-8").read()) if os.path.exists(_search_path) else []
     _known = {e[1] for e in _entries}
+    _prev_lastmod = {}
+    try:
+        _prev_lastmod = dict(_re.findall(
+            r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>",
+            open(out_sitemap, encoding="utf-8").read()))
+    except Exception:
+        pass
     for _page in sorted(pathlib.Path(BASE).rglob("index.html")):
         _rel = _page.relative_to(BASE)
         if _rel.parts[0] in {"examples", "node_modules", ".git", ".venv"}:
@@ -816,7 +939,10 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
             _known.add(_route)
         _url = SITE_URL.rstrip("/") + _route
         if _url not in {u[0] for u in all_urls}:
-            all_urls.append((_url, date_str, "weekly", "0.7"))
+            # 手工/专项页 lastmod 沿用上一版 sitemap,不随每日构建虚增
+            # (2026-12-30 Y线:297/311 条 lastmod 被刷成构建日)。
+            all_urls.append((_url, _prev_lastmod.get(_url, date_str),
+                             "weekly", "0.7"))
     open(_search_path, "w", encoding="utf-8").write(
         _json.dumps(_entries, ensure_ascii=False, separators=(",", ":")))
     # 商家子页显式补进 sitemap(2026-12-30 W线:提交版 sitemap 曾过期只剩目录页,

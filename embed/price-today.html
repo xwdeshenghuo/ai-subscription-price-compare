@@ -16,8 +16,8 @@ a{color:#0b5cad;text-decoration:none}a:hover{text-decoration:underline}
 <body>
 <div class="card">
 <h1>ChatGPT Plus 本人号直充带质保 · 今日行情</h1>
-<div class="price">¥<span id="median">118</span> <small>中位价</small></div>
-<div class="meta" id="meta">2026-12-23 · 样本 n=3 · 区间 ¥111–¥127<br>裸价中位 ¥84（n=22）· 成品号中位 ¥79.99（n=17）</div>
+<div class="price">¥<span id="median">—</span> <small>中位价</small></div>
+<div class="meta" id="meta">行情加载中…（数据每日采集，加载失败请点下方链接看今日比价）</div>
 <div class="foot">数据：<a id="src" href="https://shukaplanet.com/?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">数卡星球 shukaplanet.com</a> · 每日采集，口径见站内说明</div>
 </div>
 <script>
@@ -31,8 +31,7 @@ a{color:#0b5cad;text-decoration:none}a:hover{text-decoration:underline}
     if(w.median_cny!=null)document.getElementById('median').textContent=w.median_cny;
     var lines=[d.date+' · 样本 n='+w.n+' · 区间 ¥'+w.lo+'–¥'+w.hi];
     var sub=[];
-    if(d.bare&&d.bare.median_cny!=null)sub.push('裸价中位 ¥'+d.bare.median_cny+'（n='+d.bare.count+'）');
-    if(d.bare&&d.bare.n!=null)sub.push('裸价中位 ¥'+d.bare.median_cny+'（n='+d.bare.n+'）');
+    if(d.bare&&d.bare.median_cny!=null)sub.push('裸价中位 ¥'+d.bare.median_cny+'（n='+(d.bare.count||d.bare.n)+'）');
     if(d.finished_account&&d.finished_account.median_cny!=null)sub.push('成品号中位 ¥'+d.finished_account.median_cny+'（n='+(d.finished_account.n||d.finished_account.count)+'）');
     if(sub.length)lines.push(sub.join(' · '));
     document.getElementById('meta').innerHTML=lines.join('<br>');
