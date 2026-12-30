@@ -59,3 +59,5 @@ Apple App Store端申请步骤：
 
 - 先确认是不是重复扣款再申请退款：[AI 订阅重复扣费侦探](/audit/?utm_source=guide-refund)，本地解析账单、不上传。
 - 取消自动续费步骤：[ChatGPT Plus自动续费怎么取消](/guide/chatgpt-plus-cancel-renewal/) · [English version](/en/cancel-chatgpt-plus/?utm_source=guide-refund)。
+
+相关免费工具：[扣款索赔自查](/guide/claim-check/)（零凭据自查，不收集密码/Session）
