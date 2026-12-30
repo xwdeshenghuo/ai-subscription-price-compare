@@ -1,0 +1,3 @@
+# 数卡星球嵌入组件跨站数据接口（2026-12-31 新增，仅作用于 /embed/）
+/embed/*
+  Access-Control-Allow-Origin: *
