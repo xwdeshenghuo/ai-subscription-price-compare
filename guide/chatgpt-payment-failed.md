@@ -1,6 +1,6 @@
 # ChatGPT付款失败怎么办2026:Your card has been declined/Payment Was Not Approved排障
 
-> 先看报错原文再动手,别连着重试:Your card has been declined多为发卡行风控或不支持境外线上支付,Payment Was Not Approved多为支付地区与账号地区不符或银行拦截,无法完成验证多为银行3D验证未通过或风控拦截,续费失败多为卡过期、余额不足或银行拦截自动扣款。官方路径优先:换支持境外支付的卡、联系发卡行放行、核对账单地址后重试。实在付不了再考虑直充本人账号:数卡星球自营Plus ¥128/月(2026-12-28核价,自营披露),30天订阅保障(封号不保),只需账号邮箱不用密码、验证码或Session,个人卖家开不了增值税发票;同规格对照瑶瑶¥129、PlusDodo¥169(2026-12-27实访商家自述)。
+> 先看报错原文再动手,别连着重试:Your card has been declined多为发卡行风控或不支持境外线上支付,Payment Was Not Approved多为支付地区与账号地区不符或银行拦截,无法完成验证多为银行3D验证未通过或风控拦截,续费失败多为卡过期、余额不足或银行拦截自动扣款。官方路径优先:换支持境外支付的卡、联系发卡行放行、核对账单地址后重试。实在付不了再考虑直充本人账号:数卡星球自营Plus ¥128/月(2026-12-28核价,自营披露),30天订阅保障(封号不保),付款后卡密自助充值、需提交Session JSON、不用密码或验证码,个人卖家开不了增值税发票;同规格对照瑶瑶¥129、PlusDodo¥169(2026-12-27实访商家自述)。
 
 来源:数卡星球 https://shukaplanet.com/guide/chatgpt-payment-failed/ · 更新:2026-12-30 · 自营价核查:2026-12-28
 
@@ -28,7 +28,7 @@
 
 ## 实在付不了的替代
 
-官方路径走不通时,可考虑直充自己号(本站自营Plus ¥128/月,质保30天)(本站自营Go暂无在售);这是自营商品,利益关系明示。口径写清:30天订阅保障,封号不在质保内,不承诺永不封号;只需账号邮箱,不用提供密码、验证码或Session;个人卖家开不了增值税发票。同规格对照:瑶瑶¥129、PlusDodo¥169(2026-12-27实访商家自述,条款以下单页为准)。下单前核对质保条款与账号资格(个人免费账号、无有效订阅或自动续费)。
+官方路径走不通时,可考虑直充自己号(本站自营Plus ¥128/月,质保30天)(本站自营Go暂无在售);这是自营商品,利益关系明示。口径写清:30天订阅保障,封号不在质保内,不承诺永不封号;付款后卡密自助充值,需提交Session JSON,不用密码或验证码;个人卖家开不了增值税发票。同规格对照:瑶瑶¥129、PlusDodo¥169(2026-12-27实访商家自述,条款以下单页为准)。下单前核对质保条款与账号资格(个人免费账号、无有效订阅或自动续费)。
 
 [[[[[[买Plus先看这几页:ChatGPT Plus怎么买](https://shukaplanet.com/guide/chatgpt-plus-how-to-buy/) · ChatGPT Plus支付宝怎么买2026](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/) · ChatGPT付款失败怎么办](https://shukaplanet.com/guide/chatgpt-payment-failed/) · ChatGPT Plus多少钱一个月](https://shukaplanet.com/reports/chatgpt-plus-price-report/) · Plus没到期能提前续费吗](https://shukaplanet.com/guide/plus-renew-early/) · Plus/Claude/Gemini国内各多少钱](https://shukaplanet.com/guide/ai-subscription-price-table/)
 
