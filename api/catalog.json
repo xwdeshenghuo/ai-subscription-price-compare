@@ -1,6 +1,6 @@
 {
  "version": 1,
- "asof": "2026-12-30T23:28:24+08:00",
+ "asof": "2026-12-31T04:25:41+08:00",
  "currency": "CNY",
  "official_currency": "USD",
  "source": "https://shukaplanet.com",
@@ -15,7 +15,7 @@
    "delivery": "本人账号直充",
    "warranty": "30天",
    "terms": "开通后 30 天内保障订阅；账号封号、违规等情形不在保障内。具体处理方式以下单页商品说明为准。",
-   "conditions": "本人账号直充，30 天订阅保障",
+   "conditions": "本人账号直充，卡密自助兑换须提交 Session JSON，30 天订阅保障",
    "stock": "库存很多",
    "stock_count": null,
    "shop": "数卡星球(16688店)",

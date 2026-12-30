@@ -1,12 +1,32 @@
 {
  "version": 1,
- "updated_at": "2026-12-30",
+ "updated_at": "2026-12-31",
  "archive_started": "2026-12-19",
- "days_recorded": 11,
- "tracked_quotes_today": 83,
- "tracked_shops_today": 90,
- "clause_changes_count": 11,
+ "days_recorded": 12,
+ "tracked_quotes_today": 94,
+ "tracked_shops_today": 89,
+ "clause_changes_count": 13,
  "changes": [
+  {
+   "date": "2026-12-31",
+   "prev_date": "2026-12-30",
+   "shop": "Ai之家",
+   "prev_warranty": "25天",
+   "curr_warranty": "30天",
+   "prev_delivery": "成品账号",
+   "curr_delivery": "成品账号",
+   "price": 72.8
+  },
+  {
+   "date": "2026-12-31",
+   "prev_date": "2026-12-30",
+   "shop": "Ai星球",
+   "prev_warranty": "25天",
+   "curr_warranty": "30天",
+   "prev_delivery": "成品账号",
+   "curr_delivery": "成品账号",
+   "price": 71.5
+  },
   {
    "date": "2026-12-30",
    "prev_date": "2026-12-29",

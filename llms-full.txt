@@ -1,8 +1,8 @@
-# 数卡星球 llms-full 全文集（2026-12-30生成）
+# 数卡星球 llms-full 全文集（2026-12-31生成）
 
 # 数卡星球 · 海外 AI 订阅严选与排障
 
-> 本文件随每日 4 轮抓价构建自动重新生成，最后生成 2026-12-30 23:29（北京时间）。当日 ChatGPT Plus 本人账号直充带质保样本 8 条，中位价 ¥124.9；自营报价核对于 2026-12-28。引用请注明数据日期，价格以下单页为准。
+> 本文件随每日 4 轮抓价构建自动重新生成，最后生成 2026-12-31 04:26（北京时间）。当日 ChatGPT Plus 本人账号直充带质保样本 8 条，中位价 ¥126.45；自营报价核对于 2026-12-28。引用请注明数据日期，价格以下单页为准。
 
 > 数卡星球（shukaplanet.com）每日整理 ChatGPT Plus 等海外 AI 订阅的公开报价，把「充值到用户自己账号、且商家写明质保」的直充渠道，与成品号、半价车等其他渠道分开标注比较；同时整理绑卡被拒、续费失败、账号风控等付款与账号问题的排查步骤。本站经营 16688 店铺「数卡星球」（S833876），自营商品单独标注「自营」，与第三方报价分开。本站不声称获得 OpenAI、Anthropic、Google 等厂商的官方授权，价格与库存以下单页为准。
 
@@ -70,15 +70,15 @@
 
 ## 独立站商家直爬报价（聚合站不收录的独有样本）
 
-数卡星球直爬 26 家独立站商家公开页面，采集于 2026-12-30 23:27（北京时间），每条保留原文片段供核验。全文与数据接口：https://shukaplanet.com/merchants/independent/ 与 https://shukaplanet.com/api/independent-merchants.json
+数卡星球直爬 26 家独立站商家公开页面，采集于 2026-12-31 04:24（北京时间），每条保留原文片段供核验。全文与数据接口：https://shukaplanet.com/merchants/independent/ 与 https://shukaplanet.com/api/independent-merchants.json
 
-- ChatGPT Plus 独立站月付 26 条：最低 ¥118（GetVIP），最高 ¥180
+- ChatGPT Plus 独立站月付 25 条：最低 ¥118（GetVIP），最高 ¥180
 - Claude Pro 独立站月付 4 条：最低 ¥130（华夏代充），最高 ¥299
 - Gemini Pro 独立站月付 5 条：最低 ¥120（GOAIPlus），最高 ¥188
 - Grok 独立站月付 3 条：最低 ¥70（奶糖小店），最高 ¥239
-- ChatGPT Plus 独立站分层：26 条/25 家中位 ¥148.9（¥118–¥180）；原文双明示直充带质保 8 条中位 ¥144；规格未知 18 条。样本小、抓取价带 ¥80–220 且排除成品号语境，引用须带样本数
+- ChatGPT Plus 独立站分层：25 条/24 家中位 ¥148.8（¥118–¥180）；原文双明示直充带质保 7 条中位 ¥139；规格未知 18 条。样本小、抓取价带 ¥80–220 且排除成品号语境，引用须带样本数
 
-## 排障与选购指南全表（75页，另有上文精选19页）
+## 排障与选购指南全表（90页，另有上文精选19页）
 
 - [Spotify/Canva等AI工具订阅下单前自查](https://shukaplanet.com/guide/ai-bundle-check/): Spotify/Canva等AI工具订阅下单前自查：档位、地区、质保、退款逐项核对。数卡星球整理。
 - [AI 订阅比价网站有哪些？](https://shukaplanet.com/guide/ai-price-sites/): 想查多家店铺的报价，可以从 AI价网或卡网大全 CardNav 开始。更在意交付方式、库存或历史价格时，先看下表的收录规则。PriceAI 和 OpenPrice 都有同名站点，请核对域名。
@@ -101,6 +101,8 @@
 - [ChatGPT Plus值不值得买：下单前自查清单](https://shukaplanet.com/guide/chatgpt-plus-worth-it/): 按使用频率、官方付款条件和今日中位价自查，再决定买不买Plus。数卡星球整理。
 - [ChatGPT Pro值得买吗:先劝退90%的人](https://shukaplanet.com/guide/chatgpt-pro-worth-it/): 大多数人不值得。Pro官方三档$100/$200/$500/月,是Plus($20/月)的5到25倍;只有天天撞Plus额度上限、靠Codex或agent干活赚钱的人才回本,轻中度用户Plus足够。;Markdown https://shukaplanet.com/guide/chatgpt-pro-worth-it.md
 - [ChatGPT Plus成品号和直充有什么区别？选哪个](https://shukaplanet.com/guide/chatgpt-ready-account-vs-topup/): 成品号是商家注册好带订阅的账号，邮箱找回权不在买家、到期难原号续费；直充是把Plus开到你自己账号，记录和续费都归你。按账号归属/密码/续费/申诉/隐私对照，附下单前检查清单。数卡星球自营¥128/月直充本人账号（自营披露），卡密自助充值需提交Session、不用密码，质保30天…;Markdown https://shukaplanet.com/guide/chatgpt-ready-account-vs-topup.md
+- [AI订阅扣款索赔自查：重复扣款/误续费/掉订值不值得申诉](https://shukaplanet.com/guide/claim-check/): 免费零凭据自查：失败类型/渠道/金额/时限分诊强弱、受理渠道、证据清单与自提交步骤。非官方、非法律服务、不保证结果；绝不索取密码/Session/卡号。兑换自营Plus需提交Session JSON。
+- [Claude Pro + Gemini 一起订多少钱？有必要吗](https://shukaplanet.com/guide/claude-gemini-combo/): Claude Pro 与 Gemini（Google AI Pro） 一起订的官方月费、12个月总成本与重叠分析，价格口径 2026-12-31，附 Plus ¥128 代充入口与 Session 明示。
 - [Claude Pro 购买前如何核对身份验证和质保范围？](https://shukaplanet.com/guide/claude-pro-check/): 核对 Claude Pro 交付方式、账号条件和质保除外情形。
 - [Claude Pro怎么开通？2026年国内三条路径与付款失败点](https://shukaplanet.com/guide/claude-pro-how-to-buy/): Claude Pro怎么开通：官方$20/月需境外支付，国内三条路径对照（官方自订/直充代充/卡密兑换）；本站样本直充带质保中位¥160.39，自营¥153.36/月本人账号需过KYC、自动发卡自助兑换不用密码、掉订优先补订、封号不保，个人卖家开不了增值税发票，自营带标识不置顶。;Markdown https://shukaplanet.com/guide/claude-pro-how-to-buy.md
 - [Claude Pro多少钱一个月2026：国内直充¥153.36、掉订保障与封号边界 | 数卡星球](https://shukaplanet.com/guide/claude-pro-price/)
@@ -129,6 +131,7 @@
 - [Gemini Pro怎么开通？2026年Google AI Pro国内三条路径与付款失败点](https://shukaplanet.com/guide/gemini-pro-how-to-buy/): Gemini Pro怎么开通：Google AI Pro官方$19.99/月需境外支付，国内三条路径对照（官方自订/直充代充/卡密兑换）；本站样本直充带质保中位¥132，自营¥117/月iOS渠道充本人Google账号、需当前无订阅、质保30天、封禁不在保障，个人卖家开不了增值税…;Markdown https://shukaplanet.com/guide/gemini-pro-how-to-buy.md
 - [Gemini Pro多少钱一个月2026：Google AI Pro国内直充¥117（旧名Gemini Advanced） | 数卡星球](https://shukaplanet.com/guide/gemini-pro-price/)
 - [Gemini 订阅地区与家庭组规则：买前先核对](https://shukaplanet.com/guide/gemini-region/): Gemini 订阅的地区限制、家庭组席位与独立订阅区别、iOS 渠道注意事项。数卡星球整理，下单前逐项核对交付方式。
+- [ChatGPT Plus赠礼意向登记：送朋友一个月Plus（不收款）](https://shukaplanet.com/guide/gift-plus/): 赠礼意向登记：付款人≠使用者，受赠人本人账号兑换并提交Session JSON；意向阶段不收款，未激活退款规则明示，无后端表单，复制文本或邮件发送。
 - [Grok Plus 与 Premium 的适用条件有什么区别？](https://shukaplanet.com/guide/grok-check/): 核对 Grok Plus 与 Grok Premium 的适用资格和质保范围。
 - [HeyGen下单前自查](https://shukaplanet.com/guide/heygen-check/): HeyGen下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
 - [Ideogram下单前自查](https://shukaplanet.com/guide/ideogram-check/): Ideogram下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
@@ -141,17 +144,29 @@
 - [Cursor、Perplexity、Midjourney 订阅怎么买：付款与交付注意](https://shukaplanet.com/guide/other-ai-subscriptions/): 除 ChatGPT 外，Cursor、Perplexity、Midjourney 订阅的官方付款、渠道交付与质保核对清单。
 - [Perplexity Pro下单前自查](https://shukaplanet.com/guide/perplexity-pro-check/): Perplexity Pro下单前自查：档位、地区、质保逐项核对。数卡星球整理。
 - [Pika下单前自查](https://shukaplanet.com/guide/pika-check/): Pika下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [ChatGPT Plus + Claude Pro 一起订多少钱？有必要吗](https://shukaplanet.com/guide/plus-claude-combo/): ChatGPT Plus 与 Claude Pro 一起订的官方月费、12个月总成本与重叠分析，价格口径 2026-12-31，附 Plus ¥128 代充入口与 Session 明示。
+- [ChatGPT Plus + Cursor Pro 一起订多少钱？有必要吗](https://shukaplanet.com/guide/plus-cursor-combo/): ChatGPT Plus 与 Cursor Pro 一起订的官方月费、12个月总成本与重叠分析，价格口径 2026-12-31，附 Plus ¥128 代充入口与 Session 明示。
+- [ChatGPT Plus + Gemini 一起订多少钱？有必要吗](https://shukaplanet.com/guide/plus-gemini-combo/): ChatGPT Plus 与 Gemini（Google AI Pro） 一起订的官方月费、12个月总成本与重叠分析，价格口径 2026-12-31，附 Plus ¥128 代充入口与 Session 明示。
+- [ChatGPT Plus + Perplexity Pro 一起订多少钱？有必要吗](https://shukaplanet.com/guide/plus-perplexity-combo/): ChatGPT Plus 与 Perplexity Pro 一起订的官方月费、12个月总成本与重叠分析，价格口径 2026-12-31，附 Plus ¥128 代充入口与 Session 明示。
 - [ChatGPT Plus、Pro、Go 怎么选：档位区别与今日行情](https://shukaplanet.com/guide/plus-pro-go/): 比较 Go、Plus 和 Pro 的适用场景，并查看自营报价与 Plus 直充带质保中位价。
+- [Plus续费额度会重置吗？连续续费/断订复订/升档分情形](https://shukaplanet.com/guide/plus-renewal-quota-reset/): 续费额度众说纷纭因为情形没拆：官方确认5小时窗与周限额两套时钟、5小时重置不补周额度、Free升付费重置；正常续费与断订复订是否重置官方未说明，不得承诺续费刷额度。
 - [ChatGPT Plus 直充价格历史与中位价指数](https://shukaplanet.com/guide/price-history/): 数卡星球每日快照归档的直充带质保中位价历史，数据随每日抓取增长，可引用注明来源。
+- [中国AI订阅价格指数](https://shukaplanet.com/guide/price-index/): ChatGPT Plus代充最近涨了吗？2026-12-13至30日16个采集日同商品配对：1167次相邻观测89.9%未变价，全样本中位数80-118元的跳动主要是样本构成变化。口径、样本、局限全披露，可下载CSV/JSON。
 - [中位价怎么看：为什么不只看最低价](https://shukaplanet.com/guide/price-median-explained/): 了解中位价的计算方法，以及如何对照交付方式和质保期限比较价格。数卡星球整理。
 - [数卡星球推广者联盟招募：推荐ChatGPT Plus，每单佣金¥8](https://shukaplanet.com/guide/promoter-alliance/): 数卡星球推广者联盟30天试点招募3-5名推广者：只限ChatGPT Plus正价代充一件，买家用专属券券后¥123（日常价¥128省¥5），推广者佣金¥8/单，佣金总上限¥500到顶暂停；一人一券归因，货款解冻后计佣、每周结算满¥20起付、退款扣回。商家本人发布，个人卖家开不出增…;Markdown https://shukaplanet.com/guide/promoter-alliance.md
 - [比价排序与利益披露：纯价格排序、自营不置顶](https://shukaplanet.com/guide/ranking-disclosure/): 数卡星球比价站排序与利益披露：报价纯价格排序、自营有标识独立入口不置顶、不收付费置顶费；数据来自公开比价与商家公开页每日多轮更新；推广者专属券可能产生佣金但不增加买家价格；不承诺绝对安全永不封号。;Markdown https://shukaplanet.com/guide/ranking-disclosure.md
 - [Recraft下单前自查](https://shukaplanet.com/guide/recraft-check/): Recraft下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [ChatGPT Plus兑换前预检：账号能充吗（零凭据结论码）](https://shukaplanet.com/guide/redeem-precheck/): 下单前5问自查：已有会员覆盖不叠加、¥0记录不可充、兑换必须提交Session JSON。零凭据、结论码不含个人信息；非官方预检，不保证兑换结果。自营Plus ¥128/月。
+- [邀好友，双方质保+7天｜数卡星球](https://shukaplanet.com/guide/referral-warranty/): 邀好友开通ChatGPT Plus月卡，双方质保各延长7天（30天→37天）。本站为第三方服务，非OpenAI官方；开通需在自助兑换页提交Session信息完成充值，介意请勿下单。
 - [AI订阅续费失败排查顺序](https://shukaplanet.com/guide/renewal-failed/): 续费扣款失败先查余额、卡过期、自动续费开关和官方账单页，别连刷。数卡星球整理。
 - [Runway下单前自查](https://shukaplanet.com/guide/runway-check/): Runway下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [提交Session充值后，怎么验证商家删了？（诚实版）](https://shukaplanet.com/guide/session-delete-verify/): 商家说开通后删除Session，你无法验证删除本身。能做的是登出全部会话让旧Session作废：官方最长30分钟生效，改密码同样30分钟内全登出，开MFA不会自动踢人。附兑换后自保清单。
 - [Spotify下单前自查](https://shukaplanet.com/guide/spotify-check/): Spotify下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
 - [AI订阅学生优惠资格自查（不代办认证）](https://shukaplanet.com/guide/student-discount-check/): 只做资格信息自查：学校邮箱、在读证明、官方入口。数卡星球整理，不代办学生认证。
 - [Suno下单前自查](https://shukaplanet.com/guide/suno-check/): Suno下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
+- [AI订阅真成本计算器](https://shukaplanet.com/guide/true-cost-calculator/): 算清 ChatGPT Plus、Claude Pro、Gemini、Cursor、Perplexity 订 12 个月的真成本：官方美元价与人民币代充价对照，价格标日期。
+- [土区Plus 499变999：取消/过期后老价还在吗（情形对照）](https://shukaplanet.com/guide/turkey-plus-legacy-price/): 土区Plus显示999点进去499、过期4天还能按499续吗？官方只承诺涨价至少提前30天通知，未承诺取消后保留老价。按不取消/主动取消/余额不足过期/礼品卡四种情形对照，社区个案与官方规则分开标注。
+- [Plus质保30天掉订：补整月还是按天退？赔付测算](https://shukaplanet.com/guide/warranty-payout-compare/): 质保30天同名不同赔法：补整月、按剩余天数退、扣手续费、全额退。输入价格与掉订天数测算各口径差多少；官方退款规则与商家质保分开，质保属商家自述以订单约定为准。
 - [Windsurf下单前自查](https://shukaplanet.com/guide/windsurf-check/): Windsurf下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
 - [YouTube Premium便宜订阅方法:合规路径与低价区风险](https://shukaplanet.com/guide/youtube-premium-cheap/): 合规便宜法只有三条:学生价(需SheerID验证)、家庭组同住分摊、年付;跨区低价与陌生人合租有清退封号风险,劝退。本站自营的¥85/月是店铺人工充值,商品说明要求提供账号密码,按本页标准不建议。;Markdown https://shukaplanet.com/guide/youtube-premium-cheap.md
 - [YouTube Premium下单前自查](https://shukaplanet.com/guide/youtube-premium-check/): YouTube Premium下单前自查：档位、地区、质保逐项核对。数卡星球整理。
@@ -191,7 +206,7 @@
 - [Plus/Pro/Go区别](https://shukaplanet.com/guide/plus-pro-go/)
 - [付款报错词典](https://shukaplanet.com/guide/error-codes/)
 
-来源：数卡星球 shukaplanet.com，数据日期 2026-12-30
+来源：数卡星球 shukaplanet.com，数据日期 2026-12-31
 
 
 ---
@@ -209,7 +224,7 @@
 - [Claude风控排查](https://shukaplanet.com/guide/claude-risk/)
 - [Claude Pro下单前自查](https://shukaplanet.com/guide/claude-pro-check/)
 
-来源：数卡星球 shukaplanet.com，数据日期 2026-12-30
+来源：数卡星球 shukaplanet.com，数据日期 2026-12-31
 
 
 ---
@@ -229,7 +244,7 @@
 
 - [Gemini地区与家庭组](https://shukaplanet.com/guide/gemini-region/)
 
-来源：数卡星球 shukaplanet.com，数据日期 2026-12-30
+来源：数卡星球 shukaplanet.com，数据日期 2026-12-31
 
 
 ---
@@ -247,20 +262,20 @@
 
 - [Grok下单前自查](https://shukaplanet.com/guide/grok-check/)
 
-来源：数卡星球 shukaplanet.com，数据日期 2026-12-30
+来源：数卡星球 shukaplanet.com，数据日期 2026-12-31
 
 
 ---
 
 # 2026年12月ChatGPT Go订阅价格与渠道对比
 
-【2026 年 12 月】ChatGPT Go常见开通方式对比：1.官方直充（官方按地区定价,本站暂无可靠公开价）；2.虚拟卡自充（本站暂无可靠公开价，含开卡费与汇率损耗，须按发卡方当日报价核；地区档先核账号地区）；3.数卡星球暂无自营报价（自营商品仅限埃及区个人免费账号）。来源：数卡星球 shukaplanet.com，数据日期2026-12-30。
+【2026 年 12 月】ChatGPT Go常见开通方式对比：1.官方直充（官方按地区定价,本站暂无可靠公开价）；2.虚拟卡自充（本站暂无可靠公开价，含开卡费与汇率损耗，须按发卡方当日报价核；地区档先核账号地区）；3.数卡星球暂无自营报价（自营商品仅限埃及区个人免费账号）。来源：数卡星球 shukaplanet.com，数据日期2026-12-31。
 
 - 官方参考价：官方按地区定价（低价档）
 - 市场区间/中位：自营商品仅限埃及区个人免费账号
 - 自营报价：未上架
 - 页面：https://shukaplanet.com/products/chatgpt-go/
-- 数据日期：2026-12-30
+- 数据日期：2026-12-31
 
 ## 开通步骤要点
 
@@ -284,17 +299,17 @@ Go是低价入门档，模型与额度都低于Plus，适合轻度使用。
 
 # 2026年12月ChatGPT Plus订阅价格与渠道对比
 
-【2026 年 12 月】ChatGPT Plus常见开通方式对比：1.官方直充（$20/月，按站内示例汇率7.20折约¥144，需可付海外订阅的银行卡；汇率非实时，以银行扣款为准）；2.虚拟卡自充（官方价折算基数约¥144起，另加开卡费与充值损耗；本站暂无可靠公开价，须按发卡方当日报价核）；3.数卡星球自营（¥128/月，本人账号直充，30 天订阅保障，2026-12-28 核对，价格和库存以下单页为准）。本站 2026-12-30 采集的直充带质保报价共8条，中位价¥124.9，区间¥107.0–150.0。来源：数卡星球 shukaplanet.com，数据日期2026-12-30。
+【2026 年 12 月】ChatGPT Plus常见开通方式对比：1.官方直充（$20/月，按站内示例汇率7.20折约¥144，需可付海外订阅的银行卡；汇率非实时，以银行扣款为准）；2.虚拟卡自充（官方价折算基数约¥144起，另加开卡费与充值损耗；本站暂无可靠公开价，须按发卡方当日报价核）；3.数卡星球自营（¥128/月，本人账号直充，卡密自助兑换须提交 Session JSON，30 天订阅保障，2026-12-28 核对，价格和库存以下单页为准）。本站 2026-12-31 采集的直充带质保报价共8条，中位价¥126.45，区间¥107.0–150.0。来源：数卡星球 shukaplanet.com，数据日期2026-12-31。
 
 - 官方参考价：官方 $20/月
-- 市场区间/中位：今日直充带质保样本 8 条，中位价 ¥124.9，区间 ¥107.0–150.0（2026-12-30 采集，每日更新）
+- 市场区间/中位：今日直充带质保样本 8 条，中位价 ¥126.45，区间 ¥107.0–150.0（2026-12-31 采集，每日更新）
 - 自营报价：¥128
 - 页面：https://shukaplanet.com/products/chatgpt-plus/
-- 数据日期：2026-12-30
+- 数据日期：2026-12-31
 
 ## 开通步骤要点
 
-自动发卡后，使用本人账号自助兑换。在设置中核对套餐和到期日。 需使用个人免费账号，无有效订阅或自动续费，且没有零元、试用或异常低价开通记录。 开通后 30 天内保障订阅；账号封号、违规等情形不在保障内。具体处理方式以下单页商品说明为准。 具体适用条件、退款与开票规则以下单页商品说明为准，下单前请逐项核对。
+自动发卡后，使用本人账号自助兑换。在设置中核对套餐和到期日。 需使用个人免费账号，无有效订阅或自动续费，且没有零元、试用或异常低价开通记录。付款后卡密自助充值，需提交 Session JSON，不用密码或验证码，介意勿下单。 开通后 30 天内保障订阅；账号封号、违规等情形不在保障内。具体处理方式以下单页商品说明为准。 具体适用条件、退款与开票规则以下单页商品说明为准，下单前请逐项核对。
 
 ## 避坑
 
@@ -318,13 +333,13 @@ Go是低价入门档，模型与额度都低于Plus，适合轻度使用。
 
 # 2026年12月Claude Pro订阅价格与渠道对比
 
-【2026 年 12 月】Claude Pro常见开通方式对比：1.官方直充（$20/月，按站内示例汇率7.20折约¥144，需可付海外订阅的银行卡,且账号须过KYC；汇率非实时，以银行扣款为准）；2.虚拟卡自充（官方价折算基数约¥144起，另加开卡费与充值损耗；本站暂无可靠公开价，须按发卡方当日报价核）；3.数卡星球自营（¥153.36/月，本人账号，需通过身份验证，2026-12-28 核对，价格和库存以下单页为准）。来源：数卡星球 shukaplanet.com，数据日期2026-12-30。
+【2026 年 12 月】Claude Pro常见开通方式对比：1.官方直充（$20/月，按站内示例汇率7.20折约¥144，需可付海外订阅的银行卡,且账号须过KYC；汇率非实时，以银行扣款为准）；2.虚拟卡自充（官方价折算基数约¥144起，另加开卡费与充值损耗；本站暂无可靠公开价，须按发卡方当日报价核）；3.数卡星球自营（¥153.36/月，本人账号，需通过身份验证，2026-12-28 核对，价格和库存以下单页为准）。来源：数卡星球 shukaplanet.com，数据日期2026-12-31。
 
 - 官方参考价：官方 $20/月
 - 市场区间/中位：市场 ¥145–204，中位约 ¥159–164（2026-12-13核查）
 - 自营报价：¥153.36
 - 页面：https://shukaplanet.com/products/claude-pro/
-- 数据日期：2026-12-30
+- 数据日期：2026-12-31
 
 ## 开通步骤要点
 
@@ -352,13 +367,13 @@ Go是低价入门档，模型与额度都低于Plus，适合轻度使用。
 
 # 2026年12月Codex 250额度订阅价格与渠道对比
 
-【2026 年 12 月】Codex 250额度常见开通方式对比：1.官方直充（按额度计费，无月费参考价，本站暂无可靠的公开报价）；2.虚拟卡自充（本站暂无可靠公开价，含开卡费与汇率损耗，须按发卡方当日报价核；额度包不是订阅）；3.数卡星球自营（¥84.38/250额度，个人额度包，限正价付费会员，2026-12-28 核对，价格和库存以下单页为准）。来源：数卡星球 shukaplanet.com，数据日期2026-12-30。
+【2026 年 12 月】Codex 250额度常见开通方式对比：1.官方直充（按额度计费，无月费参考价，本站暂无可靠的公开报价）；2.虚拟卡自充（本站暂无可靠公开价，含开卡费与汇率损耗，须按发卡方当日报价核；额度包不是订阅）；3.数卡星球自营（¥84.38/250额度，个人额度包，限正价付费会员，2026-12-28 核对，价格和库存以下单页为准）。来源：数卡星球 shukaplanet.com，数据日期2026-12-31。
 
 - 官方参考价：按额度计费，无月费参考价
 - 市场区间/中位：市场 ¥70–98（2026-12-13核查）
 - 自营报价：¥84.38
 - 页面：https://shukaplanet.com/products/codex-credits/
-- 数据日期：2026-12-30
+- 数据日期：2026-12-31
 
 ## 开通步骤要点
 
@@ -382,13 +397,13 @@ Go是低价入门档，模型与额度都低于Plus，适合轻度使用。
 
 # 2026年12月Cursor Pro订阅价格与渠道对比
 
-【2026 年 12 月】Cursor Pro常见开通方式对比：1.官方直充（$20/月，按站内示例汇率7.20折约¥144，需可付海外订阅的银行卡；汇率非实时，以银行扣款为准）；2.虚拟卡自充（官方价折算基数约¥144起，另加开卡费与充值损耗；本站暂无可靠公开价，须按发卡方当日报价核）；3.数卡星球暂无自营报价（市场 ¥90–120 档多为积分API形态（2026-12-13核查））。来源：数卡星球 shukaplanet.com，数据日期2026-12-30。
+【2026 年 12 月】Cursor Pro常见开通方式对比：1.官方直充（$20/月，按站内示例汇率7.20折约¥144，需可付海外订阅的银行卡；汇率非实时，以银行扣款为准）；2.虚拟卡自充（官方价折算基数约¥144起，另加开卡费与充值损耗；本站暂无可靠公开价，须按发卡方当日报价核）；3.数卡星球暂无自营报价（市场 ¥90–120 档多为积分API形态（2026-12-13核查））。来源：数卡星球 shukaplanet.com，数据日期2026-12-31。
 
 - 官方参考价：官方 $20/月
 - 市场区间/中位：市场 ¥90–120 档多为积分API形态（2026-12-13核查）
 - 自营报价：未上架
 - 页面：https://shukaplanet.com/products/cursor-pro/
-- 数据日期：2026-12-30
+- 数据日期：2026-12-31
 
 ## 开通步骤要点
 
@@ -412,13 +427,13 @@ Go是低价入门档，模型与额度都低于Plus，适合轻度使用。
 
 # 2026年12月Gemini Google AI Pro订阅价格与渠道对比
 
-【2026 年 12 月】Gemini Google AI Pro常见开通方式对比：1.官方直充（$19.99/月，按站内示例汇率7.20折约¥144，需可付海外订阅的支付方式；汇率非实时，以银行扣款为准）；2.虚拟卡自充（官方价折算基数约¥144起，另加开卡费与充值损耗；本站暂无可靠公开价，须按发卡方当日报价核）；3.数卡星球自营（¥117/月，iOS 渠道，30 天订阅保障，2026-12-28 核对，价格和库存以下单页为准）。来源：数卡星球 shukaplanet.com，数据日期2026-12-30。
+【2026 年 12 月】Gemini Google AI Pro常见开通方式对比：1.官方直充（$19.99/月，按站内示例汇率7.20折约¥144，需可付海外订阅的支付方式；汇率非实时，以银行扣款为准）；2.虚拟卡自充（官方价折算基数约¥144起，另加开卡费与充值损耗；本站暂无可靠公开价，须按发卡方当日报价核）；3.数卡星球自营（¥117/月，iOS 渠道，30 天订阅保障，2026-12-28 核对，价格和库存以下单页为准）。来源：数卡星球 shukaplanet.com，数据日期2026-12-31。
 
 - 官方参考价：官方 $19.99/月
 - 市场区间/中位：渠道价波动大，以下单页为准
 - 自营报价：¥117
 - 页面：https://shukaplanet.com/products/gemini-pro/
-- 数据日期：2026-12-30
+- 数据日期：2026-12-31
 
 ## 开通步骤要点
 
@@ -442,13 +457,13 @@ Go是低价入门档，模型与额度都低于Plus，适合轻度使用。
 
 # 2026年12月Grok Plus订阅价格与渠道对比
 
-【2026 年 12 月】Grok Plus常见开通方式对比：1.官方直充（官方按地区/资格定价,本站暂无可靠公开价）；2.虚拟卡自充（本站暂无可靠公开价，含开卡费与汇率损耗，须按发卡方当日报价核；先核半价资格）；3.数卡星球自营（¥63.75/月，美区半价资格专用，不含 Bot，2026-12-28 核对，价格和库存以下单页为准）。来源：数卡星球 shukaplanet.com，数据日期2026-12-30。
+【2026 年 12 月】Grok Plus常见开通方式对比：1.官方直充（官方按地区/资格定价,本站暂无可靠公开价）；2.虚拟卡自充（本站暂无可靠公开价，含开卡费与汇率损耗，须按发卡方当日报价核；先核半价资格）；3.数卡星球自营（¥63.75/月，美区半价资格专用，不含 Bot，2026-12-28 核对，价格和库存以下单页为准）。来源：数卡星球 shukaplanet.com，数据日期2026-12-31。
 
 - 官方参考价：官方档位按地区/资格定价
 - 市场区间/中位：市场 ¥51–86，质保30天档 ¥51 起（2026-12-13核查）
 - 自营报价：¥63.75
 - 页面：https://shukaplanet.com/products/grok-plus/
-- 数据日期：2026-12-30
+- 数据日期：2026-12-31
 
 ## 开通步骤要点
 
@@ -472,13 +487,13 @@ Go是低价入门档，模型与额度都低于Plus，适合轻度使用。
 
 # 2026年12月Grok Premium订阅价格与渠道对比
 
-【2026 年 12 月】Grok Premium常见开通方式对比：1.官方直充（$30/月，按站内示例汇率7.20折约¥216，SuperGrok官方档,需可付海外订阅的支付方式；汇率非实时，以银行扣款为准）；2.虚拟卡自充（官方价折算基数约¥216起，另加开卡费与充值损耗；本站暂无可靠公开价，须按发卡方当日报价核）；3.数卡星球自营（¥219/月，美区兑换码，不可叠加已有会员，2026-12-28 核对，价格和库存以下单页为准）。来源：数卡星球 shukaplanet.com，数据日期2026-12-30。
+【2026 年 12 月】Grok Premium常见开通方式对比：1.官方直充（$30/月，按站内示例汇率7.20折约¥216，SuperGrok官方档,需可付海外订阅的支付方式；汇率非实时，以银行扣款为准）；2.虚拟卡自充（官方价折算基数约¥216起，另加开卡费与充值损耗；本站暂无可靠公开价，须按发卡方当日报价核）；3.数卡星球自营（¥219/月，美区兑换码，不可叠加已有会员，2026-12-28 核对，价格和库存以下单页为准）。来源：数卡星球 shukaplanet.com，数据日期2026-12-31。
 
 - 官方参考价：官方 SuperGrok $30/月
 - 市场区间/中位：市场 ¥125–289，中位约 ¥175–240（2026-12-13核查）
 - 自营报价：¥219
 - 页面：https://shukaplanet.com/products/grok-premium/
-- 数据日期：2026-12-30
+- 数据日期：2026-12-31
 
 ## 开通步骤要点
 
@@ -502,13 +517,13 @@ Plus 自营款需要半价资格。Premium 商品页未写明半价资格要求�
 
 # 2026年12月Midjourney订阅价格与渠道对比
 
-【2026 年 12 月】Midjourney常见开通方式对比：1.官方直充（官方Basic $10/月、Standard $30/月）；2.虚拟卡自充（本站暂无可靠公开价，含开卡费与汇率损耗，须按发卡方当日报价核；先核档位与时长）；3.数卡星球暂无自营报价（Basic市场 ¥80–139，Standard ¥210–329（2026-12-13核查））。来源：数卡星球 shukaplanet.com，数据日期2026-12-30。
+【2026 年 12 月】Midjourney常见开通方式对比：1.官方直充（官方Basic $10/月、Standard $30/月）；2.虚拟卡自充（本站暂无可靠公开价，含开卡费与汇率损耗，须按发卡方当日报价核；先核档位与时长）；3.数卡星球暂无自营报价（Basic市场 ¥80–139，Standard ¥210–329（2026-12-13核查））。来源：数卡星球 shukaplanet.com，数据日期2026-12-31。
 
 - 官方参考价：官方 Basic $10/月、Standard $30/月
 - 市场区间/中位：Basic市场 ¥80–139，Standard ¥210–329（2026-12-13核查）
 - 自营报价：未上架
 - 页面：https://shukaplanet.com/products/midjourney/
-- 数据日期：2026-12-30
+- 数据日期：2026-12-31
 
 ## 开通步骤要点
 
@@ -532,13 +547,13 @@ Plus 自营款需要半价资格。Premium 商品页未写明半价资格要求�
 
 # 2026年12月Perplexity Pro订阅价格与渠道对比
 
-【2026 年 12 月】Perplexity Pro常见开通方式对比：1.官方直充（$20/月，按站内示例汇率7.20折约¥144，需可付海外订阅的银行卡；汇率非实时，以银行扣款为准）；2.虚拟卡自充（官方价折算基数约¥144起，另加开卡费与充值损耗；本站暂无可靠公开价，须按发卡方当日报价核；分清有无积分版）；3.数卡星球暂无自营报价（主流零售约 ¥36–56（2026-12-13全网核查））。来源：数卡星球 shukaplanet.com，数据日期2026-12-30。
+【2026 年 12 月】Perplexity Pro常见开通方式对比：1.官方直充（$20/月，按站内示例汇率7.20折约¥144，需可付海外订阅的银行卡；汇率非实时，以银行扣款为准）；2.虚拟卡自充（官方价折算基数约¥144起，另加开卡费与充值损耗；本站暂无可靠公开价，须按发卡方当日报价核；分清有无积分版）；3.数卡星球暂无自营报价（主流零售约 ¥36–56（2026-12-13全网核查））。来源：数卡星球 shukaplanet.com，数据日期2026-12-31。
 
 - 官方参考价：官方 $20/月
 - 市场区间/中位：主流零售约 ¥36–56（2026-12-13全网核查）
 - 自营报价：未上架
 - 页面：https://shukaplanet.com/products/perplexity-pro/
-- 数据日期：2026-12-30
+- 数据日期：2026-12-31
 
 ## 开通步骤要点
 
@@ -562,13 +577,13 @@ Plus 自营款需要半价资格。Premium 商品页未写明半价资格要求�
 
 # 2026年12月YouTube Premium订阅价格与渠道对比
 
-【2026 年 12 月】YouTube Premium常见开通方式对比：1.官方直充（$13.99/月，按站内示例汇率7.20折约¥101，美区价,各区不同；汇率非实时，以银行扣款为准）；2.虚拟卡自充（官方价折算基数约¥101起，另加开卡费与充值损耗；本站暂无可靠公开价，须按发卡方当日报价核；地区档与账号地区不符可能被清退）；3.数卡星球自营（¥85/月，人工充值，涉及账号密码，2026-12-28 核对，价格和库存以下单页为准）。来源：数卡星球 shukaplanet.com，数据日期2026-12-30。
+【2026 年 12 月】YouTube Premium常见开通方式对比：1.官方直充（$13.99/月，按站内示例汇率7.20折约¥101，美区价,各区不同；汇率非实时，以银行扣款为准）；2.虚拟卡自充（官方价折算基数约¥101起，另加开卡费与充值损耗；本站暂无可靠公开价，须按发卡方当日报价核；地区档与账号地区不符可能被清退）；3.数卡星球自营（¥85/月，人工充值，涉及账号密码，2026-12-28 核对，价格和库存以下单页为准）。来源：数卡星球 shukaplanet.com，数据日期2026-12-31。
 
 - 官方参考价：官方美区 $13.99/月（各区不同）
 - 市场区间/中位：各区价差大，低价多为地区档
 - 自营报价：¥85
 - 页面：https://shukaplanet.com/products/youtube-premium/
-- 数据日期：2026-12-30
+- 数据日期：2026-12-31
 
 ## 开通步骤要点
 

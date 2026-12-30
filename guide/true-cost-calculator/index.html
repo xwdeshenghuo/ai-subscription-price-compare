@@ -17,10 +17,10 @@ code,pre{background:#f0f4f8;border-radius:6px}code{padding:1px 5px}pre{padding:1
 label{display:block;margin:14px 0 6px;font-weight:600}input,select{width:100%;padding:10px;font-size:16px;box-sizing:border-box}
 .result{margin-top:20px;padding:16px;border:1px solid #d9e2ec;border-radius:12px;font-size:17px}
 .by{color:#5b6b7a;font-size:14px}footer{border-top:1px solid #d9e2ec;padding:20px 18px;font-size:13px;color:#5b6b7a;text-align:center}</style>
-<!-- shuka-analytics -->
-<script defer src="/assets/v5-metrics.js"></script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab" data-domains="shukaplanet.com,www.shukaplanet.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="shukaBeforeSend" referrerpolicy="no-referrer"></script>
-<!-- /shuka-analytics -->
+  <!-- shuka-analytics -->
+  <script defer src="/assets/v5-metrics.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab" data-domains="shukaplanet.com,www.shukaplanet.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="shukaBeforeSend" referrerpolicy="no-referrer"></script>
+  <!-- /shuka-analytics -->
 </head><body><main class="wrap">
 <p><a href="/">数卡星球</a> · <a href="/guide/">指南</a></p>
 <h1>AI订阅真成本计算器</h1>
@@ -58,4 +58,4 @@ document.getElementById('calc').addEventListener('click',function(){
   var v=trueCost(parseFloat(s.value),months,o.dataset.usd,fx);
   document.getElementById('out').textContent=o.textContent.split('（')[0]+' × '+months+' 个月，总真成本约 ¥'+v+'（月均约 ¥'+(Math.round(v/months*100)/100)+'）。价格口径 2026-12-31，下单前以购买页为准。';
 });
-</script></body></html>
+</script><script defer src="/assets/market-v5.js"></script></body></html>
