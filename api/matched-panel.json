@@ -1,0 +1,379 @@
+{
+ "product": "ChatGPT Plus monthly listings (mixed delivery types, grouped separately)",
+ "published": "2026-12-31",
+ "collection_days": [
+  "2026-12-13",
+  "2026-12-14",
+  "2026-12-15",
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-19",
+  "2026-12-20",
+  "2026-12-21",
+  "2026-12-23",
+  "2026-12-24",
+  "2026-12-25",
+  "2026-12-26",
+  "2026-12-27",
+  "2026-12-28",
+  "2026-12-29",
+  "2026-12-30"
+ ],
+ "missing_calendar_days_in_range": [
+  "2026-12-16",
+  "2026-12-22"
+ ],
+ "method": "Same product URL paired across consecutive collection days; CNY 60-300; one record per URL per day; crawl-time filters already applied (out-of-stock, first-login-only, <CNY60 removed). Headline median is the unpaired daily median and moves with sample composition.",
+ "limitations": "Listing prices, not transaction prices. Sample is CardNav-centred public listings plus later PriceAI/independent additions, not the whole market. A listing absent next collection day is not proof of delisting or stock-out. Delivery group is inferred from title/variant wording only.",
+ "daily": [
+  {
+   "date": "2026-12-13",
+   "fetched_at": "2026-12-13T11:05:03+08:00",
+   "n_listings_60_300": 110,
+   "headline_median_cny": 113.06,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前200名)",
+    "台账 bijia-tracker.md (数卡星球两家店最新价)"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "fetched_at": "2026-12-14T11:05:03+08:00",
+   "n_listings_60_300": 115,
+   "headline_median_cny": 110.0,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前200名)",
+    "台账 bijia-tracker.md (数卡星球两家店最新价)"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "fetched_at": "2026-12-15T22:23:35+08:00",
+   "n_listings_60_300": 106,
+   "headline_median_cny": 108.08,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前2页)",
+    "数卡星球自营清单 own_products.json"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "fetched_at": "2026-12-17T11:03:53+08:00",
+   "n_listings_60_300": 102,
+   "headline_median_cny": 112.62,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前2页)",
+    "数卡星球自营清单 own_products.json"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "fetched_at": "2026-12-18T11:18:26+08:00",
+   "n_listings_60_300": 100,
+   "headline_median_cny": 110.0,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前2页)",
+    "数卡星球自营清单 own_products.json"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "fetched_at": "2026-12-19T11:04:08+08:00",
+   "n_listings_60_300": 335,
+   "headline_median_cny": 118.0,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前5页)",
+    "数卡星球自营清单 own_products.json"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "fetched_at": "2026-12-20T17:39:16+08:00",
+   "n_listings_60_300": 335,
+   "headline_median_cny": 118.0,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前5页)",
+    "数卡星球自营清单 own_products.json"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "fetched_at": "2026-12-21T15:32:40+08:00",
+   "n_listings_60_300": 317,
+   "headline_median_cny": 117.0,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前5页)",
+    "数卡星球自营清单 own_products.json"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "fetched_at": "2026-12-23T22:24:20+08:00",
+   "n_listings_60_300": 39,
+   "headline_median_cny": 85.0,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
+    "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条",
+    "数卡星球自营清单 own_products.json"
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "fetched_at": "2026-12-24T15:38:09+08:00",
+   "n_listings_60_300": 60,
+   "headline_median_cny": 85.0,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
+    "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条",
+    "数卡星球自营清单 own_products.json"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "fetched_at": "2026-12-25T15:50:40+08:00",
+   "n_listings_60_300": 71,
+   "headline_median_cny": 79.99,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
+    "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条",
+    "数卡星球自营清单 own_products.json"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "fetched_at": "2026-12-26T22:23:37+08:00",
+   "n_listings_60_300": 77,
+   "headline_median_cny": 107.0,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
+    "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条",
+    "数卡星球自营清单 own_products.json"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "fetched_at": "2026-12-27T22:44:21+08:00",
+   "n_listings_60_300": 78,
+   "headline_median_cny": 106.49,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
+    "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条",
+    "数卡星球自营清单 own_products.json"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "fetched_at": "2026-12-28T16:29:29+08:00",
+   "n_listings_60_300": 87,
+   "headline_median_cny": 105.98,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
+    "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条",
+    "独立站商家直爬快照 2026-12-28 16:28 Plus报价 9 条",
+    "数卡星球自营清单 own_products.json",
+    "店铺报价清单 data/chain_store_listings.json（2026-12-29核价）"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "fetched_at": "2026-12-29T10:33:01+08:00",
+   "n_listings_60_300": 85,
+   "headline_median_cny": 90.0,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
+    "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条",
+    "独立站商家直爬快照 2026-12-29 10:32 Plus报价 9 条",
+    "数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "fetched_at": "2026-12-30T23:28:24+08:00",
+   "n_listings_60_300": 95,
+   "headline_median_cny": 107.0,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
+    "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条",
+    "独立站商家直爬快照 2026-12-30 23:27 Plus报价 26 条",
+    "数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json"
+   ]
+  }
+ ],
+ "intervals": [
+  {
+   "from": "2026-12-13",
+   "to": "2026-12-14",
+   "matched_urls": 62,
+   "unchanged": 54,
+   "up": 6,
+   "down": 2,
+   "median_change_cny": 0.0
+  },
+  {
+   "from": "2026-12-14",
+   "to": "2026-12-15",
+   "matched_urls": 51,
+   "unchanged": 45,
+   "up": 5,
+   "down": 1,
+   "median_change_cny": 0.0
+  },
+  {
+   "from": "2026-12-15",
+   "to": "2026-12-17",
+   "matched_urls": 51,
+   "unchanged": 46,
+   "up": 3,
+   "down": 2,
+   "median_change_cny": 0.0
+  },
+  {
+   "from": "2026-12-17",
+   "to": "2026-12-18",
+   "matched_urls": 57,
+   "unchanged": 54,
+   "up": 2,
+   "down": 1,
+   "median_change_cny": 0.0
+  },
+  {
+   "from": "2026-12-18",
+   "to": "2026-12-19",
+   "matched_urls": 79,
+   "unchanged": 71,
+   "up": 0,
+   "down": 8,
+   "median_change_cny": 0.0
+  },
+  {
+   "from": "2026-12-19",
+   "to": "2026-12-20",
+   "matched_urls": 258,
+   "unchanged": 245,
+   "up": 7,
+   "down": 6,
+   "median_change_cny": 0.0
+  },
+  {
+   "from": "2026-12-20",
+   "to": "2026-12-21",
+   "matched_urls": 255,
+   "unchanged": 242,
+   "up": 7,
+   "down": 6,
+   "median_change_cny": 0.0
+  },
+  {
+   "from": "2026-12-21",
+   "to": "2026-12-23",
+   "matched_urls": 24,
+   "unchanged": 20,
+   "up": 2,
+   "down": 2,
+   "median_change_cny": 0.0
+  },
+  {
+   "from": "2026-12-23",
+   "to": "2026-12-24",
+   "matched_urls": 33,
+   "unchanged": 32,
+   "up": 0,
+   "down": 1,
+   "median_change_cny": 0.0
+  },
+  {
+   "from": "2026-12-24",
+   "to": "2026-12-25",
+   "matched_urls": 33,
+   "unchanged": 24,
+   "up": 7,
+   "down": 2,
+   "median_change_cny": 0
+  },
+  {
+   "from": "2026-12-25",
+   "to": "2026-12-26",
+   "matched_urls": 29,
+   "unchanged": 19,
+   "up": 7,
+   "down": 3,
+   "median_change_cny": 0.0
+  },
+  {
+   "from": "2026-12-26",
+   "to": "2026-12-27",
+   "matched_urls": 57,
+   "unchanged": 53,
+   "up": 3,
+   "down": 1,
+   "median_change_cny": 0.0
+  },
+  {
+   "from": "2026-12-27",
+   "to": "2026-12-28",
+   "matched_urls": 59,
+   "unchanged": 48,
+   "up": 2,
+   "down": 9,
+   "median_change_cny": 0.0
+  },
+  {
+   "from": "2026-12-28",
+   "to": "2026-12-29",
+   "matched_urls": 65,
+   "unchanged": 59,
+   "up": 4,
+   "down": 2,
+   "median_change_cny": 0.0
+  },
+  {
+   "from": "2026-12-29",
+   "to": "2026-12-30",
+   "matched_urls": 54,
+   "unchanged": 37,
+   "up": 1,
+   "down": 16,
+   "median_change_cny": 0.0
+  }
+ ],
+ "totals": {
+  "matched": 1167,
+  "unchanged": 1049,
+  "up": 56,
+  "down": 62,
+  "unchanged_share_pct": 89.9
+ },
+ "by_delivery_group": {
+  "共享账号": {
+   "matched": 15,
+   "unchanged": 15,
+   "unchanged_share_pct": 100.0
+  },
+  "待核实商品": {
+   "matched": 479,
+   "unchanged": 457,
+   "up": 11,
+   "down": 11,
+   "unchanged_share_pct": 95.4
+  },
+  "成品账号": {
+   "matched": 462,
+   "unchanged": 391,
+   "down": 38,
+   "up": 33,
+   "unchanged_share_pct": 84.6
+  },
+  "本人账号直充": {
+   "matched": 202,
+   "unchanged": 177,
+   "up": 12,
+   "down": 13,
+   "unchanged_share_pct": 87.6
+  },
+  "资格型商品": {
+   "matched": 9,
+   "unchanged": 9,
+   "unchanged_share_pct": 100.0
+  }
+ }
+}
