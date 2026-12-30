@@ -627,7 +627,7 @@ def own(m):
             detail=btn('服务详情',path(p),i='ChevronRight')
         desc=p['requirement'] if pid in (PLUS,'chatgpt-go','gemini-pro','youtube-premium') else p['conditions']
         if pid in (PLUS,'chatgpt-go'):
-            desc=('埃及区' if pid=='chatgpt-go' else '')+'个人免费账号，无有效订阅或自动续费'
+            desc=('埃及区' if pid=='chatgpt-go' else '')+'个人免费账号，无有效订阅或自动续费'+('；付款后卡密自助充值，需提交 Session JSON，不用密码或验证码，介意勿下单' if pid==PLUS else '')
         usage=usage_note(p)
         cards.append(f'''<article class="paper listing" id="{pid}">
         <div class="named">{logo(pid)}<h2>{esc(p["name"])}</h2></div>
