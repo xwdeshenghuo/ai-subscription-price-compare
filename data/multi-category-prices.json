@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-30T04:56:50+08:00",
+ "fetched_at": "2026-12-30T08:54:47+08:00",
  "source": "CardNav（单品类失败时 PriceAI feed 兜底，见各品类 source）",
  "categories": {
   "claude-pro": {
@@ -8,92 +8,92 @@
    "name": "Claude Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/claude-pro",
-   "fetched_at": "2026-12-30T04:56:50+08:00",
+   "fetched_at": "2026-12-30T08:54:47+08:00",
    "crawled": 103,
-   "count": 93,
-   "shops": 88,
+   "count": 89,
+   "shops": 83,
    "all": {
-    "count": 93,
+    "count": 89,
     "min": 120.0,
-    "max": 680.0,
-    "median": 275.0
+    "max": 1071.0,
+    "median": 260.0
    },
    "direct": {
-    "count": 1,
+    "count": 2,
     "min": 158.9,
-    "max": 158.9,
-    "median": 158.9
+    "max": 161.88,
+    "median": 160.39
    },
    "direct_by_shop": {
-    "shops": 1,
+    "shops": 2,
     "min": 158.9,
-    "max": 158.9,
-    "median": 158.9
+    "max": 161.88,
+    "median": 160.39
    },
    "finished": {
-    "count": 56,
+    "count": 55,
     "min": 120.0,
-    "max": 420.0,
-    "median": 301.25
+    "max": 1071.0,
+    "median": 316.0
    },
    "bare": {
-    "count": 92,
+    "count": 87,
     "min": 120.0,
-    "max": 680.0,
-    "median": 277.5
+    "max": 1071.0,
+    "median": 268.0
    },
    "distribution": {
     "direct": {
-     "count": 1,
+     "count": 2,
      "min": 158.9,
-     "max": 158.9,
-     "median": 158.9,
-     "q1": 158.9,
-     "q3": 158.9
+     "max": 161.88,
+     "median": 160.39,
+     "q1": 159.65,
+     "q3": 161.14
     },
     "direct_by_shop": {
-     "shops": 1,
+     "shops": 2,
      "min": 158.9,
-     "max": 158.9,
-     "median": 158.9,
-     "q1": 158.9,
-     "q3": 158.9
+     "max": 161.88,
+     "median": 160.39,
+     "q1": 159.65,
+     "q3": 161.14
     },
     "finished": {
-     "count": 56,
+     "count": 55,
      "min": 120.0,
-     "max": 420.0,
-     "median": 301.25,
-     "q1": 273.25,
-     "q3": 336.25
+     "max": 1071.0,
+     "median": 316.0,
+     "q1": 271.5,
+     "q3": 340.0
     },
     "bare": {
-     "count": 92,
+     "count": 87,
      "min": 120.0,
-     "max": 680.0,
-     "median": 277.5,
+     "max": 1071.0,
+     "median": 268.0,
      "q1": 160.0,
-     "q3": 328.25
+     "q3": 329.5
     },
     "all": {
-     "count": 93,
+     "count": 89,
      "min": 120.0,
-     "max": 680.0,
-     "median": 275.0,
+     "max": 1071.0,
+     "median": 260.0,
      "q1": 160.0,
-     "q3": 328.0
+     "q3": 329.0
     }
    },
    "delivery_counts": {
-    "成品账号": 56,
+    "成品账号": 55,
     "本人账号直充": 8,
-    "待核实商品": 29
+    "待核实商品": 26
    },
    "platform_counts": {
-    "链动小铺": 41,
-    "自建站": 24,
-    "16688": 16,
-    "卡密小店": 7,
+    "链动小铺": 38,
+    "自建站": 22,
+    "16688": 15,
+    "卡密小店": 9,
     "云猫寄售": 4,
     "未注明": 1
    },
@@ -175,6 +175,19 @@
      "url": "https://wzyp.cn/item/eflspy",
      "source": "shop_listing",
      "own": false
+    },
+    {
+     "shop": "联动源头直供",
+     "title": "Claude Pro 稳定正规渠道直充 4（质保订阅，封号无售后，请您同意再购买）",
+     "price": 161.88,
+     "delivery": "本人账号直充",
+     "warranty": "有质保，期限未明",
+     "mode": "直充带质保",
+     "platform": "链动小铺",
+     "stock": "4",
+     "url": "https://wzyp.cn/item/ry8aj6",
+     "source": "cardnav",
+     "own": false
     }
    ]
   },
@@ -183,97 +196,96 @@
    "name": "Gemini Google AI Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gemini-pro",
-   "fetched_at": "2026-12-30T04:56:50+08:00",
-   "crawled": 104,
-   "count": 79,
-   "shops": 76,
+   "fetched_at": "2026-12-30T08:54:47+08:00",
+   "crawled": 105,
+   "count": 80,
+   "shops": 79,
    "all": {
-    "count": 79,
+    "count": 80,
     "min": 20.0,
     "max": 389.99,
-    "median": 119.99
+    "median": 110.29
    },
    "direct": {
     "count": 5,
-    "min": 100.0,
-    "max": 159.0,
-    "median": 138.0
+    "min": 132.0,
+    "max": 168.75,
+    "median": 140.42
    },
    "direct_by_shop": {
     "shops": 5,
-    "min": 100.0,
-    "max": 159.0,
-    "median": 138.0
+    "min": 132.0,
+    "max": 168.75,
+    "median": 140.42
    },
    "finished": {
-    "count": 25,
+    "count": 36,
     "min": 30.0,
     "max": 165.0,
-    "median": 96.8
+    "median": 97.0
    },
    "bare": {
-    "count": 74,
+    "count": 75,
     "min": 20.0,
     "max": 389.99,
-    "median": 119.0
+    "median": 108.0
    },
    "distribution": {
     "direct": {
      "count": 5,
-     "min": 100.0,
-     "max": 159.0,
-     "median": 138.0,
-     "q1": 107.8,
-     "q3": 140.8
+     "min": 132.0,
+     "max": 168.75,
+     "median": 140.42,
+     "q1": 132.09,
+     "q3": 159.0
     },
     "direct_by_shop": {
      "shops": 5,
-     "min": 100.0,
-     "max": 159.0,
-     "median": 138.0,
-     "q1": 107.8,
-     "q3": 140.8
+     "min": 132.0,
+     "max": 168.75,
+     "median": 140.42,
+     "q1": 132.09,
+     "q3": 159.0
     },
     "finished": {
-     "count": 25,
+     "count": 36,
      "min": 30.0,
      "max": 165.0,
-     "median": 96.8,
-     "q1": 68.0,
-     "q3": 113.0
+     "median": 97.0,
+     "q1": 69.75,
+     "q3": 108.5
     },
     "bare": {
-     "count": 74,
+     "count": 75,
      "min": 20.0,
      "max": 389.99,
-     "median": 119.0,
-     "q1": 72.0,
-     "q3": 137.13
+     "median": 108.0,
+     "q1": 69.5,
+     "q3": 134.0
     },
     "all": {
-     "count": 79,
+     "count": 80,
      "min": 20.0,
      "max": 389.99,
-     "median": 119.99,
-     "q1": 81.45,
-     "q3": 137.75
+     "median": 110.29,
+     "q1": 70.0,
+     "q3": 136.75
     }
    },
    "delivery_counts": {
-    "待核实商品": 43,
-    "成品账号": 25,
+    "待核实商品": 35,
     "共享账号": 1,
+    "成品账号": 36,
     "资格型商品": 1,
-    "本人账号直充": 9
+    "本人账号直充": 7
    },
    "platform_counts": {
-    "链动小铺": 31,
-    "自建站": 19,
-    "16688": 19,
-    "卡密小店": 5,
-    "云猫寄售": 3,
-    "未注明": 1,
-    "9.PLUS": 1
+    "链动小铺": 35,
+    "16688": 21,
+    "自建站": 17,
+    "卡密小店": 4,
+    "云猫寄售": 2,
+    "未注明": 1
    },
    "top_quotes": [
     {
@@ -286,6 +298,19 @@
      "platform": "自建站",
      "stock": "6",
      "url": "https://rentokenai.com/item/61",
+     "source": "cardnav",
+     "own": false
+    },
+    {
+     "shop": "康康小铺",
+     "title": "Gemini Pro家庭组车位【低价渠道拼车月卡】【质保订阅30天】【不包反重力】",
+     "price": 22.2,
+     "delivery": "共享账号",
+     "warranty": "30天",
+     "mode": "裸低价",
+     "platform": "链动小铺",
+     "stock": "6",
+     "url": "https://wzyp.cn/item/barld0",
      "source": "cardnav",
      "own": false
     },
@@ -329,67 +354,41 @@
      "own": false
     },
     {
-     "shop": "星聚ai（对接：xjai）",
-     "title": "Antigravity反重力资格已过验【带gcp】高权重 | 不带订阅 | 带RT",
-     "price": 40.0,
-     "delivery": "成品账号",
-     "warranty": "未注明",
-     "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "19",
-     "url": "https://wzyp.cn/item/mppkkw",
-     "source": "cardnav",
-     "own": false
-    },
-    {
-     "shop": "像素柜台",
-     "title": "Gemini Pro 会员 充自己账号 · 包反重力使用 · 质保订阅30天 · 默认规格",
-     "price": 100.0,
+     "shop": "轻帆 SAIL",
+     "title": "Gemini Pro 20刀 【IOS渠道】正价代充你的号 质保订阅30天",
+     "price": 132.0,
      "delivery": "本人账号直充",
      "warranty": "30天",
-     "mode": "直充带质保",
-     "platform": "自建站",
-     "stock": "10",
-     "url": "https://guitai.cc/products/antigravity-pro-own-account",
-     "source": "cardnav",
-     "own": false
-    },
-    {
-     "shop": "源头厂家 - Ai代冲",
-     "title": "【可开票】Gemini Pro / iOS官方充值 / 直冲自己账号 / 质保订阅30天",
-     "price": 107.8,
-     "delivery": "本人账号直充",
-     "warranty": "30天",
-     "mode": "直充带质保",
-     "platform": "卡密小店",
-     "stock": "22",
-     "url": "https://www.kmdian.com/item/KM24768845",
-     "source": "cardnav",
-     "own": false
-    },
-    {
-     "shop": "主流Ai铺",
-     "title": "Gemini Pro 充自己账号（质保订阅）",
-     "price": 138.0,
-     "delivery": "本人账号直充",
-     "warranty": "有质保，期限未明",
      "mode": "直充带质保",
      "platform": "链动小铺",
-     "stock": "5",
-     "url": "https://wzyp.cn/item/kd20ig",
+     "stock": "2",
+     "url": "https://wzyp.cn/item/mesufy",
      "source": "cardnav",
      "own": false
     },
     {
-     "shop": "爱搜 AISO",
-     "title": "Gemini Pro 独享月卡代充｜iOS正规实付充本人号 · 质保订阅30天（含反重力 Pro）",
-     "price": 140.8,
+     "shop": "Ai星球",
+     "title": "Gemini Pro 官方直充 【正规实付】【质保订阅30天】【可开票】",
+     "price": 132.09,
      "delivery": "本人账号直充",
      "warranty": "30天",
      "mode": "直充带质保",
-     "platform": "16688",
-     "stock": "有货",
-     "url": "https://www.16688.com.cn/goods/G23244434",
+     "platform": "链动小铺",
+     "stock": "8",
+     "url": "https://wzyp.cn/item/xg9ihl",
+     "source": "cardnav",
+     "own": false
+    },
+    {
+     "shop": "AI搬运工",
+     "title": "Gemini Pro直充#官方正价#质保30天订阅",
+     "price": 140.42,
+     "delivery": "本人账号直充",
+     "warranty": "30天",
+     "mode": "直充带质保",
+     "platform": "链动小铺",
+     "stock": "4",
+     "url": "https://wzyp.cn/item/c2qm5u",
      "source": "cardnav",
      "own": false
     },
@@ -405,6 +404,19 @@
      "url": "https://wzyp.cn/item/szg4yj",
      "source": "cardnav",
      "own": false
+    },
+    {
+     "shop": "熊猫头AI",
+     "title": "Gemini Pro 月卡（Google AI Pro）｜个人号直充｜自助开通【质保30天】",
+     "price": 168.75,
+     "delivery": "本人账号直充",
+     "warranty": "30天",
+     "mode": "直充带质保",
+     "platform": "16688",
+     "stock": "5",
+     "url": "https://www.16688.com.cn/goods/G75183142",
+     "source": "cardnav",
+     "own": false
     }
    ]
   },
@@ -413,15 +425,15 @@
    "name": "Grok Plus",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/grok-plus",
-   "fetched_at": "2026-12-30T04:56:50+08:00",
+   "fetched_at": "2026-12-30T08:54:47+08:00",
    "crawled": 104,
-   "count": 103,
-   "shops": 101,
+   "count": 104,
+   "shops": 103,
    "all": {
-    "count": 103,
+    "count": 104,
     "min": 25.0,
     "max": 600.0,
-    "median": 63.0
+    "median": 62.5
    },
    "direct": {
     "count": 1,
@@ -439,10 +451,10 @@
     "count": 16,
     "min": 25.0,
     "max": 85.1,
-    "median": 73.45
+    "median": 57.29
    },
    "bare": {
-    "count": 102,
+    "count": 103,
     "min": 25.0,
     "max": 600.0,
     "median": 63.0
@@ -468,37 +480,37 @@
      "count": 16,
      "min": 25.0,
      "max": 85.1,
-     "median": 73.45,
-     "q1": 39.79,
+     "median": 57.29,
+     "q1": 38.99,
      "q3": 81.55
     },
     "bare": {
-     "count": 102,
-     "min": 25.0,
-     "max": 600.0,
-     "median": 63.0,
-     "q1": 55.0,
-     "q3": 70.3
-    },
-    "all": {
      "count": 103,
      "min": 25.0,
      "max": 600.0,
      "median": 63.0,
      "q1": 55.0,
      "q3": 70.2
+    },
+    "all": {
+     "count": 104,
+     "min": 25.0,
+     "max": 600.0,
+     "median": 62.5,
+     "q1": 55.0,
+     "q3": 70.1
     }
    },
    "delivery_counts": {
     "成品账号": 16,
-    "待核实商品": 82,
+    "待核实商品": 83,
     "本人账号直充": 4,
     "资格型商品": 1
    },
    "platform_counts": {
-    "链动小铺": 46,
-    "自建站": 36,
-    "16688": 14,
+    "链动小铺": 45,
+    "自建站": 37,
+    "16688": 15,
     "云猫寄售": 6,
     "未注明": 1
    },
@@ -543,6 +555,19 @@
      "own": false
     },
     {
+     "shop": "GGBoy",
+     "title": "Gr0k Plus 稳定特殊渠道月卡独享成品号1（不支持Gr0k Bot、Cursor、Build，质保24小时）",
+     "price": 36.68,
+     "delivery": "成品账号",
+     "warranty": "24小时",
+     "mode": "裸低价",
+     "platform": "链动小铺",
+     "stock": "1",
+     "url": "https://wzyp.cn/item/89tpeh",
+     "source": "cardnav",
+     "own": false
+    },
+    {
      "shop": "教长",
      "title": "Gr0k Plus 稳定特殊渠道月卡独享成品号1（不支持Gr0k Bot、Cursor、Build，质保24小时）",
      "price": 38.88,
@@ -550,22 +575,9 @@
      "warranty": "24小时",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "5",
+     "stock": "1",
      "url": "https://wzyp.cn/item/o4bgvs",
      "source": "cardnav",
-     "own": false
-    },
-    {
-     "shop": "还没想好",
-     "title": "Gr0k Plus 稳定特殊渠道月卡独享成品号1（不支持Gr0k Bot、Cursor、Build，质保24小时）",
-     "price": 39.02,
-     "delivery": "成品账号",
-     "warranty": "24小时",
-     "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "3",
-     "url": "https://wzyp.cn/item/3nk2bu",
-     "source": "priceai",
      "own": false
     },
     {
@@ -588,13 +600,13 @@
    "name": "Grok Premium",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/grok-premium",
-   "fetched_at": "2026-12-30T04:56:50+08:00",
+   "fetched_at": "2026-12-30T08:54:47+08:00",
    "crawled": 104,
    "count": 103,
    "shops": 101,
    "all": {
     "count": 103,
-    "min": 45.23,
+    "min": 45.15,
     "max": 2204.0,
     "median": 230.0
    },
@@ -611,14 +623,14 @@
     "median": 230.0
    },
    "finished": {
-    "count": 13,
+    "count": 12,
     "min": 46.13,
     "max": 302.5,
-    "median": 113.88
+    "median": 151.94
    },
    "bare": {
     "count": 96,
-    "min": 45.23,
+    "min": 45.15,
     "max": 2204.0,
     "median": 230.0
    },
@@ -640,43 +652,56 @@
      "q3": 318.2
     },
     "finished": {
-     "count": 13,
+     "count": 12,
      "min": 46.13,
      "max": 302.5,
-     "median": 113.88,
-     "q1": 49.46,
-     "q3": 233.2
+     "median": 151.94,
+     "q1": 98.06,
+     "q3": 242.0
     },
     "bare": {
      "count": 96,
-     "min": 45.23,
+     "min": 45.15,
      "max": 2204.0,
      "median": 230.0,
-     "q1": 210.0,
-     "q3": 240.0
+     "q1": 209.25,
+     "q3": 240.5
     },
     "all": {
      "count": 103,
-     "min": 45.23,
+     "min": 45.15,
      "max": 2204.0,
      "median": 230.0,
      "q1": 210.97,
-     "q3": 240.0
+     "q3": 242.0
     }
    },
    "delivery_counts": {
-    "待核实商品": 79,
-    "成品账号": 13,
-    "资格型商品": 3,
+    "待核实商品": 78,
+    "成品账号": 12,
+    "资格型商品": 5,
     "本人账号直充": 8
    },
    "platform_counts": {
-    "链动小铺": 62,
-    "自建站": 18,
-    "16688": 17,
+    "链动小铺": 59,
+    "16688": 19,
+    "自建站": 19,
     "云猫寄售": 6
    },
    "top_quotes": [
+    {
+     "shop": "北橘号铺-对接:DC260818VOY2Y7AD",
+     "title": "[源头直销]Gork Premium 14天试用 [质保七天] #001",
+     "price": 45.15,
+     "delivery": "待核实商品",
+     "warranty": "有质保，期限未明",
+     "mode": "裸低价",
+     "platform": "16688",
+     "stock": "2",
+     "url": "https://www.16688.com.cn/goods/G54375177",
+     "source": "priceai",
+     "own": false
+    },
     {
      "shop": "小陈子ai（有事加群）",
      "title": "[源头直销]Gork Premium 14天试用 [质保七天] #001",
@@ -691,6 +716,19 @@
      "own": false
     },
     {
+     "shop": "ton",
+     "title": "[源头直销]Gork Premium 14天试用 [质保七天] #001",
+     "price": 45.76,
+     "delivery": "待核实商品",
+     "warranty": "有质保，期限未明",
+     "mode": "裸低价",
+     "platform": "16688",
+     "stock": "2",
+     "url": "https://www.16688.com.cn/goods/G31215820",
+     "source": "priceai",
+     "own": false
+    },
+    {
      "shop": "稳中求胜",
      "title": "Gro(k)格洛克 Premium 30刀14天成品号(源头)安卓IOS通用|官方渠道|自动发货|可用bot",
      "price": 46.13,
@@ -698,21 +736,8 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "18",
+     "stock": "17",
      "url": "https://wzyp.cn/item/xfeows",
-     "source": "priceai",
-     "own": false
-    },
-    {
-     "shop": "北橘号铺-对接:DC260818VOY2Y7AD",
-     "title": "[源头直销]Gork Premium 14天试用 [质保七天] #001",
-     "price": 46.2,
-     "delivery": "待核实商品",
-     "warranty": "有质保，期限未明",
-     "mode": "裸低价",
-     "platform": "16688",
-     "stock": "2",
-     "url": "https://www.16688.com.cn/goods/G54375177",
      "source": "priceai",
      "own": false
     },
@@ -724,21 +749,8 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "16688",
-     "stock": "25",
+     "stock": "24",
      "url": "https://www.16688.com.cn/goods/G33808331",
-     "source": "priceai",
-     "own": false
-    },
-    {
-     "shop": "AI练习生",
-     "title": "Gr0k Premium 4X | Gr0k Bot | Gr0k Build | 8倍额度 | 14天独享成品号",
-     "price": 46.35,
-     "delivery": "成品账号",
-     "warranty": "未注明",
-     "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "5",
-     "url": "https://wzyp.cn/item/a0r6uc",
      "source": "priceai",
      "own": false
     },
@@ -814,15 +826,15 @@
    "name": "Cursor Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/cursor-pro",
-   "fetched_at": "2026-12-30T04:56:50+08:00",
-   "crawled": 59,
-   "count": 41,
-   "shops": 21,
+   "fetched_at": "2026-12-30T08:54:47+08:00",
+   "crawled": 47,
+   "count": 33,
+   "shops": 17,
    "all": {
-    "count": 41,
+    "count": 33,
     "min": 55.0,
     "max": 399.9,
-    "median": 119.9
+    "median": 119.0
    },
    "direct": {
     "count": 0,
@@ -843,10 +855,10 @@
     "median": 284.95
    },
    "bare": {
-    "count": 41,
+    "count": 33,
     "min": 55.0,
     "max": 399.9,
-    "median": 119.9
+    "median": 119.0
    },
    "distribution": {
     "direct": {
@@ -874,30 +886,30 @@
      "q3": 342.43
     },
     "bare": {
-     "count": 41,
+     "count": 33,
      "min": 55.0,
      "max": 399.9,
-     "median": 119.9,
-     "q1": 96.0,
+     "median": 119.0,
+     "q1": 98.4,
      "q3": 130.8
     },
     "all": {
-     "count": 41,
+     "count": 33,
      "min": 55.0,
      "max": 399.9,
-     "median": 119.9,
-     "q1": 96.0,
+     "median": 119.0,
+     "q1": 98.4,
      "q3": 130.8
     }
    },
    "delivery_counts": {
-    "待核实商品": 12,
-    "额度包": 27,
+    "待核实商品": 10,
+    "额度包": 21,
     "成品账号": 2
    },
    "platform_counts": {
-    "链动小铺": 34,
-    "16688": 4,
+    "链动小铺": 27,
+    "16688": 3,
     "自建站": 3
    },
    "top_quotes": [
@@ -973,15 +985,15 @@
    "name": "ChatGPT Go",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gpt-go",
-   "fetched_at": "2026-12-30T04:56:50+08:00",
+   "fetched_at": "2026-12-30T08:54:47+08:00",
    "crawled": 105,
    "count": 104,
-   "shops": 103,
+   "shops": 102,
    "all": {
     "count": 104,
     "min": 27.0,
     "max": 1500.0,
-    "median": 36.3
+    "median": 35.45
    },
    "direct": {
     "count": 17,
@@ -1005,7 +1017,7 @@
     "count": 87,
     "min": 27.0,
     "max": 1500.0,
-    "median": 36.0
+    "median": 35.0
    },
    "distribution": {
     "direct": {
@@ -1036,29 +1048,29 @@
      "count": 87,
      "min": 27.0,
      "max": 1500.0,
-     "median": 36.0,
-     "q1": 31.89,
-     "q3": 46.6
+     "median": 35.0,
+     "q1": 30.8,
+     "q3": 41.5
     },
     "all": {
      "count": 104,
      "min": 27.0,
      "max": 1500.0,
-     "median": 36.3,
-     "q1": 31.9,
-     "q3": 45.75
+     "median": 35.45,
+     "q1": 31.29,
+     "q3": 42.0
     }
    },
    "delivery_counts": {
-    "待核实商品": 76,
-    "本人账号直充": 27,
+    "待核实商品": 70,
+    "本人账号直充": 33,
     "成品账号": 1
    },
    "platform_counts": {
-    "链动小铺": 38,
-    "自建站": 34,
-    "16688": 23,
-    "云猫寄售": 6,
+    "自建站": 37,
+    "链动小铺": 35,
+    "16688": 24,
+    "云猫寄售": 5,
     "卡密小店": 1,
     "数卡寄售": 1,
     "9.PLUS": 1
@@ -1098,7 +1110,7 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "16688",
-     "stock": "16",
+     "stock": "15",
      "url": "https://www.16688.com.cn/goods/G53611282",
      "source": "priceai",
      "own": false
@@ -1137,7 +1149,7 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "16688",
-     "stock": "16",
+     "stock": "15",
      "url": "https://www.16688.com.cn/goods/G39767904",
      "source": "priceai",
      "own": false
@@ -1163,7 +1175,7 @@
      "warranty": "1个月",
      "mode": "直充带质保",
      "platform": "16688",
-     "stock": "9",
+     "stock": "6",
      "url": "https://www.16688.com.cn/goods/G38150907",
      "source": "cardnav",
      "own": false
@@ -1201,7 +1213,7 @@
    "name": "Claude Max 20x",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/claude-max-20x",
-   "fetched_at": "2026-12-30T04:56:50+08:00",
+   "fetched_at": "2026-12-30T08:54:47+08:00",
    "crawled": 103,
    "count": 98,
    "shops": 90,
@@ -1224,16 +1236,16 @@
     "median": 2090.0
    },
    "finished": {
-    "count": 52,
+    "count": 50,
     "min": 455.0,
     "max": 3517.5,
-    "median": 2327.5
+    "median": 2358.75
    },
    "bare": {
     "count": 95,
     "min": 455.0,
     "max": 3517.5,
-    "median": 2150.0
+    "median": 2100.0
    },
    "distribution": {
     "direct": {
@@ -1253,40 +1265,40 @@
      "q3": 2090.0
     },
     "finished": {
-     "count": 52,
+     "count": 50,
      "min": 455.0,
      "max": 3517.5,
-     "median": 2327.5,
+     "median": 2358.75,
      "q1": 2200.0,
-     "q3": 2599.25
+     "q3": 2537.5
     },
     "bare": {
      "count": 95,
      "min": 455.0,
      "max": 3517.5,
-     "median": 2150.0,
-     "q1": 1780.0,
-     "q3": 2475.0
+     "median": 2100.0,
+     "q1": 1675.0,
+     "q3": 2419.38
     },
     "all": {
      "count": 98,
      "min": 455.0,
      "max": 3517.5,
      "median": 2100.0,
-     "q1": 1784.75,
-     "q3": 2461.25
+     "q1": 1720.0,
+     "q3": 2414.06
     }
    },
    "delivery_counts": {
-    "成品账号": 52,
-    "待核实商品": 43,
+    "成品账号": 50,
+    "待核实商品": 45,
     "本人账号直充": 3
    },
    "platform_counts": {
-    "链动小铺": 52,
-    "自建站": 20,
-    "16688": 12,
-    "云猫寄售": 10,
+    "链动小铺": 51,
+    "自建站": 23,
+    "16688": 11,
+    "云猫寄售": 9,
     "卡密小店": 4
    },
    "top_quotes": [
@@ -1401,15 +1413,15 @@
    "name": "Codex 额度",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gpt-codex-credits",
-   "fetched_at": "2026-12-30T04:56:50+08:00",
-   "crawled": 105,
-   "count": 105,
-   "shops": 96,
+   "fetched_at": "2026-12-30T08:54:47+08:00",
+   "crawled": 104,
+   "count": 104,
+   "shops": 93,
    "all": {
-    "count": 105,
-    "min": 38.27,
-    "max": 1400.0,
-    "median": 97.2
+    "count": 104,
+    "min": 37.25,
+    "max": 7370.0,
+    "median": 99.0
    },
    "direct": {
     "count": 0,
@@ -1430,10 +1442,10 @@
     "median": 302.5
    },
    "bare": {
-    "count": 105,
-    "min": 38.27,
-    "max": 1400.0,
-    "median": 97.2
+    "count": 104,
+    "min": 37.25,
+    "max": 7370.0,
+    "median": 99.0
    },
    "distribution": {
     "direct": {
@@ -1461,36 +1473,49 @@
      "q3": 302.5
     },
     "bare": {
-     "count": 105,
-     "min": 38.27,
-     "max": 1400.0,
-     "median": 97.2,
-     "q1": 77.0,
+     "count": 104,
+     "min": 37.25,
+     "max": 7370.0,
+     "median": 99.0,
+     "q1": 77.03,
      "q3": 289.44
     },
     "all": {
-     "count": 105,
-     "min": 38.27,
-     "max": 1400.0,
-     "median": 97.2,
-     "q1": 77.0,
+     "count": 104,
+     "min": 37.25,
+     "max": 7370.0,
+     "median": 99.0,
+     "q1": 77.03,
      "q3": 289.44
     }
    },
    "delivery_counts": {
-    "额度包": 81,
-    "待核实商品": 20,
-    "本人账号直充": 3,
+    "额度包": 76,
+    "待核实商品": 22,
+    "本人账号直充": 5,
     "成品账号": 1
    },
    "platform_counts": {
-    "链动小铺": 42,
-    "16688": 40,
+    "16688": 41,
+    "链动小铺": 39,
     "自建站": 16,
-    "云猫寄售": 6,
+    "云猫寄售": 7,
     "卡密小店": 1
    },
    "top_quotes": [
+    {
+     "shop": "大个儿---欢迎分销--对接：97dg",
+     "title": "【官方充值】Codex 100额度 充个人账号 非Api",
+     "price": 37.25,
+     "delivery": "额度包",
+     "warranty": "未注明",
+     "mode": "裸低价",
+     "platform": "16688",
+     "stock": "8",
+     "url": "https://www.16688.com.cn/goods/G93491350",
+     "source": "cardnav",
+     "own": false
+    },
     {
      "shop": "SHITAI-2000保证金-诚招代理",
      "title": "【官方直充】Codex 额度充值 100点数（4美刀）｜非API｜直充自己账号｜24h全自动卡密 | codex额度",
@@ -1499,21 +1524,8 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "16688",
-     "stock": "54",
+     "stock": "49",
      "url": "https://www.16688.com.cn/goods/G73594065",
-     "source": "priceai",
-     "own": false
-    },
-    {
-     "shop": "大个儿---欢迎分销--对接：97dg",
-     "title": "【官方充值】Codex 100额度 充个人账号 非Api",
-     "price": 38.29,
-     "delivery": "额度包",
-     "warranty": "未注明",
-     "mode": "裸低价",
-     "platform": "16688",
-     "stock": "8",
-     "url": "https://www.16688.store/goods/G93491350",
      "source": "priceai",
      "own": false
     },
@@ -1538,7 +1550,7 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "16688",
-     "stock": "35",
+     "stock": "34",
      "url": "https://www.16688.com.cn/goods/G88034902",
      "source": "priceai",
      "own": false
@@ -1551,8 +1563,8 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "16688",
-     "stock": "10",
-     "url": "https://www.16688.store/goods/G51583565",
+     "stock": "9",
+     "url": "https://www.16688.com.cn/goods/G51583565",
      "source": "priceai",
      "own": false
     }
@@ -1563,12 +1575,12 @@
    "name": "Perplexity Pro",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/perplexity",
-   "fetched_at": "2026-12-30T04:56:50+08:00",
-   "crawled": 49,
-   "count": 48,
-   "shops": 31,
+   "fetched_at": "2026-12-30T08:54:47+08:00",
+   "crawled": 39,
+   "count": 38,
+   "shops": 26,
    "all": {
-    "count": 48,
+    "count": 38,
     "min": 29.1,
     "max": 551.81,
     "median": 198.0
@@ -1592,7 +1604,7 @@
     "median": 376.71
    },
    "bare": {
-    "count": 48,
+    "count": 38,
     "min": 29.1,
     "max": 551.81,
     "median": 198.0
@@ -1623,29 +1635,29 @@
      "q3": 464.26
     },
     "bare": {
-     "count": 48,
+     "count": 38,
      "min": 29.1,
      "max": 551.81,
      "median": 198.0,
-     "q1": 153.94,
-     "q3": 199.0
+     "q1": 157.76,
+     "q3": 200.95
     },
     "all": {
-     "count": 48,
+     "count": 38,
      "min": 29.1,
      "max": 551.81,
      "median": 198.0,
-     "q1": 153.94,
-     "q3": 199.0
+     "q1": 157.76,
+     "q3": 200.95
     }
    },
    "delivery_counts": {
-    "待核实商品": 45,
+    "待核实商品": 35,
     "本人账号直充": 1,
     "成品账号": 2
    },
    "platform_counts": {
-    "链动小铺": 39,
+    "链动小铺": 29,
     "自建站": 4,
     "云猫寄售": 4,
     "16688": 1
@@ -1723,106 +1735,106 @@
    "name": "ChatGPT Pro 100",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gpt-pro-100",
-   "fetched_at": "2026-12-30T04:56:50+08:00",
+   "fetched_at": "2026-12-30T08:54:47+08:00",
    "crawled": 105,
    "count": 102,
    "shops": 97,
    "all": {
     "count": 102,
-    "min": 500.0,
+    "min": 520.0,
     "max": 990.0,
     "median": 650.0
    },
    "direct": {
-    "count": 12,
-    "min": 630.0,
-    "max": 690.0,
-    "median": 660.0
+    "count": 14,
+    "min": 595.0,
+    "max": 740.0,
+    "median": 656.7
    },
    "direct_by_shop": {
-    "shops": 11,
-    "min": 630.0,
-    "max": 690.0,
-    "median": 660.0
+    "shops": 12,
+    "min": 595.0,
+    "max": 740.0,
+    "median": 656.7
    },
    "finished": {
-    "count": 12,
-    "min": 500.0,
-    "max": 680.0,
-    "median": 608.5
+    "count": 13,
+    "min": 569.99,
+    "max": 748.0,
+    "median": 625.0
    },
    "bare": {
-    "count": 90,
-    "min": 500.0,
+    "count": 88,
+    "min": 520.0,
     "max": 990.0,
     "median": 650.0
    },
    "distribution": {
     "direct": {
-     "count": 12,
-     "min": 630.0,
-     "max": 690.0,
-     "median": 660.0,
-     "q1": 644.25,
-     "q3": 666.25
+     "count": 14,
+     "min": 595.0,
+     "max": 740.0,
+     "median": 656.7,
+     "q1": 630.0,
+     "q3": 668.75
     },
     "direct_by_shop": {
-     "shops": 11,
-     "min": 630.0,
-     "max": 690.0,
-     "median": 660.0,
-     "q1": 651.2,
-     "q3": 667.5
+     "shops": 12,
+     "min": 595.0,
+     "max": 740.0,
+     "median": 656.7,
+     "q1": 623.0,
+     "q3": 666.25
     },
     "finished": {
-     "count": 12,
-     "min": 500.0,
-     "max": 680.0,
-     "median": 608.5,
-     "q1": 577.5,
-     "q3": 635.0
+     "count": 13,
+     "min": 569.99,
+     "max": 748.0,
+     "median": 625.0,
+     "q1": 590.0,
+     "q3": 650.0
     },
     "bare": {
-     "count": 90,
-     "min": 500.0,
+     "count": 88,
+     "min": 520.0,
      "max": 990.0,
      "median": 650.0,
-     "q1": 615.5,
-     "q3": 679.5
+     "q1": 615.0,
+     "q3": 680.0
     },
     "all": {
      "count": 102,
-     "min": 500.0,
+     "min": 520.0,
      "max": 990.0,
      "median": 650.0,
-     "q1": 622.5,
-     "q3": 674.0
+     "q1": 615.5,
+     "q3": 680.0
     }
    },
    "delivery_counts": {
-    "成品账号": 12,
-    "待核实商品": 77,
-    "本人账号直充": 13
+    "待核实商品": 73,
+    "成品账号": 13,
+    "本人账号直充": 16
    },
    "platform_counts": {
-    "链动小铺": 49,
-    "16688": 19,
-    "云猫寄售": 16,
-    "自建站": 11,
+    "链动小铺": 47,
+    "16688": 22,
+    "自建站": 13,
+    "云猫寄售": 13,
     "未注明": 4,
     "卡密小店": 3
    },
    "top_quotes": [
     {
-     "shop": "🛍 壹号铺",
-     "title": "codex 100刀（10x）成品号",
-     "price": 500.0,
-     "delivery": "成品账号",
+     "shop": "yyds批发店铺",
+     "title": "ChatGPT Pro 100（旧 x5）应用内购买 1 个月 - 保修 7 天",
+     "price": 520.0,
+     "delivery": "待核实商品",
      "warranty": "未注明",
      "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "2",
-     "url": "https://wzyp.cn/item/sf74w7",
+     "platform": "自建站",
+     "stock": "16",
+     "url": "https://yyds.diy/item/889",
      "source": "cardnav",
      "own": false
     },
@@ -1847,7 +1859,7 @@
      "warranty": "30天",
      "mode": "裸低价",
      "platform": "链动小铺",
-     "stock": "11",
+     "stock": "10",
      "url": "https://wzyp.cn/item/1zbgpq",
      "source": "cardnav",
      "own": false
@@ -1873,9 +1885,48 @@
      "warranty": "未注明",
      "mode": "裸低价",
      "platform": "",
-     "stock": "163",
+     "stock": "160",
      "url": "http://shop.whh985.com/products/chatgpt-5x",
      "source": "priceai",
+     "own": false
+    },
+    {
+     "shop": "低价稳定源头（可开票）",
+     "title": "【美区IOS】质保订阅30天（可覆盖plus）G P..T pro 100 5x 订阅 官方充值 免排队 秒充 可开票 有ios官方账单 #039",
+     "price": 595.0,
+     "delivery": "本人账号直充",
+     "warranty": "30天",
+     "mode": "直充带质保",
+     "platform": "16688",
+     "stock": "4",
+     "url": "https://www.16688.com.cn/goods/G30720814",
+     "source": "cardnav",
+     "own": false
+    },
+    {
+     "shop": "AI代充源头  质保30天",
+     "title": "一卡一绑【官网直充】（质保30天）pro5x 1个月会员充自己号",
+     "price": 597.0,
+     "delivery": "本人账号直充",
+     "warranty": "30天",
+     "mode": "直充带质保",
+     "platform": "16688",
+     "stock": "2",
+     "url": "https://www.16688.com.cn/goods/G71434504",
+     "source": "cardnav",
+     "own": false
+    },
+    {
+     "shop": "小克王国",
+     "title": "【可开票】Pro 欧美区100刀 / ios官网正价 / 直冲自己账号 / 可覆盖订阅 / 质保订阅30天",
+     "price": 602.0,
+     "delivery": "本人账号直充",
+     "warranty": "30天",
+     "mode": "直充带质保",
+     "platform": "16688",
+     "stock": "20",
+     "url": "https://www.16688.com.cn/goods/G32337478",
+     "source": "cardnav",
      "own": false
     },
     {
@@ -1899,47 +1950,8 @@
      "warranty": "有质保，期限未明",
      "mode": "直充带质保",
      "platform": "链动小铺",
-     "stock": "220",
+     "stock": "219",
      "url": "https://wzyp.cn/item/tbkuqy",
-     "source": "cardnav",
-     "own": false
-    },
-    {
-     "shop": "唛选ai",
-     "title": "pro100 5x（ios）自助充值卡密 质保30天  可以开发票（直充自己号）",
-     "price": 630.0,
-     "delivery": "本人账号直充",
-     "warranty": "30天",
-     "mode": "直充带质保",
-     "platform": "链动小铺",
-     "stock": "97",
-     "url": "https://wzyp.cn/item/tyz3hy",
-     "source": "cardnav",
-     "own": false
-    },
-    {
-     "shop": "星聚ai（对接：xjai）",
-     "title": "【官网正价直充】Pro100智利 1个月｜ 质保订阅30天充自己号｜24H全自动秒充｜可开票",
-     "price": 649.0,
-     "delivery": "本人账号直充",
-     "warranty": "30天",
-     "mode": "直充带质保",
-     "platform": "链动小铺",
-     "stock": "67",
-     "url": "https://wzyp.cn/item/g7v3ry",
-     "source": "cardnav",
-     "own": false
-    },
-    {
-     "shop": "轻帆 SAIL",
-     "title": "【直充】G pro 10x 智利区充值 【质保一个月】",
-     "price": 653.4,
-     "delivery": "本人账号直充",
-     "warranty": "1个月",
-     "mode": "直充带质保",
-     "platform": "链动小铺",
-     "stock": "60",
-     "url": "https://wzyp.cn/item/wafi9s",
      "source": "cardnav",
      "own": false
     }
@@ -1950,93 +1962,93 @@
    "name": "ChatGPT Pro 200",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gpt-pro-200",
-   "fetched_at": "2026-12-30T04:56:50+08:00",
+   "fetched_at": "2026-12-30T08:54:47+08:00",
    "crawled": 105,
-   "count": 105,
-   "shops": 98,
+   "count": 103,
+   "shops": 96,
    "all": {
-    "count": 105,
+    "count": 103,
     "min": 680.0,
     "max": 1959.0,
-    "median": 1100.0
+    "median": 1099.0
    },
    "direct": {
-    "count": 12,
-    "min": 976.6,
-    "max": 1400.0,
-    "median": 1108.13
-   },
-   "direct_by_shop": {
-    "shops": 11,
+    "count": 11,
     "min": 976.6,
     "max": 1400.0,
     "median": 1099.0
    },
+   "direct_by_shop": {
+    "shops": 9,
+    "min": 976.6,
+    "max": 1175.0,
+    "median": 1050.0
+   },
    "finished": {
-    "count": 17,
+    "count": 19,
     "min": 680.0,
     "max": 1440.0,
-    "median": 1017.0
+    "median": 1000.0
    },
    "bare": {
-    "count": 93,
+    "count": 92,
     "min": 680.0,
     "max": 1959.0,
-    "median": 1100.0
+    "median": 1099.15
    },
    "distribution": {
     "direct": {
-     "count": 12,
-     "min": 976.6,
-     "max": 1400.0,
-     "median": 1108.13,
-     "q1": 1015.0,
-     "q3": 1262.5
-    },
-    "direct_by_shop": {
-     "shops": 11,
+     "count": 11,
      "min": 976.6,
      "max": 1400.0,
      "median": 1099.0,
      "q1": 1010.0,
-     "q3": 1212.5
+     "q3": 1146.13
+    },
+    "direct_by_shop": {
+     "shops": 9,
+     "min": 976.6,
+     "max": 1175.0,
+     "median": 1050.0,
+     "q1": 1000.0,
+     "q3": 1099.0
     },
     "finished": {
-     "count": 17,
+     "count": 19,
      "min": 680.0,
      "max": 1440.0,
-     "median": 1017.0,
-     "q1": 980.0,
-     "q3": 1100.0
+     "median": 1000.0,
+     "q1": 965.0,
+     "q3": 1075.0
     },
     "bare": {
-     "count": 93,
+     "count": 92,
      "min": 680.0,
      "max": 1959.0,
-     "median": 1100.0,
-     "q1": 1040.0,
-     "q3": 1248.12
+     "median": 1099.15,
+     "q1": 1019.25,
+     "q3": 1223.25
     },
     "all": {
-     "count": 105,
+     "count": 103,
      "min": 680.0,
      "max": 1959.0,
-     "median": 1100.0,
-     "q1": 1039.9,
-     "q3": 1250.0
+     "median": 1099.0,
+     "q1": 1018.5,
+     "q3": 1215.5
     }
    },
    "delivery_counts": {
-    "成品账号": 17,
-    "待核实商品": 67,
-    "本人账号直充": 21
+    "成品账号": 19,
+    "待核实商品": 64,
+    "本人账号直充": 20
    },
    "platform_counts": {
-    "链动小铺": 50,
-    "16688": 20,
-    "自建站": 16,
-    "云猫寄售": 10,
-    "卡密小店": 6,
+    "链动小铺": 49,
+    "自建站": 21,
+    "16688": 18,
+    "云猫寄售": 8,
+    "卡密小店": 4,
     "未注明": 1,
     "数卡寄售": 1,
     "星际商城": 1
@@ -2056,6 +2068,19 @@
      "own": false
     },
     {
+     "shop": "Ai之家",
+     "title": "🐔PT Pro 200 成品号 20X 订阅 48小时质保",
+     "price": 748.0,
+     "delivery": "成品账号",
+     "warranty": "48小时",
+     "mode": "裸低价",
+     "platform": "16688",
+     "stock": "1",
+     "url": "https://www.16688.com.cn/goods/G14904398",
+     "source": "cardnav",
+     "own": false
+    },
+    {
      "shop": "土豆AI小铺",
      "title": "【可开票】G Codex Pro 200 20x 独享成品号｜正规实付·质保30天订阅｜账号密码、邮箱密码和2FA｜无K",
      "price": 848.0,
@@ -2069,6 +2094,19 @@
      "own": false
     },
     {
+     "shop": "52XUEAI",
+     "title": "codex 20x成品号 正价带账单 后续可续费 可修改全部资料 质保订阅 能领api",
+     "price": 945.0,
+     "delivery": "成品账号",
+     "warranty": "有质保，期限未明",
+     "mode": "裸低价",
+     "platform": "链动小铺",
+     "stock": "1",
+     "url": "https://wzyp.cn/item/sa7z4a",
+     "source": "cardnav",
+     "own": false
+    },
+    {
      "shop": "杰克Ai",
      "title": "【质保7天】Pro 200 官方成品号",
      "price": 960.0,
@@ -2078,32 +2116,6 @@
      "platform": "链动小铺",
      "stock": "27",
      "url": "https://wzyp.cn/item/l4mjoy",
-     "source": "cardnav",
-     "own": false
-    },
-    {
-     "shop": "橙光AI订阅站",
-     "title": "【官方直充】G_PT/Codex Pro 20X 200刀 菲区卡付自助充值卡密 一个月（质保订阅）",
-     "price": 962.76,
-     "delivery": "待核实商品",
-     "warranty": "有质保，期限未明",
-     "mode": "裸低价",
-     "platform": "16688",
-     "stock": "91",
-     "url": "https://www.16688.com.cn/goods/G85189930",
-     "source": "cardnav",
-     "own": false
-    },
-    {
-     "shop": "AI代充源头  质保30天",
-     "title": "【菲区】PRO 20X官方充值月卡(质保一个月)",
-     "price": 970.0,
-     "delivery": "待核实商品",
-     "warranty": "1个月",
-     "mode": "裸低价",
-     "platform": "16688",
-     "stock": "1",
-     "url": "https://www.16688.com.cn/goods/G90111169",
      "source": "cardnav",
      "own": false
     },
@@ -2160,15 +2172,15 @@
      "own": false
     },
     {
-     "shop": "GP源头店",
-     "title": "【官方充值】 Pro200 菲区续费/直充（质保30天订阅）",
-     "price": 1040.0,
+     "shop": "丹AI渠道聚合长期支持",
+     "title": "Pro200 稳定正规渠道直充2（质保订阅，封号不质保，支持卡充订阅覆盖升级，不支持苹果订阅覆盖升级）",
+     "price": 1050.0,
      "delivery": "本人账号直充",
-     "warranty": "30天",
+     "warranty": "有质保，期限未明",
      "mode": "直充带质保",
      "platform": "链动小铺",
-     "stock": "20",
-     "url": "https://wzyp.cn/item/4l4prf",
+     "stock": "309",
+     "url": "https://wzyp.cn/item/952r1a",
      "source": "cardnav",
      "own": false
     }
@@ -2179,14 +2191,14 @@
    "name": "Claude Max 5x",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/claude-max-5x",
-   "fetched_at": "2026-12-30T04:56:50+08:00",
+   "fetched_at": "2026-12-30T08:54:47+08:00",
    "crawled": 103,
    "count": 99,
    "shops": 89,
    "all": {
     "count": 99,
     "min": 440.0,
-    "max": 2200.0,
+    "max": 3150.0,
     "median": 950.0
    },
    "direct": {
@@ -2202,15 +2214,15 @@
     "median": 883.44
    },
    "finished": {
-    "count": 32,
+    "count": 31,
     "min": 440.0,
     "max": 1695.0,
-    "median": 1320.0
+    "median": 1350.0
    },
    "bare": {
     "count": 93,
     "min": 440.0,
-    "max": 2200.0,
+    "max": 3150.0,
     "median": 950.0
    },
    "distribution": {
@@ -2231,40 +2243,40 @@
      "q3": 967.25
     },
     "finished": {
-     "count": 32,
+     "count": 31,
      "min": 440.0,
      "max": 1695.0,
-     "median": 1320.0,
-     "q1": 1224.25,
-     "q3": 1499.25
+     "median": 1350.0,
+     "q1": 1219.5,
+     "q3": 1499.5
     },
     "bare": {
      "count": 93,
      "min": 440.0,
-     "max": 2200.0,
+     "max": 3150.0,
      "median": 950.0,
-     "q1": 820.21,
-     "q3": 1265.0
+     "q1": 820.0,
+     "q3": 1298.0
     },
     "all": {
      "count": 99,
      "min": 440.0,
-     "max": 2200.0,
+     "max": 3150.0,
      "median": 950.0,
-     "q1": 820.11,
-     "q3": 1257.5
+     "q1": 817.5,
+     "q3": 1281.5
     }
    },
    "delivery_counts": {
-    "成品账号": 32,
+    "成品账号": 31,
     "待核实商品": 60,
-    "本人账号直充": 7
+    "本人账号直充": 8
    },
    "platform_counts": {
-    "链动小铺": 56,
-    "自建站": 21,
+    "链动小铺": 57,
+    "自建站": 19,
     "16688": 11,
-    "云猫寄售": 7,
+    "云猫寄售": 8,
     "卡密小店": 3,
     "未注明": 1
    },
@@ -2406,27 +2418,27 @@
    "name": "Gemini Ultra 5x",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gemini-ultra-5x",
-   "fetched_at": "2026-12-30T04:56:50+08:00",
+   "fetched_at": "2026-12-30T08:54:47+08:00",
    "crawled": 105,
    "count": 95,
    "shops": 89,
    "all": {
     "count": 95,
     "min": 388.0,
-    "max": 1072.5,
+    "max": 977.5,
     "median": 700.0
    },
    "direct": {
-    "count": 17,
+    "count": 11,
     "min": 614.0,
-    "max": 819.5,
-    "median": 669.0
+    "max": 792.0,
+    "median": 650.0
    },
    "direct_by_shop": {
-    "shops": 17,
+    "shops": 11,
     "min": 614.0,
-    "max": 819.5,
-    "median": 669.0
+    "max": 792.0,
+    "median": 650.0
    },
    "finished": {
     "count": 18,
@@ -2435,27 +2447,27 @@
     "median": 620.0
    },
    "bare": {
-    "count": 78,
+    "count": 84,
     "min": 388.0,
-    "max": 1072.5,
-    "median": 711.47
+    "max": 977.5,
+    "median": 700.0
    },
    "distribution": {
     "direct": {
-     "count": 17,
+     "count": 11,
      "min": 614.0,
-     "max": 819.5,
-     "median": 669.0,
-     "q1": 640.0,
-     "q3": 710.0
+     "max": 792.0,
+     "median": 650.0,
+     "q1": 637.5,
+     "q3": 699.0
     },
     "direct_by_shop": {
-     "shops": 17,
+     "shops": 11,
      "min": 614.0,
-     "max": 819.5,
-     "median": 669.0,
-     "q1": 640.0,
-     "q3": 710.0
+     "max": 792.0,
+     "median": 650.0,
+     "q1": 637.5,
+     "q3": 699.0
     },
     "finished": {
      "count": 18,
@@ -2463,37 +2475,37 @@
      "max": 977.5,
      "median": 620.0,
      "q1": 590.0,
-     "q3": 778.75
+     "q3": 760.0
     },
     "bare": {
-     "count": 78,
+     "count": 84,
      "min": 388.0,
-     "max": 1072.5,
-     "median": 711.47,
-     "q1": 651.18,
-     "q3": 754.5
+     "max": 977.5,
+     "median": 700.0,
+     "q1": 655.75,
+     "q3": 748.5
     },
     "all": {
      "count": 95,
      "min": 388.0,
-     "max": 1072.5,
+     "max": 977.5,
      "median": 700.0,
      "q1": 649.0,
-     "q3": 750.0
+     "q3": 746.5
     }
    },
    "delivery_counts": {
     "成品账号": 18,
-    "待核实商品": 55,
-    "本人账号直充": 19,
+    "待核实商品": 62,
+    "本人账号直充": 12,
     "共享账号": 3
    },
    "platform_counts": {
-    "链动小铺": 47,
+    "链动小铺": 48,
     "自建站": 17,
-    "16688": 14,
-    "云猫寄售": 11,
-    "卡密小店": 6
+    "16688": 15,
+    "云猫寄售": 10,
+    "卡密小店": 5
    },
    "top_quotes": [
     {
@@ -2506,6 +2518,45 @@
      "platform": "链动小铺",
      "stock": "11",
      "url": "https://wzyp.cn/item/9f73bw",
+     "source": "cardnav",
+     "own": false
+    },
+    {
+     "shop": "yyds批发店铺",
+     "title": "升级 ANTIGRAVITY / VEO / GEMINI ULTRA X5 1 个月",
+     "price": 430.0,
+     "delivery": "待核实商品",
+     "warranty": "未注明",
+     "mode": "裸低价",
+     "platform": "自建站",
+     "stock": "99",
+     "url": "https://yyds.diy/item/891",
+     "source": "cardnav",
+     "own": false
+    },
+    {
+     "shop": "Ai之家",
+     "title": "Gemini 反重力 5X 独享席位【质保订阅30天·原生CLI直连·满血额度】",
+     "price": 493.9,
+     "delivery": "待核实商品",
+     "warranty": "30天",
+     "mode": "裸低价",
+     "platform": "16688",
+     "stock": "35",
+     "url": "https://www.16688.com.cn/goods/G79952737",
+     "source": "cardnav",
+     "own": false
+    },
+    {
+     "shop": "Claude星选｜Claude 全系成品号·独享号池｜全系自动发货 代理码SSS108",
+     "title": "Gemini 反重力 5X 独享席位【质保订阅30天·原生CLI直连·满血额度】",
+     "price": 498.0,
+     "delivery": "待核实商品",
+     "warranty": "30天",
+     "mode": "裸低价",
+     "platform": "16688",
+     "stock": "30",
+     "url": "https://www.16688.com.cn/goods/G98578334",
      "source": "cardnav",
      "own": false
     },
@@ -2523,45 +2574,6 @@
      "own": false
     },
     {
-     "shop": "RISA AI",
-     "title": "Gemini ultra 5x 20x一个月代开，质保订阅 · ultra 5x不质保订阅",
-     "price": 500.0,
-     "delivery": "待核实商品",
-     "warranty": "无质保",
-     "mode": "裸低价",
-     "platform": "自建站",
-     "stock": "有货",
-     "url": "https://cdstools.shop/products/35322423",
-     "source": "cardnav",
-     "own": false
-    },
-    {
-     "shop": "AAA批发商",
-     "title": "一个月 gemini 5x  ultra 无质保",
-     "price": 560.0,
-     "delivery": "待核实商品",
-     "warranty": "无质保",
-     "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "5",
-     "url": "https://wzyp.cn/item/g7gftt",
-     "source": "cardnav",
-     "own": false
-    },
-    {
-     "shop": "晨风Ai｜源头直供",
-     "title": "Gemini Ultra 5x 成品号 1个月",
-     "price": 588.0,
-     "delivery": "成品账号",
-     "warranty": "未注明",
-     "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "7",
-     "url": "https://wzyp.cn/item/zt63nn",
-     "source": "cardnav",
-     "own": false
-    },
-    {
      "shop": "店主B1MOAWG",
      "title": "Gemini Ultra 5X 官方代充【卡密自助】【质保一个月订阅】【可开票】【直充自己账号】",
      "price": 614.0,
@@ -2571,19 +2583,6 @@
      "platform": "卡密小店",
      "stock": "有货",
      "url": "https://www.kmdian.com/item/KM71226882",
-     "source": "cardnav",
-     "own": false
-    },
-    {
-     "shop": "源头厂家 - Ai代冲",
-     "title": "【可开票】Gemini Ultra 5x / 欧盟欧区iOS官方 / 直冲自己账号 / 质保订阅30天 /卡密自助",
-     "price": 614.99,
-     "delivery": "本人账号直充",
-     "warranty": "30天",
-     "mode": "直充带质保",
-     "platform": "卡密小店",
-     "stock": "21",
-     "url": "https://www.kmdian.com/item/KM74559817",
      "source": "cardnav",
      "own": false
     },
@@ -2625,6 +2624,19 @@
      "url": "https://catfk.com/item/izm5l2",
      "source": "cardnav",
      "own": false
+    },
+    {
+     "shop": "全球AI订阅",
+     "title": "Google AI Ultra 5X（Gemini）【iOS 正规代充】月卡独享｜【质保订阅30天】",
+     "price": 649.0,
+     "delivery": "本人账号直充",
+     "warranty": "30天",
+     "mode": "直充带质保",
+     "platform": "链动小铺",
+     "stock": "10",
+     "url": "https://wzyp.cn/item/4lswra",
+     "source": "cardnav",
+     "own": false
     }
    ]
   },
@@ -2633,109 +2645,96 @@
    "name": "Gemini Ultra 20x",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gemini-ultra-20x",
-   "fetched_at": "2026-12-30T04:56:50+08:00",
+   "fetched_at": "2026-12-30T08:54:47+08:00",
    "crawled": 105,
-   "count": 92,
-   "shops": 88,
+   "count": 90,
+   "shops": 87,
    "all": {
-    "count": 92,
-    "min": 698.5,
-    "max": 1621.8,
-    "median": 1400.0
+    "count": 90,
+    "min": 799.0,
+    "max": 2167.5,
+    "median": 1399.5
    },
    "direct": {
-    "count": 14,
+    "count": 12,
     "min": 1280.0,
-    "max": 1536.0,
-    "median": 1420.8
+    "max": 1528.51,
+    "median": 1387.5
    },
    "direct_by_shop": {
-    "shops": 14,
+    "shops": 12,
     "min": 1280.0,
-    "max": 1536.0,
-    "median": 1420.8
+    "max": 1528.51,
+    "median": 1387.5
    },
    "finished": {
-    "count": 22,
-    "min": 698.5,
+    "count": 20,
+    "min": 799.0,
     "max": 1599.0,
-    "median": 1387.5
+    "median": 1368.0
    },
    "bare": {
     "count": 78,
-    "min": 698.5,
-    "max": 1621.8,
-    "median": 1399.5
+    "min": 799.0,
+    "max": 2167.5,
+    "median": 1400.0
    },
    "distribution": {
     "direct": {
-     "count": 14,
+     "count": 12,
      "min": 1280.0,
-     "max": 1536.0,
-     "median": 1420.8,
-     "q1": 1365.0,
-     "q3": 1445.0
+     "max": 1528.51,
+     "median": 1387.5,
+     "q1": 1348.75,
+     "q3": 1441.25
     },
     "direct_by_shop": {
-     "shops": 14,
+     "shops": 12,
      "min": 1280.0,
-     "max": 1536.0,
-     "median": 1420.8,
-     "q1": 1365.0,
-     "q3": 1445.0
+     "max": 1528.51,
+     "median": 1387.5,
+     "q1": 1348.75,
+     "q3": 1441.25
     },
     "finished": {
-     "count": 22,
-     "min": 698.5,
+     "count": 20,
+     "min": 799.0,
      "max": 1599.0,
-     "median": 1387.5,
-     "q1": 937.5,
-     "q3": 1495.0
+     "median": 1368.0,
+     "q1": 942.5,
+     "q3": 1484.63
     },
     "bare": {
      "count": 78,
-     "min": 698.5,
-     "max": 1621.8,
-     "median": 1399.5,
+     "min": 799.0,
+     "max": 2167.5,
+     "median": 1400.0,
      "q1": 1299.25,
      "q3": 1480.0
     },
     "all": {
-     "count": 92,
-     "min": 698.5,
-     "max": 1621.8,
-     "median": 1400.0,
-     "q1": 1316.25,
+     "count": 90,
+     "min": 799.0,
+     "max": 2167.5,
+     "median": 1399.5,
+     "q1": 1305.0,
      "q3": 1480.0
     }
    },
    "delivery_counts": {
-    "成品账号": 22,
-    "本人账号直充": 19,
-    "共享账号": 7,
-    "待核实商品": 44
+    "成品账号": 20,
+    "待核实商品": 44,
+    "本人账号直充": 18,
+    "共享账号": 8
    },
    "platform_counts": {
-    "链动小铺": 48,
-    "自建站": 19,
-    "16688": 13,
-    "云猫寄售": 7,
+    "链动小铺": 47,
+    "自建站": 20,
+    "16688": 10,
+    "云猫寄售": 8,
     "卡密小店": 5
    },
    "top_quotes": [
-    {
-     "shop": "驼铃小卖铺",
-     "title": "Gemini ultra20X200刀成品（质保首次登录，不质保一切风控）",
-     "price": 698.5,
-     "delivery": "成品账号",
-     "warranty": "无质保",
-     "mode": "裸低价",
-     "platform": "链动小铺",
-     "stock": "5",
-     "url": "https://wzyp.cn/item/7i44kf",
-     "source": "cardnav",
-     "own": false
-    },
     {
      "shop": "AI-青桔",
      "title": "【成品号 IOS渠道】Gemini Google AI Ultra 20x 质保订阅",
@@ -2772,6 +2771,19 @@
      "platform": "链动小铺",
      "stock": "6",
      "url": "https://wzyp.cn/item/69llyk",
+     "source": "cardnav",
+     "own": false
+    },
+    {
+     "shop": "AI生产队",
+     "title": "Gemini Ultra 20x 成品号 1个月",
+     "price": 935.0,
+     "delivery": "成品账号",
+     "warranty": "未注明",
+     "mode": "裸低价",
+     "platform": "链动小铺",
+     "stock": "6",
+     "url": "https://wzyp.cn/item/mdlg5b",
      "source": "cardnav",
      "own": false
     },
@@ -2828,6 +2840,19 @@
      "own": false
     },
     {
+     "shop": "FlyAI源头",
+     "title": "Gemini Google AI Ultra 20x（200美元档） 1个月｜个人号官网直充｜自助开通【质保30天】 · 默认规格",
+     "price": 1350.0,
+     "delivery": "本人账号直充",
+     "warranty": "30天",
+     "mode": "直充带质保",
+     "platform": "自建站",
+     "stock": "9",
+     "url": "https://flyai.qzz.io/products/gemini-google-ai-ultra-20x-1m",
+     "source": "cardnav",
+     "own": false
+    },
+    {
      "shop": "趣享AI小铺",
      "title": "【iOS渠道】Gemini Google AI Ultra 20x 200刀 月卡直充到你号！【质保订阅30日】 · 【官网渠道】质保订阅",
      "price": 1360.0,
@@ -2839,19 +2864,6 @@
      "url": "https://quenjoy.com/products/gemini-200",
      "source": "cardnav",
      "own": false
-    },
-    {
-     "shop": "Zero零零",
-     "title": "Gemini ultra 20x 充自己账号（质保订阅）",
-     "price": 1380.0,
-     "delivery": "本人账号直充",
-     "warranty": "有质保，期限未明",
-     "mode": "直充带质保",
-     "platform": "云猫寄售",
-     "stock": "10",
-     "url": "https://catfk.com/item/eiadkn",
-     "source": "cardnav",
-     "own": false
     }
    ]
   },
@@ -2860,15 +2872,15 @@
    "name": "Gemini Plus",
    "source": "CardNav",
    "source_url": "https://cardnav.xyz/market/category/gemini-plus",
-   "fetched_at": "2026-12-30T04:56:50+08:00",
+   "fetched_at": "2026-12-30T08:54:47+08:00",
    "crawled": 105,
    "count": 105,
-   "shops": 100,
+   "shops": 99,
    "all": {
     "count": 105,
     "min": 10.49,
     "max": 580.0,
-    "median": 36.75
+    "median": 37.0
    },
    "direct": {
     "count": 3,
@@ -2892,7 +2904,7 @@
     "count": 102,
     "min": 10.49,
     "max": 580.0,
-    "median": 35.73
+    "median": 36.6
    },
    "distribution": {
     "direct": {
@@ -2923,16 +2935,16 @@
      "count": 102,
      "min": 10.49,
      "max": 580.0,
-     "median": 35.73,
-     "q1": 23.25,
-     "q3": 47.25
+     "median": 36.6,
+     "q1": 25.04,
+     "q3": 45.0
     },
     "all": {
      "count": 105,
      "min": 10.49,
      "max": 580.0,
-     "median": 36.75,
-     "q1": 24.0,
+     "median": 37.0,
+     "q1": 25.16,
      "q3": 45.0
     }
    },
@@ -2941,9 +2953,9 @@
     "本人账号直充": 5
    },
    "platform_counts": {
-    "链动小铺": 57,
-    "自建站": 30,
-    "16688": 16,
+    "链动小铺": 51,
+    "自建站": 33,
+    "16688": 19,
     "云猫寄售": 2
    },
    "top_quotes": [
@@ -2968,7 +2980,7 @@
      "warranty": "24小时",
      "mode": "裸低价",
      "platform": "16688",
-     "stock": "3",
+     "stock": "4",
      "url": "https://www.16688.com.cn/goods/G35550476",
      "source": "priceai",
      "own": false
@@ -2987,29 +2999,29 @@
      "own": false
     },
     {
-     "shop": "🐯 Tiger AI・源头工厂",
-     "title": "🌈 【独家自营】Google AI Plus ✦ Gemini Plus 12M｜💳 自助绑卡激活｜💎 个人独享｜🎁 专属领取链接｜🛡️ 24小时质保",
-     "price": 11.0,
-     "delivery": "待核实商品",
-     "warranty": "24小时",
-     "mode": "裸低价",
-     "platform": "16688",
-     "stock": "12",
-     "url": "https://www.16688.com.cn/goods/G10970818",
-     "source": "priceai",
-     "own": false
-    },
-    {
-     "shop": "ai小铺",
+     "shop": "一梦AI货源 招代理 对接吗yimeng",
      "title": "Gemini12个月Plus激活链接|需要绑卡|可使用AntiGravity|质保24小时Plus订阅|",
      "price": 11.0,
      "delivery": "待核实商品",
      "warranty": "24小时",
      "mode": "裸低价",
      "platform": "16688",
-     "stock": "3",
-     "url": "https://www.16688.com.cn/goods/G90993257",
-     "source": "priceai",
+     "stock": "4",
+     "url": "https://www.16688.com.cn/goods/G68914970",
+     "source": "cardnav",
+     "own": false
+    },
+    {
+     "shop": "RanSpeed",
+     "title": "Gemini12个月Plus激活链接|需要绑卡|可使用AntiGravity|质保24小时Plus订阅|",
+     "price": 11.0,
+     "delivery": "待核实商品",
+     "warranty": "24小时",
+     "mode": "裸低价",
+     "platform": "16688",
+     "stock": "4",
+     "url": "https://www.16688.com.cn/goods/G69884689",
+     "source": "cardnav",
      "own": false
     },
     {

@@ -1,14 +1,14 @@
 # ChatGPT Plus 哪家最便宜？为什么最便宜的不能直接买？
 
-> 数据更新：2026-12-30T04:56:50+08:00（Asia/Shanghai）· 样本 106 条在售报价（站内展示口径，原始采集 108 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
+> 数据更新：2026-12-30T08:54:47+08:00（Asia/Shanghai）· 样本 101 条在售报价（站内展示口径，原始采集 102 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
 
 全池最低 3 条：
 
 | 店铺 | 价格 | 交付 | 质保（商家标注） | 平台 |
 |---|---|---|---|---|
+| [爱搜 AISO](https://www.16688.com.cn/goods/G35774854) | ¥60 | 成品账号 | 3天 | 16688 |
 | [格林AI聚合](https://www.16688.com.cn/goods/G32762966) | ¥60.9 | 成品账号 | 25天 | 16688 |
 | [smallbanana](https://wzyp.cn/item/9vp8jw) | ¥62 | 成品账号 | 25天 | 链动小铺 |
-| [账号制造者](https://wzyp.cn/item/iqs6gn) | ¥63 | 成品账号 | 未注明 | 链动小铺 |
 
 本人账号直充最低 3 条：
 
