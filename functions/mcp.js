@@ -150,6 +150,7 @@ function normalize(latest, categories, prices) {
         note: own ? own.note : p.standard_answer,
         warranty: own ? own.warranty_label : null,
         fulfillment: own ? own.fulfillment : null,
+        requirement: own ? (own.requirement || null) : null,
         delivery_label: (own && own.delivery_label) || '未知',
         compensation: (own && own.compensation) || '未知',
         fee_note: (own && own.fee_note) || '实付口径未明，以下单页为准',
