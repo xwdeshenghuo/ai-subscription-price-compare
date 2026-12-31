@@ -117,6 +117,11 @@ def inspect(page, url):
         meta=panel.locator(".meta-row .meta-item").all_inner_texts()
         methods=panel.locator(".pay-section .pay-method-name:visible").all_inner_texts()
         button=panel.locator(".purchase-panel .btn-buy")
+        # Public controls may mount after payment methods. Missing controls stay unconfirmed.
+        try:
+            button.first.wait_for(state="visible",timeout=5000)
+        except Exception:
+            pass
         return parse_panel(price,meta,methods,button.count()==1 and button.is_visible() and button.is_enabled())
     except Exception:
         # No alternate path, retries or attempts to solve a challenge.

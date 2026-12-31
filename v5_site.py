@@ -233,7 +233,7 @@ def lead(m):
        <div class="focus-data dual-price">
          <a class="my-price" href="{path(own)}" data-event="own_product_view" data-channel="own" data-product="{PLUS}">
            <p>自营售价 / 月</p><div class="hero-value">{price}</div>
-           <span>{icon("ShieldCheck")}{esc(label)}</span><small class="hero-stock" data-state="{esc(own['stock_state'])}">{esc(own['stock'])}{(" · " + esc(own_status_note(own))) if not buyable(own) else ""}</small></a>
+           <span>{icon("ShieldCheck")}{esc(label)}</span><small class="hero-stock" data-state="{esc(own['stock_state'])}">{esc(own['stock'] if buyable(own) else own_status_note(own))}</small></a>
          <div class="market-price"><p>直充带质保中位价</p><div class="hero-value">{money(s["median"])}</div>
            {change(m["history"])}{dedup}</div>
          {spark(m["history"])}</div>
@@ -602,7 +602,7 @@ def store_link(p, compact=False, with_price=False):
     if not url:
         return ''
     offer=buyable(p)
-    label=('去 16688 购买' if compact else '16688 自营购买') if offer else '16688 自营详情（状态待核实）'
+    label=('去 16688 购买' if compact else '16688 自营购买') if offer else '16688 自营详情'
     if with_price and offer:
         label=f"{money(p['price'])} {label}"
     return btn(label,url,'btn primary' if offer else 'btn','ArrowUpRight','own_product_click' if offer else 'own_listing_click',p['id'],'16688')

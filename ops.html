@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>数卡星球 · 经营看板</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.55 system-ui;color:#162941;background:#f3f6fa;margin:0}main{max-width:1040px;margin:auto;padding:32px 4%}header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:26px;margin:8px 0}h2{font-size:18px;margin:0 0 12px}small,p{color:#556982}section,.stat{background:white;border:1px solid #dbe4ed;border-radius:15px;padding:20px;margin-top:16px}#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat b{display:block;font:600 26px/1.6 system-ui;font-variant-numeric:tabular-nums}.line{padding:12px 0;border-top:1px solid #edf0f5}.line span{text-align:right;color:#855219}.line .ok{color:#087553}button,a{color:#194fbe;font:inherit}button{background:#eef4ff;border:0;padding:9px 15px;border-radius:8px;cursor:pointer}input,select{width:100%;padding:10px;border:1px solid #cad6e4;border-radius:8px;background:white;color:inherit;font:inherit}form{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}output{display:block;margin-top:16px;color:#1755bd;font-weight:600}label{font-size:13px}#stamp{margin:0}a{text-decoration:none}@media(max-width:680px){#stats,form{grid-template-columns:1fr 1fr}.stat,section{padding:13px}.stat b{font-size:22px}.line{gap:4px}.line span{text-align:left;width:100%}}
+</style><main>
+<header><div><a href="/">数卡星球</a><h1>经营看板</h1></div><button id="refresh">刷新公开数据</button></header>
+<p id="stamp" role="status">正在读取公开数据…</p><div id="stats"></div>
+<section><h2>自营商品核查</h2><div id="items"></div><small>购买入口仅按页面控件判断，未进行真实付款。价格和库存均为核查时记录。</small></section>
+<section><h2>Plus 报价来源</h2><div id="sources"></div><a href="/api/source-health.json">查看各品类原始记录 ↗</a></section>
+<section><h2>渠道收益试算</h2><p>按同一渠道、同一时段填写汇总数。输入仅留在本页内存，刷新即清空。请勿输入订单号或个人信息。</p>
+<form autocomplete="off" onsubmit="return false">
+<label>独立访客<input type="number" min="0" required></label><label>购买意向点击次数<input type="number" min="0" required></label><label>已付款订单数<input type="number" min="0" required></label><label>实收金额（元）<input type="number" min="0" step=".01" required></label><label>进货及渠道成本（元）<input type="number" min="0" step=".01" required></label><label>退款及其他费用（元）<input type="number" min="0" step=".01" required></label>
+</form><output aria-live="polite"></output><p>购买意向取 Umami 的 own_product_click。订单和实收以店铺对账为准，无法归因的订单单独核算。已扣除的费用不要重复填写。</p>
+<a href="https://cloud.umami.is/" rel="noreferrer" target="_blank">打开 Umami 后台 ↗</a></section></main>
+<script>
+const el=id=>document.getElementById(id)
+function line(id,name,value,ok=false){
+ const row=document.createElement('div'), label=document.createElement('strong'), info=document.createElement('span')
+ row.className='line';label.textContent=name;info.textContent=value;info.className=ok?'ok':'';row.append(label,info);el(id).append(row)
+}
+async function refresh(){
+ el('refresh').disabled=true
+ for(const id of ['stats','items','sources'])el(id).replaceChildren()
+ try{
+ const [h,c]=await Promise.all(['source-health','catalog'].map(async name=>{const r=await fetch('/api/'+name+'.json',{cache:'no-store'});if(!r.ok)throw Error();return r.json()}))
+ if(h.asof!==c.asof||!h.own_probe_summary)throw Error()
+ let q=h.own_probe_summary,s=h.sources
+ el('stamp').textContent='行情快照 '+h.asof.slice(0,16).replace('T',' ')+' 北京时间'+(Date.now()-Date.parse(h.asof)>7*36e5?' · 超过7小时未更新，请核对任务':'')
+ for(const [k,v] of [['已核价',q.verified_price+' / '+q.total],['入口可用信号',q.purchase_ready],['未核实',q.not_verified],['采集品类',Object.values(h.categories).filter(x=>x.collection_status==='collected').length]]){
+ let d=document.createElement('div'),b=document.createElement('b');d.className='stat';b.textContent=v;d.append(k,b);el('stats').append(d)}
+ for(const x of h.own_probe.items){
+ const p=c.products.find(y=>y.url?.endsWith('/'+x.sku))
+ const ok=x.status==='checked'&&x.public_purchase_ready
+ const note=x.status==='not_verified'?({METADATA_NOT_VISIBLE:'未读取到商品信息',PRICE_PANEL_NOT_VISIBLE:'未读取到价格',SOURCE_PANEL_UNAVAILABLE:'本轮暂停核查'}[x.reason]||'未核实'):x.status==='price_change_review'?'价格异常，需复核':'¥'+x.price+' · '+x.stock_label+' · '+(x.payment_methods.join('、')||'支付方式待核实')+' · '+(ok?'入口可用':x.stock===0?'暂停售卖':'入口未确认')
+ line('items',p?.name||(x.sku==='G49405026'?'组合套餐':x.sku),note,ok)}
+ for(const [key,title] of [['cardnav','CardNav'],['priceai','PriceAI'],['independent','独立站']]){
+ let a=s[key];line('sources',title,(a.sample_count??0)+' 条 · '+(key==='cardnav'?'采集 '+a.pages_fetched+'/'+a.planned_pages+' 页':key==='independent'?'访问成功 '+a.successful_sites+'/'+a.registered_sites+' 家':({live:'本轮获取',cached:'使用缓存'}[a.collection_status]||'待核实')),key==='cardnav'?a.pages_fetched===a.planned_pages:key==='independent'?a.snapshot_freshness==='recent'&&a.successful_sites===a.registered_sites:a.collection_status==='live')}
+ }catch{el('stamp').textContent='数据暂不可用或版本不一致，请稍后刷新。'}finally{el('refresh').disabled=false}
+}
+el('refresh').onclick=refresh;refresh()
+const form=document.querySelector('form')
+form.oninput=()=>{const [v,k,n,r,c,f]=Array.from(form.elements,x=>x.valueAsNumber);document.querySelector('output').textContent=form.checkValidity()?'净收益 ¥'+(r-c-f).toFixed(2)+'　每百访客购买点击 '+(v?(100*k/v).toFixed(1):'—')+'　每百访客付款订单 '+(v?(100*n/v).toFixed(1):'—'):'请填写全部有效数字'}
+</script></html>

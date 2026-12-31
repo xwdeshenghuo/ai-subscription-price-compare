@@ -467,3 +467,5 @@ p.usage-note .ic{width:17px;height:17px;flex:none;margin-top:3px;color:var(--bra
 
 .offer-status{font-size:13px;line-height:1.5;color:#805217;background:#fff8e7;border:1px solid #f0dfbd;border-radius:7px;padding:8px 10px;flex-basis:100%;margin:0 0 6px}
 .phone-dock .offer-status{display:none}
+
+@media(max-width:480px){.phone-dock .btn{white-space:normal;min-width:0;line-height:1.35;text-align:center}.summary .cta{flex-wrap:wrap}.mini-stats .btn{white-space:normal}.hot-row small{font-variant-numeric:tabular-nums}}
