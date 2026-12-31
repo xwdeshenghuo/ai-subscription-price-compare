@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-31T17:11:49+08:00",
+ "asof": "2026-12-31T17:19:54+08:00",
  "freshness_policy_hours": 48,
  "note": "来源标注与采集成功不等于商品可购买或支付成功；旧数据只作历史参考。",
  "sources": {
@@ -26,7 +26,7 @@
     "recent": 11
    },
    "collection_status": "recorded",
-   "snapshot_at": "2026-12-31 17:10",
+   "snapshot_at": "2026-12-31 17:19",
    "snapshot_freshness": "recent",
    "registered_sites": 26,
    "successful_sites": 26
@@ -45,7 +45,7 @@
  },
  "categories": {
   "claude-pro": {
-   "snapshot_at": "2026-12-31T17:11:49+08:00",
+   "snapshot_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "sample_count": 93,
    "collection_status": "collected",
@@ -57,7 +57,7 @@
    "priceai_collection_status": "live"
   },
   "gemini-pro": {
-   "snapshot_at": "2026-12-31T17:11:49+08:00",
+   "snapshot_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "sample_count": 82,
    "collection_status": "collected",
@@ -69,7 +69,7 @@
    "priceai_collection_status": "live"
   },
   "grok-plus": {
-   "snapshot_at": "2026-12-31T17:11:49+08:00",
+   "snapshot_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "sample_count": 106,
    "collection_status": "collected",
@@ -81,7 +81,7 @@
    "priceai_collection_status": "live"
   },
   "grok-premium": {
-   "snapshot_at": "2026-12-31T17:11:49+08:00",
+   "snapshot_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "sample_count": 104,
    "collection_status": "collected",
@@ -92,7 +92,7 @@
    "priceai_collection_status": "live"
   },
   "cursor-pro": {
-   "snapshot_at": "2026-12-31T17:11:49+08:00",
+   "snapshot_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "sample_count": 37,
    "collection_status": "collected",
@@ -102,7 +102,7 @@
    "priceai_collection_status": "live"
   },
   "chatgpt-go": {
-   "snapshot_at": "2026-12-31T17:11:49+08:00",
+   "snapshot_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "sample_count": 102,
    "collection_status": "collected",
@@ -113,7 +113,7 @@
    "priceai_collection_status": "live"
   },
   "claude-max": {
-   "snapshot_at": "2026-12-31T17:11:49+08:00",
+   "snapshot_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "sample_count": 98,
    "collection_status": "collected",
@@ -124,7 +124,7 @@
    "priceai_collection_status": "live"
   },
   "codex-credits": {
-   "snapshot_at": "2026-12-31T17:11:49+08:00",
+   "snapshot_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "sample_count": 103,
    "collection_status": "collected",
@@ -135,7 +135,7 @@
    "priceai_collection_status": "live"
   },
   "perplexity-pro": {
-   "snapshot_at": "2026-12-31T17:11:49+08:00",
+   "snapshot_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "sample_count": 38,
    "collection_status": "collected",
@@ -146,7 +146,7 @@
    "priceai_collection_status": "live"
   },
   "chatgpt-pro-100": {
-   "snapshot_at": "2026-12-31T17:11:49+08:00",
+   "snapshot_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "sample_count": 100,
    "collection_status": "collected",
@@ -157,7 +157,7 @@
    "priceai_collection_status": "live"
   },
   "chatgpt-pro-200": {
-   "snapshot_at": "2026-12-31T17:11:49+08:00",
+   "snapshot_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "sample_count": 105,
    "collection_status": "collected",
@@ -168,7 +168,7 @@
    "priceai_collection_status": "live"
   },
   "claude-max-5x": {
-   "snapshot_at": "2026-12-31T17:11:49+08:00",
+   "snapshot_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "sample_count": 99,
    "collection_status": "collected",
@@ -179,7 +179,7 @@
    "priceai_collection_status": "live"
   },
   "gemini-ultra-5x": {
-   "snapshot_at": "2026-12-31T17:11:49+08:00",
+   "snapshot_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "sample_count": 97,
    "collection_status": "collected",
@@ -189,7 +189,7 @@
    "priceai_collection_status": "live"
   },
   "gemini-ultra-20x": {
-   "snapshot_at": "2026-12-31T17:11:49+08:00",
+   "snapshot_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "sample_count": 87,
    "collection_status": "collected",
@@ -199,7 +199,7 @@
    "priceai_collection_status": "live"
   },
   "gemini-plus": {
-   "snapshot_at": "2026-12-31T17:11:49+08:00",
+   "snapshot_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "sample_count": 102,
    "collection_status": "collected",
@@ -212,65 +212,96 @@
  },
  "own_probe": {
   "source": "16688 public product page",
-  "checked_at": "2026-12-31T17:10:50+08:00",
+  "checked_at": "2026-12-31T17:17:24+08:00",
   "items": [
    {
     "sku": "G36650209",
-    "checked_at": "2026-12-31T17:10:52+08:00",
-    "status": "not_verified",
-    "reason": "ROBOTS_OR_BROWSER_UNAVAILABLE"
+    "checked_at": "2026-12-31T17:17:26+08:00",
+    "status": "checked",
+    "price": 128.0,
+    "stock": null,
+    "stock_label": "库存很多",
+    "payment_methods": [
+     "支付宝"
+    ],
+    "public_purchase_ready": false
    },
    {
     "sku": "G83576458",
-    "checked_at": "2026-12-31T17:10:52+08:00",
-    "status": "not_verified",
-    "reason": "ROBOTS_OR_BROWSER_UNAVAILABLE"
+    "checked_at": "2026-12-31T17:17:41+08:00",
+    "status": "checked",
+    "price": 117.0,
+    "stock": null,
+    "stock_label": "库存很多",
+    "payment_methods": [
+     "支付宝",
+     "微信支付"
+    ],
+    "public_purchase_ready": false
    },
    {
     "sku": "G92610770",
-    "checked_at": "2026-12-31T17:10:52+08:00",
+    "checked_at": "2026-12-31T17:17:48+08:00",
     "status": "not_verified",
-    "reason": "ROBOTS_OR_BROWSER_UNAVAILABLE"
+    "reason": "METADATA_NOT_VISIBLE"
    },
    {
     "sku": "G49405026",
-    "checked_at": "2026-12-31T17:10:52+08:00",
+    "checked_at": "2026-12-31T17:18:04+08:00",
     "status": "not_verified",
-    "reason": "ROBOTS_OR_BROWSER_UNAVAILABLE"
+    "reason": "METADATA_NOT_VISIBLE"
    },
    {
     "sku": "G19654044",
-    "checked_at": "2026-12-31T17:10:52+08:00",
-    "status": "not_verified",
-    "reason": "ROBOTS_OR_BROWSER_UNAVAILABLE"
+    "checked_at": "2026-12-31T17:18:19+08:00",
+    "status": "checked",
+    "price": 82.13,
+    "stock": null,
+    "stock_label": "库存待核实",
+    "payment_methods": [
+     "支付宝"
+    ],
+    "public_purchase_ready": false
    },
    {
     "sku": "G81283801",
-    "checked_at": "2026-12-31T17:10:52+08:00",
-    "status": "not_verified",
-    "reason": "ROBOTS_OR_BROWSER_UNAVAILABLE"
+    "checked_at": "2026-12-31T17:18:29+08:00",
+    "status": "checked",
+    "price": 63.75,
+    "stock": null,
+    "stock_label": "库存很多",
+    "payment_methods": [
+     "支付宝"
+    ],
+    "public_purchase_ready": false
    },
    {
     "sku": "G78356231",
-    "checked_at": "2026-12-31T17:10:52+08:00",
-    "status": "not_verified",
-    "reason": "ROBOTS_OR_BROWSER_UNAVAILABLE"
+    "checked_at": "2026-12-31T17:18:37+08:00",
+    "status": "checked",
+    "price": 153.36,
+    "stock": null,
+    "stock_label": "库存很多",
+    "payment_methods": [
+     "支付宝"
+    ],
+    "public_purchase_ready": false
    },
    {
     "sku": "G44681835",
-    "checked_at": "2026-12-31T17:10:52+08:00",
+    "checked_at": "2026-12-31T17:18:45+08:00",
     "status": "not_verified",
-    "reason": "ROBOTS_OR_BROWSER_UNAVAILABLE"
+    "reason": "PRICE_PANEL_NOT_VISIBLE"
    }
   ]
  },
  "own_probe_summary": {
   "total": 8,
-  "observed": 0,
-  "verified_price": 0,
+  "observed": 5,
+  "verified_price": 5,
   "purchase_ready": 0,
-  "not_verified": 8,
+  "not_verified": 3,
   "price_review": 0,
-  "collection_status": "unavailable"
+  "collection_status": "partial"
  }
 }

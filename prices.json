@@ -1,13 +1,13 @@
 {
   "meta": {
     "category": "ChatGPT Plus 代充",
-    "fetched_at": "2026-12-31T17:11:49+08:00",
+    "fetched_at": "2026-12-31T17:19:54+08:00",
     "tracker_date": "",
     "catalog_date": "2026-12-31",
     "sources": [
       "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
       "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条",
-      "独立站商家直爬快照 2026-12-31 17:10 Plus报价 11 条",
+      "独立站商家直爬快照 2026-12-31 17:19 Plus报价 11 条",
       "数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json"
     ],
     "cardnav_total_items": null,
@@ -100,7 +100,7 @@
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/9oiuif",
-      "refreshed": "2026-12-31T14:14:51+08:00"
+      "refreshed": "2026-12-31T17:11:21+08:00"
     },
     {
       "rank": 5,
@@ -132,7 +132,7 @@
       "platform": "自建站",
       "source": "cardnav",
       "url": "https://aizzx.me/item/84",
-      "refreshed": "2026-12-31T15:00:09+08:00"
+      "refreshed": "2026-12-31T17:12:55+08:00"
     },
     {
       "rank": 7,
@@ -148,7 +148,7 @@
       "platform": "自建站",
       "source": "cardnav",
       "url": "https://token6.us/item/51",
-      "refreshed": "2026-12-31T15:01:15+08:00"
+      "refreshed": "2026-12-31T17:14:01+08:00"
     },
     {
       "rank": 8,
@@ -158,13 +158,13 @@
       "variant": "ChatGPT 官方渠道-美国信用卡充值订阅",
       "price": 124.9,
       "currency": "CNY",
-      "stock": "23",
+      "stock": "18",
       "score": null,
       "score_type": "product",
       "platform": "自建站",
       "source": "cardnav",
       "url": "https://shitaistore.com/products/ChatGPT%20Plus",
-      "refreshed": "2026-12-31T11:00:40+08:00"
+      "refreshed": "2026-12-31T17:13:32+08:00"
     },
     {
       "rank": 9,
@@ -580,7 +580,7 @@
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/fcoa4p",
-      "refreshed": "2026-12-31T16:21:33+08:00"
+      "refreshed": "2026-12-31T17:12:50+08:00"
     },
     {
       "rank": 61,
@@ -958,13 +958,13 @@
       "variant": "Codex",
       "price": 110.0,
       "currency": "CNY",
-      "stock": "175",
+      "stock": "157",
       "score": null,
       "score_type": "product",
       "platform": "云猫寄售",
       "source": "cardnav",
       "url": "https://catfk.com/item/1zvtaq",
-      "refreshed": "2026-12-31T11:00:37+08:00"
+      "refreshed": "2026-12-31T17:13:27+08:00"
     },
     {
       "rank": 95,
@@ -1092,7 +1092,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://kw.yaoyao.chat/",
-      "refreshed": "2026-12-31T17:10:00+08:00"
+      "refreshed": "2026-12-31T17:19:00+08:00"
     },
     {
       "rank": null,
@@ -1108,7 +1108,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://pay2gpt.com/",
-      "refreshed": "2026-12-31T17:10:00+08:00"
+      "refreshed": "2026-12-31T17:19:00+08:00"
     },
     {
       "rank": null,
@@ -1124,7 +1124,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://getvip.pro/chatgpt-plus",
-      "refreshed": "2026-12-31T17:10:00+08:00"
+      "refreshed": "2026-12-31T17:19:00+08:00"
     },
     {
       "rank": null,
@@ -1140,7 +1140,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://pluskoala.com/",
-      "refreshed": "2026-12-31T17:10:00+08:00"
+      "refreshed": "2026-12-31T17:19:00+08:00"
     },
     {
       "rank": null,
@@ -1156,7 +1156,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://pluskoala.com/",
-      "refreshed": "2026-12-31T17:10:00+08:00"
+      "refreshed": "2026-12-31T17:19:00+08:00"
     },
     {
       "rank": null,
@@ -1172,7 +1172,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://oksub.net/",
-      "refreshed": "2026-12-31T17:10:00+08:00"
+      "refreshed": "2026-12-31T17:19:00+08:00"
     },
     {
       "rank": null,
@@ -1188,7 +1188,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://12gpt.com/",
-      "refreshed": "2026-12-31T17:10:00+08:00"
+      "refreshed": "2026-12-31T17:19:00+08:00"
     },
     {
       "rank": null,
@@ -1204,7 +1204,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://oachong.com/",
-      "refreshed": "2026-12-31T17:10:00+08:00"
+      "refreshed": "2026-12-31T17:19:00+08:00"
     },
     {
       "rank": null,
@@ -1220,7 +1220,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://cgptplus.com/",
-      "refreshed": "2026-12-31T17:10:00+08:00"
+      "refreshed": "2026-12-31T17:19:00+08:00"
     },
     {
       "rank": null,
@@ -1236,7 +1236,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://www.shichangstore.com/chatgpt-daichong/",
-      "refreshed": "2026-12-31T17:10:00+08:00"
+      "refreshed": "2026-12-31T17:19:00+08:00"
     },
     {
       "rank": null,
@@ -1252,7 +1252,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://czdy.codexplus.vip/",
-      "refreshed": "2026-12-31T17:10:00+08:00"
+      "refreshed": "2026-12-31T17:19:00+08:00"
     },
     {
       "rank": null,
@@ -1262,9 +1262,9 @@
       "variant": "直充",
       "price": 128.0,
       "currency": "CNY",
-      "stock": "",
+      "stock": "库存很多",
       "verified_live": false,
-      "stock_checked_at": "",
+      "stock_checked_at": "2026-12-31T17:17:26+08:00",
       "score": null,
       "score_type": "shop",
       "platform": "16688",

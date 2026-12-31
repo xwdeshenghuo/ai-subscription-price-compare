@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-31T17:11:49+08:00",
+ "fetched_at": "2026-12-31T17:19:54+08:00",
  "source": "CardNav（单品类失败时 PriceAI feed 兜底，见各品类 source）",
  "categories": {
   "claude-pro": {
@@ -14,7 +14,7 @@
     "independent": 2
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2026-12-31T17:11:49+08:00",
+   "fetched_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "crawled": 106,
    "count": 93,
@@ -79,7 +79,7 @@
      "min": 120.0,
      "max": 420.0,
      "median": 260.0,
-     "q1": 154.52,
+     "q1": 153.02,
      "q3": 329.0
     },
     "all": {
@@ -87,7 +87,7 @@
      "min": 120.0,
      "max": 420.0,
      "median": 255.0,
-     "q1": 158.0,
+     "q1": 153.36,
      "q3": 329.0
     }
    },
@@ -173,7 +173,7 @@
      "stock": "有货",
      "url": "https://token6.us/item/46",
      "source": "cardnav",
-     "refreshed": "2026-12-31T15:01:15+08:00",
+     "refreshed": "2026-12-31T17:14:01+08:00",
      "own": false
     },
     {
@@ -232,11 +232,11 @@
     "independent": 2
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2026-12-31T17:11:49+08:00",
+   "fetched_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "crawled": 107,
    "count": 82,
-   "shops": 80,
+   "shops": 81,
    "all": {
     "count": 82,
     "min": 20.0,
@@ -316,9 +316,9 @@
     "本人账号直充": 4
    },
    "platform_counts": {
-    "链动小铺": 36,
+    "链动小铺": 37,
     "自建站": 20,
-    "16688": 18,
+    "16688": 17,
     "卡密小店": 3,
     "云猫寄售": 2,
     "独立站": 2,
@@ -437,7 +437,7 @@
     "independent": 2
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2026-12-31T17:11:49+08:00",
+   "fetched_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "crawled": 107,
    "count": 106,
@@ -540,7 +540,7 @@
      "stock": "有货",
      "url": "https://ycy.baibaicat.site/item/152",
      "source": "cardnav",
-     "refreshed": "2026-12-31T17:01:13+08:00",
+     "refreshed": "2026-12-31T16:01:34+08:00",
      "own": false
     },
     {
@@ -568,7 +568,7 @@
      "stock": "99",
      "url": "https://wzyp.cn/item/vg8ek6",
      "source": "cardnav",
-     "refreshed": "2026-12-31T17:09:34+08:00",
+     "refreshed": "2026-12-31T16:10:24+08:00",
      "own": false
     },
     {
@@ -607,10 +607,10 @@
      "warranty": "1个月",
      "mode": "直充带质保",
      "platform": "云猫寄售",
-     "stock": "214",
+     "stock": "215",
      "url": "https://catfk.com/item/nkxh4f",
      "source": "cardnav",
-     "refreshed": "2026-12-31T17:00:26+08:00",
+     "refreshed": "2026-12-31T16:01:05+08:00",
      "own": false
     },
     {
@@ -624,7 +624,7 @@
      "stock": "14",
      "url": "https://www.16688.com.cn/goods/G95303332",
      "source": "cardnav",
-     "refreshed": "2026-12-31T17:02:48+08:00",
+     "refreshed": "2026-12-31T16:02:32+08:00",
      "own": false
     }
    ],
@@ -640,7 +640,7 @@
     "priceai": 5
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2026-12-31T17:11:49+08:00",
+   "fetched_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "crawled": 104,
    "count": 104,
@@ -840,7 +840,7 @@
      "stock": "77",
      "url": "https://catfk.com/item/hij0ij",
      "source": "cardnav",
-     "refreshed": "2026-12-31T17:00:26+08:00",
+     "refreshed": "2026-12-31T16:01:05+08:00",
      "own": false
     },
     {
@@ -868,7 +868,7 @@
      "stock": "19",
      "url": "https://www.16688.com.cn/goods/G99787481",
      "source": "cardnav",
-     "refreshed": "2026-12-31T17:02:48+08:00",
+     "refreshed": "2026-12-31T16:02:32+08:00",
      "own": false
     }
    ],
@@ -883,7 +883,7 @@
     "cardnav": 37
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2026-12-31T17:11:49+08:00",
+   "fetched_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "crawled": 56,
    "count": 37,
@@ -1038,7 +1038,7 @@
      "stock": "有货",
      "url": "https://www.16688.com.cn/goods/G41847519",
      "source": "cardnav",
-     "refreshed": "2026-12-31T11:03:48+08:00",
+     "refreshed": "2026-12-31T17:16:20+08:00",
      "own": false
     }
    ],
@@ -1054,7 +1054,7 @@
     "priceai": 4
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2026-12-31T17:11:49+08:00",
+   "fetched_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "crawled": 104,
    "count": 102,
@@ -1162,7 +1162,7 @@
     },
     {
      "shop": "Morimm",
-     "title": "ChatGPT GO  埃及区官方代充 同步官方售后 · 默认规格",
+     "title": "GPT GO  埃及区官方代充 同步官方售后 · 默认规格",
      "price": 27.0,
      "delivery": "待核实商品",
      "warranty": "未注明",
@@ -1171,7 +1171,7 @@
      "stock": "35",
      "url": "https://morimm.com/products/gpt-go",
      "source": "cardnav",
-     "refreshed": "2026-12-31T11:00:38+08:00",
+     "refreshed": "2026-12-31T17:13:29+08:00",
      "own": false
     },
     {
@@ -1199,7 +1199,7 @@
      "stock": "44",
      "url": "https://www.16688.com.cn/goods/G48331561",
      "source": "priceai",
-     "refreshed": "2026-12-31T16:33:20.074000+08:00",
+     "refreshed": "2026-12-31T17:08:15.355000+08:00",
      "own": false
     },
     {
@@ -1210,10 +1210,10 @@
      "warranty": "30天",
      "mode": "裸低价",
      "platform": "16688",
-     "stock": "401",
+     "stock": "400",
      "url": "https://www.16688.com.cn/goods/G84346912",
      "source": "priceai",
-     "refreshed": "2026-12-31T16:16:54.380000+08:00",
+     "refreshed": "2026-12-31T16:51:36.271000+08:00",
      "own": false
     },
     {
@@ -1299,7 +1299,7 @@
     "priceai": 3
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2026-12-31T17:11:49+08:00",
+   "fetched_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "crawled": 103,
    "count": 98,
@@ -1442,7 +1442,7 @@
      "stock": "38",
      "url": "https://98-xj.com/products/claude%20max20x",
      "source": "cardnav",
-     "refreshed": "2026-12-31T11:00:02+08:00",
+     "refreshed": "2026-12-31T17:12:52+08:00",
      "own": false
     },
     {
@@ -1528,7 +1528,7 @@
     "priceai": 4
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2026-12-31T17:11:49+08:00",
+   "fetched_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "crawled": 104,
    "count": 103,
@@ -1537,7 +1537,7 @@
     "count": 103,
     "min": 21.8,
     "max": 1471.5,
-    "median": 97.44
+    "median": 99.0
    },
    "direct": {
     "count": 0,
@@ -1561,7 +1561,7 @@
     "count": 103,
     "min": 21.8,
     "max": 1471.5,
-    "median": 97.44
+    "median": 99.0
    },
    "distribution": {
     "direct": {
@@ -1592,16 +1592,16 @@
      "count": 103,
      "min": 21.8,
      "max": 1471.5,
-     "median": 97.44,
-     "q1": 77.29,
+     "median": 99.0,
+     "q1": 77.65,
      "q3": 179.27
     },
     "all": {
      "count": 103,
      "min": 21.8,
      "max": 1471.5,
-     "median": 97.44,
-     "q1": 77.29,
+     "median": 99.0,
+     "q1": 77.65,
      "q3": 179.27
     }
    },
@@ -1672,21 +1672,21 @@
      "stock": "有货",
      "url": "https://shitaistore.com/products/Codex%20%E9%A2%9D%E5%BA%A6%E5%85%85%E5%80%BC",
      "source": "cardnav",
-     "refreshed": "2026-12-31T11:00:40+08:00",
+     "refreshed": "2026-12-31T17:13:32+08:00",
      "own": false
     },
     {
-     "shop": "麦当蟹AI",
-     "title": "【官方充值】Codex 150额度 充个人账号 非Api",
-     "price": 41.96,
+     "shop": "AI Token 甄选站",
+     "title": "【官方直充】Codex 额度充值 150点数(6美刀) | 非API | 直充自己账号 | 自助卡密",
+     "price": 42.82,
      "delivery": "额度包",
      "warranty": "未注明",
      "mode": "裸低价",
-     "platform": "16688",
-     "stock": "7",
-     "url": "https://www.16688.com.cn/goods/G64746874",
+     "platform": "链动小铺",
+     "stock": "2",
+     "url": "https://wzyp.cn/item/3vxt6q",
      "source": "cardnav",
-     "refreshed": "2026-12-31T11:04:48+08:00",
+     "refreshed": "2026-12-31T15:05:33+08:00",
      "own": false
     }
    ],
@@ -1702,7 +1702,7 @@
     "priceai": 1
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2026-12-31T17:11:49+08:00",
+   "fetched_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "crawled": 39,
    "count": 38,
@@ -1874,7 +1874,7 @@
     "priceai": 2
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2026-12-31T17:11:49+08:00",
+   "fetched_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "crawled": 102,
    "count": 100,
@@ -2118,7 +2118,7 @@
     "priceai": 5
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2026-12-31T17:11:49+08:00",
+   "fetched_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "crawled": 105,
    "count": 105,
@@ -2289,10 +2289,10 @@
      "warranty": "有质保，期限未明",
      "mode": "裸低价",
      "platform": "16688",
-     "stock": "88",
+     "stock": "87",
      "url": "https://www.16688.com.cn/goods/G85189930",
      "source": "cardnav",
-     "refreshed": "2026-12-31T11:02:55+08:00",
+     "refreshed": "2026-12-31T17:14:35+08:00",
      "own": false
     },
     {
@@ -2364,7 +2364,7 @@
     "priceai": 4
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2026-12-31T17:11:49+08:00",
+   "fetched_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "crawled": 103,
    "count": 99,
@@ -2607,7 +2607,7 @@
     "cardnav": 97
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2026-12-31T17:11:49+08:00",
+   "fetched_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "crawled": 105,
    "count": 97,
@@ -2616,7 +2616,7 @@
     "count": 97,
     "min": 430.0,
     "max": 977.5,
-    "median": 693.0
+    "median": 691.02
    },
    "direct": {
     "count": 12,
@@ -2631,10 +2631,10 @@
     "median": 670.0
    },
    "finished": {
-    "count": 17,
+    "count": 18,
     "min": 588.0,
     "max": 977.5,
-    "median": 651.9
+    "median": 635.95
    },
    "bare": {
     "count": 85,
@@ -2660,33 +2660,33 @@
      "q3": 694.5
     },
     "finished": {
-     "count": 17,
+     "count": 18,
      "min": 588.0,
      "max": 977.5,
-     "median": 651.9,
-     "q1": 615.0,
-     "q3": 765.0
+     "median": 635.95,
+     "q1": 603.75,
+     "q3": 760.0
     },
     "bare": {
      "count": 85,
      "min": 430.0,
      "max": 977.5,
      "median": 700.0,
-     "q1": 660.0,
+     "q1": 658.0,
      "q3": 748.0
     },
     "all": {
      "count": 97,
      "min": 430.0,
      "max": 977.5,
-     "median": 693.0,
-     "q1": 651.9,
-     "q3": 745.0
+     "median": 691.02,
+     "q1": 650.0,
+     "q3": 744.0
     }
    },
    "delivery_counts": {
-    "待核实商品": 63,
-    "成品账号": 17,
+    "待核实商品": 62,
+    "成品账号": 18,
     "本人账号直充": 14,
     "共享账号": 3
    },
@@ -2850,7 +2850,7 @@
     "cardnav": 87
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2026-12-31T17:11:49+08:00",
+   "fetched_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "crawled": 105,
    "count": 87,
@@ -2862,56 +2862,56 @@
     "median": 1400.0
    },
    "direct": {
-    "count": 10,
+    "count": 9,
     "min": 1340.0,
     "max": 1539.0,
-    "median": 1395.0
+    "median": 1400.0
    },
    "direct_by_shop": {
-    "shops": 10,
+    "shops": 9,
     "min": 1340.0,
     "max": 1539.0,
-    "median": 1395.0
+    "median": 1400.0
    },
    "finished": {
-    "count": 19,
+    "count": 18,
     "min": 799.0,
     "max": 1595.0,
-    "median": 1375.0
+    "median": 1387.5
    },
    "bare": {
-    "count": 77,
+    "count": 78,
     "min": 799.0,
     "max": 1621.8,
     "median": 1400.0
    },
    "distribution": {
     "direct": {
-     "count": 10,
+     "count": 9,
      "min": 1340.0,
      "max": 1539.0,
-     "median": 1395.0,
-     "q1": 1365.0,
-     "q3": 1438.4
+     "median": 1400.0,
+     "q1": 1380.0,
+     "q3": 1440.0
     },
     "direct_by_shop": {
-     "shops": 10,
+     "shops": 9,
      "min": 1340.0,
      "max": 1539.0,
-     "median": 1395.0,
-     "q1": 1365.0,
-     "q3": 1438.4
+     "median": 1400.0,
+     "q1": 1380.0,
+     "q3": 1440.0
     },
     "finished": {
-     "count": 19,
+     "count": 18,
      "min": 799.0,
      "max": 1595.0,
-     "median": 1375.0,
+     "median": 1387.5,
      "q1": 935.0,
      "q3": 1480.0
     },
     "bare": {
-     "count": 77,
+     "count": 78,
      "min": 799.0,
      "max": 1621.8,
      "median": 1400.0,
@@ -2923,20 +2923,20 @@
      "min": 799.0,
      "max": 1621.8,
      "median": 1400.0,
-     "q1": 1315.0,
-     "q3": 1455.0
+     "q1": 1305.0,
+     "q3": 1470.0
     }
    },
    "delivery_counts": {
-    "成品账号": 19,
-    "待核实商品": 44,
-    "本人账号直充": 16,
+    "成品账号": 18,
+    "待核实商品": 46,
+    "本人账号直充": 15,
     "共享账号": 8
    },
    "platform_counts": {
     "链动小铺": 45,
-    "自建站": 18,
-    "16688": 11,
+    "自建站": 20,
+    "16688": 9,
     "云猫寄售": 8,
     "卡密小店": 5
    },
@@ -2966,7 +2966,7 @@
      "stock": "51",
      "url": "https://www.tonepayai.com/products/Gemini%20ultra",
      "source": "cardnav",
-     "refreshed": "2026-12-31T11:01:06+08:00",
+     "refreshed": "2026-12-31T17:13:56+08:00",
      "own": false
     },
     {
@@ -3026,20 +3026,6 @@
      "own": false
     },
     {
-     "shop": "安安",
-     "title": "Gemini ultra 20x ios渠道正规充值 【质保订阅30天 】月卡独享 不包封号 充值自己账号 ，稳定源头，售后无忧#0027.",
-     "price": 1344.0,
-     "delivery": "本人账号直充",
-     "warranty": "30天",
-     "mode": "直充带质保",
-     "platform": "16688",
-     "stock": "有货",
-     "url": "https://www.16688.com.cn/goods/G36605984",
-     "source": "cardnav",
-     "refreshed": "2026-12-31T11:04:32+08:00",
-     "own": false
-    },
-    {
      "shop": "趣享AI小铺",
      "title": "【iOS渠道】Gemini Google AI Ultra 20x 200刀 月卡直充到你号！【质保订阅30日】 · 【官网渠道】质保订阅",
      "price": 1360.0,
@@ -3080,6 +3066,20 @@
      "source": "cardnav",
      "refreshed": "2026-12-31T14:17:14+08:00",
      "own": false
+    },
+    {
+     "shop": "AI gogo渠道 （招代理对接马：gogo）",
+     "title": "Gemini Google Ultra 20x 直充到号【质保订阅30天】iOS渠道",
+     "price": 1400.0,
+     "delivery": "本人账号直充",
+     "warranty": "30天",
+     "mode": "直充带质保",
+     "platform": "链动小铺",
+     "stock": "1",
+     "url": "https://wzyp.cn/item/lp6v47",
+     "source": "cardnav",
+     "refreshed": "2026-12-31T12:10:14+08:00",
+     "own": false
     }
    ],
    "collection_status": "collected"
@@ -3094,7 +3094,7 @@
     "cardnav": 100
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2026-12-31T17:11:49+08:00",
+   "fetched_at": "2026-12-31T17:19:54+08:00",
    "freshness": "recent",
    "crawled": 105,
    "count": 102,
@@ -3159,7 +3159,7 @@
      "min": 10.18,
      "max": 580.0,
      "median": 35.0,
-     "q1": 20.85,
+     "q1": 21.0,
      "q3": 49.0
     },
     "all": {
@@ -3167,7 +3167,7 @@
      "min": 10.18,
      "max": 580.0,
      "median": 35.0,
-     "q1": 21.0,
+     "q1": 21.11,
      "q3": 48.75
     }
    },

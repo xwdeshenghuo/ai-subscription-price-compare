@@ -20,7 +20,7 @@
     "warranty_label": "30天",
     "coverage": "开通后 30 天内保障订阅；账号封号、违规等情形不在保障内。具体处理方式以下单页商品说明为准。",
     "limits": "具体适用条件、退款与开票规则以下单页商品说明为准，下单前请逐项核对。",
-    "stock_label": "库存待核实",
+    "stock_label": "库存很多",
     "highlights": [
      "充到自己的账号，不是成品号、不是共享号",
      "自动发货，付款后卡密自助充值，需提交 Session JSON，不用密码或验证码，介意勿下单",
@@ -29,13 +29,15 @@
     "delivery_label": "卡密自助兑换",
     "compensation": "保掉订阅30天·封号不保",
     "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-    "stock_checked_at": "2026-12-31T16:09:05+08:00",
-    "payment_methods": [],
-    "payment_checked_at": "2026-12-31T16:09:05+08:00",
-    "stock_check_failed": true,
-    "payment_check_failed": true,
+    "stock_checked_at": "2026-12-31T17:17:26+08:00",
+    "payment_methods": [
+     "支付宝"
+    ],
+    "payment_checked_at": "2026-12-31T17:17:26+08:00",
+    "stock_check_failed": false,
+    "payment_check_failed": false,
     "public_purchase_ready": false,
-    "stock_state": "unknown"
+    "stock_state": "in"
    },
    {
     "name": "Gemini Google AI Pro",
@@ -49,17 +51,20 @@
     "warranty_label": "30天",
     "coverage": "保障订阅 30 天。因账号已有订阅导致未到账、账号封禁均不在保障范围内。",
     "limits": "商品页未列明补开或退款方式，请在订单中核对处理规则。",
-    "stock_label": "库存待核实",
+    "stock_label": "库存很多",
     "delivery_label": "本人账号直充",
     "compensation": "保掉订阅30天·封号不保",
     "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-    "stock_checked_at": "2026-12-31T16:09:14+08:00",
-    "payment_methods": [],
-    "payment_checked_at": "2026-12-31T16:09:14+08:00",
-    "stock_check_failed": true,
-    "payment_check_failed": true,
+    "stock_checked_at": "2026-12-31T17:17:41+08:00",
+    "payment_methods": [
+     "支付宝",
+     "微信支付"
+    ],
+    "payment_checked_at": "2026-12-31T17:17:41+08:00",
+    "stock_check_failed": false,
+    "payment_check_failed": false,
     "public_purchase_ready": false,
-    "stock_state": "unknown"
+    "stock_state": "in"
    },
    {
     "name": "YouTube Premium",
@@ -136,11 +141,13 @@
     "delivery_label": "额度包",
     "compensation": "未知",
     "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-    "stock_checked_at": "2026-12-31T16:09:43+08:00",
-    "payment_methods": [],
-    "payment_checked_at": "2026-12-31T16:09:43+08:00",
-    "stock_check_failed": true,
-    "payment_check_failed": true,
+    "stock_checked_at": "2026-12-31T17:18:19+08:00",
+    "payment_methods": [
+     "支付宝"
+    ],
+    "payment_checked_at": "2026-12-31T17:18:19+08:00",
+    "stock_check_failed": false,
+    "payment_check_failed": false,
     "public_purchase_ready": false,
     "stock_state": "unknown"
    },
@@ -156,7 +163,7 @@
     "warranty_label": "30天",
     "coverage": "保障 30 天内订阅提前失效，账号封禁不在保障范围内。",
     "limits": "商品页未明确补开或退款方式，请在订单中核对处理规则。",
-    "stock_label": "库存待核实",
+    "stock_label": "库存很多",
     "highlights": [
      "卡付充值，带官方账单，可在「设置 → 账单」查看",
      "30 天质保掉订阅"
@@ -164,13 +171,15 @@
     "delivery_label": "卡密自助兑换",
     "compensation": "保掉订阅30天·封号不保",
     "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-    "stock_checked_at": "2026-12-31T16:09:51+08:00",
-    "payment_methods": [],
-    "payment_checked_at": "2026-12-31T16:09:51+08:00",
-    "stock_check_failed": true,
-    "payment_check_failed": true,
+    "stock_checked_at": "2026-12-31T17:18:29+08:00",
+    "payment_methods": [
+     "支付宝"
+    ],
+    "payment_checked_at": "2026-12-31T17:18:29+08:00",
+    "stock_check_failed": false,
+    "payment_check_failed": false,
     "public_purchase_ready": false,
-    "stock_state": "unknown"
+    "stock_state": "in"
    },
    {
     "name": "Claude Pro",
@@ -185,7 +194,7 @@
     "coverage": "掉订优先补订。无法补订时，按剩余天数扣除 25% 手续费后退款，不含平台支付手续费。封号不保。",
     "limits": "未注明固定保障天数。另行申请官方原路退款时，店铺收到退款后扣除 25% 再转退。",
     "usage_note": "充值成功后先在 Claude 网页版（claude.ai）正常聊天使用几天，再用 Claude Code（包括 Claude 桌面版和手机 app）。店铺说明：刚充值就使用 Claude Code 或桌面版会被官方风控封号，封号不在质保范围。",
-    "stock_label": "库存待核实",
+    "stock_label": "库存很多",
     "highlights": [
      "纯正官方订阅充值兑换，非违规低价号，无需提供账号密码",
      "24 小时自动化兑换系统，订单详情页即可实时获取",
@@ -195,13 +204,15 @@
     "delivery_label": "卡密自助兑换",
     "compensation": "掉订优先补订，无法补订按剩余天数扣25%手续费退款·封号不保",
     "fee_note": "退款扣25%手续费，不含平台支付手续费",
-    "stock_checked_at": "2026-12-31T16:09:57+08:00",
-    "payment_methods": [],
-    "payment_checked_at": "2026-12-31T16:09:57+08:00",
-    "stock_check_failed": true,
-    "payment_check_failed": true,
+    "stock_checked_at": "2026-12-31T17:18:37+08:00",
+    "payment_methods": [
+     "支付宝"
+    ],
+    "payment_checked_at": "2026-12-31T17:18:37+08:00",
+    "stock_check_failed": false,
+    "payment_check_failed": false,
     "public_purchase_ready": false,
-    "stock_state": "unknown"
+    "stock_state": "in"
    },
    {
     "name": "Grok Premium CDK",
