@@ -179,7 +179,7 @@
  },
  "chatgpt_plus_market": {
   "direct_warranty_count": 8,
-  "direct_warranty_median_cny": 126.45,
+  "direct_warranty_median_cny": 118.45,
   "direct_warranty_range_cny": [
    107.0,
    150.0
@@ -192,7 +192,7 @@
    "name": "ChatGPT Plus",
    "platform": "chatgpt",
    "official_anchor": "官方 $20/月",
-   "market": "直充带质保 8 条，中位价 ¥126.45，区间 ¥107–150",
+   "market": "直充带质保 8 条，中位价 ¥118.45，区间 ¥107–150",
    "own_price_cny": 128,
    "standard_answer": "本人账号直充，卡密自助兑换须提交 Session JSON，30 天订阅保障。价格及库存以下单时为准。",
    "url": "https://shukaplanet.com/products/chatgpt-plus/",
