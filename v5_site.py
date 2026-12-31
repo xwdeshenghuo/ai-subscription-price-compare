@@ -217,7 +217,7 @@ def delivery_brief(item):
     return f'''<div class="delivery-brief">
     <div><strong>交付方式</strong><span>{esc(item["fulfillment"])}</span></div>
     <div><strong>售后范围</strong><span>{esc(item["warranty"])}订阅保障，封号及违规除外</span></div>
-    <p>Session JSON 可能包含登录凭据，请勿向第三方提供。</p>
+    <p>本站自营：充到你自己的账号，不是成品号、不是共享号。付款后自动发卡密，自助充值需粘贴一段登录凭证（Session JSON），不用密码和验证码，介意交凭证请勿下单；售后由数卡星球直接受理，质保30天，封号不在保障内。Session JSON 属敏感凭证，只在充值页提交，请勿向第三方提供。</p>
     <nav aria-label="交付与售后"><a href="#how-to-buy">适用条件</a><a href="/databases/fulfillment/">查看履约记录</a><a href="/support/#terms">退款与售后</a></nav>
     </div>'''
 
