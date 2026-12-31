@@ -7,7 +7,7 @@ import math
 import re
 import statistics
 import unicodedata
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -217,12 +217,42 @@ def load_categories(root=None):
     if not path.is_file():
         return {}
     try:
-        return read(path).get("categories", {})
+        from offer_freshness import freshness
+        categories = read(path).get("categories", {})
+        return {pid: {**c, "freshness": freshness(c.get("fetched_at"))} for pid,c in categories.items()}
     except Exception:
         return {}
 
 
-def _catalog(own):
+def stock_reference_day(asof=None):
+    today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
+    return max(today, (asof or today)[:10])
+
+
+def catalog_stock(row, day):
+    """Only same-day observations qualify as currently in stock; no quantity guesses."""
+    from build_static import parse_stock
+    checked = row.get("stock_checked_at") or ""
+    if checked[:10] != day[:10]:
+        return "unknown", "库存待核实", None
+    n = row.get("stock")
+    if n is not None:
+        if type(n) is not int or n < 0:
+            raise ValueError("自营库存数量无效")
+        return ("in", f"余 {n} 件", n) if n else ("out", "缺货", 0)
+    state, label = parse_stock(row.get("stock_label"))
+    return state, label if state != "unknown" else "库存待核实", None
+
+
+def catalog_payment(row, day):
+    if (row.get("payment_checked_at") or "")[:10] != day[:10]:
+        return []
+    methods = row.get("payment_methods")
+    return list(dict.fromkeys(m for m in methods if isinstance(m,str) and m in ("支付宝", "微信支付"))) if isinstance(methods,list) else []
+
+
+def _catalog(own, day=None):
+    day = day or stock_reference_day()
     by_name = {row["name"]: row for row in own["products"]}
     products, indexed = [], {}
     definitions = [(p[0], p[1], p[5]) for p in PRODUCTS]
@@ -239,9 +269,8 @@ def _catalog(own):
     for key, name, own_name in definitions:
         brand, official, category = BRANDS[key]
         r = by_name.get(own_name, {})
-        n = r.get("stock")
+        state, stock, n = catalog_stock(r, day) if r else ("unknown", "未上架", None)
         conditions = r.get("note", "暂无自营报价，适用条件以官方页面为准")
-        stock = (r.get("stock_label", "以商品页为准") if n is None else "缺货" if not n else f"余 {n} 件") if r else "未上架"
         p = dict(id=key, name=name, brand=brand, official_url=official,
                  official_price=GEO_OFFICIAL.get(key, [None])[0],
                  price=r.get("price"), period="250 额度" if key == "codex-credits" else "月",
@@ -253,7 +282,9 @@ def _catalog(own):
                  delivery_label=r.get("delivery_label","未知"), compensation=r.get("compensation","未知"),
                  fee_note=r.get("fee_note","实付口径未明，以下单页为准"),
                  highlights=[h for h in r.get("highlights",[]) if isinstance(h,str) and h.strip()],
-                 conditions=conditions, stock=stock, stock_count=n, shop=own["shop"] if r else "",
+                 conditions=conditions, stock=stock, stock_count=n, stock_state=state,
+                 stock_checked_at=r.get("stock_checked_at") or r.get("updated", ""),
+                 payment_methods=catalog_payment(r, day), payment_checked_at=r.get("payment_checked_at", ""), shop=own["shop"] if r else "",
                  url=r.get("url", ""), source="数卡星球自营" if r else "站内参考",
                  collected_at=r.get("updated",own["updated"]) if r else "", verification="站内台账" if r else "待核实",
                  authorization=OWN_AUTH if r else "暂无自营商品", authorized=False, verified=False)
@@ -266,10 +297,12 @@ def _catalog(own):
 
 def _quote(row, asof):
     from build_static import parse_stock
+    from offer_freshness import freshness
     own = row.get("source") == "tracker"
     return {**row, **classify(row), "own": own, "product_id": row.get("product_id") or "chatgpt-plus",
-            "collected_at": row.get("refreshed") if own else asof,
-            "stock_text": parse_stock(str(row.get("stock") or ""))[1]}
+            "collected_at": row.get("refreshed") or asof,
+            "freshness": freshness(row.get("refreshed") or asof),
+            "stock_text": parse_stock(row.get("stock"))[1] if freshness(row.get("refreshed") or asof) == "recent" else "库存待核实"}
 
 
 def load(data=None, kept=None):
@@ -282,14 +315,25 @@ def load(data=None, kept=None):
     if kept is None:
         kept = whitelist_filter(data["items"], asof[:10])[0]
     own_data = read(BASE / "own_products.json")
-    products, own = _catalog(own_data)
+    products, own = _catalog(own_data, stock_reference_day(asof))
     quotes = sorted((_quote(it, asof) for it in kept), key=lambda q:q["price"])
     plus = next(p for p in products if p["id"] == "chatgpt-plus")
     for q in quotes:
         if q["own"] and q["platform"] == "16688":
-            q["url"] = plus["url"]
+            if q["url"] != plus["url"] or q["price"] != plus["price"]:
+                raise ValueError("ChatGPT Plus 自营清单与采集台账的商品链接或报价冲突")
+            q.update(stock_text=plus["stock"], stock_state=plus["stock_state"],
+                     stock_checked_at=plus["stock_checked_at"], collected_at=plus["collected_at"])
+    # Public catalog views share the same effective state, without rewriting source observations.
+    public_own = {**own_data, "products": []}
+    by_url = {p["url"]: p for p in own}
+    for row in own_data["products"]:
+        p = by_url[row["url"]]
+        public_own["products"].append({**row, "stock": p["stock_count"], "stock_label": p["stock"],
+                                       "stock_state": p["stock_state"], "stock_checked_at": p["stock_checked_at"],
+                                       "payment_methods": p["payment_methods"]})
     market = dict(products=products, own=own, quotes=quotes, asof=asof, raw=data,
-                  own_data=own_data, summary=summarize(q for q in quotes if q["direct"]))
+                  own_data=public_own, summary=summarize(q for q in quotes if q["direct"]))
     _check(market)
     return market
 
@@ -309,6 +353,8 @@ def _check(m):
         if not _valid_price(p["price"]):
             errors.append(f"{p['id']} 自营报价无效")
         n = p["stock_count"]
+        if p["stock_state"] == "unknown" and n is not None:
+            errors.append(f"{p['id']} 未核实库存却含数量")
         if n is not None and (type(n) is not int or n < 0):
             errors.append(f"{p['id']} 库存无效")
     seen = {}
@@ -323,6 +369,11 @@ def _check(m):
             if key in seen and seen[key] != q["price"]:
                 errors.append(f"同一商品出现不同报价 {key[0]}")
             seen[key] = q["price"]
+    plus = own.get("chatgpt-plus")
+    for q in m["quotes"]:
+        if q["own"] and q["platform"] == "16688" and (not plus or
+                (q["price"], q["url"], q["stock_text"]) != (plus["price"], plus["url"], plus["stock"])):
+            errors.append("ChatGPT Plus 自营与比价展示数据冲突")
     for item in m["own"] + m["quotes"] + m["raw"]["items"]:
         link = urlsplit(item.get("url") or "")
         if link.scheme not in ("https", "http") or not link.hostname or link.username:
@@ -399,6 +450,11 @@ def export(market, root=BASE):
     rows = [{**q, **classify(q),
              "included": (q["shop"], q["title"], q["price"], q.get("rank")) in shown}
             for q in raw["items"]]
+    plus = next(p for p in market["own"] if p["id"] == "chatgpt-plus")
+    for row in rows:
+        if row.get("source") == "tracker" and row.get("platform") == "16688":
+            row.update(stock=plus["stock"], stock_state=plus["stock_state"],
+                       stock_checked_at=plus["stock_checked_at"])
     _write_json(api / "prices.json", {"source": "数卡星球 https://shukaplanet.com",
                 "meta": {**raw["meta"], "displayed": len(market["quotes"])}, "items": rows})
     data_dir = root / "data"
@@ -474,6 +530,11 @@ def validate(market, root=BASE):
         if tiers != [(q["name"], q["price"]) for q in own["products"]]:
             errors.append("data/own_prices.csv 与自营清单不一致")
     items = read(root / "api" / "prices.json")["items"]
+    plus = next(p for p in market["own"] if p["id"] == "chatgpt-plus")
+    for row in items:
+        if row.get("source") == "tracker" and row.get("platform") == "16688":
+            if (row["price"], row["url"], row["stock"]) != (plus["price"], plus["url"], plus["stock"]):
+                errors.append("api/prices.json 自营数据不一致")
     if summarize(q for q in items if q["included"] and q["direct"]) != market["summary"]:
         errors.append("api/prices.json 与当日同类中位价不一致")
     latest = root / "api" / "latest.json"

@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 import v5_data
-from v5_site import money,path,store_link,median_note,conflict,esc
+from v5_site import money,path,store_link,median_note,conflict,esc,buyable
 
 ROOT=Path(__file__).resolve().parents[1]
 def doc(url):
@@ -53,14 +53,15 @@ class PublicPages(unittest.TestCase):
             self.assertFalse(store_link({**p,**values}))
         # A link may offer a purchase only while the listing was seen in stock, does not ask for
         # the buyer's password and agrees with the latest shop price.
-        self.assertIn('购买',store_link(p))
-        self.assertIn('购买',store_link(p,True))
+        self.assertEqual('购买' in store_link(p),buyable(p))
+        self.assertEqual('购买' in store_link(p,True),buyable(p))
         for values in ({'credentials_required':True},{'stock':'以商品页为准'}):
             link=store_link({**p,**values})
             self.assertTrue(link)
             self.assertNotIn('购买',link)
         for x in self.m['own']:
-            unseen=not x['stock'] or x['stock'].startswith(('缺','无货','以商品页'))
+            from build_static import parse_stock
+            unseen=parse_stock(x['stock'])[0]!='in'
             blocked=x['credentials_required'] or conflict(x) or unseen
             self.assertEqual('购买' in store_link(x),bool(store_link(x)) and not blocked)
 
@@ -85,7 +86,7 @@ class PublicPages(unittest.TestCase):
             self.assertTrue(all(price>=prices[own_at] for price in prices[own_at+1:]))
             own_row=body.split('<tr')[1:][own_at].split('</tr>',1)[0]
             self.assertIn('本站自营',own_row)
-            self.assertIn('&quot;offer&quot;:true',own_row)
+            self.assertIn('&quot;offer&quot;:'+str(buyable(plus)).lower(),own_row)
         # Only the own shop sees this site as the referrer; other external links stay unlisted.
         official=next(x for x in self.m['products'] if x['id']=='chatgpt-plus')['official_url']
         page=doc('/products/chatgpt-plus/')
@@ -105,7 +106,7 @@ class PublicPages(unittest.TestCase):
         self.assertIn('class="btn primary shop-cta"',doc('/posts/'))
         for key in ('chatgpt-plus','claude-pro','gemini-pro'):
             item=next(x for x in self.m['own'] if x['id']==key)
-            self.assertIn(item['url'],footer)
+            self.assertEqual(item['url'] in footer,buyable(item))
         self.assertIn('/tools/renewal-reminder/',footer)
         # Bar, shop button, reminder button and menu do not fit below 390 px: the menu lists the tools.
         nav=doc('/posts/').split('<nav aria-label="主导航"',1)[1].split('</nav>',1)[0]
@@ -148,12 +149,13 @@ class PublicPages(unittest.TestCase):
             self.assertTrue(rows)
             for flag,quote in rows:
                 stock=json.loads(quote.replace('&quot;','"'))['stock_text']
-                expected=stock in ('有货','现货','充足','库存很多') or bool(re.fullmatch(r'余\s*[1-9]\d*',stock))
+                from build_static import parse_stock
+                expected=parse_stock(stock)[0]=='in'
                 self.assertEqual(flag,'1' if expected else '0',(u,stock))
         home=doc('/')
         dock=home.split('class="phone-dock"',1)[1].split('</div>',1)[0]
         self.assertIn('/goods/G36650209',dock)
-        self.assertIn('去 16688 购买',dock)
+        self.assertIn('去 16688 购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',dock)
 
     def test_own_on_reading_pages(self):
         """Guide, tool and English pages carry the listing for their topic; service pages do not sell."""
@@ -163,7 +165,7 @@ class PublicPages(unittest.TestCase):
                 self.assertIn('class="own-strip"',main)
                 self.assertIn('class="own-offer"',main)
                 self.assertIn('/goods/G36650209',main)
-                self.assertIn('去 16688 购买',main)
+                self.assertIn('去 16688 购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',main)
         self.assertIn('Shuka Planet store',doc('/en/card-declined/'))
         self.assertNotIn('class="own-offer"',doc('/api/schema/').split('<main',1)[1])
         for u in ('/support/','/api/schema/'):
@@ -207,7 +209,7 @@ class PublicPages(unittest.TestCase):
             main=text.split('<main',1)[1].split('</main>',1)[0]
             with self.subTest(u=u):
                 self.assertIn('class="own-strip"',main)
-                self.assertIn('去 16688 购买',main)
+                self.assertIn('去 16688 购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',main)
                 self.assertIn('"@type":"FAQPage"',text)
                 self.assertIn('常见问题</h2>',main)
         # The prices in the text are the ledger's, not numbers typed into the page.

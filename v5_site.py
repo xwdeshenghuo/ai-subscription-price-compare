@@ -169,7 +169,7 @@ CHECKS=json.loads((HERE/'data/shop-checks.json').read_text(encoding='utf8'))
 def conflict(p):
     checks=CHECKS
     seen=checks['observations'].get(p['id'])
-    if seen is None or p['collected_at']!=checks['ledger'] or seen==p['price']:
+    if seen is None or p['collected_at'][:10]>checks['checked'] or seen==p['price']:
         return ''
     return f'<span class="conflict">{checks["checked"]} 店铺展示 {money(seen)}，与本站报价不同，以店铺展示价为准。</span>'
 
@@ -177,19 +177,19 @@ def product_tile(p):
     return f'''<a href="{path(p)}" data-product="{p['id']}" data-event="own_product_view" data-channel="own" class="product-tile">
        <div class="named">{logo(p['id'])}<h3>{esc(p["name"])}</h3>{icon("ChevronRight")}</div>
        <div class="tile-price">{money(p["price"])} <small>/ {esc(p["period"])}</small></div>
-       <p>{esc(p["conditions"]).replace(",","，")}{conflict(p)}</p></a>'''
+       <p>{esc(p["conditions"]).replace(",","，")} · {esc(p["stock"])} · 核价 {esc(p["collected_at"][:10])}{conflict(p)}</p></a>'''
 
 def hot_list(m):
     items={p['id']:p for p in m['own']}
     # Homepage picks: listings that do not ask for the buyer's password (see buyable).
     picks=[p for pid in ('claude-pro','gemini-pro','grok-plus','chatgpt-go','grok-premium','codex-credits')
-           if (p:=items.get(pid)) and buyable(p)][:4]
+           if (p:=items.get(pid)) and listed_link(p) and not p['credentials_required']][:4]
     rows=''.join(f'''<a href="{path(p)}" class="hot-row" data-event="own_product_view" data-product="{p['id']}" data-channel="own">
        {logo(p['id'])}<strong>{esc(p['name'])}</strong>
-       <b>{money(p['price'])}</b><small>/ {esc(p['period'])}</small>{icon('ChevronRight')}</a>'''
+       <b>{money(p['price'])}</b><small>/ {esc(p['period'])} · {esc(p['stock'])} · {esc(p['collected_at'][:10])}</small>{icon('ChevronRight')}</a>'''
        for p in picks)
     return f'''<section class="paper hot">{section("热门订阅","全部商品","/products/")}
-      {rows}<p class="source-line">自营售价 · 逐件核价至 {own_checked(m)}　{"部分价格有差异，见详情" if any(conflict(p) for p in m["own"]) else "以商品页为准"}</p></section>'''
+      {rows}<p class="source-line">自营售价 · 各商品标注核价日期　{"部分价格有差异，见详情" if any(conflict(p) for p in m["own"]) else "以商品页为准"}</p></section>'''
 
 def price_header():
     return f'''<a href="/products/chatgpt-plus/" class="named">{logo(PLUS)}<h2>ChatGPT Plus</h2>{icon('ArrowUpRight')}</a>'''
@@ -275,8 +275,9 @@ def comp(m,all_products=True):
         stock=q['stock_text']
         # In-stock labels include numeric remainders (余 N) and the own 库存很多;
         # matching only the literal 有货 hid 66/78 rows (incl. the own row) behind 仅看有货.
-        in_stock=stock in ('有货','现货','充足','库存很多') or bool(re.fullmatch(r'余\s*[1-9]\d*',stock))
-        source='数卡星球' if q['own'] else 'CardNav'
+        from build_static import parse_stock
+        in_stock=parse_stock(stock)[0]=="in"
+        source='数卡星球' if q['own'] else {'cardnav':'CardNav','priceai':'PriceAI','independent':'独立站','shop_listing':'店铺清单'}.get(q.get('source'),'来源未明')
         details={k:q.get(k,'') for k in ('shop','title','warranty','stock_text','url','platform','collected_at','delivery','delivery_label','compensation','fee_note','risk','authorization','own','merchant_id','price','product_id','mode','verification')}
         details["position"]=position
         # The dialog offers the shop link as a purchase only while the listing may be bought.
@@ -317,24 +318,24 @@ def trust_section(m):
     on the homepage; ours only showed data). Real facts only: no invented reviews,
     refund handled per listing terms, real records live in the fulfillment database."""
     own=next((p for p in m['products'] if p['id']==PLUS),None)
-    price=money(own['price']) if own and own['price'] is not None else '¥128'
+    price=money(own['price']) if own and own['price'] is not None else '暂无核价'
     buy=store_link(own,True,with_price=True) if own else ''
     return f'''<section class="block" id="how-to-buy">
-    {section('第一次买？三步就够','自营售后与退款说明','/support/#terms','不用海外卡，支付宝/微信就能付')}
+    {section('第一次买？三步就够','自营售后与退款说明','/support/#terms','支付方式以 16688 当时显示为准')}
     <div class="paper grid-box" style="padding:20px 22px;line-height:1.8">
       <p style="margin:0 0 10px"><strong>1. 先确认账号能充。</strong>用你自己的 ChatGPT 账号，要是免费版、当前没有会员在生效。已经有会员的先别买，Plus 不能提前叠加，等到期掉回免费版再开。</p>
-      <p style="margin:0 0 10px"><strong>2. 下单填邮箱，付款后提交Session自助充值，不用给密码。</strong>自营 Plus {price}/月，在 16688 店里支付宝/微信付款，付款后需在自助充值页提交Session JSON，不用密码、不用验证码。谁让你交密码的都别买。</p>
+      <p style="margin:0 0 10px"><strong>2. 下单填邮箱，付款后提交Session自助充值，不用给密码。</strong>自营 Plus {price}/月，支付方式与金额以 16688 下单页实际显示为准，付款后需在自助充值页提交Session JSON，不用密码、不用验证码。谁让你交密码的都别买。</p>
       <p style="margin:0 0 10px"><strong>3. 充完自己核对。</strong>按订单页说明自助兑换，然后在 ChatGPT 设置里看套餐是不是 Plus、到期日对不对。对不上先别重复付款，留着订单号找客服核查。</p>
       <p style="margin:0 0 10px"><strong>为什么自营只要 {price}？</strong>独立代充站公开页同规格本人账号直充约 ¥148–199/月（2026-12-28 核价，来源各站公开页）；自营 {price}/月同样是本人账号直充、30 天订阅保障不掉订阅，差别在质保、凭证与开票口径——自营封号不保、开不了增值税发票，下单前把这几项核清再比。完整对照见<a href="/reports/chatgpt-plus-price-report/">Plus 价格报告</a>。</p>
       <p style="margin:0 0 10px"><strong>到期提醒：</strong>Plus 不能提前叠加，会员没到期别买，等掉回免费版后再续。不论上次在哪买的，都可<a href="/remind/">免费设到期提醒</a>（到期前3天、当天、后2天各一次，附当时比价；不想留邮箱可下载日历提醒），到期后先比价再决定续不续。</p>
       <p style="margin:0 0 12px;color:var(--muted)"><strong>保障说清：</strong>自营 Plus 有 30 天订阅保障，30 天内掉订阅按商品页规则处理；封号不在保障内，开不了增值税发票（个人卖家）。真实成交与售后记录公开在<a href="/databases/fulfillment/">履约数据库</a>，不编评价、不晒假销量。</p>
       <p style="margin:0 0 12px"><strong>还没到期 / 想长期用：</strong><a href="/remind/">设到期提醒</a>（到期前3天提醒，也可下载日历不用留邮箱）· <a href="/guide/price-history/">看历史价格走势</a> · <a href="/guide/ai-subscription-shutdown-list/">查停运商家名单</a> · 有博客或仓库可<a href="/embed/">贴实时价格徽章</a> · 怀疑重复扣款可<a href="/audit/">本地自查账单</a> · 取消订阅看<a href="/en/cancel-chatgpt-plus/">英文取消指南</a> · 愿意出价等团看<a href="/bid/">出价墙实验</a> · 是商家可<a href="/merchant/">免费认领商家页</a>或<a href="/merchant/feed-check/">feed免费自检</a> · 想推荐赚佣金看<a href="/guide/promoter-alliance/">推广者联盟</a> · 价格问答与报错速查在 <a href="https://github.com/xwdeshenghuo/ai-subscription-price-compare/blob/main/qa/README.md" target="_blank" rel="noopener noreferrer">GitHub 问答仓</a>。</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px">{buy}<a class="text-link" href="/guide/ai-subscription-alipay-wechat/">看支付宝/微信购买全流程 →</a><a class="text-link" href="/databases/fulfillment/">看真实履约记录 →</a><a class="text-link" href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer" data-event="channel_click" data-channel="telegram">TG 频道看限免与续费提醒 →</a></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">{buy}<a class="text-link" href="/guide/ai-subscription-alipay-wechat/">查看支付方式与购买说明 →</a><a class="text-link" href="/databases/fulfillment/">看真实履约记录 →</a><a class="text-link" href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer" data-event="channel_click" data-channel="telegram">TG 频道看限免与续费提醒 →</a></div>
     </div></section>'''
 
 def shop_section(m):
     indexed={p['id']:p for p in m['own']}
-    tiles=''.join(product_tile(indexed[k]) for k in (PLUS,'claude-pro','gemini-pro','chatgpt-go') if k in indexed and buyable(indexed[k]))
+    tiles=''.join(product_tile(indexed[k]) for k in (PLUS,'claude-pro','gemini-pro','chatgpt-go') if k in indexed and listed_link(indexed[k]) and not indexed[k]['credentials_required'])
     return f'''<section class="block" id="direct-express">
     {section('自营商城','查看全部','/own/', '数卡星球独立提供服务')}
     <div class="paper tiles" id="vendors">{tiles}</div><a class="after-link" href="/support/#terms">{icon("ShieldCheck")}查看自营售后范围与退款说明{icon("ChevronRight")}</a>
@@ -373,7 +374,7 @@ def intel_section(m):
         f'<td>{len(rows)} 条</td><td><a class="text-link" href="/reports/chatgpt-plus-price-report/">报价报告{icon("ChevronRight")}</a></td></tr>'
     ]
     for pid, cm in cats.items():
-        if not cm.get('count'):
+        if not cm.get('count') or cm.get('freshness') != 'recent':
             continue
         p = products.get(pid, {})
         usd = p.get('official_price')
@@ -389,12 +390,12 @@ def intel_section(m):
         )
     matrix_html = f'''<div class="paper grid-box">
       <div class="context-note">{icon('Info')}<span>每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动采集并按商家去重统计（更新于 {day}），点击品类查看完整分布、常见问题与开放 JSON 接口。</span></div>
-      <table class="quotes"><thead><tr><th>AI 订阅品类</th><th>官方参考价</th><th>直充带质保（去重中位）</th><th>成品号中位价</th><th>今日样本</th><th>详细报告</th></tr></thead>
+      <table class="quotes"><thead><tr><th>AI 订阅品类</th><th>官方参考价</th><th>直充带质保（去重中位）</th><th>成品号中位价</th><th>样本数</th><th>详细报告</th></tr></thead>
       <tbody>{''.join(cat_trs)}</tbody></table></div>'''
-    total_samples = len(rows) + sum(c.get('count', 0) for c in cats.values())
+    total_samples = len(rows) + sum(c.get('count', 0) for c in cats.values() if c.get('freshness') == 'recent')
     return (
         f'<section class="block" id="databases">{section("原创数据与避坑数据库", "买号与代充避坑指南", "/guide/chatgpt-buy-guide/", "不卷口头承诺，只留可核验事实")}{cards_html}</section>'
-        f'<section class="block" id="all-categories">{section("六大 AI 订阅当日行情总览", "多品类 JSON 接口", "/api/categories.json", f"覆盖 {total_samples} 条公开严选样本")}{matrix_html}</section>'
+        f'<section class="block" id="all-categories">{section(f"{len(cat_trs)} 类 AI 订阅近期行情总览", "多品类 JSON 接口", "/api/categories.json", f"覆盖 {total_samples} 条公开严选样本")}{matrix_html}</section>'
     )
 
 
@@ -426,7 +427,7 @@ def wizard_section(m):
     }
     products = {p['id']: p for p in m['products']}
     for pid, cm in cats.items():
-        if not cm.get('count'):
+        if not cm.get('count') or cm.get('freshness') != 'recent':
             continue
         p = products.get(pid, {})
         usd = p.get('official_price')
@@ -561,12 +562,18 @@ def listed_link(p):
         return ''
     return url
 
+def payment_label(p):
+    methods = p.get("payment_methods") or []
+    return ("商品页显示：" + "、".join(methods) + "；实际以下单页为准") if methods else "支付方式待核实，以下单页为准"
+
+
 def buyable(p):
     """The listing may be offered for purchase: the last check saw it in stock, it does not ask
     for the buyer's password and the latest shop price agrees with the ledger. A listing never
     proves seller authorization, which every page states next to the link."""
     stock=p.get('stock') or ''
-    in_stock=bool(stock) and not stock.startswith(('缺','无货','以商品页'))
+    from build_static import parse_stock
+    in_stock=parse_stock(stock)[0]=="in"
     return in_stock and bool(listed_link(p)) and not p.get('credentials_required') and not conflict(p)
 
 def own_checked(m):
@@ -635,7 +642,7 @@ def own(m):
         <div class="listing-value">{money(p["price"])} <small>/ {esc(p['period'])}</small></div>
         <p>{esc(desc)}{conflict(p)}</p>
         <dl><div><dt>交付方式</dt><dd>{esc(p['fulfillment'])}</dd></div><div><dt>交付标签</dt><dd>{esc(p.get('delivery_label') or '未知')}</dd></div><div><dt>赔付分级</dt><dd>{esc(p.get('compensation') or '未知')}</dd></div><div><dt>实付口径</dt><dd>{esc(p.get('fee_note') or '实付口径未明，以下单页为准')}</dd></div><div><dt>售后保障</dt><dd>{esc(p['warranty'])}</dd></div>
-        <div><dt>库存状态</dt><dd>{esc(p['stock'])}</dd></div>
+        <div><dt>库存状态</dt><dd>{esc(p['stock'])}（记录日期 {esc(p['stock_checked_at'] or '未知')}）</dd></div><div><dt>支付方式</dt><dd>{esc(payment_label(p))}</dd></div>
         <div><dt>核价日期</dt><dd>{esc(p['collected_at'][:10])}</dd></div></dl>{usage}{more}
         <div class="spread">{detail}{store_link(p,True,with_price=True)}</div></article>''')
     after=btn('售后与退款','/support/#terms','btn','ArrowRight','support_click')
@@ -718,7 +725,7 @@ def product(m,p):
     limits=f'''<details class="conditions"><summary>{'原有订阅、退款与开票' if plus else '更多适用条件与售后规则'}</summary><p>{esc(p["limits"])}</p></details>''' if p['limits'] else ''
     detail=f'''<dl><div><dt>服务商</dt><dd><a href="/support/#disclosure">数卡星球自营{icon('CircleHelp')}</a></dd></div>
         <div><dt>交付方式</dt><dd>{esc(p['fulfillment'])}</dd></div>
-        <div><dt>库存状态</dt><dd>{esc(p['stock'])}</dd></div></dl>''' if listed else ''
+        <div><dt>库存状态</dt><dd>{esc(p['stock'])}（记录日期 {esc(p['stock_checked_at'] or '未知')}）</dd></div><div><dt>支付方式</dt><dd>{esc(payment_label(p))}</dd></div></dl>''' if listed else ''
     caution='<small>商品说明涉及账号密码，请勿分享登录凭据</small>' if p['credentials_required'] else ''
     if not direct:
         actions+=btn('自营商城','/own/','btn','ChevronRight','own_product_view','','own')
@@ -765,7 +772,7 @@ def product(m,p):
                 f'<tr><td>' + (f'<a href="{esc(q.get("url") or "#")}" target="_blank" rel="nofollow sponsored noopener">{esc(seller_name(q["shop"]))}</a>' + (' <b>自营</b>' if q.get('own') else '') if q.get('own') or q.get('source')=='shop_listing' else esc(seller_name(q["shop"])))
                 + f'</td><td class="quote-price">{money(q["price"])}</td>'
                 f'<td>{esc(q["delivery"])}</td><td>{esc(q["warranty"])}</td>'
-                f'<td>{"自营清单" if q.get("own") else "店铺清单" if q.get("source")=="shop_listing" else "CardNav"} / {esc(q.get("platform") or "未注明")}</td></tr>'
+                f'<td>{"自营清单" if q.get("own") else "店铺清单" if q.get("source")=="shop_listing" else {"cardnav":"CardNav","priceai":"PriceAI","independent":"独立站"}.get(q.get("source"),"来源未明")} / {esc(q.get("platform") or "未注明")}</td></tr>'
                 for q in sorted(cat_market.get('top_quotes',[])[:8]+[x for x in cat_market.get('top_quotes',[]) if x.get('own') or x.get('source')=='shop_listing'],key=lambda x:x['price'])
             )
             direct_txt=(f'中位价 {money(cm_d["median"])}（{cm_d["count"]} 条 / {cm_ds["shops"]} 家独立商家，去重中位 {money(cm_ds["median"])}，区间 {money(cm_d["min"])}–{money(cm_d["max"])}）'
@@ -773,7 +780,7 @@ def product(m,p):
             fin_txt=(f'中位价 {money(cm_f["median"])}（{cm_f["count"]} 条，区间 {money(cm_f["min"])}–{money(cm_f["max"])}）'
                      if cm_f.get('count') else '本期暂无成品账号样本')
             body+=f'''<section class="block" id="market-snapshot">
-              <div class="sec-head"><h2>公开市场报价快照（{cm_day}）</h2><span>CardNav 采集 · {cat_market["count"]} 条严选 / {cat_market["shops"]} 家店铺</span>{btn("查看完整报价报告",f"/reports/{pid}-price-report/",i="ChevronRight")}</div>
+              <div class="sec-head"><h2>公开市场报价快照（{cm_day}）</h2><span>{esc("历史参考 · 已过期" if cat_market.get("freshness") != "recent" else cat_market.get("source", "公开来源"))} · {cat_market["count"]} 条严选 / {cat_market["shops"]} 家店铺</span>{btn("查看完整报价报告",f"/reports/{pid}-price-report/",i="ChevronRight")}</div>
               <div class="paper grid-box">
               <div class="context-note">{icon('Info')}<span>{name} 公开样本统计（{cm_day}）：本人账号直充带质保 {direct_txt}；成品账号 {fin_txt}。第三方售后承诺未经本站逐项核验，实际以下单页为准。</span></div>
               <table class="quotes"><thead><tr><th>商家</th><th>报价（元）</th><th>交付方式</th><th>标注质保</th><th>数据来源</th></tr></thead>

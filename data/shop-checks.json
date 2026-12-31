@@ -1,17 +1,9 @@
 {
-  "checked": "2026-12-16",
-  "ledger": "2026-12-16",
+  "checked": "2026-12-31",
+  "ledger": "2026-12-31",
   "source": "https://www.16688.com.cn/shop/S833876",
   "observations": {
-    "chatgpt-plus": 122,
-    "chatgpt-go": 42,
-    "gemini-pro": 117,
-    "youtube-premium": 85,
-    "bundle-premium": 132,
-    "codex-credits": 85,
-    "grok-plus": 63.75,
-    "grok-premium": 219,
-    "claude-pro": 153.36,
-    "claude-max": 1625
+    "chatgpt-plus": 128,
+    "codex-credits": 82.13
   }
 }

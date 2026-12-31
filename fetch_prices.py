@@ -186,7 +186,7 @@ def priceai_items(product, variant):
     items = []
     for offer in product.get("top_offers", []):
         # low_stock 仍可购买(常为余1件),丢弃会白白缩小样本;缺货才剔。
-        if offer.get("status") not in ("in_stock", "low_stock") or not offer.get("url"):
+        if offer.get("status") not in ("in_stock", "low_stock") or not offer.get("url") or offer.get("stock_count") == 0:
             continue
         source_id = offer.get("source_id") or ""
         platform = ("16688" if source_id.startswith("16688")
@@ -216,7 +216,7 @@ def priceai_items(product, variant):
     return items
 
 
-def independent_items(now=None):
+def independent_items(now=None, category="chatgpt-plus", snapshot=None):
     """并入独立站商家直爬的 Plus 报价(data/independent-merchants.json)。
 
     聚合站不收独立自建卡网,这批是本站独有样本;CardNav 分页被 403 时
@@ -224,56 +224,54 @@ def independent_items(now=None):
     规格/质保未逐项核实,标题如实标注,不进直充带质保中位样本。
     返回 (items, generated_at)。
     """
+    from offer_freshness import freshness, valid_price, explicit_stock
     path = Path(__file__).parent / "data" / "independent-merchants.json"
-    if not path.is_file():
+    if snapshot is None and not path.is_file():
         return [], ""
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = snapshot if snapshot is not None else json.loads(path.read_text(encoding="utf-8"))
         generated = datetime.strptime(data["generated_at"], "%Y-%m-%d %H:%M").replace(tzinfo=CST)
     except Exception:
         return [], ""
-    if (now or datetime.now(CST)) - generated > timedelta(hours=48):
+    if freshness(data["generated_at"], now) != "recent":
         print(f"WARN: 独立站快照 {data['generated_at']} 超 48 小时,本轮不并入。")
         return [], data["generated_at"]
     items, seen_context = [], set()
 
-    def _stock_from_context(context):
-        """只认原文里明示的库存说法,不推断:数字库存/充足/有货/缺货。"""
-        m = re.search(r"(?:库存|剩余)\s*[:：]?\s*(\d+)\s*(?:件|个)?", context)
-        if m:
-            return m.group(1)
-        if "充足" in context:
-            return "充足"
-        if "缺货" in context or "售罄" in context or "无货" in context:
-            return "缺货"
-        if "有货" in context or "现货" in context:
-            return "有货"
-        return ""
-
+    # Strict tier and monthly evidence; broad family keyword matches are not prices
+    # for a particular plan. Ambiguous entries remain in the independent archive.
+    plans = {
+        "chatgpt-plus": ("plus", "ChatGPT Plus", r"ChatGPT\s*Plus"),
+        "claude-pro": ("claude", "Claude Pro", r"Claude\s*Pro|\bPro"),
+        "gemini-pro": ("gemini", "Gemini Pro", r"Gemini\s*Pro|Google AI Pro|\bPro"),
+        "grok-plus": ("grok", "Grok Plus", r"Grok\s*Plus|\bPlus"),
+        "grok-premium": ("grok", "Grok Premium", r"Grok\s*Premium|\bPremium"),
+    }
+    if category not in plans:
+        return [], data["generated_at"]
+    family, name, tier = plans[category]
     for merchant in data.get("merchants", []):
-        for offer in merchant.get("offers", {}).get("plus", []):
+        if merchant.get("status") != 200:
+            continue
+        for offer in merchant.get("offers", {}).get(family, []):
             context = offer.get("context") or ""
-            # 同一运营方镜像站原文完全相同,只计一次,不虚增样本。
-            if context and context in seen_context:
+            price = offer.get("price_cny")
+            if not valid_price(price) or not context or context in seen_context:
                 continue
+            if category != "chatgpt-plus":
+                # Require the price to follow the tier directly, not another product.
+                matches = re.finditer("(?:" + tier + ")" + r"\s*(?:订阅|月卡|会员|官方直充|1\s*个?月|月付|套餐|[:：·]){0,4}\s*[¥￥]\s*(\d+(?:\.\d+)?)", context, re.I)
+                if not re.search(r"1\s*个?月|月卡|月付|/月|每月", context) or not any(float(m.group(1)) == price for m in matches):
+                    continue
             seen_context.add(context)
-            price = float(offer["price_cny"])
-            items.append({
-                "rank": None,
-                "shop": merchant.get("name") or "",
-                "shop_url": "",
-                "title": f"ChatGPT Plus 月付 ¥{price:g}档（独立站公开页标价，规格以商家页为准）",
-                "variant": "独立站",
-                "price": price,
-                "currency": "CNY",
-                "stock": _stock_from_context(context),
-                "score": None,
-                "score_type": "product",
-                "platform": "独立站",
-                "source": "independent",
-                "url": merchant.get("url") or "",
-                "refreshed": generated.isoformat(timespec="seconds"),
-            })
+            items.append({"rank": None, "shop": merchant.get("name") or "",
+                "shop_url": "", "title": f"{name} 月付 ¥{price:g}档（独立站公开页标价，规格以商家页为准）",
+                "variant": "独立站", "price": price, "currency": "CNY",
+                # Adjacent products' stock phrases do not establish this SKU's stock.
+                "stock": explicit_stock(offer.get("stock_evidence", "")),
+                "score": None, "score_type": "product", "platform": "独立站",
+                "source": "independent", "url": merchant.get("url") or "",
+                "refreshed": generated.isoformat(timespec="seconds")})
     return items, data["generated_at"]
 
 
@@ -411,9 +409,13 @@ def load_tracker(path=None):
             title = "Plus 1个月|" + plus["note"]  # pre-v5.1 catalogs
         elif re.fullmatch(r"\d+(?:天|小时|个月)", plus["warranty_label"] or ""):
             title += "，质保" + plus["warranty_label"]
+        from v5_data import catalog_stock, stock_reference_day
+        day = stock_reference_day()
+        state, label, _ = catalog_stock(plus, day)
         records.append({"rank": None, "shop": catalog["shop"], "shop_url": current["shop_url"],
                         "title": title, "variant": current["variant"],
-                        "price": plus["price"], "currency": "CNY", "stock": "", "verified_live": False,
+                        "price": plus["price"], "currency": "CNY", "stock": label if state != "unknown" else "", "verified_live": False,
+                        "stock_checked_at": (plus.get("stock_checked_at") or plus.get("updated")) if state != "unknown" else "",
                         "score": None, "score_type": "shop", "platform": "16688", "source": "tracker",
                         "url": plus["url"], "refreshed": plus.get("updated", catalog["updated"])})
     return {"items": records, "date": "", "catalog_date": catalog["updated"]}
@@ -433,11 +435,15 @@ def chain_store_items(category=None):
     except Exception:
         print("WARN: chain_store_listings.json 读取失败,本轮不并入链动店报价。")
         return []
+    from offer_freshness import freshness
+    from build_static import parse_stock
     items = []
+    if freshness(data.get("updated")) != "recent":
+        return items
     for row in data.get("items", []):
         if category and row.get("category") != category:
             continue
-        if str(row.get("stock") or "") == "缺货":
+        if parse_stock(row.get("stock"))[0] == "out":
             continue  # 缺货件不并入报价,避免当在售展示
         items.append({
             "rank": None, "shop": data["shop"], "shop_url": data["shop_url"],
@@ -604,10 +610,18 @@ def collect(args, stats, folder):
         seen[key] = it["price"]
         uniq.append(it)
 
-    dropped = {"out_of_stock": 0, "first_login_only": 0, "price_below_60": 0}
+    from build_static import parse_stock
+    from offer_freshness import valid_price, freshness
+    dropped = {"out_of_stock": 0, "first_login_only": 0, "price_below_60": 0, "stale": 0, "invalid_price": 0}
     kept = []
     for it in uniq:
-        if it["stock"] == "缺货" or it["stock"] == "0":
+        if not valid_price(it.get("price")) or it.get("currency") != "CNY":
+            dropped["invalid_price"] += 1
+            continue
+        if it.get("refreshed") and freshness(it["refreshed"]) in ("stale", "invalid"):
+            dropped["stale"] += 1
+            continue
+        if parse_stock(it.get("stock"))[0] == "out":
             dropped["out_of_stock"] += 1
             continue
         if FIRST_LOGIN_WORD in it["title"]:
@@ -662,6 +676,7 @@ def collect(args, stats, folder):
             "degraded": degraded,
             "priceai_items": priceai_count,
             "independent_items": independent_count,
+            "source_counts": dict(Counter(r.get("source", "unknown") for r in kept)),
             "crawled": len(uniq),
             "dropped": dropped,
             "listed": len(kept),
@@ -788,12 +803,19 @@ def _collect_one_category(pid, slug, name, floor, now, holder):
                                if r["url"] not in known]
         except Exception:
             print(f"WARN: {pid} PriceAI feed 并入失败，本轮仅用 CardNav。")
+    from offer_freshness import valid_price, freshness
+    from build_static import parse_stock
+    independent, _ = independent_items(category=pid)
+    known = {r["url"] for r in rows}
+    rows.extend(r for r in independent if r["url"] not in known)
     seen, kept = {}, []
     for it in rows:
         if it["url"] in seen:
             continue
         seen[it["url"]] = it["price"]
-        if it["stock"] == "缺货" or FIRST_LOGIN_WORD in it["title"] or it["price"] < floor:
+        if (parse_stock(it.get("stock"))[0] == "out" or FIRST_LOGIN_WORD in it["title"]
+                or not valid_price(it.get("price")) or it.get("currency") != "CNY" or it["price"] < floor
+                or (it.get("refreshed") and freshness(it["refreshed"], now) in ("stale", "invalid"))):
             continue
         classified = v5_data.classify(it)
         kept.append({**it, **classified, "product_id": pid})
@@ -809,7 +831,9 @@ def _collect_one_category(pid, slug, name, floor, now, holder):
         "name": name,
         "source": source_name,
         "source_url": url,
+        "source_counts": dict(Counter(r.get("source", "unknown") for r in kept)),
         "fetched_at": now,
+        "freshness": "recent",
         "crawled": len(rows),
         "count": len(kept),
         "shops": len({v5_data.shop_key(r) for r in kept if v5_data.shop_key(r)}),
@@ -829,7 +853,7 @@ def _collect_one_category(pid, slug, name, floor, now, holder):
         "delivery_counts": dict(Counter(r["delivery"] for r in kept)),
         "platform_counts": dict(Counter(r.get("platform") or "未注明" for r in kept).most_common()),
         "top_quotes": [
-            {k: r.get(k) for k in ("shop", "title", "price", "delivery", "warranty", "mode", "platform", "stock", "url", "source")}
+            {k: r.get(k) for k in ("shop", "title", "price", "delivery", "warranty", "mode", "platform", "stock", "url", "source", "refreshed")}
             | {"own": r.get("source") == "tracker"}
             for r in sorted({id(x): x for x in direct[:5] + [x for x in kept if x not in direct[:5]][:5]
                              + [x for x in kept if x.get("source") == "tracker"]}.values(),
@@ -861,10 +885,11 @@ def collect_categories(out_path=None):
     holder = {}
     for pid, slug, name, floor in EXTRA_CATEGORIES:
         try:
-            categories[pid] = _collect_one_category(pid, slug, name, floor, now, holder)
+            categories[pid] = {**_collect_one_category(pid, slug, name, floor, now, holder), "collection_status": "collected", "freshness": "recent"}
         except Exception as e:
             if pid in prior:
-                categories[pid] = prior[pid]
+                from offer_freshness import freshness
+                categories[pid] = {**prior[pid], "freshness": freshness(prior[pid].get("fetched_at"), now), "collection_status": "retained_previous"}
                 print(f"WARN: {pid} 本轮采集失败({type(e).__name__}: {e}),"
                       f"保留 {prior[pid].get('fetched_at')} 旧数据。")
             else:

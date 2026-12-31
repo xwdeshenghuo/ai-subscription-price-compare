@@ -7,6 +7,7 @@ ROUTES={
     'catalog':('商品清单','商品、参考价格、库存记录和适用限制。额度商品与订阅分开，未上架的自营价格为 null。'),
     'median':('当日行情','直充带质保、裸低价和成品号的样本量与中位价。成品号与裸低价存在交集，不应相加。'),
     'history':('历史走势','真实采集日和不同交付类型的样本数、低价、中位价与高价。无报价时不插值。'),
+    'source-health':('采集健康状态','来源样本数、各品类数据时间和过期状态；不代表购买成功。'),
     'prices':('采集明细','items 包含初筛后的报价。复算直充带质保中位价时，仅取 included 和 direct 同为 true 的记录。'),
     'categories':('多品类实时行情','Claude Pro、Gemini Pro、Grok Plus、Grok Premium、Cursor Pro 每日公开报价汇总与按商家去重中位价。'),
     'policy-changes':('政策变更数据库','OpenAI、Anthropic、Google 等官方套餐档位、权益边界、降级与跨平台规则记录（含官方来源链接）。'),
@@ -21,7 +22,7 @@ def fields(model):
     rows=[]
     seen=set()
     names=('id','brand','name','price','official_price','period','delivery','warranty','terms',
-           'conditions','stock','stock_count','shop','url','official_url','source','collected_at',
+           'conditions','stock','stock_count','stock_state','stock_checked_at','payment_methods','payment_checked_at','shop','url','official_url','source','collected_at',
            'verification','verified','authorization','authorized')
     for item in model['products']+model['own']:
         if item['id'] in seen: continue
@@ -30,6 +31,8 @@ def fields(model):
     return rows
 
 def export(model,root=HERE):
+    from source_health import build_health
+    build_health(root, model)
     catalog=dict(version=1,asof=model['asof'],currency='CNY',official_currency='USD',
                  source=DOMAIN,products=fields(model))
     _write_json(root/'api/catalog.json',catalog)

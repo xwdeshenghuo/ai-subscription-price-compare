@@ -1,0 +1,155 @@
+{
+ "asof": "2026-12-31T08:34:29+08:00",
+ "freshness_policy_hours": 48,
+ "note": "来源标注与采集成功不等于商品可购买或支付成功；旧数据只作历史参考。",
+ "sources": {
+  "cardnav": {
+   "sample_count": 62,
+   "freshness_counts": {
+    "recent": 62
+   },
+   "collection_status": "partial",
+   "pages_fetched": 1,
+   "planned_pages": 5
+  },
+  "priceai": {
+   "sample_count": 5,
+   "freshness_counts": {
+    "recent": 5
+   },
+   "collection_status": "recorded"
+  },
+  "independent": {
+   "sample_count": 26,
+   "freshness_counts": {
+    "recent": 26
+   },
+   "collection_status": "recorded",
+   "snapshot_at": "2026-12-31 08:33",
+   "snapshot_freshness": "recent",
+   "registered_sites": 26,
+   "successful_sites": 26
+  },
+  "tracker": {
+   "sample_count": 1,
+   "freshness_counts": {
+    "recent": 1
+   },
+   "collection_status": "recorded"
+  },
+  "shop_listing": {
+   "sample_count": 6,
+   "freshness_counts": {
+    "stale": 6
+   },
+   "collection_status": "recorded"
+  }
+ },
+ "categories": {
+  "claude-pro": {
+   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "freshness": "recent",
+   "sample_count": 91,
+   "collection_status": "recorded",
+   "source_counts": {}
+  },
+  "gemini-pro": {
+   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "freshness": "recent",
+   "sample_count": 79,
+   "collection_status": "recorded",
+   "source_counts": {}
+  },
+  "grok-plus": {
+   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "freshness": "recent",
+   "sample_count": 105,
+   "collection_status": "recorded",
+   "source_counts": {}
+  },
+  "grok-premium": {
+   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "freshness": "recent",
+   "sample_count": 103,
+   "collection_status": "recorded",
+   "source_counts": {}
+  },
+  "cursor-pro": {
+   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "freshness": "recent",
+   "sample_count": 37,
+   "collection_status": "recorded",
+   "source_counts": {}
+  },
+  "chatgpt-go": {
+   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "freshness": "recent",
+   "sample_count": 104,
+   "collection_status": "recorded",
+   "source_counts": {}
+  },
+  "claude-max": {
+   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "freshness": "recent",
+   "sample_count": 98,
+   "collection_status": "recorded",
+   "source_counts": {}
+  },
+  "codex-credits": {
+   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "freshness": "recent",
+   "sample_count": 104,
+   "collection_status": "recorded",
+   "source_counts": {}
+  },
+  "perplexity-pro": {
+   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "freshness": "recent",
+   "sample_count": 38,
+   "collection_status": "recorded",
+   "source_counts": {}
+  },
+  "chatgpt-pro-100": {
+   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "freshness": "recent",
+   "sample_count": 102,
+   "collection_status": "recorded",
+   "source_counts": {}
+  },
+  "chatgpt-pro-200": {
+   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "freshness": "recent",
+   "sample_count": 105,
+   "collection_status": "recorded",
+   "source_counts": {}
+  },
+  "claude-max-5x": {
+   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "freshness": "recent",
+   "sample_count": 100,
+   "collection_status": "recorded",
+   "source_counts": {}
+  },
+  "gemini-ultra-5x": {
+   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "freshness": "recent",
+   "sample_count": 96,
+   "collection_status": "recorded",
+   "source_counts": {}
+  },
+  "gemini-ultra-20x": {
+   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "freshness": "recent",
+   "sample_count": 88,
+   "collection_status": "recorded",
+   "source_counts": {}
+  },
+  "gemini-plus": {
+   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "freshness": "recent",
+   "sample_count": 104,
+   "collection_status": "recorded",
+   "source_counts": {}
+  }
+ }
+}

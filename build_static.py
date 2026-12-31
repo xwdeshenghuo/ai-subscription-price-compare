@@ -174,16 +174,22 @@ def tabs_html_static(counts):
 
 def parse_stock(stock):
     """返回 (key, 显示文案)。空库存绝不默认当有货。"""
-    s = (stock or "").strip()
+    s = str(stock if stock is not None else "").strip()
     if not s:
         return ("unknown", "库存未知")
     if "缺货" in s or "售罄" in s or "无货" in s:
         return ("out", "缺货")
-    if "有货" in s or "现货" in s or "充足" in s:
+    if s in ("库存很多", "库存一般", "库存低", "库存充足"):
+        return ("in", s)
+    if re.fullmatch(r"余\s*\d+(?:\s*件)?", s):
+        n = int(re.search(r"\d+", s)[0])
+        return ("in", f"余 {n}") if n else ("out", "缺货")
+    if s in ("有货", "现货", "充足"):
         return ("in", "有货")
     try:
         n = float(s)
-        return ("in", "余 %d" % int(n)) if n > 0 else ("out", "缺货")
+        if n >= 0 and n.is_integer():
+            return ("in", "余 %d" % int(n)) if n > 0 else ("out", "缺货")
     except ValueError:
         pass
     return ("unknown", "待确认")
@@ -193,8 +199,12 @@ def is_own(item):
     return item.get("source") == "tracker" or "数卡星球" in (item.get("shop") or "")
 
 
-def own_stock(item):
-    """自家商品库存:verified_live 缺失时仅 16688 Plus 视为当日已核验。"""
+def own_stock(item, date_str=None):
+    """Dated public listing observations are not live checkout verification."""
+    if item.get("stock_checked_at"):
+        if date_str and item["stock_checked_at"][:10] == date_str[:10]:
+            return parse_stock(item.get("stock"))
+        return ("unknown", "库存待核实")
     v = item.get("verified_live")
     if v is True:
         return parse_stock(item.get("stock"))
@@ -228,7 +238,7 @@ def record_stock_history(items, date_str):
     lines = []
     for it in items:
         key = "%s|%s" % (it.get("shop") or "", it.get("title") or "")
-        sk, _ = own_stock(it) if is_own(it) else parse_stock(it.get("stock"))
+        sk, _ = own_stock(it, date_str) if is_own(it) else parse_stock(it.get("stock"))
         lines.append(json.dumps({"date": date_str, "key": key, "stock": sk}, ensure_ascii=False))
     with open(p, "a", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
@@ -289,7 +299,7 @@ def whitelist_filter(items, date_str, return_stats=False):
             it["_reclass"] = "成品号" if any(w in title for w in ("拼车", "共享")) else "其他"
             log.append("  [红线4-改类] %s -> %s | %s" % (cat, it["_reclass"], title[:40]))
         # 缺货直接踢出(抓数层已剔,这里是双保险)
-        sk, _ = own_stock(it) if is_own(it) else parse_stock(it.get("stock"))
+        sk, _ = own_stock(it, date_str) if is_own(it) else parse_stock(it.get("stock"))
         if sk == "out":
             n_out += 1
             continue
@@ -1270,7 +1280,7 @@ def build_v5(prices_path="prices.json", out_html="preview-v5/index.html", is_pre
     for it in kept:
         cat = it.get("_reclass") or normalize_category(it.get("variant"))
         own = is_own(it)
-        sk, sk_txt = own_stock(it) if own else parse_stock(it.get("stock"))
+        sk, sk_txt = own_stock(it, date_str) if own else parse_stock(it.get("stock"))
         url = it.get("url") or ""
         if own and "16688" in (it.get("shop") or "") and "Plus" in (it.get("title") or ""):
             url = OWN_PLUS_URL

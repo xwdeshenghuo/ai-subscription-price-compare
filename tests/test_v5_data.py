@@ -178,7 +178,7 @@ class Sources(unittest.TestCase):
                     self.assertEqual(row["price"], item["price"])
                     if item["warranty"]=="30天":
                         self.assertTrue(model.classify(row)["direct"])
-                self.assertEqual(row["stock"], "")
+                self.assertEqual(row["stock"], item["stock"] if row["platform"]=="16688" and item["stock_state"] != "unknown" else "")
                 self.assertFalse(row["verified_live"])
 
 
