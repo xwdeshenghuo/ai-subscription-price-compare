@@ -27,8 +27,8 @@
     "支付宝"
    ],
    "payment_checked_at": "2026-12-31T16:09:05+08:00",
-   "stock_check_failed": false,
-   "payment_check_failed": false,
+   "stock_check_failed": true,
+   "payment_check_failed": true,
    "public_purchase_ready": false
   },
   {
@@ -53,8 +53,8 @@
     "微信支付"
    ],
    "payment_checked_at": "2026-12-31T16:09:14+08:00",
-   "stock_check_failed": false,
-   "payment_check_failed": false,
+   "stock_check_failed": true,
+   "payment_check_failed": true,
    "public_purchase_ready": false
   },
   {
@@ -141,8 +141,8 @@
     "支付宝"
    ],
    "payment_checked_at": "2026-12-31T16:09:43+08:00",
-   "stock_check_failed": false,
-   "payment_check_failed": false,
+   "stock_check_failed": true,
+   "payment_check_failed": true,
    "public_purchase_ready": false
   },
   {
@@ -170,8 +170,8 @@
     "支付宝"
    ],
    "payment_checked_at": "2026-12-31T16:09:51+08:00",
-   "stock_check_failed": false,
-   "payment_check_failed": false,
+   "stock_check_failed": true,
+   "payment_check_failed": true,
    "public_purchase_ready": false
   },
   {
@@ -202,8 +202,8 @@
     "支付宝"
    ],
    "payment_checked_at": "2026-12-31T16:09:57+08:00",
-   "stock_check_failed": false,
-   "payment_check_failed": false,
+   "stock_check_failed": true,
+   "payment_check_failed": true,
    "public_purchase_ready": false
   },
   {
@@ -231,8 +231,8 @@
     "支付宝"
    ],
    "payment_checked_at": "2026-12-31T16:10:05+08:00",
-   "stock_check_failed": false,
-   "payment_check_failed": false,
+   "stock_check_failed": true,
+   "payment_check_failed": true,
    "public_purchase_ready": false
   }
  ],
