@@ -1,22 +1,22 @@
 # ChatGPT Plus 哪家最便宜？为什么最便宜的不能直接买？
 
-> 数据更新：2026-12-31T17:19:54+08:00（Asia/Shanghai）· 样本 76 条在售报价（站内展示口径，原始采集 77 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
+> 数据更新：2026-12-31T21:59:34+08:00（Asia/Shanghai）· 样本 77 条在售报价（站内展示口径，原始采集 79 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
 
 全池最低 3 条：
 
 | 店铺 | 价格 | 交付 | 质保（商家标注） | 平台 |
 |---|---|---|---|---|
 | [smallbanana](https://wzyp.cn/item/9vp8jw) | ¥62 | 成品账号 | 25天 | 链动小铺 |
+| [自我放飞](https://wzyp.cn/item/fk20og) | ¥62 | 成品账号 | 25天 | 链动小铺 |
 | [爱搜 AISO](https://www.16688.com.cn/goods/G33923742) | ¥63.8 | 成品账号 | 3天 | 16688 |
-| [源头Ai供应/招代理](https://www.16688.com.cn/goods/G65960284) | ¥65 | 成品账号 | 5天 | 16688 |
 
 本人账号直充最低 3 条：
 
 | 店铺 | 价格 | 交付 | 质保（商家标注） | 平台 |
 |---|---|---|---|---|
 | [GiPiTa 菲区源头 诚招代理](https://www.16688.com.cn/goods/G42128095) | ¥107 | 本人账号直充 | 1个月 | 16688 |
-| [RuiLao的ai小店](https://ycy.baibaicat.site/item/87) | ¥110 | 本人账号直充 | 全程（标题标注） | 自建站 |
-| [Token6 AI 账号批发](https://token6.us/item/51) | ¥111 | 本人账号直充 | 30天 | 自建站 |
+| [APIHub丨订阅批发站｜渠道供货](https://www.16688.com.cn/goods/G49307465) | ¥107.84 | 本人账号直充 | 30天 | 16688 |
+| [科技喵仔AI-企业店铺-分销码MIAOZAI911](https://www.16688.com.cn/goods/G48041614) | ¥107.84 | 本人账号直充 | 未注明 | 16688 |
 
 为什么不能只看最低价：交付类型不同（成品号/资格型/直充）、质保天数不同、账号归属与找回风险不同。成品号便宜，但账号不是你的；资格型要求账号满足特定优惠资格。比价前先定交付类型，再在同类型里比价格和质保。
 ---

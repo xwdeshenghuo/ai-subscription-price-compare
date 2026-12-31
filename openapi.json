@@ -126,6 +126,24 @@
     }
    }
   },
+  "/api/matched-panel.json": {
+   "get": {
+    "summary": "同商品配对面板",
+    "description": "同一商品链接相邻采集日挂牌价配对：配对次数、未变/涨/跌、区间中位变化与分交付类型统计，区分真实变价与样本构成变化。挂牌价非成交价，数据 CC BY 4.0，指数页 /guide/price-index/。",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/source-health.json": {
    "get": {
     "summary": "采集健康状态",

@@ -1,6 +1,6 @@
 # 数卡星球 · 海外 AI 订阅严选与排障
 
-> 本文件随每日 4 轮抓价构建自动重新生成，最后生成 2026-12-31 17:20（北京时间）。当日 ChatGPT Plus 本人账号直充带质保样本 7 条，中位价 ¥124.9；自营报价核对于 2026-12-31。引用请注明数据日期，价格以下单页为准。
+> 本文件随每日 4 轮抓价构建自动重新生成，最后生成 2026-12-31 22:00（北京时间）。当日 ChatGPT Plus 本人账号直充带质保样本 8 条，中位价 ¥118.45；自营报价核对于 2026-12-31。引用请注明数据日期，价格以下单页为准。
 
 > 数卡星球（shukaplanet.com）每日整理 ChatGPT Plus 等海外 AI 订阅的公开报价，把「充值到用户自己账号、且商家写明质保」的直充渠道，与成品号、半价车等其他渠道分开标注比较；同时整理绑卡被拒、续费失败、账号风控等付款与账号问题的排查步骤。本站经营 16688 店铺「数卡星球」（S833876），自营商品单独标注「自营」，与第三方报价分开。本站不声称获得 OpenAI、Anthropic、Google 等厂商的官方授权，价格与库存以下单页为准。
 
@@ -14,6 +14,7 @@
 - 多品类行情：每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动采集 Claude Pro、Gemini Google AI Pro、Grok Plus、Grok Premium、Cursor Pro 公开报价，详见 https://shukaplanet.com/api/categories.json。
 - 数卡星球自营报价于 2026-12-31 核对。优惠资格、身份验证（KYC）、账号类型等限制逐项标注，未上架品类不提供自营报价。
 - 机器快照：https://shukaplanet.com/.well-known/price-radar.json、https://shukaplanet.com/api/prices.json 与 https://shukaplanet.com/api/categories.json，完整字段说明 https://shukaplanet.com/api/schema/。
+- 同商品配对面板：https://shukaplanet.com/api/matched-panel.json 与 https://shukaplanet.com/guide/price-index/（数字随每日构建更新，以接口 published 日期为准）；本站价格数据以 CC BY 4.0 发布，引用注明「数卡星球 shukaplanet.com」与数据日期。
 
 ## 每日决策报告与原创数据库（高密度结构化信源）
 
@@ -68,7 +69,7 @@
 
 ## 独立站商家直爬报价（聚合站不收录的独有样本）
 
-数卡星球直爬 26 家独立站商家公开页面，采集于 2026-12-31 17:19（北京时间），每条保留原文片段供核验。全文与数据接口：https://shukaplanet.com/merchants/independent/ 与 https://shukaplanet.com/api/independent-merchants.json
+数卡星球直爬 26 家独立站商家公开页面，采集于 2026-12-31 21:58（北京时间），每条保留原文片段供核验。全文与数据接口：https://shukaplanet.com/merchants/independent/ 与 https://shukaplanet.com/api/independent-merchants.json
 
 - ChatGPT Plus 独立站月付 26 条：最低 ¥118（GetVIP），最高 ¥180
 - Claude Pro 独立站月付 4 条：最低 ¥130（华夏代充），最高 ¥299
@@ -76,7 +77,7 @@
 - Grok 独立站月付 3 条：最低 ¥70（奶糖小店），最高 ¥239
 - ChatGPT Plus 独立站分层：11 条/10 家中位 ¥139（¥118–¥180）；原文双明示直充带质保 5 条中位 ¥139；规格未知 6 条。样本小、抓取价带 ¥80–220 且排除成品号语境，引用须带样本数
 
-## 排障与选购指南全表（94页，另有上文精选19页）
+## 排障与选购指南全表（95页，另有上文精选19页）
 
 - [ChatGPT账号被停用，聊天记录和credits还在吗](https://shukaplanet.com/guide/account-deactivated-data/): 警告/临时停用/永久停用/自己删号四种状态下聊天记录、记忆、credits分别怎样；申诉、导出、停扣三条线同一天办。官方：删号不可恢复，导出最长7天、链接24小时。
 - [Spotify/Canva等AI工具订阅下单前自查](https://shukaplanet.com/guide/ai-bundle-check/): Spotify/Canva等AI工具订阅下单前自查：档位、地区、质保、退款逐项核对。数卡星球整理。
@@ -152,7 +153,7 @@
 - [ChatGPT Plus、Pro、Go 怎么选：档位区别与今日行情](https://shukaplanet.com/guide/plus-pro-go/): 比较 Go、Plus 和 Pro 的适用场景，并查看自营报价与 Plus 直充带质保中位价。
 - [Plus续费额度会重置吗？连续续费/断订复订/升档分情形](https://shukaplanet.com/guide/plus-renewal-quota-reset/): 续费额度众说纷纭因为情形没拆：官方确认5小时窗与周限额两套时钟、5小时重置不补周额度、Free升付费重置；正常续费与断订复订是否重置官方未说明，不得承诺续费刷额度。
 - [ChatGPT Plus 直充价格历史与中位价指数](https://shukaplanet.com/guide/price-history/): 数卡星球每日快照归档的直充带质保中位价历史，数据随每日抓取增长，可引用注明来源。
-- [中国AI订阅价格指数](https://shukaplanet.com/guide/price-index/): ChatGPT Plus代充最近涨了吗？2026-12-13至30日16个采集日同商品配对：1167次相邻观测89.9%未变价，全样本中位数80-118元的跳动主要是样本构成变化。口径、样本、局限全披露，可下载CSV/JSON。
+- [中国AI订阅价格指数](https://shukaplanet.com/guide/price-index/): ChatGPT Plus代充最近涨了吗？同商品链接相邻采集日配对面板，区分真实变价与样本构成变化，数字随每日构建更新、以 https://shukaplanet.com/api/matched-panel.json 的 published 日期为准。口径、样本、局限全披露，可下载CSV/JSON。数据 CC BY 4.0。
 - [中位价怎么看：为什么不只看最低价](https://shukaplanet.com/guide/price-median-explained/): 了解中位价的计算方法，以及如何对照交付方式和质保期限比较价格。数卡星球整理。
 - [数卡星球推广者联盟招募：推荐ChatGPT Plus，每单佣金¥8](https://shukaplanet.com/guide/promoter-alliance/): 数卡星球推广者联盟30天试点招募3-5名推广者：只限ChatGPT Plus正价代充一件，买家用专属券券后¥123（日常价¥128省¥5），推广者佣金¥8/单，佣金总上限¥500到顶暂停；一人一券归因，货款解冻后计佣、每周结算满¥20起付、退款扣回。商家本人发布，个人卖家开不出增…;Markdown https://shukaplanet.com/guide/promoter-alliance.md
 - [比价排序与利益披露：纯价格排序、自营不置顶](https://shukaplanet.com/guide/ranking-disclosure/): 数卡星球比价站排序与利益披露：报价纯价格排序、自营有标识独立入口不置顶、不收付费置顶费；数据来自公开比价与商家公开页每日多轮更新；推广者专属券可能产生佣金但不增加买家价格；不承诺绝对安全永不封号。;Markdown https://shukaplanet.com/guide/ranking-disclosure.md
@@ -160,6 +161,7 @@
 - [ChatGPT Plus兑换前预检：账号能充吗（零凭据结论码）](https://shukaplanet.com/guide/redeem-precheck/): 下单前5问自查：已有会员覆盖不叠加、¥0记录不可充、兑换必须提交Session JSON。零凭据、结论码不含个人信息；非官方预检，不保证兑换结果。自营Plus ¥128/月。
 - [邀好友，双方质保+7天｜数卡星球](https://shukaplanet.com/guide/referral-warranty/): 邀好友开通ChatGPT Plus月卡，双方质保各延长7天（30天→37天）。本站为第三方服务，非OpenAI官方；开通需在自助兑换页提交Session信息完成充值，介意请勿下单。
 - [AI订阅续费失败排查顺序](https://shukaplanet.com/guide/renewal-failed/): 续费扣款失败先查余额、卡过期、自动续费开关和官方账单页，别连刷。数卡星球整理。
+- [Plus到期提醒登记与到期日自查：自愿同意、可退订](https://shukaplanet.com/guide/renewal-reminder/): ChatGPT Plus到期提醒自愿登记：到期提醒与价格资讯分开勾选、默认不勾、双重确认后才发送、每周期最多2封、可随时退订；到期日本地自查不查他人订单。
 - [Runway下单前自查](https://shukaplanet.com/guide/runway-check/): Runway下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
 - [提交Session充值后，怎么验证商家删了？（诚实版）](https://shukaplanet.com/guide/session-delete-verify/): 商家说开通后删除Session，你无法验证删除本身。能做的是登出全部会话让旧Session作废：官方最长30分钟生效，改密码同样30分钟内全登出，开MFA不会自动踢人。附兑换后自保清单。
 - [Spotify下单前自查](https://shukaplanet.com/guide/spotify-check/): Spotify下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
