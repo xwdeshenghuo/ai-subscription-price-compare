@@ -64,7 +64,7 @@ curl https://shukaplanet.com/api/history.json
 
 ## 许可证
 
-代码以 MIT 许可证开源，见 [LICENSE](LICENSE)；价格数据为第三方公开报价快照，仅供参考。
+代码以 MIT 许可证开源，见 [LICENSE](LICENSE)；价格数据以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 发布，署名「数卡星球 shukaplanet.com」并标注数据日期即可自由使用（含商业用途）。价格为第三方公开报价快照（挂牌价非成交价），仅供参考。
 
 
 ## 分享具体报价与反馈

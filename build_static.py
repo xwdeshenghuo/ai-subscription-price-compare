@@ -755,6 +755,125 @@ th{background:#f0f4f8}td:first-child,th:first-child{text-align:left}
     print("价格时间序列档案再生: %s 至 %s 共 %d 日" % (first["date"], last["date"], len(rows)))
 
 
+
+def regen_embed_prices(fetched_at, date_str):
+    """embed 价格组件随每日构建刷新(2026-12-31 数据霸座:原为手工文件,
+    比 llms.txt 旧 15.5 小时)。价格源 own_products.json 自营清单,
+    只刷新时间戳与自营价,不改组件结构与 Session 明示。"""
+    own = json.load(open(os.path.join(BASE, "own_products.json"), encoding="utf-8"))
+    plus = next(x for x in own["products"] if x["name"] == "ChatGPT Plus")
+    path = os.path.join(BASE, "embed", "prices.json")
+    doc = json.load(open(path, encoding="utf-8"))
+    doc["updated_at"] = fetched_at or (date_str + "T00:00:00+08:00")
+    doc["license"] = "CC-BY-4.0"
+    doc["attribution"] = "数卡星球 shukaplanet.com"
+    for item in doc["items"]:
+        if item.get("product") == "ChatGPT":
+            item["price"] = int(plus["price"]) if float(plus["price"]).is_integer() else plus["price"]
+            item["updated_at"] = date_str
+            item["source"] = "数卡星球自营在售价（%s）" % date_str
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    with open(os.path.join(BASE, "embed", "prices.js"), "w", encoding="utf-8") as f:
+        f.write("/* 数卡星球价格数据 JSONP 兜底（跨站 script 引入，无需 CORS）更新于 %s */\n"
+                "window.ShukaPlanetPrices = %s;\n"
+                % (date_str, json.dumps(doc, ensure_ascii=False)))
+    print("embed prices 刷新: %s 自营 ¥%s" % (doc["updated_at"], plus["price"]))
+
+
+def regen_matched_panel():
+    """配对面板随每日构建重算并同步指数页数字(2026-12-31 数据霸座:
+    原靠手动跑脚本,指数页正文/JSON-LD 数字会过期)。
+    快照已由 export_data_files 写入 data/snapshots/,此处重跑
+    scripts/matched_panel.py 后把结论段、分组表、meta、Dataset
+    JSON-LD 一并按 api/matched-panel.json 再生。"""
+    import subprocess as _sp, sys as _sys
+    _r = _sp.run([_sys.executable, os.path.join(BASE, "scripts", "matched_panel.py")],
+                 capture_output=True, text=True, timeout=180)
+    if _r.returncode != 0:
+        raise RuntimeError("matched_panel.py 失败: %s" % _r.stderr.strip()[-300:])
+    panel = json.load(open(os.path.join(BASE, "api", "matched-panel.json"), encoding="utf-8"))
+    days, totals = panel["collection_days"], panel["totals"]
+    first, last = days[0], days[-1]
+    medians = [d["headline_median_cny"] for d in panel["daily"]]
+    order = ["本人账号直充", "成品账号", "待核实商品", "共享账号", "资格型商品"]
+    rows = []
+    for name in order:
+        g = panel["by_delivery_group"].get(name)
+        if not g:
+            continue
+        label = name + ("（小样本）" if g["matched"] < 30 else "")
+        rows.append("<tr><td>%s</td><td>%d</td><td>%d（%.1f%%）</td><td>%d</td><td>%d</td></tr>"
+                    % (label, g["matched"], g["unchanged"], g["unchanged_share_pct"],
+                       g.get("up", 0), g.get("down", 0)))
+    _imed = [iv["median_change_cny"] for iv in panel["intervals"]]
+    _allzero = all(abs(x) <= 0.01 for x in _imed)
+    if totals["unchanged_share_pct"] >= 85 and _allzero:
+        _concl = "没有证据显示普遍涨价。"
+        _imed_txt = "全部为 0 元"
+    else:
+        _concl = "本期配对未变占比 %.1f%%，涨 %d 次、跌 %d 次，区间中位变化见下表。" % (
+            totals["unchanged_share_pct"], totals["up"], totals["down"])
+        _imed_txt = "在 ¥%g 至 ¥%g 之间" % (min(_imed), max(_imed))
+    block = ("<!-- matched-panel:start -->\n"
+             "<p><strong>结论（%s 至 %s，%d 个采集日）：%s</strong>"
+             "把同一商品链接在相邻两个采集日的挂牌价配对，共 %s 次配对，其中 %s 次"
+             "（%.1f%%）价格未变，涨价 %d 次、降价 %d 次；%d 个相邻区间的配对中位变化"
+             "%s。同期不配对的全样本中位数在 ¥%.2f 至 ¥%.2f 之间跳动——"
+             "那主要是每天采到的商品构成变了（采集页数、来源增减），不能读作市场涨跌。</p>\n"
+             "<table><thead><tr><th>交付类型（按标题标注）</th><th>配对次数</th><th>未变</th>"
+             "<th>涨</th><th>跌</th></tr></thead><tbody>\n%s\n</tbody></table>\n"
+             "<!-- matched-panel:end -->"
+             % (first, last[5:], len(days), _concl, format(totals["matched"], ","),
+                format(totals["unchanged"], ","), totals["unchanged_share_pct"],
+                totals["up"], totals["down"], len(panel["intervals"]), _imed_txt,
+                min(medians), max(medians), "\n".join(rows)))
+    page_path = os.path.join(BASE, "guide", "price-index", "index.html")
+    page = open(page_path, encoding="utf-8").read()
+    page = re.sub(r"<!-- matched-panel:start -->.*?<!-- matched-panel:end -->",
+                  block.replace("\\", "\\\\"), page, flags=re.S)
+    ld = {"@context": "https://schema.org", "@type": "Dataset",
+          "name": "ChatGPT Plus月卡挂牌价同商品配对面板（%s至%s）" % (first, last),
+          "description": ("%d个采集日、%d次同商品URL相邻配对，%.1f%%未变价，涨%d次跌%d次，"
+                          "区间配对中位变化见intervals字段。全样本中位数跳动主要来自样本构成变化。"
+                          "挂牌价非成交价。"
+                          % (len(days), totals["matched"], totals["unchanged_share_pct"],
+                             totals["up"], totals["down"])),
+          "creator": {"@type": "Organization", "name": "数卡星球",
+                      "url": "https://shukaplanet.com/"},
+          "datePublished": panel["published"],
+          "dateModified": panel["published"],
+          "version": last,
+          "spatialCoverage": "China",
+          "isAccessibleForFree": True,
+          "temporalCoverage": "%s/%s" % (first, last),
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "keywords": ["ChatGPT Plus", "AI订阅价格", "代充价格", "价格指数",
+                       "matched panel", "中国"],
+          "distribution": [
+              {"@type": "DataDownload", "encodingFormat": "application/json",
+               "contentUrl": "https://shukaplanet.com/api/matched-panel.json"},
+              {"@type": "DataDownload", "encodingFormat": "text/csv",
+               "contentUrl": "https://shukaplanet.com/guide/price-index/matched-panel.csv"}]}
+    page = re.sub(r'<script type="application/ld\+json" id="matched-panel-dataset">.*?</script>',
+                  '<script type="application/ld+json" id="matched-panel-dataset">'
+                  + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "</script>",
+                  page, flags=re.S)
+    page = re.sub(r'(<meta name="description" content="ChatGPT Plus代充最近涨了吗？)'
+                  r'[^"]*(">)',
+                  r"\g<1>%s至%s日%d个采集日同商品配对：%d次相邻观测%.1f%%未变价，"
+                  r"全样本中位数%d-%d元的跳动主要是样本构成变化。口径、样本、局限全披露，"
+                  r"可下载CSV/JSON。\g<2>"
+                  % (first, last[8:], len(days), totals["matched"],
+                     totals["unchanged_share_pct"], round(min(medians)), round(max(medians))),
+                  page)
+    with open(page_path, "w", encoding="utf-8") as f:
+        f.write(page)
+    print("配对面板刷新: %d 采集日 %d 配对 %.1f%% 未变,指数页数字已同步"
+          % (len(days), totals["matched"], totals["unchanged_share_pct"]))
+
+
 def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap.xml"):
     """主构建入口(由 fetch_prices.py 每日自动触发):用 v5 模板构建正式首页 + /posts/ + sitemap.xml。"""
     prices_path = os.path.join(BASE, prices_path) if not os.path.isabs(prices_path) else prices_path
@@ -868,6 +987,14 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
         print("问答页刷新: %s" % (_r.stdout.strip() or _r.stderr.strip()[-300:]))
     except Exception as _e:
         print("问答页刷新失败(已跳过): %s" % _e)
+    try:  # embed 价格组件随构建刷新,失败不拖垮每日构建
+        regen_embed_prices(fetched_at, date_str)
+    except Exception as _e:
+        print("embed prices 刷新失败(已跳过): %s" % _e)
+    try:  # 配对面板+指数页数字随构建刷新,失败不拖垮每日构建
+        regen_matched_panel()
+    except Exception as _e:
+        print("配对面板刷新失败(已跳过): %s" % _e)
     publish(market, all_urls, _posts, out_html)
     try:  # 价格时间序列档案随构建再生,失败不拖垮每日构建
         regen_price_timeseries()
@@ -951,8 +1078,9 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
         if _url not in {u[0] for u in all_urls}:
             # 手工/专项页 lastmod 沿用上一版 sitemap,不随每日构建虚增
             # (2026-12-30 Y线:297/311 条 lastmod 被刷成构建日)。
-            all_urls.append((_url, _prev_lastmod.get(_url, date_str),
-                             "weekly", "0.7"))
+            _daily = _route == "/guide/price-index/"
+            all_urls.append((_url, date_str if _daily else _prev_lastmod.get(_url, date_str),
+                             "daily" if _daily else "weekly", "0.7"))
     open(_search_path, "w", encoding="utf-8").write(
         _json.dumps(_entries, ensure_ascii=False, separators=(",", ":")))
     # 商家子页显式补进 sitemap(2026-12-30 W线:提交版 sitemap 曾过期只剩目录页,

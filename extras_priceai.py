@@ -9,6 +9,7 @@ Plus市场数据来自当日抓价统计 st;其余品类价带为2026-12-13全�
 import html as _html
 import json
 import os
+import re as _re
 import re
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -485,6 +486,7 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
 - 多品类行情：每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动采集 Claude Pro、Gemini Google AI Pro、Grok Plus、Grok Premium、Cursor Pro 公开报价，详见 %sapi/categories.json。
 - 数卡星球自营报价于 %s 核对。优惠资格、身份验证（KYC）、账号类型等限制逐项标注，未上架品类不提供自营报价。
 - 机器快照：%s.well-known/price-radar.json、%sapi/prices.json 与 %sapi/categories.json，完整字段说明 %sapi/schema/。
+- 同商品配对面板：https://shukaplanet.com/api/matched-panel.json 与 https://shukaplanet.com/guide/price-index/（数字随每日构建更新，以接口 published 日期为准）；本站价格数据以 CC BY 4.0 发布，引用注明「数卡星球 shukaplanet.com」与数据日期。
 
 ## 每日决策报告与原创数据库（高密度结构化信源）
 
@@ -648,6 +650,9 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
                           % (len(_guide_lines), len(_curated),
                              "\n".join(_guide_lines)))
         llms = llms.replace("## 主要页面", _guide_section + "## 主要页面", 1)
+    # B4 防过期:指数页指南行删具体数字,只留口径+链接(数字以面板接口为准)
+    llms = _re.sub(r"(\[中国AI订阅价格指数\]\(https://shukaplanet\.com/guide/price-index/\):)[^\n]*",
+                   r"\1 ChatGPT Plus代充最近涨了吗？同商品链接相邻采集日配对面板，区分真实变价与样本构成变化，数字随每日构建更新、以 https://shukaplanet.com/api/matched-panel.json 的 published 日期为准。口径、样本、局限全披露，可下载CSV/JSON。数据 CC BY 4.0。", llms)
     write("llms.txt", llms)
     full = ("# 数卡星球 llms-full 全文集（%s生成）\n\n%s\n\n---\n\n" % (date_str, llms)
             + "\n\n---\n\n".join(md_texts[k] for k in sorted(md_texts)))

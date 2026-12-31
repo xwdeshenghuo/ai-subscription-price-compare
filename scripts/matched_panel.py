@@ -81,11 +81,17 @@ def main():
             diff = days[cur][url]["price"] - days[prev][url]["price"]
             g["matched"] += 1
             g["unchanged" if abs(diff) <= 0.01 else "up" if diff > 0 else "down"] += 1
+    from datetime import date as _date, timedelta as _td
+    _d0 = _date.fromisoformat(dates[0]); _d1 = _date.fromisoformat(dates[-1])
+    _missing = [(_d0 + _td(days=i)).isoformat()
+                for i in range((_d1 - _d0).days + 1)
+                if (_d0 + _td(days=i)).isoformat() not in set(dates)]
     result = {
         "product": "ChatGPT Plus monthly listings (mixed delivery types, grouped separately)",
-        "published": "2026-12-31",
+        "published": dates[-1],
+        "license": "CC-BY-4.0",
         "collection_days": dates,
-        "missing_calendar_days_in_range": ["2026-12-16", "2026-12-22"],
+        "missing_calendar_days_in_range": _missing,
         "method": (
             "Same product URL paired across consecutive collection days; "
             "CNY 60-300; one record per URL per day; crawl-time filters already applied "
@@ -111,13 +117,15 @@ def main():
     }
     (BASE / "api/matched-panel.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
-    csv_path = BASE / "guide/price-index/matched-panel-2026-12-31.csv"
-    with csv_path.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(["from", "to", "matched_urls", "unchanged", "up", "down", "median_change_cny"])
-        for row in intervals:
-            w.writerow([row[k] for k in
-                        ("from", "to", "matched_urls", "unchanged", "up", "down", "median_change_cny")])
+    # 稳定文件名供指数页/JSON-LD 长期引用;带日期副本保留历史版本
+    for csv_path in (BASE / "guide/price-index/matched-panel.csv",
+                     BASE / ("guide/price-index/matched-panel-%s.csv" % dates[-1])):
+        with csv_path.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["from", "to", "matched_urls", "unchanged", "up", "down", "median_change_cny"])
+            for row in intervals:
+                w.writerow([row[k] for k in
+                            ("from", "to", "matched_urls", "unchanged", "up", "down", "median_change_cny")])
     print(json.dumps(result["totals"], ensure_ascii=False))
     print(json.dumps(result["by_delivery_group"], ensure_ascii=False))
 

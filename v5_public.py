@@ -7,6 +7,7 @@ ROUTES={
     'catalog':('商品清单','商品、参考价格、库存记录和适用限制。额度商品与订阅分开，未上架的自营价格为 null。'),
     'median':('当日行情','直充带质保、裸低价和成品号的样本量与中位价。成品号与裸低价存在交集，不应相加。'),
     'history':('历史走势','真实采集日和不同交付类型的样本数、低价、中位价与高价。无报价时不插值。'),
+    'matched-panel':('同商品配对面板','同一商品链接相邻采集日挂牌价配对：配对次数、未变/涨/跌、区间中位变化与分交付类型统计，区分真实变价与样本构成变化。挂牌价非成交价，数据 CC BY 4.0，指数页 /guide/price-index/。'),
     'source-health':('采集健康状态','来源样本数、各品类数据时间和过期状态；不代表购买成功。'),
     'prices':('采集明细','items 包含初筛后的报价。复算直充带质保中位价时，仅取 included 和 direct 同为 true 的记录。'),
     'categories':('多品类实时行情','Claude Pro、Gemini Pro、Grok Plus、Grok Premium、Cursor Pro 每日公开报价汇总与按商家去重中位价。'),
@@ -62,6 +63,16 @@ const {{ history }} = await res.json()
 console.table(history.map(({{date, count, median}}) =&gt;
   ({{date, count, median}})))</code></pre>
     <p>history 按 date 升序。asof 是带时区的采集时间，source 指向该期原始数据。count、min、median、max 默认指直充带质保组。groups 以交付类型为键，bare 记录其余样本。价格单位为人民币元，低于展示门槛或被规则排除的报价不参与统计。</p>
+    <h2>引用格式与许可证</h2>
+    <p>本站价格数据以 <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> 发布，署名即可自由使用（含商业用途）；站点代码以 MIT 许可证开源。引用纯文本示例：数卡星球（2026）。《ChatGPT Plus月卡挂牌价同商品配对面板》。https://shukaplanet.com/guide/price-index/（数据日期以接口 published 字段为准，引用请注明数据日期）。</p>
+    <pre><code>@misc{{shukaplanet_price_panel,
+  author = {{数卡星球}},
+  title  = {{ChatGPT Plus月卡挂牌价同商品配对面板}},
+  year   = {{2026}},
+  url    = {{https://shukaplanet.com/guide/price-index/}},
+  note   = {{数据 CC BY 4.0；挂牌价非成交价}}
+}}</code></pre>
+    <p>披露：发布方同时经营 ChatGPT Plus 自营代充（¥128/月，需提交 Session JSON）；自营报价在数据中单独标识，样本以第三方公开挂牌为主，挂牌价非成交价。接口无密钥、建议缓存≥1 小时、请勿高频轮询，数据每日 4 轮更新。</p>
     <h2>格式与来源</h2><p><a href="/openapi.json">OpenAPI</a>　<a href="/api/price-radar-schema.json">兼容快照定义</a>　<a href="/prices.csv">原始 CSV</a>　<a href="/embed/">嵌入式价格组件</a>　<a href="/archive/price-timeseries/">价格时间序列档案</a>　<a href="/support/#method">分类依据</a>　<a href="/submit/">反馈错误</a></p>'''
 
 def correction(m):
