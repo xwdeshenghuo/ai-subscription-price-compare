@@ -65,8 +65,20 @@ class PublicPages(unittest.TestCase):
         for x in self.m['own']:
             from build_static import parse_stock
             unseen=parse_stock(x['stock'])[0]!='in'
-            blocked=x['credentials_required'] or conflict(x) or unseen or x.get('public_purchase_ready') is False
+            blocked=x['credentials_required'] or conflict(x) or unseen or x.get('public_purchase_ready') is False or not x.get('payment_methods')
             self.assertEqual('购买' in store_link(x),bool(store_link(x)) and not blocked)
+
+    def test_purchase_vs_listing_event(self):
+        for p in self.m['own']:
+            link=store_link(p)
+            if link:
+                event='own_product_click' if buyable(p) else 'own_listing_click'
+                self.assertIn('data-event="'+event+'"',link)
+                if not buyable(p):
+                    self.assertNotIn('btn primary',link)
+        self.assertIn('data-event="own_shop_click"',doc('/'))
+        guide=doc('/guide/ai-subscription-alipay-wechat/')
+        self.assertNotIn('ref=shuka-alipay-guide',guide)
 
     def test_own_routes(self):
         """Own keeps its flag and independent entry, but ranks by price like everyone else."""

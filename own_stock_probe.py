@@ -158,6 +158,7 @@ def run(root=ROOT):
     report={"source":"16688 public product page","checked_at":datetime.now(CST).isoformat(timespec="seconds"),"items":[]}
     observations={}
     stop=None
+    absent_panels=0
     browser=None
     manager=None
     try:
@@ -179,11 +180,15 @@ def run(root=ROOT):
                 page=context.new_page()
                 try: observation=inspect(page,url)
                 finally: page.close()
+                absent_panels=0
                 rows[i],status=apply_observation(row,observation,when)
                 observations[SKU[key]]=observation["price"]
                 report["items"].append({"sku":key,"checked_at":when,"status":status,**observation})
             except Exception as e:
-                if isinstance(e,AccessDenied): stop="ACCESS_STOPPED"
+                if isinstance(e,AccessDenied): stop=stop or "ACCESS_STOPPED"
+                if str(e)=="PRICE_PANEL_NOT_VISIBLE":
+                    absent_panels+=1
+                    if absent_panels>=2: stop="SOURCE_PANEL_UNAVAILABLE"
                 rows[i]=failed(row)
                 reason=str(e) if isinstance(e,(AccessDenied,ValueError)) and re.fullmatch(r"[A-Z_]{3,50}",str(e)) else type(e).__name__
                 report["items"].append({"sku":url.rsplit("/",1)[-1],"checked_at":when,"status":"not_verified","reason":reason})

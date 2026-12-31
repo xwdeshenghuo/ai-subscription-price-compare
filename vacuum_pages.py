@@ -473,11 +473,11 @@ def page_alipay_wechat(m, f, date_str):
 <h2>下单前自查:确认你符合以下条件再买</h2>
 <ul>
 <li><strong>账号资格</strong>:必须是个人免费账号,无有效订阅、自动续费及异常低价记录,未到期账号无法叠加。</li>
-<li><strong>付款方式</strong>:支持支付宝或微信付款(具体以16688店铺结账页为准),由数卡星球自营提供{plus}/月直充。</li>
+<li><strong>付款方式</strong>:支付方式以16688商品页当时显示为准，未确认前不要付款。本站记录自营参考价{plus}/月。</li>
 <li><strong>凭证要求</strong>:下单填账号邮箱,付款后在自助充值页提交Session JSON开通,不用提供密码或验证码。</li>
 <li><strong>质保边界</strong>:提供30天订阅保障(质保期内不掉订阅,封号不在范围内);个人卖家无法开具增值税发票。</li>
 </ul>
-<p>符合条件即可前往店铺下单:<a href="https://www.16688.com.cn/goods/G36650209?ref=shuka-alipay-guide" target="_blank" rel="noopener" data-event="own_product_click" data-product="chatgpt-plus" data-channel="16688">去16688购买ChatGPT Plus {plus}</a>(利益关系明示,价格库存以下单页为准)。</p>
+<p>请先<a href="/products/chatgpt-plus/" data-event="article_to_product" data-product="chatgpt-plus" data-channel="guide">核对 ChatGPT Plus 最新商品状态和适用条件</a>，再判断是否适合购买。</p>
 <p class="note">自营价{checked}实核;官方支付方式为公开信息整理,标注未核实处以官网结账页为准;渠道店支付方式以店铺结账页为准。下表为数卡星球自营Plus的公开事实,利益关系明示,不是第三方评测结论。</p>
 <h2>数卡星球ChatGPT Plus代充事实卡</h2>
 {table(["项目", "数卡星球自营(16688店)"], [

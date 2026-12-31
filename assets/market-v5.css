@@ -464,3 +464,6 @@ p.usage-note .ic{width:17px;height:17px;flex:none;margin-top:3px;color:var(--bra
 .hot-state[data-state="in"],.hero-stock[data-state="in"]{color:#15714e}
 .hero-stock{display:block;margin-top:6px;line-height:1.4;overflow-wrap:anywhere}
 @media(max-width:720px){.hot-row{grid-template-columns:22px minmax(0,1fr) auto 14px;column-gap:8px;min-height:56px}.hot-row>b{font-size:15px}}
+
+.offer-status{font-size:13px;line-height:1.5;color:#805217;background:#fff8e7;border:1px solid #f0dfbd;border-radius:7px;padding:8px 10px;flex-basis:100%;margin:0 0 6px}
+.phone-dock .offer-status{display:none}

@@ -59,6 +59,10 @@ jobs:
         if: steps.browser.outcome == 'success'
         run: python3 scripts/check_hot_layout.py
 
+      - name: Check purchase event classification offline
+        if: steps.browser.outcome == 'success'
+        run: python3 scripts/check_purchase_metrics.py
+
       - name: Commit and push updated data & pages
         id: commit
         run: |

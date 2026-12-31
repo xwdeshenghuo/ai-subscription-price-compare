@@ -49,7 +49,7 @@ async function fixture(t, source, content, sdk = true) {
 
 test('11 events, no duplicates, no order inference, no user-entered values', async t => {
   const page = await fixture(t, '/products/chatgpt-plus/', [
-    '<a id="own" href="https://www.16688.com.cn/shop/S833876?email=PRIVATE" data-event="own_product_click" data-channel="16688" data-category="direct" onclick="shukaTrack(this.dataset.event)"><span>PRIVATE</span></a>',
+    '<a id="own" href="https://www.16688.com.cn/goods/G36650209?email=PRIVATE" data-event="own_product_click" data-channel="16688" data-category="direct" onclick="shukaTrack(this.dataset.event)"><span>PRIVATE</span></a>',
     '<a id="other" href="https://www.16688.com.cn/goods/PRIVATE" data-event="merchant_click">other</a>',
     '<a id="official" href="https://chatgpt.com/pricing" data-event="official_click">official</a>',
     '<a id="support" href="/support/">support</a>',

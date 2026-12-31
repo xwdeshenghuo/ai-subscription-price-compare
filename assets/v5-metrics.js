@@ -19,6 +19,8 @@
   const defaults = new Map([
     ['product_view', ['site', 'product']],
     ['own_product_click', ['16688', 'own']],
+    ['own_listing_click', ['16688', 'own']],
+    ['own_shop_click', ['16688', 'shop']],
     ['own_product_view', ['own', 'own']],
     ['merchant_click', ['merchant', 'unknown']],
     ['official_click', ['official', 'product']],
@@ -79,7 +81,7 @@
     ['airate.vip', 'compare'],
     ['aizz123.vip', 'compare'],
     ['aitest123.com', 'compare'],
-    ['priceai.io', 'compare'],
+    ['priceai.io', 'compare'], ['priceai.cc', 'compare'],
     ['aicheap.pro', 'compare'],
     ['aibj1.cc', 'compare'],
     ['emilyxy.com', 'compare'],
@@ -95,8 +97,10 @@
     ['jxsite.github.io', 'compare']
   ]);
   function referrerSource(host) {
-    host = host.replace(/^www\./, '');
-    if (referrerSources.has(host)) return referrerSources.get(host);
+    host = host.toLowerCase();
+    const bare = host.replace(/^www\./, '');
+    if (referrerSources.has(host) || referrerSources.has(bare)) return referrerSources.get(host) || referrerSources.get(bare);
+    host = bare;
     if (/^(www\.)?google\./.test(host) || /^(www\.)?bing\./.test(host) || host === 'cn.bing.com' || /^(www\.)?baidu\.com$/.test(host)) return 'search';
     return '';
   }
@@ -105,6 +109,11 @@
     'renewal', 'asset_sample', 'checklist', 'weekly', 'referral', 'creator', 'plus_readme',
     'pair_share', 'shuka_price', 'shuka-price', 'payfail-20261228'
   ]);
+  function referralSite(host) {
+    const raw = host.toLowerCase();
+    const bare = raw.replace(/^www\./, '');
+    return referrerSources.has(bare) ? bare : referrerSources.has(raw) ? raw : '';
+  }
   function entrySource() {
     try {
       const q = new URLSearchParams(location.search);
@@ -113,20 +122,28 @@
       const found = {};
       if (utmSources.has(src)) found.src = src;
       if (utmCampaigns.has(camp)) found.campaign = camp;
-      const saved = JSON.parse(localStorage.getItem('shuka_src') || '{}');
-      const savedOk = saved.exp && saved.exp >= Date.now();
-      if (!found.src && savedOk && utmSources.has(saved.src)) {
-        found.src = saved.src;
-        if (!found.campaign && utmCampaigns.has(saved.campaign)) found.campaign = saved.campaign;
+      // Explicit campaign first, then a new external referrer, then same-session attribution.
+      // Never carry yesterday's referrer into a new session or record arbitrary input.
+      let ref;
+      try { if(document.referrer) ref=new URL(document.referrer); } catch (_) {}
+      if (ref && !hosts.has(ref.hostname)) {
+        const fromReferrer=referrerSource(ref.hostname);
+        if (!found.src && fromReferrer) found.src=fromReferrer;
+        const site=referralSite(ref.hostname);
+        if (site && (!found.src || found.src===fromReferrer)) found.ref_site=site;
       }
-      if (!found.src && document.referrer) {
+      if (!found.src && (!ref || hosts.has(ref.hostname))) {
         try {
-          const fromReferrer = referrerSource(new URL(document.referrer).hostname);
-          if (fromReferrer) found.src = fromReferrer;
-        } catch (_) { /* A bad referrer must not affect the UI. */ }
+          const saved=JSON.parse(sessionStorage.getItem('shuka_src_v2')||'{}');
+          if(utmSources.has(saved.src)) {
+            found.src=saved.src;
+            if(!found.campaign && utmCampaigns.has(saved.campaign)) found.campaign=saved.campaign;
+            if(referrerSources.has(saved.ref_site)) found.ref_site=saved.ref_site;
+          }
+        } catch (_) {}
       }
       if (found.src || found.campaign) {
-        try { localStorage.setItem('shuka_src', JSON.stringify({...found, exp: Date.now() + 30*864e5})); } catch (_) {}
+        try { sessionStorage.setItem('shuka_src_v2', JSON.stringify(found)); } catch (_) {}
         return found;
       }
       return {};
@@ -180,6 +197,7 @@
     if (product) record.product = product;
     if (entry.src) record.src = entry.src;
     if (entry.campaign) record.campaign = entry.campaign;
+    if (entry.ref_site) record.ref_site = entry.ref_site;
     if (variant && product === 'chatgpt-plus' && ['product_view','own_product_click'].includes(name)) record.plus_check_v1 = variant;
     return record;
   }
@@ -242,7 +260,7 @@
     if (url.hostname === 't.me' && /^\/wzrjjl\/?$/.test(url.pathname)) {
       window.shukaTrack('channel_click');
     } else if (/^(www\.)?16688\.com\.cn$/.test(url.hostname) && /^\/shop\/S833876\/?$/.test(url.pathname)) {
-      window.shukaTrack('own_product_click', {category: 'shop', channel: '16688'});
+      window.shukaTrack('own_shop_click', {category: 'shop', channel: '16688'});
     } else if (url.origin === location.origin || hosts.has(url.hostname)) {
       const product = productFrom(url.pathname);
       if (product && /^\/(posts|guide|handbook)\/.+/.test(page)) {
@@ -258,7 +276,16 @@
   document.addEventListener('click', e => {
     const el = e.target.closest?.('[data-event],a[href]');
     if (!el || el.matches('form,select,input,textarea,:disabled,[aria-disabled="true"]')) return;
-    if (el.dataset.event) window.shukaTrack(el.dataset.event, el.dataset);
+    if (el.dataset.event) {
+      let name=el.dataset.event;
+      if(name==='own_product_click' && el.matches('a[href]')) {
+        try {
+          const url=new URL(el.href);
+          if(/^\/shop\/S833876\/?$/.test(url.pathname)) name='own_shop_click';
+        } catch (_) {}
+      }
+      window.shukaTrack(name, el.dataset);
+    }
     else if (el.matches('a[href]')) legacyLink(el);
   }, true);
   document.addEventListener('change', e => {

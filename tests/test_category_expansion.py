@@ -42,13 +42,13 @@ class CategoryExpansionTest(unittest.TestCase):
         product = {"slug": "chatgpt-go", "top_offers": [
             {"status": "in_stock", "url": "https://wzyp.cn/item/a", "price": 100,
              "source_id": "ldxp-x", "source_store_name": "店A", "title": "重复条",
-             "stock_count": 3, "captured_at": "2026-12-30T00:00:00Z"},
+             "stock_count": 3, "currency":"CNY","captured_at": __import__("datetime").datetime.now(fp.CST).isoformat()},
             {"status": "in_stock", "url": "https://wzyp.cn/item/c", "price": 90,
              "source_id": "ldxp-y", "source_store_name": "店C", "title": "ChatGPT Go 直充质保30天",
-             "stock_count": 2, "captured_at": "2026-12-30T00:00:00Z"},
+             "stock_count": 2, "currency":"CNY","captured_at": __import__("datetime").datetime.now(fp.CST).isoformat()},
             {"status": "out_of_stock", "url": "https://wzyp.cn/item/d", "price": 80,
              "source_id": "ldxp-z", "source_store_name": "店D", "title": "缺货条",
-             "stock_count": 0, "captured_at": "2026-12-30T00:00:00Z"},
+             "stock_count": 0, "currency":"CNY","captured_at": __import__("datetime").datetime.now(fp.CST).isoformat()},
         ]}
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "multi.json"

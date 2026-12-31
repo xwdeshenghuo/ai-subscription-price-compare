@@ -139,7 +139,7 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
 <section><h2>数据与方法</h2><a href="/support/#method">来源与分类</a><a href="/merchants/">商家报价档案</a><a href="/merchants/independent/">独立站直爬报价</a><a href="/support/#disclosure">利益披露</a><a href="/api/schema/">行情数据接口</a><a href="/submit/">报价纠错</a><a href="/merchant/feed-check/">商家feed自检</a></section>
 <section><h2>帮助中心</h2><a href="/guide/">排障与工具</a><a href="/posts/">文章列表</a><a href="/accounts/">防骗核验</a><a href="/support/#terms" data-event="support_click">售后与退款规则</a><a href="/support/#privacy">隐私政策</a><a href="/guide/promoter-alliance/">推广者联盟</a><a href="/developers/mcp/">MCP查价接口</a><a href="/partners/">合作伙伴</a><a href="/privacy/">隐私说明</a><a href="/en/cancel-chatgpt-plus/">Cancel ChatGPT Plus (EN)</a></section>
 </div><div class="legal"><span>© 2026 数卡星球　Shuka Planet</span><span>价格与库存以原页面为准</span>
-<a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="noopener" data-event="own_product_click" data-channel="16688" data-category="shop">16688 店铺信息 {icon('ArrowUpRight')}</a>
+<a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="noopener" data-event="own_shop_click" data-channel="16688" data-category="shop">16688 店铺信息 {icon('ArrowUpRight')}</a>
 <a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">Telegram 免费额度雷达 @wzrjjl {icon('ArrowUpRight')}</a></div>
 <div class="foot-badges" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;font-size:12px;opacity:.85"><span>Featured on</span><a href="https://aitoolcenter.com/">AI Tool Center</a><a href="https://allinai.tools">All in AI Tools</a><a href="https://dododirectory.com"><img src="https://dododirectory.com/badge/dododirectory-badge-light.svg" alt="Featured on DodoDirectory" height="28" loading="lazy"></a><a href="https://hx-std.com/">Product Tower</a><a href="https://saascubes.com/">SaaS Cubes</a><a href="https://uno.directory">Listed on uno directory</a><a href="https://twelve.tools/"><img src="https://twelve.tools/badge1-light.svg" alt="Featured on Twelve Tools" height="28" loading="lazy"></a><a href="https://easylaunch.dev/">EasyLaunch</a><a href="https://kittylaunch.com/">KittyLaunch</a><a href="https://skylaun.ch/ai/shukaplanet"><img src="https://skylaun.ch/badge/skylaunch-badge-light.svg" alt="Featured on Sky Launch" height="28" loading="lazy"></a></div>
 </div></footer>
@@ -279,10 +279,12 @@ def comp(m,all_products=True):
         from build_static import parse_stock
         in_stock=parse_stock(stock)[0]=="in"
         source='数卡星球' if q['own'] else {'cardnav':'CardNav','priceai':'PriceAI','independent':'独立站','shop_listing':'店铺清单'}.get(q.get('source'),'来源未明')
-        details={k:q.get(k,'') for k in ('shop','title','warranty','stock_text','url','platform','collected_at','delivery','delivery_label','compensation','fee_note','risk','authorization','own','merchant_id','price','product_id','mode','verification')}
+        details={k:q.get(k,'') for k in ('shop','title','warranty','stock_text','url','platform','collected_at','delivery','delivery_label','compensation','fee_note','risk','authorization','own','merchant_id','price','product_id','mode','verification','source')}
         details["position"]=position
         # The dialog offers the shop link as a purchase only while the listing may be bought.
         details["offer"]=bool(q['own'] and own and buyable(own))
+        if q['own'] and own and not details["offer"]:
+            details["offer_notice"]=own_status_note(own)
         cover_class=' class="explicit-cover"' if '质保' in q['warranty'] else ''
         attrs=esc(script_data(details))
         row_class=' class="is-own"' if q['own'] else ''
@@ -307,7 +309,7 @@ def comp(m,all_products=True):
         <select aria-label="交付类型" class="delivery"><option value="all">全部交付方式</option>{types}</select>
         <select aria-label="排序" class="sorting"><option value="asc">价格从低到高</option><option value="desc">价格从高到低</option></select>
       </div>
-      <div class="context-note">{icon('Info')}<span>充值到本人账号，商家明确写有质保。报价为 {m['asof'][:10]} 采集的商家标注，第三方售后承诺未经本站逐项核验。</span></div>
+      <div class="context-note">{icon('Info')}<span>充值到本人账号，商家明确写有质保。报价为 {m['asof'][:10]} 采集的商家标注，第三方售后承诺未经本站逐项核验。<a href="/api/source-health.json">查看数据源状态</a></span></div>
       <table class="quotes"><thead><tr><th>商家 / 库存</th><th>报价（元）</th><th>交付方式</th><th>标注质保</th><th>数据来源</th><th>来源状态</th><th>操作</th></tr></thead>
       <tbody id="qBody">{''.join(rows)}</tbody></table>
       <div class="empty state" hidden>没有符合条件的报价。<button class="text-link" data-reset>清除筛选</button></div>
@@ -588,7 +590,7 @@ def buyable(p):
     stock=p.get('stock') or ''
     from build_static import parse_stock
     in_stock=parse_stock(stock)[0]=="in"
-    return in_stock and p.get('public_purchase_ready') is not False and bool(listed_link(p)) and not p.get('credentials_required') and not conflict(p)
+    return in_stock and bool(p.get('payment_methods')) and p.get('public_purchase_ready') is not False and bool(listed_link(p)) and not p.get('credentials_required') and not conflict(p)
 
 def own_checked(m):
     """Latest per-item own price check date; items are checked on different days."""
@@ -600,10 +602,10 @@ def store_link(p, compact=False, with_price=False):
     if not url:
         return ''
     offer=buyable(p)
-    label=('去 16688 购买' if compact else '16688 自营购买') if offer else '16688 自营详情'
+    label=('去 16688 购买' if compact else '16688 自营购买') if offer else '16688 自营详情（状态待核实）'
     if with_price and offer:
         label=f"{money(p['price'])} {label}"
-    return btn(label,url,'btn primary' if offer else 'btn','ArrowUpRight','own_product_click',p['id'],'16688')
+    return btn(label,url,'btn primary' if offer else 'btn','ArrowUpRight','own_product_click' if offer else 'own_listing_click',p['id'],'16688')
 
 def selling_points(p):
     """What the shop states about its own listing. Only ledger text, never invented claims,
@@ -741,6 +743,8 @@ def product(m,p):
         <div><dt>交付方式</dt><dd>{esc(p['fulfillment'])}</dd></div>
         <div><dt>库存状态</dt><dd>{esc(p['stock'])}（记录日期 {esc(p['stock_checked_at'] or '未知')}）</dd></div><div><dt>支付方式</dt><dd>{esc(payment_label(p))}</dd></div></dl>''' if listed else ''
     caution='<small>商品说明涉及账号密码，请勿分享登录凭据</small>' if p['credentials_required'] else ''
+    if listed and not buyable(p):
+        actions='<p class="offer-status" role="status">'+esc(own_status_note(p))+'</p>'+actions
     if not direct:
         actions+=btn('自营商城','/own/','btn','ChevronRight','own_product_view','','own')
     points=selling_points(p)
@@ -787,7 +791,7 @@ def product(m,p):
                 + f'</td><td class="quote-price">{money(q["price"])}</td>'
                 f'<td>{esc(q["delivery"])}</td><td>{esc(q["warranty"])}</td>'
                 f'<td>{"自营清单" if q.get("own") else "店铺清单" if q.get("source")=="shop_listing" else {"cardnav":"CardNav","priceai":"PriceAI","independent":"独立站"}.get(q.get("source"),"来源未明")} / {esc(q.get("platform") or "未注明")}</td></tr>'
-                for q in sorted(cat_market.get('top_quotes',[])[:8]+[x for x in cat_market.get('top_quotes',[]) if x.get('own') or x.get('source')=='shop_listing'],key=lambda x:x['price'])
+                for q in sorted(list({(x.get('url'),x.get('title'),x.get('price')):x for x in cat_market.get('top_quotes',[])[:8]+[x for x in cat_market.get('top_quotes',[]) if x.get('own') or x.get('source')=='shop_listing']}.values()),key=lambda x:x['price'])
             )
             direct_txt=(f'中位价 {money(cm_d["median"])}（{cm_d["count"]} 条 / {cm_ds["shops"]} 家独立商家，去重中位 {money(cm_ds["median"])}，区间 {money(cm_d["min"])}–{money(cm_d["max"])}）'
                         if cm_d.get('count') else '本期暂无明确标注质保的本人号直充样本')

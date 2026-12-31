@@ -99,7 +99,7 @@
     const fields=tag('dl','');
     const facts=[['交付方式',q.delivery],['交付标签',q.delivery_label||'未知'],['赔付分级',q.compensation||'未知'],
       ['实付口径',q.fee_note||'实付口径未明，以下单页为准'],['商家标注质保',q.warranty],['库存',q.stock_text],
-      ['记录来源',(q.own?'数卡星球自营':'CardNav')+' / '+q.platform],['数据时间',(q.collected_at||'待核实').slice(0,16).replace('T',' ')],
+      ['记录来源',(q.own?'数卡星球自营':({cardnav:'CardNav',priceai:'PriceAI',independent:'独立站',shop_listing:'店铺清单'}[q.source]||'来源未明'))+' / '+(q.platform||'未注明')],['数据时间',(q.collected_at||'待核实').slice(0,16).replace('T',' ')],
       ['商品授权',q.authorization]];
     for (const [key,val] of facts){const d=tag('div','');d.append(tag('dt',key),tag('dd',val));fields.append(d)}
     const links=tag('div','','pair');
@@ -107,9 +107,9 @@
     // seller alike (own and third-party); support/archive stay secondary.
     if(/^https:\/\//.test(q.url)){
       // The own shop may see that the buyer came from here; other sites stay unlisted.
-      const source=tag('a',q.own?(q.offer?'去 16688 购买':'16688 自营详情'):'原始来源',q.own&&q.offer?'btn primary':'btn');
+      const source=tag('a',q.own?(q.offer?'去 16688 购买':'16688 自营详情（状态待核实）'):'原始来源',q.own&&q.offer?'btn primary':'btn');
       source.href=q.url;source.target='_blank';source.rel=q.own?'noopener':'noopener noreferrer nofollow';
-      Object.assign(source.dataset,{event:q.own?'own_product_click':'merchant_click',channel:q.own?'16688':'merchant',product:q.product_id,category:row.dataset.kind});
+      Object.assign(source.dataset,{event:q.own?(q.offer?'own_product_click':'own_listing_click'):'merchant_click',channel:q.own?'16688':'merchant',product:q.product_id,category:row.dataset.kind});
       links.append(source);
     }
     const support=tag('a',q.own?'售后说明':'分类说明','btn'); support.href='/support/#'+(q.own?'terms':'method');links.append(support);
@@ -118,6 +118,7 @@
     }
     const correction=tag('a','反馈报价错误','text-link');
     correction.href='/submit/#quote-'+q.position;
+    if(q.offer_notice) box.append(tag('p',q.offer_notice,'offer-status'));
     box.append(fields,tag('p',q.own?'自营订单由数卡星球按订单规则提供售后。':q.risk+'。请向原商家核实条款。','tip'),links,correction);
     sheet.showModal();
   }

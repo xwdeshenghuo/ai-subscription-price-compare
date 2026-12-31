@@ -151,6 +151,14 @@ def fetch(url, attempts=3):
     raise last
 
 
+class PriceAIProducts(dict):
+    """Mapping with explicit collection provenance, never a refreshed cache timestamp."""
+    def __init__(self, products, status, cached_at=None):
+        super().__init__(products)
+        self.status=status
+        self.cached_at=cached_at
+
+
 def fetch_priceai_products():
     """读 PriceAI 官方公开 feed(见 priceai.cc/price-radar-api.md).
 
@@ -168,21 +176,22 @@ def fetch_priceai_products():
                 {"cached_at": datetime.now(CST).isoformat(timespec="seconds"),
                  "products": snapshot.get("products", [])},
                 ensure_ascii=False), encoding="utf-8")
-        return products
+        return PriceAIProducts(products, "live")
     except Exception:
         # feed 全挂:48 小时内的 last-good 缓存兜底(报价带 captured_at 原始时间,
         # 不冒充实时);超期不用,宁缺毋造。
         if cache.exists():
             saved = json.loads(cache.read_text(encoding="utf-8"))
             age = datetime.now(CST) - datetime.fromisoformat(saved["cached_at"])
-            if age <= timedelta(hours=48) and saved.get("products"):
+            if timedelta(minutes=-15) <= age <= timedelta(hours=48) and saved.get("products"):
                 print(f"WARN: PriceAI feed 失败,用 {saved['cached_at']} 的 last-good 缓存兜底。")
-                return {p["slug"]: p for p in saved["products"]}
+                return PriceAIProducts({p["slug"]: p for p in saved["products"]}, "cached", saved["cached_at"])
         raise
 
 
 def priceai_items(product, variant):
     """把 PriceAI Top 报价对齐 prices.json 字段,逐条标注 source=priceai."""
+    from offer_freshness import observation_time, freshness, valid_price
     items = []
     for offer in product.get("top_offers", []):
         # low_stock 仍可购买(常为余1件),丢弃会白白缩小样本;缺货才剔。
@@ -191,19 +200,35 @@ def priceai_items(product, variant):
         source_id = offer.get("source_id") or ""
         platform = ("16688" if source_id.startswith("16688")
                     else "链动小铺" if source_id.startswith("ldxp") else "")
-        refreshed = None
         captured = offer.get("captured_at") or offer.get("last_seen_at")
-        if captured:
-            refreshed = datetime.fromisoformat(
-                captured.replace("Z", "+00:00")).astimezone(CST).isoformat()
+        stamp=observation_time(captured)
+        if stamp is None or freshness(captured) != "recent":
+            continue
+        raw_price=offer.get("price")
+        try:
+            price=float(raw_price) if type(raw_price) in (int,float,str) else None
+        except (ValueError,TypeError,OverflowError):
+            continue
+        if not valid_price(price) or offer.get("currency") != "CNY":
+            continue
+        try:
+            parsed=urllib.parse.urlsplit(offer["url"])
+            if parsed.scheme!="https" or not parsed.hostname or parsed.username or parsed.password:
+                continue
+        except (TypeError,ValueError):
+            continue
+        n=offer.get("stock_count")
+        if n is not None and (type(n) is not int or n<=0):
+            continue
+        refreshed=stamp.isoformat()
         items.append({
             "rank": None,
             "shop": offer.get("source_store_name") or offer.get("source_name") or "",
             "shop_url": "",
             "title": offer.get("title") or "",
             "variant": variant,
-            "price": float(offer["price"]),
-            "currency": offer.get("currency") or "CNY",
+            "price": price,
+            "currency": "CNY",
             "stock": (str(offer["stock_count"]) if offer.get("stock_count")
                       else "有货"),
             "score": None,
@@ -258,7 +283,16 @@ def independent_items(now=None, category="chatgpt-plus", snapshot=None):
             price = offer.get("price_cny")
             if not valid_price(price) or not context or context in seen_context:
                 continue
-            if category != "chatgpt-plus":
+            if category == "chatgpt-plus":
+                # A family keyword or a homepage "from" price alone is not an exact monthly quote.
+                if not re.search(r"(?:ChatGPT\s*Plus|\bPlus\b)", context, re.I):
+                    continue
+                price_re=r"[¥￥]\s*"+re.escape(f"{price:g}")+r"(?:\.0{1,2})?(?![\d.])"
+                after=price_re+r"\s*(?:/\s*月|每月|/\s*mo(?:nth)?\b)(?!\s*起)"
+                before=r"(?<!\d)(?:1\s*个?月|月卡|月付|每月)\s*[:：·]?\s*"+price_re+r"(?!\s*起)"
+                if not re.search(after,context,re.I) and not re.search(before,context,re.I):
+                    continue
+            else:
                 # Require the price to follow the tier directly, not another product.
                 matches = re.finditer("(?:" + tier + ")" + r"\s*(?:订阅|月卡|会员|官方直充|1\s*个?月|月付|套餐|[:：·]){0,4}\s*[¥￥]\s*(\d+(?:\.\d+)?)", context, re.I)
                 if not re.search(r"1\s*个?月|月卡|月付|/月|每月", context) or not any(float(m.group(1)) == price for m in matches):
@@ -577,8 +611,12 @@ def collect(args, stats, folder):
     # CardNav 一页都没抓到时,它就是唯一公开源。feed 挂了只记警告不拖垮全站
     # (除非 CardNav 也全挂,那时无公开报价,下面校验会拦下保留旧文件)。
     priceai_count = 0
+    priceai_status = "unavailable"
+    priceai_cache_at = None
     try:
         products = fetch_priceai_products()
+        priceai_status = getattr(products, "status", "unreported")
+        priceai_cache_at = getattr(products, "cached_at", None)
         recharge = products.get("chatgpt-plus-recharge")
         if recharge:
             known_urls = {it["url"] for it in crawled}
@@ -675,6 +713,8 @@ def collect(args, stats, folder):
             "pages_fetched": pages_fetched,
             "degraded": degraded,
             "priceai_items": priceai_count,
+            "priceai_collection_status": priceai_status,
+            "priceai_cache_at": priceai_cache_at,
             "independent_items": independent_count,
             "source_counts": dict(Counter(r.get("source", "unknown") for r in kept)),
             "crawled": len(uniq),
@@ -832,6 +872,7 @@ def _collect_one_category(pid, slug, name, floor, now, holder):
         "source": source_name,
         "source_url": url,
         "source_counts": dict(Counter(r.get("source", "unknown") for r in kept)),
+        "priceai_collection_status": getattr(holder.get("products"), "status", "unreported"),
         "fetched_at": now,
         "freshness": "recent",
         "crawled": len(rows),

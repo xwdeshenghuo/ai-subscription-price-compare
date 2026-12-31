@@ -84,7 +84,7 @@ class PriceAILowStock(unittest.TestCase):
         product = {"top_offers": [
             {"status": "low_stock", "url": "https://a.example/1", "source_id": "x",
              "source_store_name": "A", "title": "Plus 直充", "price": 108,
-             "stock_count": 1},
+             "stock_count": 1, "currency":"CNY", "captured_at": __import__("datetime").datetime.now(fetch.CST).isoformat()},
             {"status": "out_of_stock", "url": "https://a.example/2", "source_id": "y",
              "source_store_name": "B", "title": "Plus 直充", "price": 109,
              "stock_count": 0}]}

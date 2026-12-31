@@ -28,16 +28,28 @@ def build_health(root, market):
         collection_status="partial" if meta.get("degraded") else "recorded")
     for k in ("priceai", "tracker", "shop_listing"):
         sources.setdefault(k, {"sample_count": 0, "collection_status": "not_in_snapshot"})
+    if meta.get("priceai_collection_status"):
+        sources["priceai"].update(collection_status=meta["priceai_collection_status"],
+                                  cache_at=meta.get("priceai_cache_at"))
     result = {"asof": meta["fetched_at"], "freshness_policy_hours": 48,
               "note": "来源标注与采集成功不等于商品可购买或支付成功；旧数据只作历史参考。",
               "sources": sources, "categories": {pid: {"snapshot_at": c.get("fetched_at"),
                  "freshness": freshness(c.get("fetched_at")), "sample_count": c.get("count", 0),
                  "collection_status": c.get("collection_status", "recorded"),
-                 "source_counts": c.get("source_counts", {})} for pid,c in cats.items()}}
+                 "source_counts": c.get("source_counts", {}),
+                 "priceai_collection_status": c.get("priceai_collection_status", "unreported")} for pid,c in cats.items()}}
     probe = root / "data/own-probe.json"
     if probe.exists():
         report = json.loads(probe.read_text(encoding="utf8"))
         result["own_probe"] = report
+        counts=Counter(x.get("status","unknown") for x in report.get("items",[]))
+        total=len(report.get("items",[]))
+        checked=counts["checked"]
+        observed=checked+counts["price_change_review"]
+        result["own_probe_summary"]={"total":total,"observed":observed,"verified_price":checked,
+          "purchase_ready":sum(x.get("status")=="checked" and x.get("public_purchase_ready") is True for x in report.get("items",[])),
+          "not_verified":total-observed,"price_review":counts["price_change_review"],
+          "collection_status":"complete" if total and observed==total else "partial" if observed else "unavailable"}
     target = root / "api/source-health.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf8")

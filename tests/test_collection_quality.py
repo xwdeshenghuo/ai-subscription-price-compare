@@ -31,3 +31,23 @@ class Quality(unittest.TestCase):
 
     def test_priceai_zero_stock_is_not_for_sale(self):
         self.assertEqual(priceai_items({"top_offers":[{"status":"in_stock","url":"https://example.com","stock_count":0,"price":100}]}, "test"), [])
+
+    def test_priceai_invalid_rows_do_not_poison_valid_feed(self):
+        now=datetime.now(CST).isoformat()
+        offer={"status":"in_stock","url":"https://example.com/product","price":120,
+               "currency":"CNY","captured_at":now,"stock_count":1}
+        invalid=[{**offer,"captured_at":""},{**offer,"captured_at":"nonsense"},
+                 {**offer,"price":"bad"},{**offer,"currency":"USD"},
+                 {**offer,"url":"javascript:bad"},{**offer,"stock_count":-1}]
+        results=priceai_items({"top_offers":invalid+[offer]},"test")
+        self.assertEqual(len(results),1)
+        self.assertEqual(results[0]["price"],120)
+
+    def test_independent_plus_requires_exact_month_price(self):
+        now=datetime(2026,12,31,12,tzinfo=CST)
+        snap={"generated_at":"2026-12-31 11:00","merchants":[{"name":"Example","url":"https://example.com",
+          "status":200,"offers":{"plus":[{"price_cny":178,"context":"ChatGPT Plus ¥178 起"},
+               {"price_cny":129,"context":"ChatGPT Plus 1个月 ¥129 3个月 ¥387"},
+               {"price_cny":387,"context":"ChatGPT Plus 1个月 ¥129 3个月 ¥387"},
+               {"price_cny":166,"context":"Plus ¥166 /月"}]}}]}
+        self.assertEqual([x["price"] for x in independent_items(now=now,snapshot=snap)[0]],[129,166])
