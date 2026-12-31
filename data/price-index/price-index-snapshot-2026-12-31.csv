@@ -1,0 +1,7 @@
+date,product,plan,channel,price,currency,period_days,sample_n,note
+2026-12-31,ChatGPT,Plus 月卡,自营代充(菲区卡充),128,CNY,30,1,自营在售价;需提交Session JSON;质保30天
+2026-12-31,ChatGPT,Plus,官方,20,USD,30,,官方标价以官网为准
+2026-12-31,Claude,Pro,官方,20,USD,30,,官方标价以官网为准;代充样本不足不发布
+2026-12-31,Gemini,Google AI Pro,官方,19.99,USD,30,,官方标价以官网为准;代充样本不足不发布
+2026-12-31,Cursor,Pro,官方,20,USD,30,,官方标价以官网为准;代充样本不足不发布
+2026-12-31,Perplexity,Pro,官方,20,USD,30,,官方标价以官网为准;代充样本不足不发布

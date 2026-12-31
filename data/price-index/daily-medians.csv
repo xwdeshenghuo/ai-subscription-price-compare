@@ -1,0 +1,18 @@
+date,fetched_at,n_listings_60_300,headline_median_cny,sources_note
+2026-12-13,2026-12-13T11:05:03+08:00,110,113.06,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前200名) | 台账 bijia-tracker.md (数卡星球两家店最新价)
+2026-12-14,2026-12-14T11:05:03+08:00,115,110.0,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前200名) | 台账 bijia-tracker.md (数卡星球两家店最新价)
+2026-12-15,2026-12-15T22:23:35+08:00,106,108.08,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前2页) | 数卡星球自营清单 own_products.json
+2026-12-17,2026-12-17T11:03:53+08:00,102,112.62,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前2页) | 数卡星球自营清单 own_products.json
+2026-12-18,2026-12-18T11:18:26+08:00,100,110.0,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前2页) | 数卡星球自营清单 own_products.json
+2026-12-19,2026-12-19T11:04:08+08:00,335,118.0,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前5页) | 数卡星球自营清单 own_products.json
+2026-12-20,2026-12-20T17:39:16+08:00,335,118.0,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前5页) | 数卡星球自营清单 own_products.json
+2026-12-21,2026-12-21T15:32:40+08:00,317,117.0,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前5页) | 数卡星球自营清单 own_products.json
+2026-12-23,2026-12-23T22:24:20+08:00,39,85.0,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条 | 数卡星球自营清单 own_products.json
+2026-12-24,2026-12-24T15:38:09+08:00,60,85.0,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条 | 数卡星球自营清单 own_products.json
+2026-12-25,2026-12-25T15:50:40+08:00,71,79.99,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条 | 数卡星球自营清单 own_products.json
+2026-12-26,2026-12-26T22:23:37+08:00,77,107.0,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条 | 数卡星球自营清单 own_products.json
+2026-12-27,2026-12-27T22:44:21+08:00,78,106.49,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条 | 数卡星球自营清单 own_products.json
+2026-12-28,2026-12-28T16:29:29+08:00,87,105.98,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条 | 独立站商家直爬快照 2026-12-28 16:28 Plus报价 9 条 | 数卡星球自营清单 own_products.json | 店铺报价清单 data/chain_store_listings.json（2026-12-29核价）
+2026-12-29,2026-12-29T10:33:01+08:00,85,90.0,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条 | 独立站商家直爬快照 2026-12-29 10:32 Plus报价 9 条 | 数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json
+2026-12-30,2026-12-30T23:28:24+08:00,95,107.0,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条 | 独立站商家直爬快照 2026-12-30 23:27 Plus报价 26 条 | 数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json
+2026-12-31,2026-12-31T08:34:29+08:00,93,107.0,CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条 | 独立站商家直爬快照 2026-12-31 08:33 Plus报价 26 条 | 数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json

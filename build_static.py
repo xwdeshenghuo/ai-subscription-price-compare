@@ -956,6 +956,11 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
         build_price_feed()
     except Exception as _e:  # 价格变更 feed 失败不拖垮每日构建
         print("价格变更 feed 生成失败(已跳过): %s" % _e)
+    try:  # 价格指数 feed(方案B独立URL)随构建再生,失败不拖垮每日构建
+        from price_index_feed import build_price_index_feed
+        build_price_index_feed()
+    except Exception as _e:
+        print("价格指数 feed 生成失败(已跳过): %s" % _e)
     try:  # 价格徽章随抓价刷新(widget 分发),失败不拖垮每日构建
         import importlib.util as _ilu
         _spec = _ilu.spec_from_file_location("make_badge", os.path.join(BASE, "tools", "make_badge.py"))

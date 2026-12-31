@@ -1,0 +1,250 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>数卡星球 ChatGPT Plus 中国挂牌价指数</title>
+    <link>https://shukaplanet.com/guide/price-index/</link>
+    <description>ChatGPT Plus 月卡中国公开挂牌价逐日中位与同商品配对变化。价格指数数据更新至 2026-12-31（最新采集日）。商业关系披露：发布方数卡星球同时经营 ChatGPT Plus 自营代充，¥128/30天，充自己账号，付款后按页面提示粘贴登录凭证（Session JSON）自动开通，不用密码和验证码；质保30天，掉订按剩余天数退/补，封号不保。介意交凭证的请勿下单。下单前以购买页实时价格与说明为准，本站不宣称全网最低价。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 31 Dec 2026 08:34:29 +0800</lastBuildDate>
+    <atom:link href="https://shukaplanet.com/price-index.xml" rel="self" type="application/rss+xml" />
+    <copyright>CC BY 4.0 数卡星球 shukaplanet.com</copyright>
+    <item>
+      <title>2026-12-31 价格指数快照：自营Plus ¥128，官方标价见正文</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:snapshot:2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 08:34:29 +0800</pubDate>
+      <description>2026-12-31 价格指数快照。ChatGPT Plus 月卡 自营代充(菲区卡充)：128 CNY/30天，样本1（自营在售价;需提交Session JSON;质保30天）；ChatGPT Plus 官方：20 USD/30天（官方标价以官网为准）；Claude Pro 官方：20 USD/30天（官方标价以官网为准;代充样本不足不发布）；Gemini Google AI Pro 官方：19.99 USD/30天（官方标价以官网为准;代充样本不足不发布）；Cursor Pro 官方：20 USD/30天（官方标价以官网为准;代充样本不足不发布）；Perplexity Pro 官方：20 USD/30天（官方标价以官网为准;代充样本不足不发布）。商业关系披露：发布方数卡星球同时经营 ChatGPT Plus 自营代充，¥128/30天，充自己账号，付款后按页面提示粘贴登录凭证（Session JSON）自动开通，不用密码和验证码；质保30天，掉订按剩余天数退/补，封号不保。介意交凭证的请勿下单。下单前以购买页实时价格与说明为准，本站不宣称全网最低价。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-31 Plus挂牌中位 ¥107（样本93条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 08:34:29 +0800</pubDate>
+      <description>2026-12-31 采集：纳入样本 93 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥107。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条 | 独立站商家直爬快照 2026-12-31 08:33 Plus报价 26 条 | 数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-30→2026-12-31 同商品配对：未变71/涨1/跌6（共78）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:matched:2026-12-30:2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 08:34:29 +0800</pubDate>
+      <description>配对区间 2026-12-30 → 2026-12-31：同商品URL配对 78 次，未变 71、涨 1、跌 6，配对价格变化中位 ¥0。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-30 Plus挂牌中位 ¥107（样本95条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 23:28:24 +0800</pubDate>
+      <description>2026-12-30 采集：纳入样本 95 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥107。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条 | 独立站商家直爬快照 2026-12-30 23:27 Plus报价 26 条 | 数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-29→2026-12-30 同商品配对：未变37/涨1/跌16（共54）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:matched:2026-12-29:2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 23:28:24 +0800</pubDate>
+      <description>配对区间 2026-12-29 → 2026-12-30：同商品URL配对 54 次，未变 37、涨 1、跌 16，配对价格变化中位 ¥0。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-29 Plus挂牌中位 ¥90（样本85条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 10:33:01 +0800</pubDate>
+      <description>2026-12-29 采集：纳入样本 85 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥90。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条 | 独立站商家直爬快照 2026-12-29 10:32 Plus报价 9 条 | 数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-28→2026-12-29 同商品配对：未变59/涨4/跌2（共65）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:matched:2026-12-28:2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 10:33:01 +0800</pubDate>
+      <description>配对区间 2026-12-28 → 2026-12-29：同商品URL配对 65 次，未变 59、涨 4、跌 2，配对价格变化中位 ¥0。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-28 Plus挂牌中位 ¥105.98（样本87条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 16:29:29 +0800</pubDate>
+      <description>2026-12-28 采集：纳入样本 87 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥105.98。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条 | 独立站商家直爬快照 2026-12-28 16:28 Plus报价 9 条 | 数卡星球自营清单 own_products.json | 店铺报价清单 data/chain_store_listings.json（2026-12-29核价）。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-27→2026-12-28 同商品配对：未变48/涨2/跌9（共59）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:matched:2026-12-27:2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 16:29:29 +0800</pubDate>
+      <description>配对区间 2026-12-27 → 2026-12-28：同商品URL配对 59 次，未变 48、涨 2、跌 9，配对价格变化中位 ¥0。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-27 Plus挂牌中位 ¥106.49（样本78条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-27</guid>
+      <pubDate>Sun, 27 Dec 2026 22:44:21 +0800</pubDate>
+      <description>2026-12-27 采集：纳入样本 78 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥106.49。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条 | 数卡星球自营清单 own_products.json。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-26→2026-12-27 同商品配对：未变53/涨3/跌1（共57）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:matched:2026-12-26:2026-12-27</guid>
+      <pubDate>Sun, 27 Dec 2026 22:44:21 +0800</pubDate>
+      <description>配对区间 2026-12-26 → 2026-12-27：同商品URL配对 57 次，未变 53、涨 3、跌 1，配对价格变化中位 ¥0。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-26 Plus挂牌中位 ¥107（样本77条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 22:23:37 +0800</pubDate>
+      <description>2026-12-26 采集：纳入样本 77 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥107。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条 | 数卡星球自营清单 own_products.json。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-25→2026-12-26 同商品配对：未变19/涨7/跌3（共29）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:matched:2026-12-25:2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 22:23:37 +0800</pubDate>
+      <description>配对区间 2026-12-25 → 2026-12-26：同商品URL配对 29 次，未变 19、涨 7、跌 3，配对价格变化中位 ¥0。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-25 Plus挂牌中位 ¥79.99（样本71条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-25</guid>
+      <pubDate>Fri, 25 Dec 2026 15:50:40 +0800</pubDate>
+      <description>2026-12-25 采集：纳入样本 71 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥79.99。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条 | 数卡星球自营清单 own_products.json。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-24→2026-12-25 同商品配对：未变24/涨7/跌2（共33）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:matched:2026-12-24:2026-12-25</guid>
+      <pubDate>Fri, 25 Dec 2026 15:50:40 +0800</pubDate>
+      <description>配对区间 2026-12-24 → 2026-12-25：同商品URL配对 33 次，未变 24、涨 7、跌 2，配对价格变化中位 ¥0。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-24 Plus挂牌中位 ¥85（样本60条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-24</guid>
+      <pubDate>Thu, 24 Dec 2026 15:38:09 +0800</pubDate>
+      <description>2026-12-24 采集：纳入样本 60 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥85。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条 | 数卡星球自营清单 own_products.json。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-23→2026-12-24 同商品配对：未变32/涨0/跌1（共33）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:matched:2026-12-23:2026-12-24</guid>
+      <pubDate>Thu, 24 Dec 2026 15:38:09 +0800</pubDate>
+      <description>配对区间 2026-12-23 → 2026-12-24：同商品URL配对 33 次，未变 32、涨 0、跌 1，配对价格变化中位 ¥0。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-23 Plus挂牌中位 ¥85（样本39条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-23</guid>
+      <pubDate>Wed, 23 Dec 2026 22:24:20 +0800</pubDate>
+      <description>2026-12-23 采集：纳入样本 39 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥85。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量) | PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条 | 数卡星球自营清单 own_products.json。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-21→2026-12-23 同商品配对：未变20/涨2/跌2（共24）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:matched:2026-12-21:2026-12-23</guid>
+      <pubDate>Wed, 23 Dec 2026 22:24:20 +0800</pubDate>
+      <description>配对区间 2026-12-21 → 2026-12-23：同商品URL配对 24 次，未变 20、涨 2、跌 2，配对价格变化中位 ¥0。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-21 Plus挂牌中位 ¥117（样本317条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-21</guid>
+      <pubDate>Mon, 21 Dec 2026 15:32:40 +0800</pubDate>
+      <description>2026-12-21 采集：纳入样本 317 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥117。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前5页) | 数卡星球自营清单 own_products.json。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-20→2026-12-21 同商品配对：未变242/涨7/跌6（共255）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:matched:2026-12-20:2026-12-21</guid>
+      <pubDate>Mon, 21 Dec 2026 15:32:40 +0800</pubDate>
+      <description>配对区间 2026-12-20 → 2026-12-21：同商品URL配对 255 次，未变 242、涨 7、跌 6，配对价格变化中位 ¥0。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-20 Plus挂牌中位 ¥118（样本335条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-20</guid>
+      <pubDate>Sun, 20 Dec 2026 17:39:16 +0800</pubDate>
+      <description>2026-12-20 采集：纳入样本 335 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥118。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前5页) | 数卡星球自营清单 own_products.json。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-19→2026-12-20 同商品配对：未变245/涨7/跌6（共258）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:matched:2026-12-19:2026-12-20</guid>
+      <pubDate>Sun, 20 Dec 2026 17:39:16 +0800</pubDate>
+      <description>配对区间 2026-12-19 → 2026-12-20：同商品URL配对 258 次，未变 245、涨 7、跌 6，配对价格变化中位 ¥0。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-19 Plus挂牌中位 ¥118（样本335条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-19</guid>
+      <pubDate>Sat, 19 Dec 2026 11:04:08 +0800</pubDate>
+      <description>2026-12-19 采集：纳入样本 335 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥118。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前5页) | 数卡星球自营清单 own_products.json。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-18→2026-12-19 同商品配对：未变71/涨0/跌8（共79）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:matched:2026-12-18:2026-12-19</guid>
+      <pubDate>Sat, 19 Dec 2026 11:04:08 +0800</pubDate>
+      <description>配对区间 2026-12-18 → 2026-12-19：同商品URL配对 79 次，未变 71、涨 0、跌 8，配对价格变化中位 ¥0。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-18 Plus挂牌中位 ¥110（样本100条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-18</guid>
+      <pubDate>Fri, 18 Dec 2026 11:18:26 +0800</pubDate>
+      <description>2026-12-18 采集：纳入样本 100 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥110。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前2页) | 数卡星球自营清单 own_products.json。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-17→2026-12-18 同商品配对：未变54/涨2/跌1（共57）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:matched:2026-12-17:2026-12-18</guid>
+      <pubDate>Fri, 18 Dec 2026 11:18:26 +0800</pubDate>
+      <description>配对区间 2026-12-17 → 2026-12-18：同商品URL配对 57 次，未变 54、涨 2、跌 1，配对价格变化中位 ¥0。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-17 Plus挂牌中位 ¥112.62（样本102条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-17</guid>
+      <pubDate>Thu, 17 Dec 2026 11:03:53 +0800</pubDate>
+      <description>2026-12-17 采集：纳入样本 102 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥112.62。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前2页) | 数卡星球自营清单 own_products.json。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-15→2026-12-17 同商品配对：未变46/涨3/跌2（共51）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:matched:2026-12-15:2026-12-17</guid>
+      <pubDate>Thu, 17 Dec 2026 11:03:53 +0800</pubDate>
+      <description>配对区间 2026-12-15 → 2026-12-17：同商品URL配对 51 次，未变 46、涨 3、跌 2，配对价格变化中位 ¥0。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-15 Plus挂牌中位 ¥108.08（样本106条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-15</guid>
+      <pubDate>Tue, 15 Dec 2026 22:23:35 +0800</pubDate>
+      <description>2026-12-15 采集：纳入样本 106 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥108.08。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前2页) | 数卡星球自营清单 own_products.json。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-14→2026-12-15 同商品配对：未变45/涨5/跌1（共51）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:matched:2026-12-14:2026-12-15</guid>
+      <pubDate>Tue, 15 Dec 2026 22:23:35 +0800</pubDate>
+      <description>配对区间 2026-12-14 → 2026-12-15：同商品URL配对 51 次，未变 45、涨 5、跌 1，配对价格变化中位 ¥0。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-14 Plus挂牌中位 ¥110（样本115条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-14</guid>
+      <pubDate>Mon, 14 Dec 2026 11:05:03 +0800</pubDate>
+      <description>2026-12-14 采集：纳入样本 115 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥110。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前200名) | 台账 bijia-tracker.md (数卡星球两家店最新价)。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-13→2026-12-14 同商品配对：未变54/涨6/跌2（共62）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:matched:2026-12-13:2026-12-14</guid>
+      <pubDate>Mon, 14 Dec 2026 11:05:03 +0800</pubDate>
+      <description>配对区间 2026-12-13 → 2026-12-14：同商品URL配对 62 次，未变 54、涨 6、跌 2，配对价格变化中位 ¥0。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+    <item>
+      <title>2026-12-13 Plus挂牌中位 ¥113.06（样本110条）</title>
+      <link>https://shukaplanet.com/guide/price-index/?utm_source=rss&amp;utm_medium=price-index-feed</link>
+      <guid isPermaLink="false">shukaplanet:daily-median:2026-12-13</guid>
+      <pubDate>Sun, 13 Dec 2026 11:05:03 +0800</pubDate>
+      <description>2026-12-13 采集：纳入样本 110 条（¥60–300、每URL每天一条，抓取时已剔除缺货/首登限定/&lt;¥60），全样本挂牌价中位 ¥113.06。注意：该中位未配对，随样本构成变化，不代表同商品涨跌。来源：CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前200名) | 台账 bijia-tracker.md (数卡星球两家店最新价)。挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，同商品变化见配对区间条目。数据不含任何买家个人信息。许可 CC BY 4.0，引用请注明：数卡星球 shukaplanet.com，ChatGPT Plus 中国挂牌价配对面板。</description>
+    </item>
+  </channel>
+</rss>
