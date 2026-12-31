@@ -478,3 +478,21 @@ p.usage-note .ic{width:17px;height:17px;flex:none;margin-top:3px;color:var(--bra
 .buyer-guide a,.buy-eligibility a{font-size:14px;color:var(--brand);font-weight:550;margin-top:auto}
 .summary .session-warning{background:#fff7e8;border-left:3px solid #d7993b;color:#764810;padding:12px 15px;border-radius:5px;margin:14px 0}
 @media(max-width:780px){.buyer-guide{grid-template-columns:1fr}.buyer-guide>div{padding:17px 18px;gap:7px}.buyer-guide>div+div{border-left:0;border-top:1px solid var(--hair)}}
+.planet-title{position:relative;padding-left:88px;min-width:0}
+.orbit-art{position:absolute;top:calc(50% - 29px);left:9px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 30% 19%,#fff 0%,#beffed 10%,#68d6cb 31%,#258fa7 58%,#1a4388 80%,#8cebe0);box-shadow:inset -3px -3px 6px #b3fff5aa,0 9px 17px -6px #15498d66;animation:shuka-float 7s ease-in-out infinite;pointer-events:none}
+.orbit-art:after,.orbit-art:before{content:"";position:absolute;inset:31% -25%;border-radius:50%;border:3px solid #3d7398;transform:rotate(-24deg)}
+.orbit-art:before{clip-path:polygon(0 0,20% 0,20% 100%,80% 100%,80% 0,100% 0,100% 100%,0 100%)}
+.orbit-art:after{border-color:transparent transparent #d0fff6;filter:drop-shadow(0 1px 1px #204a71)}
+@keyframes shuka-float{50%{transform:translateY(-3px) rotate(4deg)}}
+.main-price{background:linear-gradient(145deg,#edfafa 0%,#fff 47%);border-color:#cddfe8}
+.delivery-brief{font-size:13px;padding:14px 0;border-top:1px solid var(--line);color:var(--text);line-height:1.65}
+.delivery-brief>div{display:grid;grid-template-columns:5.2em 1fr;gap:8px;margin:3px 0}
+.delivery-brief strong{color:var(--ink);font-weight:600}
+.delivery-brief p{color:#80511b;margin:8px 0}
+.delivery-brief nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.delivery-brief a{color:var(--brand);font-weight:550;padding:5px 0}
+.delivery-brief a:hover{text-decoration:underline}
+.hot-row{transition:background .2s ease}
+.hot-row:hover{background:#f1faf9}
+@media(max-width:720px){.planet-title{padding-left:60px}.planet-title h1{font-size:clamp(19px,5.7vw,24px)}.orbit-art{width:38px;height:38px;top:calc(50% - 19px);animation:none}.planet-title .dateline{flex-wrap:wrap;gap:4px}.delivery-brief nav{gap:4px 12px}}
+@media(prefers-reduced-motion:reduce){.orbit-art{animation:none}.hot-row{transition:none}}

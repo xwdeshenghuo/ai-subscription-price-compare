@@ -213,6 +213,14 @@ def median_note(m):
       <p>报价来自 CardNav 和数卡星球自营店。裸低价单独展示。具体质保范围以各商家订单为准。</p>
       {btn('查看价格报告','/reports/chatgpt-plus-price-report/')}</template>'''
 
+def delivery_brief(item):
+    return f'''<div class="delivery-brief">
+    <div><strong>交付方式</strong><span>{esc(item["fulfillment"])}</span></div>
+    <div><strong>售后范围</strong><span>{esc(item["warranty"])}订阅保障，封号及违规除外</span></div>
+    <p>Session JSON 可能包含登录凭据，请勿向第三方提供。</p>
+    <nav aria-label="交付与售后"><a href="#how-to-buy">适用条件</a><a href="/databases/fulfillment/">查看履约记录</a><a href="/support/#terms">退款与售后</a></nav>
+    </div>'''
+
 def lead(m):
     from v5_chart import spark,change
     s=m['summary']
@@ -237,9 +245,10 @@ def lead(m):
          <div class="market-price"><p>直充带质保中位价</p><div class="hero-value">{money(s["median"])}</div>
            {change(m["history"])}{dedup}</div>
          {spark(m["history"])}</div>
+       {delivery_brief(own)}
        <div class="mini-stats"><span>{s["count"]} 条同类报价<b>{money(s["min"])} – {money(s["max"])}</b></span>
          {buy}{btn("对比报价","#quotes",i="")}{btn("自营详情",path(own),i="ArrowRight",event="own_product_view",pid=PLUS,channel="own")}
-         <small class="buy-eligibility">兑换涉及敏感会话信息，请勿向第三方提供。<a href="#how-to-buy">查看账号要求与保障范围</a></small></div>
+       </div>
        </section>'''
 
 
@@ -490,7 +499,7 @@ def wizard_section(m):
 
 def home(m):
     asof=m['asof'][:16].replace('T',' ')
-    body=f'''<div class="intro"><div><h1>海外 AI 订阅行情</h1>
+    body=f'''<div class="intro"><div class="planet-title"><i class="orbit-art" aria-hidden="true"></i><h1>海外 AI 订阅行情</h1>
     <p class="dateline"><i class="dot"></i>行情更新于 {asof} <span>北京时间</span></p></div>{search()}</div>
     <div class="overview" id="market">{lead(m)}{hot_list(m)}</div>
     {trust_section(m)}
@@ -756,7 +765,7 @@ def product(m,p):
     <div class="values">{price_cells}</div>
     <p class="dateline">{icon("Clock3")} {esc(note)}</p>
     {gain}{usage_note(p)}{eligibility}
-    {'<p class="session-warning">Session JSON 可能包含登录凭据，请勿交给第三方。可直接通过官方渠道订阅。</p>' if plus else ''}<div class="cta">{caution}{actions}</div>
+    {delivery_brief(p) if plus and listed else ''}<div class="cta">{caution}{actions}</div>
     <div class="tip">{icon("ShieldCheck")}<div><b>{protection if listed else '套餐选择'}</b><p>{tip}</p>{limits}</div></div>
     </section>
     <aside class="paper purchase"><div class="spread"><h2>{'适用条件' if listed else '官方订阅'}</h2>{service if listed else ''}</div>

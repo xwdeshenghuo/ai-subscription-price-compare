@@ -167,13 +167,15 @@ def run(root=ROOT):
     browser=None
     manager=None
     try:
+        stage="ROBOTS_UNAVAILABLE"
         rules=robot_rules()
+        stage="BROWSER_UNAVAILABLE"
         from playwright.sync_api import sync_playwright
         manager=sync_playwright().start()
         browser=manager.chromium.launch(headless=True)
         context=browser.new_context(user_agent=AGENT)
     except Exception as e:
-        stop="ROBOTS_OR_BROWSER_UNAVAILABLE"
+        stop=stage
     try:
         for i,row in enumerate(rows):
             url=row["url"]
