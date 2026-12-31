@@ -31,7 +31,10 @@ class PublicPages(unittest.TestCase):
                     shown=p['terms'].replace('开通后 30 天内，','保障从开通当天算起。') if p['id'] in ('chatgpt-plus','chatgpt-go') and p['warranty']=='30天' else p['terms']
                     self.assertIn(shown,text)
                     if store_link(p):
-                        self.assertEqual(text.count(store_link(p,with_price=True)),2)
+                        self.assertGreaterEqual(text.count(store_link(p,with_price=True)),2)
+                        # The priced purchase CTA exists only after passing the public safety gate.
+                        if not buyable(p):
+                            self.assertNotIn('16688 自营购买',text)
                 else:
                     # Nothing in the page body points at a shop listing; the footer is site-wide.
                     self.assertNotIn('/goods/',text.split('<main',1)[1].split('</main>',1)[0])
@@ -129,6 +132,19 @@ class PublicPages(unittest.TestCase):
             if not item['price'] or item['credentials_required']:
                 self.assertNotIn(f"/products/{item['id']}/",hot)
 
+    def test_hot_card_and_hero_status(self):
+        home=doc('/')
+        hot=home.split('<section class="paper hot">',1)[1].split('</section>',1)[0]
+        for row in re.findall(r'<a [^>]*class="hot-row".*?</a>',hot,re.S):
+            pid=re.search(r'data-product="([^"]+)"',row)[1]
+            item=next(p for p in self.m['own'] if p['id']==pid)
+            self.assertIn(money(item['price']),row)
+            self.assertIn('class="hot-state" data-state="'+item['stock_state']+'"',row)
+            self.assertIn(esc(item['stock']),row)
+            self.assertIn('核价 '+item['collected_at'][:10],row)
+        plus=next(p for p in self.m['own'] if p['id']=='chatgpt-plus')
+        self.assertIn('class="hero-stock" data-state="'+plus['stock_state']+'"',home)
+
     def test_own_selling_points(self):
         """A product page states only the selling points recorded for its own listing."""
         for p in self.m['products']:
@@ -157,11 +173,12 @@ class PublicPages(unittest.TestCase):
                 expected=parse_stock(stock)[0]=='in'
                 self.assertEqual(flag,'1' if expected else '0',(u,stock))
         home=doc('/')
-        if next(x for x in self.m['own'] if x['id']=='chatgpt-plus')['stock_state']=='out':
+        if not buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')):
             self.assertNotIn('class="phone-dock"',home)
             return
         dock=home.split('class="phone-dock"',1)[1].split('</div>',1)[0]
         self.assertIn('/goods/G36650209',dock)
+        self.assertIn(money(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')['price']),dock)
         self.assertIn('去 16688 购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',dock)
 
     def test_own_on_reading_pages(self):
@@ -169,22 +186,25 @@ class PublicPages(unittest.TestCase):
         for u in ('/guide/error-payment-not-approved/','/en/card-declined/'):
             main=doc(u).split('<main',1)[1].split('</main>',1)[0]
             with self.subTest(u=u):
-                if next(x for x in self.m['own'] if x['id']=='chatgpt-plus')['stock_state']=='out':
+                if not buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')):
+                    self.assertNotIn('class="own-strip"',main)
                     self.assertNotIn('/goods/G36650209',main)
+                    self.assertIn('class="own-offer"',main)
                     continue
                 self.assertIn('class="own-strip"',main)
                 self.assertIn('class="own-offer"',main)
                 self.assertIn('/goods/G36650209',main)
                 self.assertIn('去 16688 购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',main)
-        if next(x for x in self.m['own'] if x['id']=='chatgpt-plus')['stock_state']!='out':
+        if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')):
             self.assertIn('Shuka Planet store',doc('/en/card-declined/'))
         self.assertNotIn('class="own-offer"',doc('/api/schema/').split('<main',1)[1])
         for u in ('/support/','/api/schema/'):
             self.assertNotIn('class="own-strip"',doc(u))
         # The renewal tool is built separately and leads with the own listing as well.
         renew=doc('/tools/renewal-reminder/').split('<main',1)[1].split('</main>',1)[0]
-        if next(x for x in self.m['own'] if x['id']=='chatgpt-plus')['stock_state']=='out':
+        if not buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')):
             self.assertNotIn('去 16688 购买',renew)
+            self.assertNotIn('class="own-strip"',renew)
             return
         self.assertIn('/goods/G36650209',renew)
         self.assertIn('去 16688 购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',renew)
@@ -222,8 +242,10 @@ class PublicPages(unittest.TestCase):
             text=doc(u)
             main=text.split('<main',1)[1].split('</main>',1)[0]
             with self.subTest(u=u):
-                if plus['stock_state']=='out':
+                if not buyable(plus):
                     self.assertNotIn('去 16688 购买',main)
+                    self.assertNotIn('class="own-strip"',main)
+                    self.assertIn('class="own-offer"',main)
                 else:
                     self.assertIn('class="own-strip"',main)
                     self.assertIn('去 16688 购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',main)

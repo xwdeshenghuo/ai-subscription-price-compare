@@ -85,6 +85,13 @@ def parse_panel(price_text, meta_items, payment_items, buy_enabled):
     return {"price":float(price),"stock":count,"stock_label":label,
             "payment_methods":methods,"public_purchase_ready":bool(buy_enabled and methods and state=="in")}
 
+def wait_visible(locator, label, timeout):
+    try:
+        locator.wait_for(state="visible",timeout=timeout)
+    except Exception:
+        raise ValueError(label) from None
+
+
 def inspect(page, url):
     sku_for(url)
     response = page.goto(url,wait_until="domcontentloaded",timeout=25000)
@@ -96,11 +103,12 @@ def inspect(page, url):
         raise ValueError("UNEXPECTED_REDIRECT")
     try:
         panel=page.locator(".info-panel")
-        panel.locator(".price-amount").wait_for(state="visible",timeout=16000)
-        panel.locator(".meta-row").wait_for(state="visible",timeout=5000)
-        panel.locator(".purchase-panel .btn-buy").wait_for(state="visible",timeout=5000)
-        if page.locator('a[href*="/shop/S833876"]').count()==0:
-            raise ValueError("SELLER_NOT_CONFIRMED")
+        wait_visible(panel.locator(".price-amount"),"PRICE_PANEL_NOT_VISIBLE",16000)
+        wait_visible(panel.locator(".meta-row"),"METADATA_NOT_VISIBLE",5000)
+        try:
+            page.locator('a[href*="/shop/S833876"]').first.wait_for(state="attached",timeout=5000)
+        except Exception:
+            raise ValueError("SELLER_NOT_CONFIRMED") from None
         try:
             panel.locator(".pay-section .pay-method-name").first.wait_for(state="visible",timeout=5000)
         except Exception:
@@ -109,11 +117,14 @@ def inspect(page, url):
         meta=panel.locator(".meta-row .meta-item").all_inner_texts()
         methods=panel.locator(".pay-section .pay-method-name:visible").all_inner_texts()
         button=panel.locator(".purchase-panel .btn-buy")
-        return parse_panel(price,meta,methods,button.is_enabled())
+        return parse_panel(price,meta,methods,button.count()==1 and button.is_visible() and button.is_enabled())
     except Exception:
         # No alternate path, retries or attempts to solve a challenge.
-        title=page.title().lower()
-        body=page.locator("body").inner_text(timeout=3000)[:500].lower()
+        try:
+            title=page.title().lower()
+            body=page.locator("body").inner_text(timeout=3000)[:500].lower()
+        except Exception:
+            title=body=""
         if any(x in title or x in body for x in BLOCK):
             raise AccessDenied("PUBLIC_ACCESS_BLOCKED") from None
         raise
@@ -174,7 +185,8 @@ def run(root=ROOT):
             except Exception as e:
                 if isinstance(e,AccessDenied): stop="ACCESS_STOPPED"
                 rows[i]=failed(row)
-                report["items"].append({"sku":url.rsplit("/",1)[-1],"checked_at":when,"status":"not_verified","reason":type(e).__name__})
+                reason=str(e) if isinstance(e,(AccessDenied,ValueError)) and re.fullmatch(r"[A-Z_]{3,50}",str(e)) else type(e).__name__
+                report["items"].append({"sku":url.rsplit("/",1)[-1],"checked_at":when,"status":"not_verified","reason":reason})
             if not stop: time.sleep(2)
     finally:
         if browser: browser.close()
@@ -185,6 +197,9 @@ def run(root=ROOT):
     save(root/"data/shop-checks.json",{"checked":report["checked_at"][:10],"ledger":catalog["updated"],
          "source":"https://"+HOST+"/shop/S833876","observations":observations})
     save(root/"data/own-probe.json",report)
+    for item in report["items"]:
+        print("own item:",item["sku"],item["status"],item.get("reason",item.get("stock_label","")),
+              "payment methods:",len(item.get("payment_methods",[])))
     print("own probe:",sum(x["status"]!="not_verified" for x in report["items"]),"/",len(rows),"observed")
     return report
 

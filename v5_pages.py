@@ -44,8 +44,8 @@ def _own_card(p,english):
                   'Use the official channel instead.' if english else
                   '店铺要求提供账号密码。请勿分享密码或验证码，建议使用官方渠道。')
         else:
-            note=('The shop shows a different price or no stock. Check the 16688 page before paying.' if english
-                  else '店铺展示价与本站记录不一致或暂时无货，请以 16688 商品页为准。')
+            note=('The price, stock or payment status is not currently confirmed. Read the listing notice before paying.' if english
+                  else ui.own_status_note(p))
         name=f'<b><a href="{path(p)}">{esc(p["name"])}</a></b>'
         return f'<div class="own-offer">{name}<small>{note}</small>{btn("Read the notice" if english else "查看说明",path(p))}</div>'
     note='This plan has no own listing yet.' if english else '这款商品暂无自营报价。'

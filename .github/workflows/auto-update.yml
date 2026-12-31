@@ -37,13 +37,13 @@ jobs:
           python-version: "3.12"
 
       - name: Install read-only public-page check runtime
+        id: browser
         continue-on-error: true
         run: |
           python3 -m pip install playwright==1.62.0
           python3 -m playwright install --with-deps chromium
 
       - name: Check own public product prices, inventory and payment display
-        continue-on-error: true
         run: python3 own_stock_probe.py
 
       - name: Fetch 5-page Plus & 5-category live prices
@@ -54,6 +54,10 @@ jobs:
 
       - name: Run full unit test suite (safety gate)
         run: python3 -m unittest discover -s tests -v
+
+      - name: Check responsive homepage cards in Chromium
+        if: steps.browser.outcome == 'success'
+        run: python3 scripts/check_hot_layout.py
 
       - name: Commit and push updated data & pages
         id: commit

@@ -186,7 +186,8 @@ def hot_list(m):
            if (p:=items.get(pid)) and listed_link(p) and not p['credentials_required']][:4]
     rows=''.join(f'''<a href="{path(p)}" class="hot-row" data-event="own_product_view" data-product="{p['id']}" data-channel="own">
        {logo(p['id'])}<strong>{esc(p['name'])}</strong>
-       <b>{money(p['price'])}</b><small>/ {esc(p['period'])} · {esc(p['stock'])} · {esc(p['collected_at'][:10])}</small>{icon('ChevronRight')}</a>'''
+       <b>{money(p['price'])}<span class="hot-unit"> / {esc(p['period'])}</span></b>
+       <small><span class="hot-state" data-state="{esc(p['stock_state'])}">{esc(p['stock'])}</span><span>核价 {esc(p['collected_at'][:10])}</span></small>{icon('ChevronRight')}</a>'''
        for p in picks)
     return f'''<section class="paper hot">{section("热门订阅","全部商品","/products/")}
       {rows}<p class="source-line">自营售价 · 各商品标注核价日期　{"部分价格有差异，见详情" if any(conflict(p) for p in m["own"]) else "以商品页为准"}</p></section>'''
@@ -232,7 +233,7 @@ def lead(m):
        <div class="focus-data dual-price">
          <a class="my-price" href="{path(own)}" data-event="own_product_view" data-channel="own" data-product="{PLUS}">
            <p>自营售价 / 月</p><div class="hero-value">{price}</div>
-           <span>{icon("ShieldCheck")}{esc(label)}</span></a>
+           <span>{icon("ShieldCheck")}{esc(label)}</span><small class="hero-stock" data-state="{esc(own['stock_state'])}">{esc(own['stock'])}{(" · " + esc(own_status_note(own))) if not buyable(own) else ""}</small></a>
          <div class="market-price"><p>直充带质保中位价</p><div class="hero-value">{money(s["median"])}</div>
            {change(m["history"])}{dedup}</div>
          {spark(m["history"])}</div>
@@ -540,7 +541,7 @@ def home(m):
     # Mobile sticky buy bar, same as the Plus/report pages: the home page is long and
     # its only priced buy CTA sits in the hero, so scrolled readers had no buy path.
     if own_plus and buyable(own_plus):
-        body+=(f'<div class="phone-dock"><small>自营 ¥128 · 本人号直充 · 质保30天 · 需无有效订阅</small>{store_link(own_plus,True,with_price=True)}'
+        body+=(f'<div class="phone-dock"><small>自营 {money(own_plus["price"])} · 本人号直充 · 质保{esc(own_plus["warranty"])} · 需无有效订阅</small>{store_link(own_plus,True,with_price=True)}'
                +btn("购买条件",path(own_plus),i="ChevronRight",
                     event="article_to_product",pid=PLUS,channel="site")+'</div>')
     own_txt=f"自营 ChatGPT Plus {money(own_plus['price'])}/月（{own_plus['collected_at'][:10]} 核价）；" if own_plus and own_plus['price'] is not None else ''
@@ -561,6 +562,19 @@ def listed_link(p):
         or not re.fullmatch(r'https://www\.16688\.com\.cn/goods/G[0-9]+',url)):
         return ''
     return url
+
+def own_status_note(p):
+    """Explain the actual reason a public offer cannot be verified."""
+    if conflict(p):
+        return '店铺展示价与本站记录不一致，价格待核实。'
+    if p.get('stock_state') == 'out':
+        return '商品页显示缺货。'
+    if p.get('stock_state') != 'in':
+        return '当前库存待核实，暂不提供直接购买提示。'
+    if p.get('public_purchase_ready') is False or not p.get('payment_methods'):
+        return '付款入口或支付方式待核实。'
+    return '当前商品状态待核实，请查看说明。'
+
 
 def payment_label(p):
     methods = p.get("payment_methods") or []
