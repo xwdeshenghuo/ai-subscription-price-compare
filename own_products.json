@@ -4,7 +4,7 @@
   {
    "name": "ChatGPT Plus",
    "note": "本人账号直充，卡密自助兑换须提交 Session JSON，30 天订阅保障",
-   "price": 128,
+   "price": 128.0,
    "stock": null,
    "url": "https://www.16688.com.cn/goods/G36650209",
    "updated": "2026-12-31",
@@ -22,19 +22,19 @@
    "delivery_label": "卡密自助兑换",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_checked_at": "2026-12-31",
+   "stock_checked_at": "2026-12-31T16:09:05+08:00",
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2026-12-31",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2026-12-31T16:09:05+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
    "name": "Gemini Google AI Pro",
    "note": "iOS 渠道，30 天订阅保障",
-   "price": 117,
+   "price": 117.0,
    "stock": null,
    "url": "https://www.16688.com.cn/goods/G83576458",
    "updated": "2026-12-31",
@@ -47,14 +47,14 @@
    "delivery_label": "本人账号直充",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_checked_at": "2026-12-31",
+   "stock_checked_at": "2026-12-31T16:09:14+08:00",
    "payment_methods": [
     "支付宝",
     "微信支付"
    ],
-   "payment_checked_at": "2026-12-31",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2026-12-31T16:09:14+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
@@ -136,13 +136,13 @@
    "delivery_label": "额度包",
    "compensation": "未知",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_checked_at": "2026-12-31",
+   "stock_checked_at": "2026-12-31T16:09:43+08:00",
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2026-12-31",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2026-12-31T16:09:43+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
@@ -165,13 +165,13 @@
    "delivery_label": "卡密自助兑换",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_checked_at": "2026-12-31",
+   "stock_checked_at": "2026-12-31T16:09:51+08:00",
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2026-12-31",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2026-12-31T16:09:51+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
@@ -197,19 +197,19 @@
    "delivery_label": "卡密自助兑换",
    "compensation": "掉订优先补订，无法补订按剩余天数扣25%手续费退款·封号不保",
    "fee_note": "退款扣25%手续费，不含平台支付手续费",
-   "stock_checked_at": "2026-12-31",
+   "stock_checked_at": "2026-12-31T16:09:57+08:00",
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2026-12-31",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2026-12-31T16:09:57+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
    "name": "Grok Premium CDK",
    "note": "美区兑换码，不可叠加已有会员",
-   "price": 219,
+   "price": 219.0,
    "stock": null,
    "url": "https://www.16688.com.cn/goods/G44681835",
    "updated": "2026-12-31",
@@ -226,13 +226,13 @@
    "delivery_label": "卡密自助兑换",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_checked_at": "2026-12-31",
+   "stock_checked_at": "2026-12-31T16:10:05+08:00",
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2026-12-31",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2026-12-31T16:10:05+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   }
  ],

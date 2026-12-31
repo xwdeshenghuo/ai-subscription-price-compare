@@ -1,43 +1,43 @@
 {
  "independent_layers": {
-  "total": 26,
-  "shops": 25,
+  "total": 11,
+  "shops": 10,
   "all": {
-   "count": 26,
+   "count": 11,
    "min": 118.0,
-   "median": 148.9,
+   "median": 139.0,
    "max": 180.0
   },
   "layers": {
    "直充带质保": {
-    "count": 8,
-    "min": 120.0,
-    "median": 144.0,
+    "count": 5,
+    "min": 128.0,
+    "median": 139.0,
     "max": 169.0
    },
    "成品号": null,
    "规格未知": {
-    "count": 18,
+    "count": 6,
     "min": 118.0,
-    "median": 156.9,
+    "median": 137.0,
     "max": 180.0
    }
   },
-  "unknown_direct_only": 14,
+  "unknown_direct_only": 5,
   "unknown_warranty_only": 0,
   "no_context": 0,
-  "snapshot_at": "2026-12-31 15:55",
+  "snapshot_at": "2026-12-31 16:10",
   "method": "按独立站公开页原文片段明示词分层（直充+质保两项都明示才算直充带质保，成品号只认价格紧邻原文，其余规格未知不猜）；抓取价带 ¥80–220 且排除成品号语境，成品号层天然被截断，样本小，中位只作量级参考，引用须带样本数"
  },
- "fetched_at": "2026-12-31T15:56:33+08:00",
+ "fetched_at": "2026-12-31T16:11:04+08:00",
  "category": "ChatGPT Plus 代充",
- "total": 90,
- "raw_total": 91,
- "displayed": 90,
+ "total": 74,
+ "raw_total": 75,
+ "displayed": 74,
  "all": {
-  "count": 90,
+  "count": 74,
   "min": 62.0,
-  "median": 107.5,
+  "median": 85.4,
   "max": 328.0
  },
  "by_delivery": {
@@ -48,9 +48,9 @@
    "max": 165.0
   },
   "待核实商品": {
-   "count": 38,
+   "count": 22,
    "min": 85.0,
-   "median": 132.75,
+   "median": 126.5,
    "max": 180.0
   },
   "成品账号": {
@@ -86,7 +86,7 @@
  },
  "warranty_distribution": {
   "30天": 26,
-  "未注明": 36,
+  "未注明": 20,
   "25天": 7,
   "全程（标题标注）": 2,
   "有质保，期限未明": 5,
@@ -105,14 +105,14 @@
   "自建站": 6,
   "云猫寄售": 7,
   "卡密小店": 4,
-  "未标注": 5,
-  "独立站": 26
+  "未标注": 4,
+  "独立站": 11
  },
  "filters": "剔除缺货;剔除标题含'首登'(只保首登);剔除标价<60元",
  "sources": [
   "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
-  "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条",
-  "独立站商家直爬快照 2026-12-31 15:55 Plus报价 26 条",
+  "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条",
+  "独立站商家直爬快照 2026-12-31 16:10 Plus报价 11 条",
   "数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json"
  ],
  "finished_tiers": {
@@ -156,15 +156,15 @@
  "own_listing": [
   {
    "shop": "数卡星球(16688店)",
-   "price": 128,
+   "price": 128.0,
    "warranty": "30天",
    "delivery": "本人账号直充",
    "url": "https://www.16688.com.cn/goods/G36650209"
   }
  ],
- "stock_known": 64,
- "stock_low_le_10": 15,
- "refreshed_latest": "2026-12-31T15:55:00+08:00",
+ "stock_known": 63,
+ "stock_low_le_10": 14,
+ "refreshed_latest": "2026-12-31T16:10:00+08:00",
  "degraded": "CardNav 第2页抓取失败(403)，停止分页",
  "note": "价格/库存/质保为商家标注与采集记录，以下单页为准；不代表实时核验。"
 }

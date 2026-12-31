@@ -17,7 +17,7 @@
    },
    {
     "date": "2026-12-31",
-    "fetched_at": "2026-12-31T15:56:33+08:00",
+    "fetched_at": "2026-12-31T16:11:05+08:00",
     "source": "CardNav",
     "count": 102,
     "shops": 100,
@@ -43,14 +43,14 @@
    },
    {
     "date": "2026-12-31",
-    "fetched_at": "2026-12-31T15:56:33+08:00",
+    "fetched_at": "2026-12-31T16:11:05+08:00",
     "source": "CardNav",
-    "count": 102,
+    "count": 100,
     "shops": 96,
     "all_median": 650.0,
     "direct_count": 16,
     "direct_median": 660.0,
-    "bare_count": 86,
+    "bare_count": 84,
     "bare_median": 650.0
    }
   ],
@@ -69,7 +69,7 @@
    },
    {
     "date": "2026-12-31",
-    "fetched_at": "2026-12-31T15:56:33+08:00",
+    "fetched_at": "2026-12-31T16:11:05+08:00",
     "source": "CardNav",
     "count": 105,
     "shops": 95,
@@ -95,15 +95,15 @@
    },
    {
     "date": "2026-12-31",
-    "fetched_at": "2026-12-31T15:56:33+08:00",
+    "fetched_at": "2026-12-31T16:11:05+08:00",
     "source": "CardNav",
     "count": 98,
     "shops": 90,
-    "all_median": 2100.0,
+    "all_median": 2110.0,
     "direct_count": 4,
     "direct_median": 1970.0,
     "bare_count": 94,
-    "bare_median": 2160.0
+    "bare_median": 2200.0
    }
   ],
   "claude-max-5x": [
@@ -121,7 +121,7 @@
    },
    {
     "date": "2026-12-31",
-    "fetched_at": "2026-12-31T15:56:33+08:00",
+    "fetched_at": "2026-12-31T16:11:05+08:00",
     "source": "CardNav",
     "count": 99,
     "shops": 89,
@@ -171,7 +171,7 @@
    },
    {
     "date": "2026-12-31",
-    "fetched_at": "2026-12-31T15:56:33+08:00",
+    "fetched_at": "2026-12-31T16:11:05+08:00",
     "source": "CardNav",
     "count": 92,
     "shops": 84,
@@ -197,15 +197,15 @@
    },
    {
     "date": "2026-12-31",
-    "fetched_at": "2026-12-31T15:56:33+08:00",
+    "fetched_at": "2026-12-31T16:11:05+08:00",
     "source": "CardNav",
     "count": 104,
-    "shops": 94,
-    "all_median": 96.72,
+    "shops": 93,
+    "all_median": 99.0,
     "direct_count": 0,
     "direct_median": null,
     "bare_count": 104,
-    "bare_median": 96.72
+    "bare_median": 99.0
    }
   ],
   "cursor-pro": [
@@ -247,7 +247,7 @@
    },
    {
     "date": "2026-12-31",
-    "fetched_at": "2026-12-31T15:56:33+08:00",
+    "fetched_at": "2026-12-31T16:11:05+08:00",
     "source": "CardNav",
     "count": 37,
     "shops": 19,
@@ -273,7 +273,7 @@
    },
    {
     "date": "2026-12-31",
-    "fetched_at": "2026-12-31T15:56:33+08:00",
+    "fetched_at": "2026-12-31T16:11:05+08:00",
     "source": "CardNav",
     "count": 104,
     "shops": 97,
@@ -323,7 +323,7 @@
    },
    {
     "date": "2026-12-31",
-    "fetched_at": "2026-12-31T15:56:33+08:00",
+    "fetched_at": "2026-12-31T16:11:05+08:00",
     "source": "CardNav",
     "count": 82,
     "shops": 80,
@@ -349,7 +349,7 @@
    },
    {
     "date": "2026-12-31",
-    "fetched_at": "2026-12-31T15:56:33+08:00",
+    "fetched_at": "2026-12-31T16:11:05+08:00",
     "source": "CardNav",
     "count": 87,
     "shops": 84,
@@ -375,7 +375,7 @@
    },
    {
     "date": "2026-12-31",
-    "fetched_at": "2026-12-31T15:56:33+08:00",
+    "fetched_at": "2026-12-31T16:11:05+08:00",
     "source": "CardNav",
     "count": 97,
     "shops": 91,
@@ -425,15 +425,15 @@
    },
    {
     "date": "2026-12-31",
-    "fetched_at": "2026-12-31T15:56:33+08:00",
+    "fetched_at": "2026-12-31T16:11:05+08:00",
     "source": "CardNav",
     "count": 106,
     "shops": 105,
-    "all_median": 62.0,
+    "all_median": 62.5,
     "direct_count": 2,
     "direct_median": 63.84,
     "bare_count": 104,
-    "bare_median": 62.0
+    "bare_median": 62.5
    }
   ],
   "grok-premium": [
@@ -475,7 +475,7 @@
    },
    {
     "date": "2026-12-31",
-    "fetched_at": "2026-12-31T15:56:33+08:00",
+    "fetched_at": "2026-12-31T16:11:05+08:00",
     "source": "CardNav",
     "count": 104,
     "shops": 97,
@@ -501,7 +501,7 @@
    },
    {
     "date": "2026-12-31",
-    "fetched_at": "2026-12-31T15:56:33+08:00",
+    "fetched_at": "2026-12-31T16:11:05+08:00",
     "source": "CardNav",
     "count": 38,
     "shops": 27,

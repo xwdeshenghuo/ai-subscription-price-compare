@@ -12,9 +12,9 @@
  ],
  "today_direct_warranty_median_cny": 124.9,
  "operator_own_disclosed": {
-  "plus_cny": 128,
+  "plus_cny": 128.0,
   "go_cny": null,
-  "gemini_cny": 117,
+  "gemini_cny": 117.0,
   "youtube_cny": 85,
   "warranty_days": 30,
   "updated": "2026-12-31",

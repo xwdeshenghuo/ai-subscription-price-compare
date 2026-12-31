@@ -2,9 +2,9 @@
  "date": "2026-12-31",
  "source": "shukaplanet.com",
  "operator_own_disclosed": {
-  "plus_cny": 128,
+  "plus_cny": 128.0,
   "go_cny": null,
-  "gemini_cny": 117,
+  "gemini_cny": 117.0,
   "youtube_cny": 85,
   "warranty_days": 30,
   "updated": "2026-12-31",
@@ -17,9 +17,9 @@
   "youtube_cny": 2.83
  },
  "yearly_total_cny": {
-  "plus_cny": 1536,
+  "plus_cny": 1536.0,
   "go_cny": null,
-  "gemini_cny": 1404,
+  "gemini_cny": 1404.0,
   "youtube_cny": 1020
  },
  "today_direct_warranty_median_cny": 124.9,

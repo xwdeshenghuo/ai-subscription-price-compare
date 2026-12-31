@@ -8,17 +8,17 @@
   "hi": 150.0
  },
  "bare": {
-  "n": 84,
-  "median_cny": 107.0
+  "n": 68,
+  "median_cny": 84.0
  },
  "finished_account": {
   "n": 42,
   "median_cny": 75.0
  },
  "own_disclosed": {
-  "Plus": 128,
+  "Plus": 128.0,
   "Go": null,
-  "Gemini": 117,
+  "Gemini": 117.0,
   "YouTube": 85,
   "warranty_days": 30
  }

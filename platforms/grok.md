@@ -5,7 +5,7 @@
 ## 套餐
 
 - [Grok Plus](https://shukaplanet.com/products/grok-plus/)：官方档位按地区/资格定价，自营¥63.75
-- [Grok Premium](https://shukaplanet.com/products/grok-premium/)：官方 SuperGrok $30/月，自营¥219
+- [Grok Premium](https://shukaplanet.com/products/grok-premium/)：官方 SuperGrok $30/月，自营¥219.0
 
 ## 排障与指南
 
