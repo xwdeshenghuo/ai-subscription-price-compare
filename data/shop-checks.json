@@ -4,6 +4,12 @@
   "source": "https://www.16688.com.cn/shop/S833876",
   "observations": {
     "chatgpt-plus": 128,
-    "codex-credits": 82.13
+    "codex-credits": 82.13,
+    "claude-pro": 153.36,
+    "gemini-pro": 117,
+    "grok-plus": 63.75,
+    "grok-premium": 219,
+    "youtube-premium": 85,
+    "bundle-premium": 132
   }
 }

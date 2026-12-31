@@ -35,19 +35,23 @@
    "price": 117,
    "stock": null,
    "url": "https://www.16688.com.cn/goods/G83576458",
-   "updated": "2026-12-26",
+   "updated": "2026-12-31",
    "requirement": "需使用当前没有订阅的 Google 账号。",
    "fulfillment": "自动发货 · iOS 渠道",
    "warranty_label": "30天",
    "coverage": "保障订阅 30 天。因账号已有订阅导致未到账、账号封禁均不在保障范围内。",
    "limits": "商品页未列明补开或退款方式，请在订单中核对处理规则。",
-   "stock_label": "库存待核实",
+   "stock_label": "库存很多",
    "delivery_label": "本人账号直充",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_state": "unknown",
-   "stock_checked_at": "2026-12-26",
-   "payment_methods": []
+   "stock_checked_at": "2026-12-31",
+   "payment_methods": [
+    "支付宝",
+    "微信支付"
+   ],
+   "payment_checked_at": "2026-12-31",
+   "stock_state": "in"
   },
   {
    "name": "YouTube Premium",
@@ -55,7 +59,7 @@
    "price": 85,
    "stock": null,
    "url": "https://www.16688.com.cn/goods/G92610770",
-   "updated": "2026-12-26",
+   "updated": "2026-12-31",
    "requirement": "商品说明要求提供账号密码。请勿分享密码或验证码，建议使用官方渠道。",
    "fulfillment": "人工充值",
    "warranty_label": "1个月",
@@ -66,9 +70,13 @@
    "delivery_label": "人工充值（涉及账号密码）",
    "compensation": "未知",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_state": "unknown",
-   "stock_checked_at": "2026-12-26",
-   "payment_methods": []
+   "stock_checked_at": "2026-12-31",
+   "payment_methods": [
+    "支付宝",
+    "微信支付"
+   ],
+   "payment_checked_at": "2026-12-31",
+   "stock_state": "unknown"
   },
   {
    "name": "三合一Premium半价",
@@ -76,7 +84,7 @@
    "price": 132,
    "stock": null,
    "url": "https://www.16688.com.cn/goods/G49405026",
-   "updated": "2026-12-23",
+   "updated": "2026-12-31",
    "requirement": "需有半价资格并处于 Free 状态。Cursor 与 Grok 共享额度，不含独立 Cursor Pro 订阅。",
    "fulfillment": "人工发货 · 自助兑换",
    "warranty_label": "订阅期内",
@@ -91,9 +99,13 @@
    "delivery_label": "资格型商品",
    "compensation": "掉订核实后处理（商家标注）",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_state": "unknown",
-   "stock_checked_at": "2026-12-23",
-   "payment_methods": []
+   "stock_checked_at": "2026-12-31",
+   "payment_methods": [
+    "支付宝",
+    "微信支付"
+   ],
+   "payment_checked_at": "2026-12-31",
+   "stock_state": "unknown"
   },
   {
    "name": "Codex 250额度",
@@ -129,13 +141,13 @@
    "price": 63.75,
    "stock": null,
    "url": "https://www.16688.com.cn/goods/G81283801",
-   "updated": "2026-12-26",
+   "updated": "2026-12-31",
    "requirement": "需有美区半价资格，且无有效会员。该档不含 Bot。",
    "fulfillment": "自动发码 · 自助兑换",
    "warranty_label": "30天",
    "coverage": "保障 30 天内订阅提前失效，账号封禁不在保障范围内。",
    "limits": "商品页未明确补开或退款方式，请在订单中核对处理规则。",
-   "stock_label": "库存待核实",
+   "stock_label": "库存很多",
    "highlights": [
     "卡付充值，带官方账单，可在「设置 → 账单」查看",
     "30 天质保掉订阅"
@@ -143,9 +155,12 @@
    "delivery_label": "卡密自助兑换",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_state": "unknown",
-   "stock_checked_at": "2026-12-26",
-   "payment_methods": []
+   "stock_checked_at": "2026-12-31",
+   "payment_methods": [
+    "支付宝"
+   ],
+   "payment_checked_at": "2026-12-31",
+   "stock_state": "in"
   },
   {
    "name": "Claude Pro",
@@ -153,14 +168,14 @@
    "price": 153.36,
    "stock": null,
    "url": "https://www.16688.com.cn/goods/G78356231",
-   "updated": "2026-12-26",
+   "updated": "2026-12-31",
    "requirement": "使用本人账号，需已通过身份验证（KYC）。",
    "fulfillment": "自动发卡 · 自助兑换",
    "warranty_label": "掉订保障",
    "coverage": "掉订优先补订。无法补订时，按剩余天数扣除 25% 手续费后退款，不含平台支付手续费。封号不保。",
    "limits": "未注明固定保障天数。另行申请官方原路退款时，店铺收到退款后扣除 25% 再转退。",
    "usage_note": "充值成功后先在 Claude 网页版（claude.ai）正常聊天使用几天，再用 Claude Code（包括 Claude 桌面版和手机 app）。店铺说明：刚充值就使用 Claude Code 或桌面版会被官方风控封号，封号不在质保范围。",
-   "stock_label": "库存待核实",
+   "stock_label": "库存很多",
    "highlights": [
     "纯正官方订阅充值兑换，非违规低价号，无需提供账号密码",
     "24 小时自动化兑换系统，订单详情页即可实时获取",
@@ -170,9 +185,12 @@
    "delivery_label": "卡密自助兑换",
    "compensation": "掉订优先补订，无法补订按剩余天数扣25%手续费退款·封号不保",
    "fee_note": "退款扣25%手续费，不含平台支付手续费",
-   "stock_state": "unknown",
-   "stock_checked_at": "2026-12-26",
-   "payment_methods": []
+   "stock_checked_at": "2026-12-31",
+   "payment_methods": [
+    "支付宝"
+   ],
+   "payment_checked_at": "2026-12-31",
+   "stock_state": "in"
   },
   {
    "name": "Grok Premium CDK",
@@ -180,13 +198,13 @@
    "price": 219,
    "stock": null,
    "url": "https://www.16688.com.cn/goods/G44681835",
-   "updated": "2026-12-26",
+   "updated": "2026-12-31",
    "requirement": "适用于美区账号，不可覆盖已有会员。",
    "fulfillment": "自动发码 · 自助兑换",
    "warranty_label": "30天",
    "coverage": "保障 30 天内订阅提前失效，账号封禁不在保障范围内。",
    "limits": "商品页未明确补开或退款方式，请在订单中核对处理规则。",
-   "stock_label": "库存待核实",
+   "stock_label": "库存很多",
    "highlights": [
     "卡付充值，带官方账单，可在「设置 → 账单」查看",
     "30 天质保掉订阅"
@@ -194,9 +212,12 @@
    "delivery_label": "卡密自助兑换",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_state": "unknown",
-   "stock_checked_at": "2026-12-26",
-   "payment_methods": []
+   "stock_checked_at": "2026-12-31",
+   "payment_methods": [
+    "支付宝"
+   ],
+   "payment_checked_at": "2026-12-31",
+   "stock_state": "in"
   }
  ],
  "shop": "数卡星球(16688店)",
