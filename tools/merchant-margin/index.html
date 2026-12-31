@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI订阅商家单笔利润与掉订风险测算器 · 数卡星球</title>
+<meta name="description" content="AI订阅与数字商品商家免费测算：单笔真实净利、掉订按剩余天数退款、净损失覆盖单数、优惠与分佣上限、最高可接受供货价。本地计算，不上传数据。">
+<link rel="canonical" href="https://shukaplanet.com/tools/merchant-margin/">
+<meta property="og:site_name" content="数卡星球"><meta property="og:type" content="article">
+<meta property="og:title" content="AI订阅商家单笔利润与掉订风险测算器 · 数卡星球">
+<meta property="og:description" content="售价减成本不是利润。把平台费、优惠、分佣、掉订按天退款和上游赔付一起算。">
+<meta property="og:url" content="https://shukaplanet.com/tools/merchant-margin/">
+
+<style>
+:root{--bg:#0f172a;--card:#fff;--ink:#0f172a;--mut:#64748b;--acc:#2563eb;--good:#059669;--bad:#dc2626;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f1f5f9;color:var(--ink)}
+header{background:var(--bg);color:#fff;padding:22px 16px}header h1{font-size:20px;margin:0 0 6px}header p{margin:0;color:#cbd5e1;font-size:13px;line-height:1.6}
+main{max-width:980px;margin:0 auto;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:15px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:12px;color:var(--mut);display:block}input{width:100%;margin-top:4px;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.big{font-size:30px;font-weight:800}.good{color:var(--good)}.bad{color:var(--bad)}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.row b{white-space:nowrap}
+.note{font-size:12px;color:var(--mut);line-height:1.7}button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:10px 14px;font-size:14px;cursor:pointer}
+button.ghost{background:#e2e8f0;color:var(--ink)}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+.warn{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:9px;padding:9px;font-size:13px;display:none;margin-top:10px}
+</style></head><body>
+<header><h1>AI订阅商家 · 单笔利润与掉订风险测算器</h1>
+<p>售价减成本不是利润。把平台费、优惠券、分佣、掉订按天退款、上游赔付和冻结一起算。全部在本地浏览器计算，不上传、不需要任何商家账号或客户数据。</p></header>
+<main>
+<section class="card"><h2>1、每单参数（示例数值，请改成你自己的）</h2><div class="grid" id="inputs"></div>
+<p class="note">口径：平台费按优惠后实收计；掉订退款=实收×剩余天数÷质保天数；上游赔回=供货价×剩余比例×上游赔付比例。平台/上游实际规则不同时改对应输入，不要把测算当承诺。</p>
+<button id="save">保存为我的预设</button> <button class="ghost" id="reset">恢复默认</button>
+<p class="note" id="saved"></p></section>
+
+<section class="card"><h2>2、单笔到底赚多少</h2>
+<div class="big" id="net">—</div><div class="note" id="netSub"></div><div id="rows1"></div>
+<div class="warn" id="warn"></div></section>
+
+<section class="card"><h2>3、掉订一次，要几单才补回来</h2><div id="rows2"></div>
+<p class="note">期望净利已按你填的掉订率扣掉平均损失。掉订率没有真实样本时不要填猜的数——先看“净损失”和“覆盖单数”，那是确定能算的。</p></section>
+
+<section class="card"><h2>4、决策上限（谈价/发券/分佣前先看）</h2><div id="rows3"></div>
+<p class="note">*在每单至少留你填的金额前提下，优惠券与分佣合计不能超过此数（费率按优惠后实收近似）。</p>
+<button id="copy">复制测算摘要</button> <span class="note" id="copied"></span></section>
+
+<section class="card" style="grid-column:1/-1"><h2>5、换供货价敏感性（其余参数不变）</h2>
+<table><thead><tr><th>供货价</th><th>单笔净利</th><th>净利率</th><th>日净利(按当前单量)</th><th>掉订净损失</th><th>覆盖单数</th></tr></thead><tbody id="sens"></tbody></table>
+<p class="note">按你当前供货价上下浮动测算，谈价时直接看每一档还剩多少净利。</p></section>
+</main>
+<script>
+/*CALC-START*/
+function calcMerchant(i){
+  const paid=i.price-i.coupon;
+  const fee=paid*i.feePct/100;
+  const net=paid-i.cost-fee-i.commission;
+  const remain=Math.max(0,i.warrantyDays-i.dropDay);
+  const refund=paid*remain/i.warrantyDays;
+  const supplierBack=i.cost*(remain/i.warrantyDays)*i.supplierRefundPct/100;
+  const dropLoss=refund-supplierBack;              // 相对正常单少赚的钱
+  const expectedNet=net-(i.dropRatePct/100)*dropLoss;
+  const coverOrders=net>0?dropLoss/net:Infinity;
+  const ordersForTarget=expectedNet>0?Math.ceil(i.targetDailyNet/expectedNet):Infinity;
+  const maxCouponCommission=paid-i.cost-fee-i.targetNetPerOrder; // 优惠+分佣合计上限(优惠已含在paid时需注意,见UI说明)
+  const maxCost=paid-fee-i.commission-i.targetNetPerOrder;
+  const frozenCash=Math.max(0,net)*i.ordersPerDay*i.frozenDays;
+  const walletCovers=refund>0?i.walletBuffer/refund:Infinity;
+  return {paid,fee,net,marginPct:paid?net/paid*100:0,remain,refund,supplierBack,dropLoss,
+    expectedNet,coverOrders,ordersForTarget,maxCouponCommission,maxCost,frozenCash,walletCovers,
+    dailyNet:net*i.ordersPerDay,dailyExpected:expectedNet*i.ordersPerDay};
+}
+/*CALC-END*/
+const FIELDS=[
+ ['price','售价 ¥',120],['cost','供货价/成本 ¥',95],['feePct','平台+支付费率 %',3],
+ ['coupon','优惠券 ¥/单',0],['commission','分佣 ¥/单',0],['ordersPerDay','日单量',10],
+ ['targetDailyNet','目标日净利 ¥',300],['targetNetPerOrder','每单至少留 ¥',10],
+ ['warrantyDays','质保天数',30],['dropDay','第几天掉订',10],
+ ['supplierRefundPct','上游按比例赔回 %',0],['dropRatePct','掉订率 %(无样本填0)',0],
+ ['frozenDays','利润冻结天数',1],['walletBuffer','钱包可用余额 ¥',500]];
+const box=document.getElementById('inputs');
+FIELDS.forEach(([k,label,v])=>{box.insertAdjacentHTML('beforeend',
+ `<label>${label}<input id="${k}" type="number" step="any" value="${v}"></label>`)});
+const $=id=>document.getElementById(id);
+const money=v=>isFinite(v)?'¥'+v.toFixed(2):'—';
+function read(){const o={};FIELDS.forEach(([k])=>o[k]=parseFloat($(k).value)||0);return o}
+function rows(el,pairs){el.innerHTML=pairs.map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join('')}
+let last=null,lastIn=null;
+function render(){
+  const i=read(),r=calcMerchant(i);last=r;lastIn=i;
+  $('net').textContent=money(r.net)+' /单';
+  $('net').className='big '+(r.net>=0?'good':'bad');
+  $('netSub').textContent=`实收 ${money(r.paid)} · 平台费 ${money(r.fee)} · 净利率 ${r.marginPct.toFixed(1)}% · 毛差 ${money(i.price-i.cost)} 不是利润`;
+  rows($('rows1'),[['日净利（未扣掉订）',money(r.dailyNet)],['日净利（扣期望掉订）',money(r.dailyExpected)],
+    ['达目标日净利需单量/天',isFinite(r.ordersForTarget)?r.ordersForTarget+' 单':'当前参数下达不到'],
+    ['冻结中的利润约',money(r.frozenCash)]]);
+  rows($('rows2'),[['剩余天数',r.remain+' 天'],['应退买家（按天）',money(r.refund)],
+    ['上游预计赔回',money(r.supplierBack)],['商家净损失',money(r.dropLoss)],
+    ['需几单利润覆盖',isFinite(r.coverOrders)?r.coverOrders.toFixed(1)+' 单':'单笔已亏损，无法覆盖'],
+    ['钱包余额可覆盖全额按天退款',isFinite(r.walletCovers)?r.walletCovers.toFixed(1)+' 次':'—'],
+    ['期望净利/单',money(r.expectedNet)]]);
+  rows($('rows3'),[['优惠+分佣合计上限*',money(Math.max(0,r.maxCouponCommission+i.coupon))],
+    ['最高可接受供货价',money(r.maxCost)],['当前供货价距上限',money(r.maxCost-i.cost)]]);
+  const w=$('warn');
+  if(r.net<0){w.style.display='block';w.textContent='当前参数单笔亏损：先降成本/分佣或调价，不要靠单量补。'}
+  else if(r.walletCovers<1){w.style.display='block';w.textContent='钱包余额连一次按天退款都覆盖不了，退款会先扣商家——先留缓冲再放量。'}
+  else w.style.display='none';
+  $('sens').innerHTML=[-10,-5,0,5,10].map(d=>{const c=Math.max(0,i.cost+d);{const s=calcMerchant({...i,cost:c});
+    return `<tr><td>¥${c}</td><td>${money(s.net)}</td><td>${s.marginPct.toFixed(1)}%</td><td>${money(s.dailyNet)}</td><td>${money(s.dropLoss)}</td><td>${isFinite(s.coverOrders)?s.coverOrders.toFixed(1):'—'}</td></tr>`}}).join('');
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',render));
+try{const p=JSON.parse(localStorage.getItem('merchant-margin-preset')||'null');
+  if(p)FIELDS.forEach(([k])=>{if(p[k]!=null)$(k).value=p[k]});}catch(e){}
+render();
+$('save').onclick=()=>{localStorage.setItem('merchant-margin-preset',JSON.stringify(read()));
+  $('saved').textContent='已保存在本浏览器，下次打开自动带入。数据不上传。'};
+$('reset').onclick=()=>{localStorage.removeItem('merchant-margin-preset');
+  FIELDS.forEach(([k,,v])=>$(k).value=v);render();$('saved').textContent='已恢复默认。'};
+$('copy').onclick=async()=>{const i=lastIn,r=last;
+  const t=`单笔测算：售价¥${i.price} 成本¥${i.cost} 费率${i.feePct}% 优惠¥${i.coupon} 分佣¥${i.commission} → 净利${money(r.net)}/单（净利率${r.marginPct.toFixed(1)}%）；第${i.dropDay}天掉订退${money(r.refund)}，净损失${money(r.dropLoss)}，需${isFinite(r.coverOrders)?r.coverOrders.toFixed(1):'—'}单覆盖；优惠+分佣上限${money(Math.max(0,r.maxCouponCommission+i.coupon))}，最高可接受供货价${money(r.maxCost)}。`;
+  try{await navigator.clipboard.writeText(t);$('copied').textContent='已复制';}catch(e){$('copied').textContent=t}};
+</script><script defer src="/assets/market-v5.js"></script></body></html>
