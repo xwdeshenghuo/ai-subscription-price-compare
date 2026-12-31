@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI订阅成本计算器— 数卡星球</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#1a1a2e}h1{font-size:22px}table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}input{width:90px;font-size:15px;padding:5px}.total{font-size:18px;margin-top:16px;line-height:1.9}.note{font-size:13px;color:#666}</style><link rel="canonical" href="https://shukaplanet.com/guide/subscription-cost-calculator/"><meta name="description" content="AI订阅成本计算器，数卡星球免费工具，数据口径公开。"><script>function shukaTrack(n){try{if(window.umami&&umami.track)umami.track(n)}catch(e){}}</script>
+  <!-- shuka-analytics -->
+  <script defer src="/assets/v5-metrics.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab" data-domains="shukaplanet.com,www.shukaplanet.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="shukaBeforeSend" referrerpolicy="no-referrer"></script>
+  <!-- /shuka-analytics -->
+</head><body>
+<h1>AI订阅成本计算器</h1>
+<p>勾选你正在用的订阅，看一年花多少。官方标价以官网为准（2026-12-31核）；自营价为数卡星球在售价。选择保存在本机浏览器，下次打开还在。</p>
+<table><tr><th>用</th><th>订阅</th><th>官方价/月</th><th>渠道参考/月</th><th>每月¥（可改）</th></tr>
+<tr><td><input type="checkbox" class="use" data-k="plus"></td><td>ChatGPT Plus</td><td>$20</td><td>自营¥128</td><td><input type="number" class="price" data-k="plus" value="128"></td></tr>
+<tr><td><input type="checkbox" class="use" data-k="claude"></td><td>Claude Pro</td><td>$20</td><td>样本不足不发布</td><td><input type="number" class="price" data-k="claude" value="145"></td></tr>
+<tr><td><input type="checkbox" class="use" data-k="gemini"></td><td>Google AI Pro</td><td>$19.99</td><td>样本不足不发布</td><td><input type="number" class="price" data-k="gemini" value="145"></td></tr>
+<tr><td><input type="checkbox" class="use" data-k="custom"></td><td>其他（自填）</td><td>—</td><td>—</td><td><input type="number" class="price" data-k="custom" value="0"></td></tr>
+</table>
+<div class="total" id="out"></div>
+<p class="note">说明：Claude/Gemini每月¥为按官方价粗估的占位值（可改），不是渠道报价；我方代充样本不足，不发布价格。自营Plus需提交Session JSON登录凭证、质保30天掉订按剩余天数退/补、封号不保。</p>
+<script>
+const KEY='shuka-cost-calc-v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function render(){
+ const st=load();let month=0,n=0;
+ document.querySelectorAll('.use').forEach(c=>{const k=c.dataset.k;
+   if(st[k])c.checked=!!st[k].on;
+   const p=document.querySelector(`.price[data-k="${k}"]`);
+   if(st[k]&&st[k].price!=null)p.value=st[k].price;
+   if(c.checked){month+=+p.value||0;n++}});
+ document.getElementById('out').innerHTML=n?`共 ${n} 个订阅：每月 <b>¥${month}</b>，一年 <b>¥${month*12}</b>，平均每天 ¥${(month/30).toFixed(1)}。`:'勾选订阅开始计算。';
+}
+function save(){shukaTrack('habit_cost_calculator_use');const st={};document.querySelectorAll('.use').forEach(c=>{const k=c.dataset.k;
+ st[k]={on:c.checked,price:document.querySelector(`.price[data-k="${k}"]`).value}});
+ localStorage.setItem(KEY,JSON.stringify(st));render()}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('change',save));
+render();
+</script><p style="font-size:13px;color:#666">隐私与统计：本页功能在你的浏览器本地运行，不收集邮箱、账号、密码或登录凭证。站点使用自有 Umami 匿名统计，只记页面访问与功能使用次数（如生成日历、计算），不做跨站追踪。利益披露：数卡星球自营 ChatGPT Plus ¥128/月，付款后需提交 Session JSON 登录凭证开通、不用密码验证码，介意交凭证请勿下单；质保30天掉订按剩余天数退/补、封号不保。</p><script>shukaTrack('habit_cost_calculator_view')</script><p>相关工具：<a href="/guide/plus-price-history/">Plus渠道价历史</a> · <a href="/guide/expiry-calendar/">订阅到期日历</a> · <a href="/guide/subscription-cost-calculator/">AI订阅成本计算器</a> · <a href="/guide/price-index/">价格指数</a></p><script defer src="/assets/market-v5.js"></script></body></html>
