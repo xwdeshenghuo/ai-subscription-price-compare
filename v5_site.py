@@ -239,7 +239,7 @@ def lead(m):
          {spark(m["history"])}</div>
        <div class="mini-stats"><span>{s["count"]} 条同类报价<b>{money(s["min"])} – {money(s["max"])}</b></span>
          {buy}{btn("对比报价","#quotes",i="")}{btn("自营详情",path(own),i="ArrowRight",event="own_product_view",pid=PLUS,channel="own")}
-         <small class="buy-eligibility">下单前确认：个人免费账号、无有效订阅或自动续费 · 自动发货自助充值 · 质保 30 天（封号/违规除外）</small></div>
+         <small class="buy-eligibility">兑换涉及敏感会话信息，请勿向第三方提供。<a href="#how-to-buy">查看账号要求与保障范围</a></small></div>
        </section>'''
 
 
@@ -317,23 +317,13 @@ def comp(m,all_products=True):
       </div></section>'''
 
 def trust_section(m):
-    """Human-readable buy path (peer crawl 2026-12-27: sellers put 三步开通+退款/评价
-    on the homepage; ours only showed data). Real facts only: no invented reviews,
-    refund handled per listing terms, real records live in the fulfillment database."""
-    own=next((p for p in m['products'] if p['id']==PLUS),None)
-    price=money(own['price']) if own and own['price'] is not None else '暂无核价'
-    buy=store_link(own,True,with_price=True) if own else ''
+    p=next(x for x in m['products'] if x['id']==PLUS)
     return f'''<section class="block" id="how-to-buy">
-    {section('第一次买？三步就够','自营售后与退款说明','/support/#terms','支付方式以 16688 当时显示为准')}
-    <div class="paper grid-box" style="padding:20px 22px;line-height:1.8">
-      <p style="margin:0 0 10px"><strong>1. 先确认账号能充。</strong>用你自己的 ChatGPT 账号，要是免费版、当前没有会员在生效。已经有会员的先别买，Plus 不能提前叠加，等到期掉回免费版再开。</p>
-      <p style="margin:0 0 10px"><strong>2. 下单填邮箱，付款后提交Session自助充值，不用给密码。</strong>自营 Plus {price}/月，支付方式与金额以 16688 下单页实际显示为准，付款后需在自助充值页提交Session JSON，不用密码、不用验证码。谁让你交密码的都别买。</p>
-      <p style="margin:0 0 10px"><strong>3. 充完自己核对。</strong>按订单页说明自助兑换，然后在 ChatGPT 设置里看套餐是不是 Plus、到期日对不对。对不上先别重复付款，留着订单号找客服核查。</p>
-      <p style="margin:0 0 10px"><strong>为什么自营只要 {price}？</strong>独立代充站公开页同规格本人账号直充约 ¥148–199/月（2026-12-28 核价，来源各站公开页）；自营 {price}/月同样是本人账号直充、30 天订阅保障不掉订阅，差别在质保、凭证与开票口径——自营封号不保、开不了增值税发票，下单前把这几项核清再比。完整对照见<a href="/reports/chatgpt-plus-price-report/">Plus 价格报告</a>。</p>
-      <p style="margin:0 0 10px"><strong>到期提醒：</strong>Plus 不能提前叠加，会员没到期别买，等掉回免费版后再续。不论上次在哪买的，都可<a href="/remind/">免费设到期提醒</a>（到期前3天、当天、后2天各一次，附当时比价；不想留邮箱可下载日历提醒），到期后先比价再决定续不续。</p>
-      <p style="margin:0 0 12px;color:var(--muted)"><strong>保障说清：</strong>自营 Plus 有 30 天订阅保障，30 天内掉订阅按商品页规则处理；封号不在保障内，开不了增值税发票（个人卖家）。真实成交与售后记录公开在<a href="/databases/fulfillment/">履约数据库</a>，不编评价、不晒假销量。</p>
-      <p style="margin:0 0 12px"><strong>还没到期 / 想长期用：</strong><a href="/remind/">设到期提醒</a>（到期前3天提醒，也可下载日历不用留邮箱）· <a href="/guide/price-history/">看历史价格走势</a> · <a href="/guide/ai-subscription-shutdown-list/">查停运商家名单</a> · 有博客或仓库可<a href="/embed/">贴实时价格徽章</a> · 怀疑重复扣款可<a href="/audit/">本地自查账单</a> · 取消订阅看<a href="/en/cancel-chatgpt-plus/">英文取消指南</a> · 愿意出价等团看<a href="/bid/">出价墙实验</a> · 是商家可<a href="/merchant/">免费认领商家页</a>或<a href="/merchant/feed-check/">feed免费自检</a> · 想推荐赚佣金看<a href="/guide/promoter-alliance/">推广者联盟</a> · 价格问答与报错速查在 <a href="https://github.com/xwdeshenghuo/ai-subscription-price-compare/blob/main/qa/README.md" target="_blank" rel="noopener noreferrer">GitHub 问答仓</a>。</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px">{buy}<a class="text-link" href="/guide/ai-subscription-alipay-wechat/">查看支付方式与购买说明 →</a><a class="text-link" href="/databases/fulfillment/">看真实履约记录 →</a><a class="text-link" href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer" data-event="channel_click" data-channel="telegram">TG 频道看限免与续费提醒 →</a></div>
+    {section('Plus 下单前须知','售后与退款规则','/support/#terms')}
+    <div class="paper buyer-guide">
+      <div><h3>{icon('CircleHelp')}账号条件</h3><p>仅适用于个人免费账号。当前有订阅、自动续费，或曾有零元、试用及异常低价开通记录，请先核对资格。</p><a href="/remind/">设置到期提醒 →</a></div>
+      <div><h3>{icon('Info')}交付与账号安全</h3><p>店铺标注为卡密自助兑换，要求提供 Session JSON。会话信息可能授予账号访问权限，请勿向第三方提供。</p><a href="{esc(p['official_url'])}" rel="noopener noreferrer nofollow">查看官方订阅渠道 →</a></div>
+      <div><h3>{icon('ShieldCheck')}保障范围</h3><p>{esc(p['terms'])} 未到账请保留订单号，通过原订单联系店铺客服，避免重复付款。</p><a href="/databases/fulfillment/">查看履约记录 →</a></div>
     </div></section>'''
 
 def shop_section(m):
@@ -504,9 +494,8 @@ def home(m):
     <p class="dateline"><i class="dot"></i>行情更新于 {asof} <span>北京时间</span></p></div>{search()}</div>
     <div class="overview" id="market">{lead(m)}{hot_list(m)}</div>
     {trust_section(m)}
-    {wizard_section(m)}
-    {intel_section(m)}
-    {comp(m)}{shop_section(m)}{trends(m)}
+    {comp(m)}{shop_section(m)}
+    {wizard_section(m)}{trends(m)}{intel_section(m)}
     <section class="block" id="diag">{section('排障与选购指南','全部指南','/guide/')}{reads()}</section>
     <section class="method" id="method">{icon('Info')}<span>行情来自 CardNav 公开报价与本站自营报价，按交付方式和质保分别归类。商家标注不等于本站核验。</span>{btn("了解数据来源","/support/#method",i="ChevronRight")}</section>
     <section class="method" id="alerts">{icon('Send')}<span><strong>免费额度到期与降价补货提醒</strong>：Telegram 频道「AI免费额度雷达」每天核免费额度与限免到期，写清截止、门槛、绑卡冻结，也发行情异动与补货提醒，无群聊刷屏；不想装 Telegram 可订阅 RSS 每日行情。</span><a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer" data-event="channel_click" data-channel="telegram">关注免费额度雷达 @wzrjjl</a><a href="/feed.xml">RSS 每日行情</a><a href="/price-alerts/">价格变更提醒</a></section>
@@ -765,9 +754,9 @@ def product(m,p):
     <div class="product-grid">
     <section class="paper summary"><div class="spread"><h2>价格概览</h2>{median_note(m) if plus else ''}</div>
     <div class="values">{price_cells}</div>
-    {'''<p class="dateline">有社群或教程仓？<a href="/guide/promoter-alliance/">推广者联盟试点</a>：买家券后¥123，推广每单佣金¥8。</p>''' if plus else ''}
     <p class="dateline">{icon("Clock3")} {esc(note)}</p>
-    {gain}{usage_note(p)}{eligibility}<div class="cta">{caution}{actions}</div>
+    {gain}{usage_note(p)}{eligibility}
+    {'<p class="session-warning">Session JSON 可能包含登录凭据，请勿交给第三方。可直接通过官方渠道订阅。</p>' if plus else ''}<div class="cta">{caution}{actions}</div>
     <div class="tip">{icon("ShieldCheck")}<div><b>{protection if listed else '套餐选择'}</b><p>{tip}</p>{limits}</div></div>
     </section>
     <aside class="paper purchase"><div class="spread"><h2>{'适用条件' if listed else '官方订阅'}</h2>{service if listed else ''}</div>

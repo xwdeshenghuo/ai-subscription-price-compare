@@ -469,3 +469,12 @@ p.usage-note .ic{width:17px;height:17px;flex:none;margin-top:3px;color:var(--bra
 .phone-dock .offer-status{display:none}
 
 @media(max-width:480px){.phone-dock .btn{white-space:normal;min-width:0;line-height:1.35;text-align:center}.summary .cta{flex-wrap:wrap}.mini-stats .btn{white-space:normal}.hot-row small{font-variant-numeric:tabular-nums}}
+.buyer-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:hidden}
+.buyer-guide>div{padding:22px 24px;display:flex;flex-direction:column;gap:11px}
+.buyer-guide>div+div{border-left:1px solid var(--line)}
+.buyer-guide h3{display:flex;align-items:center;gap:9px;font-size:16px}
+.buyer-guide h3 svg{color:var(--brand);width:20px;height:20px}
+.buyer-guide p{font-size:14px;color:var(--text);line-height:1.8;margin:0}
+.buyer-guide a,.buy-eligibility a{font-size:14px;color:var(--brand);font-weight:550;margin-top:auto}
+.summary .session-warning{background:#fff7e8;border-left:3px solid #d7993b;color:#764810;padding:12px 15px;border-radius:5px;margin:14px 0}
+@media(max-width:780px){.buyer-guide{grid-template-columns:1fr}.buyer-guide>div{padding:17px 18px;gap:7px}.buyer-guide>div+div{border-left:0;border-top:1px solid var(--hair)}}
