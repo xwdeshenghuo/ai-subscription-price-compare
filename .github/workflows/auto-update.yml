@@ -8,6 +8,11 @@ on:
     - cron: "30 7 * * *"
     - cron: "30 19 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'own_stock_probe.py'
+      - '.github/workflows/auto-update.yml'
 
 permissions:
   contents: write
