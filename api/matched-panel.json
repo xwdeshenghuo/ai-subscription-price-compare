@@ -1,6 +1,6 @@
 {
  "product": "ChatGPT Plus monthly listings (mixed delivery types, grouped separately)",
- "published": "2026-12-31",
+ "published": "2027-01-01",
  "license": "CC-BY-4.0",
  "collection_days": [
   "2026-12-13",
@@ -19,7 +19,8 @@
   "2026-12-28",
   "2026-12-29",
   "2026-12-30",
-  "2026-12-31"
+  "2026-12-31",
+  "2027-01-01"
  ],
  "missing_calendar_days_in_range": [
   "2026-12-16",
@@ -211,6 +212,18 @@
     "独立站商家直爬快照 2026-12-31 23:39 Plus报价 11 条",
     "数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json"
    ]
+  },
+  {
+   "date": "2027-01-01",
+   "fetched_at": "2027-01-01T04:42:07+08:00",
+   "n_listings_60_300": 76,
+   "headline_median_cny": 85.0,
+   "sources_note": [
+    "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
+    "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条",
+    "独立站商家直爬快照 2027-01-01 04:41 Plus报价 11 条",
+    "数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json"
+   ]
   }
  ],
  "intervals": [
@@ -357,45 +370,54 @@
    "up": 0,
    "down": 10,
    "median_change_cny": 0.0
+  },
+  {
+   "from": "2026-12-31",
+   "to": "2027-01-01",
+   "matched_urls": 75,
+   "unchanged": 73,
+   "up": 0,
+   "down": 2,
+   "median_change_cny": 0.0
   }
  ],
  "totals": {
-  "matched": 1226,
-  "unchanged": 1098,
+  "matched": 1301,
+  "unchanged": 1171,
   "up": 56,
-  "down": 72,
-  "unchanged_share_pct": 89.6
+  "down": 74,
+  "unchanged_share_pct": 90.0
  },
  "by_delivery_group": {
   "共享账号": {
-   "matched": 17,
-   "unchanged": 17,
+   "matched": 19,
+   "unchanged": 19,
    "unchanged_share_pct": 100.0
   },
   "待核实商品": {
-   "matched": 496,
-   "unchanged": 474,
+   "matched": 515,
+   "unchanged": 493,
    "up": 11,
    "down": 11,
-   "unchanged_share_pct": 95.6
+   "unchanged_share_pct": 95.7
   },
   "成品账号": {
-   "matched": 493,
-   "unchanged": 413,
+   "matched": 536,
+   "unchanged": 455,
+   "down": 48,
    "up": 33,
-   "down": 47,
-   "unchanged_share_pct": 83.8
+   "unchanged_share_pct": 84.9
   },
   "本人账号直充": {
-   "matched": 210,
-   "unchanged": 184,
+   "matched": 220,
+   "unchanged": 193,
    "up": 12,
-   "down": 14,
-   "unchanged_share_pct": 87.6
+   "down": 15,
+   "unchanged_share_pct": 87.7
   },
   "资格型商品": {
-   "matched": 10,
-   "unchanged": 10,
+   "matched": 11,
+   "unchanged": 11,
    "unchanged_share_pct": 100.0
   }
  }

@@ -1,12 +1,12 @@
 # 这份价格数据从哪来？多久更新？能复用吗？
 
-> 数据更新：2026-12-31T23:40:05+08:00（Asia/Shanghai）· 样本 75 条在售报价（站内展示口径，原始采集 77 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
+> 数据更新：2027-01-01T04:42:07+08:00（Asia/Shanghai）· 样本 76 条在售报价（站内展示口径，原始采集 78 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
 
 数据源（采集口径）：
 
 - CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)
 - PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条
-- 独立站商家直爬快照 2026-12-31 23:39 Plus报价 11 条
+- 独立站商家直爬快照 2027-01-01 04:41 Plus报价 11 条
 - 数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json
 
 - 机器可读：[prices.json](https://shukaplanet.com/api/prices.json)；MCP 查价端点：https://shukaplanet.com/mcp

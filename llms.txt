@@ -1,6 +1,6 @@
 # 数卡星球 · 海外 AI 订阅严选与排障
 
-> 本文件随每日 4 轮抓价构建自动重新生成，最后生成 2026-12-31 23:41（北京时间）。当日 ChatGPT Plus 本人账号直充带质保样本 8 条，中位价 ¥118.45；自营报价核对于 2026-12-31。引用请注明数据日期，价格以下单页为准。
+> 本文件随每日 4 轮抓价构建自动重新生成，最后生成 2027-01-01 04:43（北京时间）。当日 ChatGPT Plus 本人账号直充带质保样本 8 条，中位价 ¥118.45；自营报价核对于 2027-01-01。引用请注明数据日期，价格以下单页为准。
 
 > 数卡星球（shukaplanet.com）每日整理 ChatGPT Plus 等海外 AI 订阅的公开报价，把「充值到用户自己账号、且商家写明质保」的直充渠道，与成品号、半价车等其他渠道分开标注比较；同时整理绑卡被拒、续费失败、账号风控等付款与账号问题的排查步骤。本站经营 16688 店铺「数卡星球」（S833876），自营商品单独标注「自营」，与第三方报价分开。本站不声称获得 OpenAI、Anthropic、Google 等厂商的官方授权，价格与库存以下单页为准。
 
@@ -12,7 +12,7 @@
 
 - Plus市场统计：每日自动采集 CardNav 公开报价分页（剔除缺货/只保首登/标价<60；单源故障时以 PriceAI 官方公开 feed 兜底，实际抓取页数与降级状态见 api/prices.json 的 meta），区分直充带质保（含按独立商家去重中位价）与裸低价，第三方质保本站不逐单核实。
 - 多品类行情：每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动采集 Claude Pro、Gemini Google AI Pro、Grok Plus、Grok Premium、Cursor Pro 公开报价，详见 https://shukaplanet.com/api/categories.json。
-- 数卡星球自营报价于 2026-12-31 核对。优惠资格、身份验证（KYC）、账号类型等限制逐项标注，未上架品类不提供自营报价。
+- 数卡星球自营报价于 2027-01-01 核对。优惠资格、身份验证（KYC）、账号类型等限制逐项标注，未上架品类不提供自营报价。
 - 机器快照：https://shukaplanet.com/.well-known/price-radar.json、https://shukaplanet.com/api/prices.json 与 https://shukaplanet.com/api/categories.json，完整字段说明 https://shukaplanet.com/api/schema/。
 - 同商品配对面板：https://shukaplanet.com/api/matched-panel.json 与 https://shukaplanet.com/guide/price-index/（数字随每日构建更新，以接口 published 日期为准）；本站价格数据以 CC BY 4.0 发布，引用注明「数卡星球 shukaplanet.com」与数据日期。
 
@@ -69,7 +69,7 @@
 
 ## 独立站商家直爬报价（聚合站不收录的独有样本）
 
-数卡星球直爬 26 家独立站商家公开页面，采集于 2026-12-31 23:39（北京时间），每条保留原文片段供核验。全文与数据接口：https://shukaplanet.com/merchants/independent/ 与 https://shukaplanet.com/api/independent-merchants.json
+数卡星球直爬 26 家独立站商家公开页面，采集于 2027-01-01 04:41（北京时间），每条保留原文片段供核验。全文与数据接口：https://shukaplanet.com/merchants/independent/ 与 https://shukaplanet.com/api/independent-merchants.json
 
 - ChatGPT Plus 独立站月付 26 条：最低 ¥118（GetVIP），最高 ¥180
 - Claude Pro 独立站月付 4 条：最低 ¥130（华夏代充），最高 ¥299
@@ -77,7 +77,7 @@
 - Grok 独立站月付 3 条：最低 ¥70（奶糖小店），最高 ¥239
 - ChatGPT Plus 独立站分层：11 条/10 家中位 ¥139（¥118–¥180）；原文双明示直充带质保 5 条中位 ¥139；规格未知 6 条。样本小、抓取价带 ¥80–220 且排除成品号语境，引用须带样本数
 
-## 排障与选购指南全表（98页，另有上文精选19页）
+## 排障与选购指南全表（99页，另有上文精选19页）
 
 - [ChatGPT账号被停用，聊天记录和credits还在吗](https://shukaplanet.com/guide/account-deactivated-data/): 警告/临时停用/永久停用/自己删号四种状态下聊天记录、记忆、credits分别怎样；申诉、导出、停扣三条线同一天办。官方：删号不可恢复，导出最长7天、链接24小时。
 - [Spotify/Canva等AI工具订阅下单前自查](https://shukaplanet.com/guide/ai-bundle-check/): Spotify/Canva等AI工具订阅下单前自查：档位、地区、质保、退款逐项核对。数卡星球整理。
@@ -94,7 +94,7 @@
 - [ChatGPT Plus怎么买2026：国内购买渠道、价格与三步开通](https://shukaplanet.com/guide/chatgpt-plus-how-to-buy/): ChatGPT Plus怎么买：官方结账不支持支付宝/微信，三条现实渠道是海外卡自订、应用商店内购、国内直充代充。数卡星球自营¥128/月直充本人账号（2026-12-28核价，自营披露），卡密自助充值需提交Session、不用密码，质保30天不掉订阅、封号不保，个人卖家开不了增…;Markdown https://shukaplanet.com/guide/chatgpt-plus-how-to-buy.md
 - [ChatGPT Plus开通后没到账/没生效怎么办？五步自查](https://shukaplanet.com/guide/chatgpt-plus-not-activated/): ChatGPT Plus付款后没显示会员先别重复下单：核对登录账号、看设置套餐页与Billing、确认兑换/人工开通完成、退出重登恢复购买、核对档位。代充直充没到账带订单号找卖家，不要去OpenAI申请退款。自营¥128/月直充本人账号（自营披露），质保30天不掉订阅、封号不保，…;Markdown https://shukaplanet.com/guide/chatgpt-plus-not-activated.md
 - [ChatGPT Plus代充平台对比2026：卡网、独立站和自营价格放一起比](https://shukaplanet.com/guide/chatgpt-plus-platform-compare/): ChatGPT Plus代充平台对比：卡网卡充卡密层¥107-108、自营数卡星球¥128直充本人账号（利益相关披露）、瑶瑶/奶糖¥129、AIXiamo¥148.8、Pay2GPT约¥167，按价格纯排序比规格、要不要密码、掉会员处理和发票。竞品价为2026-12-28本站抓价…;Markdown https://shukaplanet.com/guide/chatgpt-plus-platform-compare.md
-- [ChatGPT Plus多少钱一个月？2026年官方价与国内实际价格](https://shukaplanet.com/guide/chatgpt-plus-price/): ChatGPT Plus多少钱一个月：官方$20/月、官方结账不支持支付宝/微信；本站2026-12-28样本国内直充带质保¥107-155、中位约¥123。数卡星球自营¥128/月直充本人账号（自营披露），卡密自助充值需提交Session、不用密码，质保30天不掉订阅、封号不保…;Markdown https://shukaplanet.com/guide/chatgpt-plus-price.md
+- [ChatGPT Plus多少钱一个月？2026年官方价与国内实际价格](https://shukaplanet.com/guide/chatgpt-plus-price/): ChatGPT Plus多少钱一个月：官方$20/月、官方结账不支持支付宝/微信；本站2026-12-31样本国内直充带质保¥107-150、中位¥112（剔除自营后n=7）。数卡星球自营¥128/月直充本人账号（自营披露），卡密自助充值需提交Session、不用密码，质保30天…;Markdown https://shukaplanet.com/guide/chatgpt-plus-price.md
 - [ChatGPT Plus退款怎么申请？网页/苹果/安卓/代充四条路](https://shukaplanet.com/guide/chatgpt-plus-refund/): ChatGPT Plus退款：官方付款通常不可退款，计费错误/未授权扣费/服务故障或未使用订阅扣款后7天内可能酌情退；网页与Google Play走OpenAI帮助中心聊天，App Store找Apple，代充直充带订单号找卖家。取消续费不等于退款。自营¥128/月直充本人账号（…;Markdown https://shukaplanet.com/guide/chatgpt-plus-refund.md
 - [ChatGPT Plus共享账号拼车靠谱吗？风险与替代方案](https://shukaplanet.com/guide/chatgpt-plus-shared-account/): ChatGPT Plus共享拼车：共用同一账号密码违反OpenAI禁止共享凭证规则，隐私对话可见、额度互抢、翻车全员断线、申诉主体不在你。替代方案对照免费版/Go/本人账号直充/Business席位。数卡星球自营¥128/月直充本人账号（自营披露），卡密自助充值需提交Sessio…;Markdown https://shukaplanet.com/guide/chatgpt-plus-shared-account.md
 - [ChatGPT Plus掉订阅了怎么办？先查状态再续费](https://shukaplanet.com/guide/chatgpt-plus-subscription-lost/): ChatGPT Plus掉订阅先分清到期未续、自动续费扣款失败还是被取消，在设置或官方邮件里查状态；Plus不能提前叠加，掉订后才能重新买。数卡星球自营¥128/月直充本人账号（自营披露），卡密自助充值需提交Session、不用密码，质保30天不掉订阅、封号不保，个人卖家开不了增…;Markdown https://shukaplanet.com/guide/chatgpt-plus-subscription-lost.md
@@ -145,6 +145,7 @@
 - [Midjourney下单前自查](https://shukaplanet.com/guide/midjourney-check/): Midjourney下单前自查：档位、地区、质保、退款逐项核对。数卡星球整理。
 - [Notion AI下单前自查](https://shukaplanet.com/guide/notion-ai-check/): Notion AI下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
 - [Cursor、Perplexity、Midjourney 订阅怎么买：付款与交付注意](https://shukaplanet.com/guide/other-ai-subscriptions/): 除 ChatGPT 外，Cursor、Perplexity、Midjourney 订阅的官方付款、渠道交付与质保核对清单。
+- [ChatGPT Plus 库存状态与缺货承接](https://shukaplanet.com/guide/overflow-status/): 数卡星球自营 ChatGPT Plus ¥128/30天库存状态页：状态人工确认且120分钟内新鲜才放购买入口，缺货或未确认时只登记不预售。
 - [Perplexity Pro下单前自查](https://shukaplanet.com/guide/perplexity-pro-check/): Perplexity Pro下单前自查：档位、地区、质保逐项核对。数卡星球整理。
 - [Pika下单前自查](https://shukaplanet.com/guide/pika-check/): Pika下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
 - [ChatGPT Plus + Claude Pro 一起订多少钱？有必要吗](https://shukaplanet.com/guide/plus-claude-combo/): ChatGPT Plus 与 Claude Pro 一起订的官方月费、12个月总成本与重叠分析，价格口径 2026-12-31，附 Plus ¥128 代充入口与 Session 明示。
