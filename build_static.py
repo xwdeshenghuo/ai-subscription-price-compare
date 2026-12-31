@@ -1073,6 +1073,7 @@ def _v5_footer(root, openhunts_badge=False):
         '        <a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="nofollow sponsored noopener noreferrer">站长自营店 · 16688 搜「数卡星球」↗</a>\n'
         '      </div>\n'
         '    </div>\n'
+        '<div class="foot-badges" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;font-size:12px;opacity:.85"><span>Featured on</span><a href="https://aitoolcenter.com/">AI Tool Center</a><a href="https://allinai.tools">All in AI Tools</a><a href="https://dododirectory.com/">Featured on DodoDirectory</a><a href="https://hx-std.com/">Product Tower</a><a href="https://saascubes.com/">SaaS Cubes</a><a href="https://uno.directory">Listed on uno directory</a><a href="https://twelve.tools/"><img src="https://twelve.tools/badge1-light.svg" alt="Featured on Twelve Tools" height="28" loading="lazy"></a><a href="https://easylaunch.dev/">EasyLaunch</a><a href="https://kittylaunch.com/">KittyLaunch</a><a href="https://skylaun.ch/ai/shukaplanet"><img src="https://skylaun.ch/badge/skylaunch-badge-light.svg" alt="Featured on Sky Launch" height="28" loading="lazy"></a></div>\n'
         '<!--OPENHUNTS_BADGE-->'
         '    <div class="copy">\n'
         '      <span>© 2026 数卡星球 Shuka Planet</span>\n'
