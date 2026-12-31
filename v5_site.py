@@ -574,7 +574,7 @@ def buyable(p):
     stock=p.get('stock') or ''
     from build_static import parse_stock
     in_stock=parse_stock(stock)[0]=="in"
-    return in_stock and bool(listed_link(p)) and not p.get('credentials_required') and not conflict(p)
+    return in_stock and p.get('public_purchase_ready') is not False and bool(listed_link(p)) and not p.get('credentials_required') and not conflict(p)
 
 def own_checked(m):
     """Latest per-item own price check date; items are checked on different days."""

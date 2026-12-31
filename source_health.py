@@ -34,6 +34,10 @@ def build_health(root, market):
                  "freshness": freshness(c.get("fetched_at")), "sample_count": c.get("count", 0),
                  "collection_status": c.get("collection_status", "recorded"),
                  "source_counts": c.get("source_counts", {})} for pid,c in cats.items()}}
+    probe = root / "data/own-probe.json"
+    if probe.exists():
+        report = json.loads(probe.read_text(encoding="utf8"))
+        result["own_probe"] = report
     target = root / "api/source-health.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf8")

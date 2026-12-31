@@ -10,7 +10,7 @@ import argparse, json, statistics, html, os, subprocess
 
 def summarize(data):
     items = data.get("items", [])
-    direct = [i["price"] for i in items if i.get("mode") == "直充带质保" and i.get("price", 0) > 0]
+    direct = [i["price"] for i in items if i.get("included", True) and i.get("mode") == "直充带质保" and i.get("price", 0) > 0]
     own = next((i for i in items if "数卡星球" in (i.get("shop") or "")), None)
     return {"date": (data.get("meta") or {}).get("fetched_at", "")[:10],
             "sample": len(direct),
@@ -18,7 +18,9 @@ def summarize(data):
             "own": own["price"] if own else None}
 
 def badge_json(s):
-    msg = f"中位¥{s['median']:g} · 自营¥{s['own']:g}" if s["median"] and s["own"] else "查价"
+    msg = f"中位¥{s['median']:g}" if s["median"] else "查价"
+    if s["own"] and s["median"]:
+        msg += f" · 自营参考¥{s['own']:g}"
     return {"schemaVersion": 1, "label": "ChatGPT Plus 代充行情", "message": msg,
             "color": "2563eb", "cacheSeconds": 3600}
 

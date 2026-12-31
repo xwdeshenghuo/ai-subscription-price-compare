@@ -24,7 +24,7 @@ def row(rank, price=120.0):
 PAGE1 = "<table><tr><th>表头</th></tr>" + "".join(row(i) for i in range(1, 101)) + "</table>"
 PRICEAI = {"chatgpt-plus-recharge": {"slug": "chatgpt-plus-recharge", "top_offers": [
     {"status": "in_stock", "url": "https://other.example/plus", "source_id": "ldxp-x",
-     "source_store_name": "PriceAI店", "title": "Plus 卡付直充", "price": 107,
+     "source_store_name": "PriceAI店", "title": "Plus 卡付直充 30天质保", "price": 107,
      "currency": "CNY", "captured_at": __import__("datetime").datetime.now(fetch.CST).isoformat()}]}}
 
 

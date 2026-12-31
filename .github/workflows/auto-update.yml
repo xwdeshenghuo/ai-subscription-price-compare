@@ -19,7 +19,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -30,6 +30,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Install read-only public-page check runtime
+        continue-on-error: true
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+
+      - name: Check own public product prices, inventory and payment display
+        continue-on-error: true
+        run: python3 own_stock_probe.py
 
       - name: Fetch 5-page Plus & 5-category live prices
         run: python3 fetch_prices.py --pages 5 --with-categories --no-build

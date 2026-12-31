@@ -29,8 +29,13 @@ class OfferDataConsistency(unittest.TestCase):
     def test_shared_state(self):
         m = load()
         p = next(p for p in m["own"] if p["id"] == "chatgpt-plus")
-        q = next(q for q in m["quotes"] if q["own"] and q["platform"] == "16688")
-        self.assertEqual((q["price"], q["stock_text"], q["url"]), (p["price"], p["stock"], p["url"]))
+        qs = [q for q in m["quotes"] if q["own"] and q["platform"] == "16688"]
+        if p["stock_state"] == "out":
+            self.assertFalse(qs)
+        else:
+            self.assertEqual(len(qs), 1)
+            q=qs[0]
+            self.assertEqual((q["price"], q["stock_text"], q["url"]), (p["price"], p["stock"], p["url"]))
         for p in m["own"]:
             if p["stock_state"] != "in":
                 self.assertFalse(buyable(p))

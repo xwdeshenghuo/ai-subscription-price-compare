@@ -233,7 +233,7 @@ def catalog_stock(row, day):
     """Only same-day observations qualify as currently in stock; no quantity guesses."""
     from build_static import parse_stock
     checked = row.get("stock_checked_at") or ""
-    if checked[:10] != day[:10]:
+    if row.get("stock_check_failed") or checked[:10] != day[:10]:
         return "unknown", "库存待核实", None
     n = row.get("stock")
     if n is not None:
@@ -245,7 +245,7 @@ def catalog_stock(row, day):
 
 
 def catalog_payment(row, day):
-    if (row.get("payment_checked_at") or "")[:10] != day[:10]:
+    if row.get("payment_check_failed") or (row.get("payment_checked_at") or "")[:10] != day[:10]:
         return []
     methods = row.get("payment_methods")
     return list(dict.fromkeys(m for m in methods if isinstance(m,str) and m in ("支付宝", "微信支付"))) if isinstance(methods,list) else []
@@ -284,7 +284,7 @@ def _catalog(own, day=None):
                  highlights=[h for h in r.get("highlights",[]) if isinstance(h,str) and h.strip()],
                  conditions=conditions, stock=stock, stock_count=n, stock_state=state,
                  stock_checked_at=r.get("stock_checked_at") or r.get("updated", ""),
-                 payment_methods=catalog_payment(r, day), payment_checked_at=r.get("payment_checked_at", ""), shop=own["shop"] if r else "",
+                 public_purchase_ready=r.get("public_purchase_ready"), payment_methods=catalog_payment(r, day), payment_checked_at=r.get("payment_checked_at", ""), shop=own["shop"] if r else "",
                  url=r.get("url", ""), source="数卡星球自营" if r else "站内参考",
                  collected_at=r.get("updated",own["updated"]) if r else "", verification="站内台账" if r else "待核实",
                  authorization=OWN_AUTH if r else "暂无自营商品", authorized=False, verified=False)

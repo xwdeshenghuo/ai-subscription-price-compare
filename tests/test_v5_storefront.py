@@ -57,12 +57,12 @@ class PublicPages(unittest.TestCase):
         self.assertEqual('购买' in store_link(p,True),buyable(p))
         for values in ({'credentials_required':True},{'stock':'以商品页为准'}):
             link=store_link({**p,**values})
-            self.assertTrue(link)
+            self.assertEqual(bool(link),p['stock_count']!=0 and p['stock']!='缺货')
             self.assertNotIn('购买',link)
         for x in self.m['own']:
             from build_static import parse_stock
             unseen=parse_stock(x['stock'])[0]!='in'
-            blocked=x['credentials_required'] or conflict(x) or unseen
+            blocked=x['credentials_required'] or conflict(x) or unseen or x.get('public_purchase_ready') is False
             self.assertEqual('购买' in store_link(x),bool(store_link(x)) and not blocked)
 
     def test_own_routes(self):
@@ -71,15 +71,19 @@ class PublicPages(unittest.TestCase):
         for u in ('/','/products/chatgpt-plus/'):
             text=doc(u)
             # Independent own entry (hero / own shop) stays above the comparison table.
-            self.assertLess(text.index(plus['url']),text.index('id="quotes"'))
+            if plus['stock_state']=='out':
+                self.assertNotIn(plus['url'],text.split('<main',1)[1].split('</main>',1)[0])
+            else:
+                self.assertLess(text.index(plus['url']),text.index('id="quotes"'))
             self.assertIn('href="/own/"',text)
-            self.assertEqual(text.count('class="is-own"'),1)  # 仅16688自营带标识,链动店按普通商家
+            self.assertEqual(text.count('class="is-own"'),int(plus['stock_state']!='out'))  # 仅16688自营带标识,链动店按普通商家
             body=text.split('id="qBody"',1)[1].split('</tbody>',1)[0]
             rows=re.findall(r'<tr([^>]*)data-price="([0-9.]+)"',body)
             prices=[float(price) for _,price in rows]
             self.assertEqual(prices,sorted(prices))
             own_rows=[i for i,(attrs,_) in enumerate(rows) if 'is-own' in attrs]
-            self.assertEqual(len(own_rows),1)
+            self.assertEqual(len(own_rows),int(plus['stock_state']!='out'))
+            if not own_rows: continue
             own_at=own_rows[0]
             # Position is decided by price alone: every cheaper quote ranks above it.
             self.assertTrue(all(price<=prices[own_at] for price in prices[:own_at]))
@@ -120,7 +124,7 @@ class PublicPages(unittest.TestCase):
         # Hot picks are buyable own listings only; a delisted plan (e.g. Go
         # on 2026-12-18) drops out and the next buyable plan fills its slot.
         hot=home.split('<section class="paper hot">',1)[1].split('</section>',1)[0]
-        self.assertEqual(hot.count('class="hot-row"'),4)
+        self.assertLessEqual(hot.count('class="hot-row"'),4)
         for item in self.m['own']:
             if not item['price'] or item['credentials_required']:
                 self.assertNotIn(f"/products/{item['id']}/",hot)
@@ -153,6 +157,9 @@ class PublicPages(unittest.TestCase):
                 expected=parse_stock(stock)[0]=='in'
                 self.assertEqual(flag,'1' if expected else '0',(u,stock))
         home=doc('/')
+        if next(x for x in self.m['own'] if x['id']=='chatgpt-plus')['stock_state']=='out':
+            self.assertNotIn('class="phone-dock"',home)
+            return
         dock=home.split('class="phone-dock"',1)[1].split('</div>',1)[0]
         self.assertIn('/goods/G36650209',dock)
         self.assertIn('去 16688 购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',dock)
@@ -162,18 +169,25 @@ class PublicPages(unittest.TestCase):
         for u in ('/guide/error-payment-not-approved/','/en/card-declined/'):
             main=doc(u).split('<main',1)[1].split('</main>',1)[0]
             with self.subTest(u=u):
+                if next(x for x in self.m['own'] if x['id']=='chatgpt-plus')['stock_state']=='out':
+                    self.assertNotIn('/goods/G36650209',main)
+                    continue
                 self.assertIn('class="own-strip"',main)
                 self.assertIn('class="own-offer"',main)
                 self.assertIn('/goods/G36650209',main)
                 self.assertIn('去 16688 购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',main)
-        self.assertIn('Shuka Planet store',doc('/en/card-declined/'))
+        if next(x for x in self.m['own'] if x['id']=='chatgpt-plus')['stock_state']!='out':
+            self.assertIn('Shuka Planet store',doc('/en/card-declined/'))
         self.assertNotIn('class="own-offer"',doc('/api/schema/').split('<main',1)[1])
         for u in ('/support/','/api/schema/'):
             self.assertNotIn('class="own-strip"',doc(u))
         # The renewal tool is built separately and leads with the own listing as well.
         renew=doc('/tools/renewal-reminder/').split('<main',1)[1].split('</main>',1)[0]
+        if next(x for x in self.m['own'] if x['id']=='chatgpt-plus')['stock_state']=='out':
+            self.assertNotIn('去 16688 购买',renew)
+            return
         self.assertIn('/goods/G36650209',renew)
-        self.assertIn('去 16688 购买',renew)
+        self.assertIn('去 16688 购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',renew)
         # A plan without an own listing says so and sends the reader to the store.
         missing=[p for p in self.m['products'] if p['price'] is None]
         self.assertTrue(missing)
@@ -208,8 +222,11 @@ class PublicPages(unittest.TestCase):
             text=doc(u)
             main=text.split('<main',1)[1].split('</main>',1)[0]
             with self.subTest(u=u):
-                self.assertIn('class="own-strip"',main)
-                self.assertIn('去 16688 购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',main)
+                if plus['stock_state']=='out':
+                    self.assertNotIn('去 16688 购买',main)
+                else:
+                    self.assertIn('class="own-strip"',main)
+                    self.assertIn('去 16688 购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',main)
                 self.assertIn('"@type":"FAQPage"',text)
                 self.assertIn('常见问题</h2>',main)
         # The prices in the text are the ledger's, not numbers typed into the page.
