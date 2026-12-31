@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChatGPT Plus 库存状态与缺货承接 · 数卡星球</title>
+<meta name="description" content="数卡星球自营 ChatGPT Plus ¥128/30天库存状态页：状态人工确认且120分钟内新鲜才放购买入口，缺货或未确认时只登记不预售。">
+<link rel="canonical" href="https://shukaplanet.com/guide/overflow-status/">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff"><meta property="og:site_name" content="数卡星球">
+<meta property="og:title" content="ChatGPT Plus 库存状态与缺货承接 · 数卡星球">
+<meta property="og:type" content="article"><meta property="og:url" content="https://shukaplanet.com/guide/overflow-status/">
+<link rel="stylesheet" href="/assets/market-v5.css"><link rel="stylesheet" href="/assets/reading-v5.css">
+  <!-- shuka-analytics -->
+  <script defer src="/assets/v5-metrics.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab" data-domains="shukaplanet.com,www.shukaplanet.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="shukaBeforeSend" referrerpolicy="no-referrer"></script>
+  <!-- /shuka-analytics -->
+<style>
+.overflow-card{border:1px solid var(--line,#ddd);border-radius:12px;padding:20px;margin:20px 0}
+.overflow-status{font-size:22px;font-weight:700;margin:8px 0}
+.overflow-price{font-size:28px;font-weight:800}
+.overflow-note{font-size:14px;opacity:.85;line-height:1.7}
+.overflow-btn{display:inline-block;padding:12px 22px;border-radius:8px;background:#111;color:#fff;text-decoration:none;font-weight:700;margin:12px 0}
+</style>
+</head>
+<body id="top">
+<main class="wrap" style="max-width:760px;margin:0 auto;padding:24px 16px">
+<p><a href="/">数卡星球</a> · <a href="/guide/">排障与工具</a> · 库存状态</p>
+<h1>ChatGPT Plus 库存状态与缺货承接</h1>
+<p>这是数卡星球自营商品的库存状态页。主力商品缺货或库存紧张时，客服会把已有客户引导到这里看实时状态：<b>只有状态经人工确认、且更新在 120 分钟内，才会放购买入口</b>；状态过期、未确认或缺货时自动撤下入口，只做登记，不预售、不承诺补货时间。</p>
+
+<div class="overflow-card" id="card">
+  <div>数卡星球自营 ChatGPT Plus 月卡（充自己账号）</div>
+  <div class="overflow-price">¥128 <small style="font-size:14px;font-weight:400">/ 30天</small></div>
+  <div class="overflow-status" id="status-label">库存状态未确认，请以下单页为准</div>
+  <p class="overflow-note" id="status-meta">正在读取最新状态…</p>
+  <div id="action"></div>
+</div>
+
+<div class="overflow-card">
+  <h2>付款前请先看清</h2>
+  <p class="overflow-note">数卡星球自营 ChatGPT Plus ¥128/30天，充自己账号；付款后按页面提示粘贴登录凭证（Session JSON）自动开通，<b>不用密码和验证码</b>；质保30天，掉订按剩余天数退/补，<b>封号不保</b>。<b>介意交登录凭证的请勿下单。</b>本页不收集任何账号、密码、验证码或登录凭证，也不要把这些发给客服。价格与库存以下单页实时显示为准。</p>
+  <p class="overflow-note">缺货或状态未确认时：请回 16688 店内客服留言登记，补货后客服会通知你；不要提前付款，不要找陌生人代充。</p>
+</div>
+
+<p class="overflow-note">状态说明：有货＝人工确认库存充足；库存紧张＝人工确认有货但数量不多，下单页为准；暂时缺货＝无货，只登记；未确认＝状态超过120分钟未更新或尚未人工确认，不放购买入口。</p>
+</main>
+<script>
+(function(){
+  "use strict";
+  var STALE_MINUTES = 120;
+  var BUY_URL = "https://www.16688.com.cn/goods/G36650209?ref=h2-overflow";
+  function stockState(status, updatedAt, nowMs){
+    var valid = ["in_stock","low","out_of_stock"];
+    var ageMin = (nowMs - Date.parse(updatedAt)) / 60000;
+    if (valid.indexOf(status) < 0 || isNaN(ageMin) || ageMin < -5 || ageMin > STALE_MINUTES){
+      return {status:"unknown", label:"库存状态未确认，请以下单页为准", canBuy:false, ageMin:isNaN(ageMin)?null:Math.round(ageMin)};
+    }
+    var label = {in_stock:"有货", low:"库存紧张", out_of_stock:"暂时缺货"}[status];
+    return {status:status, label:label, canBuy:status!=="out_of_stock", ageMin:Math.round(ageMin)};
+  }
+  function render(data){
+    var s = stockState(data && data.status, data && data.updated_at, Date.now());
+    document.getElementById("status-label").textContent = s.label;
+    var meta = document.getElementById("status-meta");
+    if (s.status === "unknown"){
+      meta.textContent = "状态尚未人工确认或已超过120分钟未更新，购买入口已撤下。请回16688店内客服登记，补货后通知你。";
+    } else {
+      meta.textContent = "状态更新于 " + data.updated_at + "（约" + s.ageMin + "分钟前，人工确认）。超过120分钟未更新将自动变为未确认并撤下入口。";
+    }
+    var action = document.getElementById("action");
+    if (s.canBuy){
+      action.innerHTML = '<a class="overflow-btn" href="' + BUY_URL + '" target="_blank" rel="noopener" data-event="own_product_click" data-product="chatgpt-plus" data-channel="16688">去16688购买 ChatGPT Plus ¥128</a>' +
+        '<p class="overflow-note">下单前请确认你能接受上面的开通方式；介意交登录凭证的请勿下单。</p>';
+    } else {
+      action.innerHTML = '<p class="overflow-note">当前不放购买入口。请回16688店内客服留言登记需求，补货后第一时间通知；不预售、不承诺补货时间。</p>';
+    }
+    if (window.shukaTrack) window.shukaTrack("landing_view", {channel:"guide", category:"stock"});
+  }
+  fetch("status.json?t=" + Date.now(), {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(function(){ render(null); });
+})();
+</script>
+</body></html>

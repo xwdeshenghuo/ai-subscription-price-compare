@@ -1,0 +1,1 @@
+{"confirmed_by":"未人工确认","note":"status只能是in_stock/low/out_of_stock/unknown；每次更新须人工核对16688主力G36650209实时库存后改status+updated_at+confirmed_by并单提交推送。超过120分钟承接页自动降级未确认并撤购买入口。库存<5或上游异常立即切out_of_stock。","price_cny":128,"product":"ChatGPT Plus 月卡（数卡星球自营代充）","stale_after_minutes":120,"status":"unknown","updated_at":"2027-01-01T00:28:00+08:00"}
