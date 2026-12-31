@@ -61,7 +61,7 @@
           return;
         }finally{loading=false}
       }
-      if(document.activeElement===input)show();
+      if(document.activeElement===input||input.value.trim())show();
     }
     input.addEventListener('focus',load);
     input.addEventListener('input',load);
@@ -72,6 +72,8 @@
     });
     form.addEventListener('submit',e=>{e.preventDefault();show();$('a',list)?.click()});
     form.addEventListener('focusout',e=>{if(!form.contains(e.relatedTarget))list.hidden=true});
+    const q=new URLSearchParams(location.search).get('q');
+    if(q){input.value=q.slice(0,72);load();}
   }
   function activate(el){
     for(const other of el.parentElement.children)other.setAttribute('aria-pressed',String(other===el));

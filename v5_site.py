@@ -110,13 +110,15 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
     hreflang=(f'<link rel="alternate" hreflang="{alt[1]}" href="{DOMAIN+alt[0]}">'
               f'<link rel="alternate" hreflang="{lang}" href="{DOMAIN+route}">'
               f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}/">') if alt else ''
+    opensearch=('<link rel="search" type="application/opensearchdescription+xml" title="数卡星球查价" '
+                'href="https://shukaplanet.com/opensearch.xml">') if route=='/' else ''
     full=esc(title+' · 数卡星球')
     share=DOMAIN+'/assets/og-card.png'
     return f'''<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{full}</title><meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{DOMAIN+route}">{hreflang}<link rel="alternate" type="application/rss+xml" title="数卡星球 · ChatGPT Plus 中国挂牌价指数" href="https://shukaplanet.com/price-index.xml"><link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
+<link rel="canonical" href="{DOMAIN+route}">{hreflang}<link rel="alternate" type="application/rss+xml" title="数卡星球 · ChatGPT Plus 中国挂牌价指数" href="https://shukaplanet.com/price-index.xml">{opensearch}<link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
 <script>if(location.hostname==='xwdeshenghuo.github.io' && location.pathname.startsWith('/ai-subscription-price-compare/'))location.replace(document.querySelector('link[rel=canonical]').href+location.hash)</script>
 <meta name="theme-color" content="#ffffff"><meta property="og:site_name" content="数卡星球">
 <meta property="og:title" content="{full}"><meta property="og:description" content="{esc(desc)}">
@@ -522,7 +524,8 @@ def home(m):
     home_graph=[
         {'@type':'Organization','name':'数卡星球','alternateName':'Shuka Planet',
          'url':DOMAIN+'/','logo':DOMAIN+'/assets/brand/planet.svg',
-         'description':'独立的海外 AI 订阅比价、每日行情数据与支付排障平台。'},
+         'description':'AI订阅比价与价格数据：每日采集ChatGPT Plus、Claude、Gemini等公开报价，区分本人账号直充带质保与裸低价；自营ChatGPT Plus ¥128/月，需提交Session，质保30天、封号不保。',
+         'sameAs':['https://github.com/xwdeshenghuo/ai-subscription-price-compare']},
         {'@type':'Dataset','name':'海外 AI 订阅每日行情数据集','url':DOMAIN+'/reports/chatgpt-plus-price-report/',
          'description':f'每日采集并分类统计 ChatGPT Plus 等海外 AI 订阅的公开报价，区分本人账号直充带质保与裸低价。{direct_line}',
          'dateModified':day,'inLanguage':'zh-CN',

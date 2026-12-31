@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>数卡星球查价</ShortName>
+  <Description>查询 AI 订阅（ChatGPT Plus/Claude/Gemini 等）本人账号直充带质保价格</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="16" height="16" type="image/svg+xml">https://shukaplanet.com/assets/brand/planet.svg</Image>
+  <Url type="text/html" template="https://shukaplanet.com/?q={searchTerms}&amp;ref=opensearch"/>
+</OpenSearchDescription>
