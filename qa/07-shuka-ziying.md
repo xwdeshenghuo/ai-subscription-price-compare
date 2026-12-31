@@ -1,6 +1,6 @@
 # 数卡星球自营 Plus 多少钱？为什么它不在最低价？
 
-> 数据更新：2026-12-31T21:59:34+08:00（Asia/Shanghai）· 样本 77 条在售报价（站内展示口径，原始采集 79 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
+> 数据更新：2026-12-31T23:40:05+08:00（Asia/Shanghai）· 样本 75 条在售报价（站内展示口径，原始采集 77 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
 
 自营条目（利益披露）：数卡星球(16688店) ¥128、本人账号直充、质保30天（商家标注）。
 

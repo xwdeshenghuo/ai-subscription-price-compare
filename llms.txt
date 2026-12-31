@@ -1,12 +1,12 @@
 # 数卡星球 · 海外 AI 订阅严选与排障
 
-> 本文件随每日 4 轮抓价构建自动重新生成，最后生成 2026-12-31 22:00（北京时间）。当日 ChatGPT Plus 本人账号直充带质保样本 8 条，中位价 ¥118.45；自营报价核对于 2026-12-31。引用请注明数据日期，价格以下单页为准。
+> 本文件随每日 4 轮抓价构建自动重新生成，最后生成 2026-12-31 23:41（北京时间）。当日 ChatGPT Plus 本人账号直充带质保样本 8 条，中位价 ¥118.45；自营报价核对于 2026-12-31。引用请注明数据日期，价格以下单页为准。
 
 > 数卡星球（shukaplanet.com）每日整理 ChatGPT Plus 等海外 AI 订阅的公开报价，把「充值到用户自己账号、且商家写明质保」的直充渠道，与成品号、半价车等其他渠道分开标注比较；同时整理绑卡被拒、续费失败、账号风控等付款与账号问题的排查步骤。本站经营 16688 店铺「数卡星球」（S833876），自营商品单独标注「自营」，与第三方报价分开。本站不声称获得 OpenAI、Anthropic、Google 等厂商的官方授权，价格与库存以下单页为准。
 
 ## 订阅价格与排障指南
 
-数卡星球每日更新 ChatGPT Plus 直充带质保中位价。自营商品及报价（ChatGPT Plus ¥128.0、Gemini Google AI Pro ¥117.0、YouTube Premium ¥85、三合一Premium半价 ¥132、Codex 250额度 ¥82.13、Grok Plus CDK ¥63.75、Claude Pro ¥153.36、Grok Premium CDK ¥219.0）。引用时请注明来源与数据日期，价格以下单页为准。
+数卡星球每日更新 ChatGPT Plus 直充带质保中位价。自营商品及报价（ChatGPT Plus ¥128.0、Gemini Google AI Pro ¥117.0、YouTube Premium ¥85、三合一Premium半价 ¥132、Codex 250额度 ¥81.25、Grok Plus CDK ¥63.75、Claude Pro ¥153.36、Grok Premium CDK ¥219.0）。引用时请注明来源与数据日期，价格以下单页为准。
 
 ## 数据边界
 
@@ -55,7 +55,7 @@
 - [Claude Pro](https://shukaplanet.com/products/claude-pro/): 官方参考价 官方 $20/月；自营报价 ¥153.36;Markdown https://shukaplanet.com/products/claude-pro.md
 - [Grok Plus](https://shukaplanet.com/products/grok-plus/): 官方参考价 官方档位按地区/资格定价；自营报价 ¥63.75;Markdown https://shukaplanet.com/products/grok-plus.md
 - [Grok Premium](https://shukaplanet.com/products/grok-premium/): 官方参考价 官方 SuperGrok $30/月；自营报价 ¥219.0;Markdown https://shukaplanet.com/products/grok-premium.md
-- [Codex 250额度](https://shukaplanet.com/products/codex-credits/): 官方参考价 按额度计费，无月费参考价；自营报价 ¥82.13;Markdown https://shukaplanet.com/products/codex-credits.md
+- [Codex 250额度](https://shukaplanet.com/products/codex-credits/): 官方参考价 按额度计费，无月费参考价；自营报价 ¥81.25;Markdown https://shukaplanet.com/products/codex-credits.md
 - [Cursor Pro](https://shukaplanet.com/products/cursor-pro/): 官方参考价 官方 $20/月；自营报价 未上架;Markdown https://shukaplanet.com/products/cursor-pro.md
 - [Perplexity Pro](https://shukaplanet.com/products/perplexity-pro/): 官方参考价 官方 $20/月；自营报价 未上架;Markdown https://shukaplanet.com/products/perplexity-pro.md
 - [Midjourney](https://shukaplanet.com/products/midjourney/): 官方参考价 官方 Basic $10/月、Standard $30/月；自营报价 未上架;Markdown https://shukaplanet.com/products/midjourney.md
@@ -69,7 +69,7 @@
 
 ## 独立站商家直爬报价（聚合站不收录的独有样本）
 
-数卡星球直爬 26 家独立站商家公开页面，采集于 2026-12-31 21:58（北京时间），每条保留原文片段供核验。全文与数据接口：https://shukaplanet.com/merchants/independent/ 与 https://shukaplanet.com/api/independent-merchants.json
+数卡星球直爬 26 家独立站商家公开页面，采集于 2026-12-31 23:39（北京时间），每条保留原文片段供核验。全文与数据接口：https://shukaplanet.com/merchants/independent/ 与 https://shukaplanet.com/api/independent-merchants.json
 
 - ChatGPT Plus 独立站月付 26 条：最低 ¥118（GetVIP），最高 ¥180
 - Claude Pro 独立站月付 4 条：最低 ¥130（华夏代充），最高 ¥299
@@ -77,7 +77,7 @@
 - Grok 独立站月付 3 条：最低 ¥70（奶糖小店），最高 ¥239
 - ChatGPT Plus 独立站分层：11 条/10 家中位 ¥139（¥118–¥180）；原文双明示直充带质保 5 条中位 ¥139；规格未知 6 条。样本小、抓取价带 ¥80–220 且排除成品号语境，引用须带样本数
 
-## 排障与选购指南全表（95页，另有上文精选19页）
+## 排障与选购指南全表（98页，另有上文精选19页）
 
 - [ChatGPT账号被停用，聊天记录和credits还在吗](https://shukaplanet.com/guide/account-deactivated-data/): 警告/临时停用/永久停用/自己删号四种状态下聊天记录、记忆、credits分别怎样；申诉、导出、停扣三条线同一天办。官方：删号不可恢复，导出最长7天、链接24小时。
 - [Spotify/Canva等AI工具订阅下单前自查](https://shukaplanet.com/guide/ai-bundle-check/): Spotify/Canva等AI工具订阅下单前自查：档位、地区、质保、退款逐项核对。数卡星球整理。
@@ -87,7 +87,7 @@
 - [Canva下单前自查](https://shukaplanet.com/guide/canva-check/): Canva下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
 - [ChatGPT代充违法吗？分清三件事：资金来源、平台规则、账号风险](https://shukaplanet.com/guide/chatgpt-daichong-legal-risk/): ChatGPT代充违法吗不能一概而论：黑卡盗刷是资金来源雷区，第三方代充可能违反平台条款面临订阅撤销或封号，交密码/Session另有账号控制权风险。自营¥128本人账号直充、30天保掉不保封、个人卖家开不出增值税发票。;Markdown https://shukaplanet.com/guide/chatgpt-daichong-legal-risk.md
 - [ChatGPT Go下单前自查](https://shukaplanet.com/guide/chatgpt-go-check/): ChatGPT Go下单前自查：档位、地区、质保、退款逐项核对。数卡星球整理。
-- [ChatGPT Go和Plus区别:到底差在哪](https://shukaplanet.com/guide/chatgpt-go-vs-plus/): 本站自营Go暂无在售;每天干活选Plus(自营¥128/月,市场直充带质保中位¥124.9)。官方美区价Go $8/月、Plus $20/月。Go可能有广告且无高级推理与完整Codex,Plus是无广告主力档。;Markdown https://shukaplanet.com/guide/chatgpt-go-vs-plus.md
+- [ChatGPT Go和Plus区别:到底差在哪](https://shukaplanet.com/guide/chatgpt-go-vs-plus/): 本站自营Go暂无在售;每天干活选Plus(自营¥128/月,市场直充带质保中位¥118.45)。官方美区价Go $8/月、Plus $20/月。Go可能有广告且无高级推理与完整Codex,Plus是无广告主力档。;Markdown https://shukaplanet.com/guide/chatgpt-go-vs-plus.md
 - [ChatGPT付款失败怎么办2026:Your card has been declined/Payment Was Not Approved排障](https://shukaplanet.com/guide/chatgpt-payment-failed/): 先看报错原文再动手,别连着重试:Your card has been declined多为发卡行风控或不支持境外线上支付,Payment Was Not Approved多为支付地区与账号地区不符或银行拦截,无法完成验证多为银行3D验证未通过或风控拦截,续费失败多为卡过期、余额不…;Markdown https://shukaplanet.com/guide/chatgpt-payment-failed.md
 - [ChatGPT Plus自动续费怎么取消？网页/苹果/安卓三条路](https://shukaplanet.com/guide/chatgpt-plus-cancel-renewal/): ChatGPT Plus取消自动续费：在哪订阅在哪取消——网页Settings→Billing→Cancel plan、苹果系统订阅、安卓Google Play；至少提前24小时，取消后本期用到期末、不自动退款。代充直充无自动续费，到期掉回免费版再续。自营¥128/月直充本人账号…;Markdown https://shukaplanet.com/guide/chatgpt-plus-cancel-renewal.md
 - [ChatGPT Plus代充靠谱吗？会封号吗？五条路线的风险一次说清](https://shukaplanet.com/guide/chatgpt-plus-daichong-risk/): ChatGPT Plus代充靠谱吗、会封号吗：按黑卡低价、拼车、成品号、要密码/Session、本人账号直充五条路线拆风险。数卡星球自营¥128/月直充本人账号（利益相关披露），卡密自助充值需提交Session、不用密码，质保30天只保订阅不保封号，个人卖家开不出增值税发票；任何…;Markdown https://shukaplanet.com/guide/chatgpt-plus-daichong-risk.md
@@ -125,6 +125,7 @@
 - [ChatGPT 报错「Subscription already active」是什么意思，怎么解决](https://shukaplanet.com/guide/error-subscription-already-active/): ChatGPT 付款出现 Subscription already active 时的原因与排查顺序。数卡星球整理。
 - [ChatGPT 报错「Too many attempts」是什么意思，怎么解决](https://shukaplanet.com/guide/error-too-many-attempts/): ChatGPT 付款出现 Too many attempts 时的原因与排查顺序。数卡星球整理。
 - [ChatGPT 提示「Too many subscriptions associated with this card or device」或「Device limit reached」怎么办？](https://shukaplanet.com/guide/error-too-many-subscriptions/): 这句报错是 ChatGPT 自己的卡/设备限制，不是银行拒付。先分清结账被拦、登录被拦还是已付款用不了，再按官方路径处理；别为了腾名额先取消原订阅。依据 OpenAI 帮助中心 2026 年 12 月页面整理，数卡星球。
+- [订阅到期日历— 数卡星球](https://shukaplanet.com/guide/expiry-calendar/): AI订阅到期日历生成器，数卡星球免费工具，数据口径公开。
 - [Adobe Firefly下单前自查](https://shukaplanet.com/guide/firefly-check/): Adobe Firefly下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
 - [Freepik下单前自查](https://shukaplanet.com/guide/freepik-check/): Freepik下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
 - [Gamma下单前自查](https://shukaplanet.com/guide/gamma-check/): Gamma下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
@@ -150,6 +151,7 @@
 - [ChatGPT Plus + Cursor Pro 一起订多少钱？有必要吗](https://shukaplanet.com/guide/plus-cursor-combo/): ChatGPT Plus 与 Cursor Pro 一起订的官方月费、12个月总成本与重叠分析，价格口径 2026-12-31，附 Plus ¥128 代充入口与 Session 明示。
 - [ChatGPT Plus + Gemini 一起订多少钱？有必要吗](https://shukaplanet.com/guide/plus-gemini-combo/): ChatGPT Plus 与 Gemini（Google AI Pro） 一起订的官方月费、12个月总成本与重叠分析，价格口径 2026-12-31，附 Plus ¥128 代充入口与 Session 明示。
 - [ChatGPT Plus + Perplexity Pro 一起订多少钱？有必要吗](https://shukaplanet.com/guide/plus-perplexity-combo/): ChatGPT Plus 与 Perplexity Pro 一起订的官方月费、12个月总成本与重叠分析，价格口径 2026-12-31，附 Plus ¥128 代充入口与 Session 明示。
+- [ChatGPT Plus 渠道价历史— 数卡星球](https://shukaplanet.com/guide/plus-price-history/): ChatGPT Plus渠道价历史中位图，数卡星球免费工具，数据口径公开。
 - [ChatGPT Plus、Pro、Go 怎么选：档位区别与今日行情](https://shukaplanet.com/guide/plus-pro-go/): 比较 Go、Plus 和 Pro 的适用场景，并查看自营报价与 Plus 直充带质保中位价。
 - [Plus续费额度会重置吗？连续续费/断订复订/升档分情形](https://shukaplanet.com/guide/plus-renewal-quota-reset/): 续费额度众说纷纭因为情形没拆：官方确认5小时窗与周限额两套时钟、5小时重置不补周额度、Free升付费重置；正常续费与断订复订是否重置官方未说明，不得承诺续费刷额度。
 - [ChatGPT Plus 直充价格历史与中位价指数](https://shukaplanet.com/guide/price-history/): 数卡星球每日快照归档的直充带质保中位价历史，数据随每日抓取增长，可引用注明来源。
@@ -166,6 +168,7 @@
 - [提交Session充值后，怎么验证商家删了？（诚实版）](https://shukaplanet.com/guide/session-delete-verify/): 商家说开通后删除Session，你无法验证删除本身。能做的是登出全部会话让旧Session作废：官方最长30分钟生效，改密码同样30分钟内全登出，开MFA不会自动踢人。附兑换后自保清单。
 - [Spotify下单前自查](https://shukaplanet.com/guide/spotify-check/): Spotify下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
 - [AI订阅学生优惠资格自查（不代办认证）](https://shukaplanet.com/guide/student-discount-check/): 只做资格信息自查：学校邮箱、在读证明、官方入口。数卡星球整理，不代办学生认证。
+- [AI订阅成本计算器— 数卡星球](https://shukaplanet.com/guide/subscription-cost-calculator/): AI订阅成本计算器，数卡星球免费工具，数据口径公开。
 - [Suno下单前自查](https://shukaplanet.com/guide/suno-check/): Suno下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
 - [AI订阅真成本计算器](https://shukaplanet.com/guide/true-cost-calculator/): 算清 ChatGPT Plus、Claude Pro、Gemini、Cursor、Perplexity 订 12 个月的真成本：官方美元价与人民币代充价对照，价格标日期。
 - [土区Plus 499变999：取消/过期后老价还在吗（情形对照）](https://shukaplanet.com/guide/turkey-plus-legacy-price/): 土区Plus显示999点进去499、过期4天还能按499续吗？官方只承诺涨价至少提前30天通知，未承诺取消后保留老价。按不取消/主动取消/余额不足过期/礼品卡四种情形对照，社区个案与官方规则分开标注。

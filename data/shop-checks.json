@@ -2,5 +2,12 @@
  "checked": "2026-12-31",
  "ledger": "2026-12-31",
  "source": "https://www.16688.com.cn/shop/S833876",
- "observations": {}
+ "observations": {
+  "chatgpt-plus": 128.0,
+  "gemini-pro": 117.0,
+  "codex-credits": 81.25,
+  "grok-plus": 63.75,
+  "claude-pro": 153.36,
+  "grok-premium": 219.0
+ }
 }

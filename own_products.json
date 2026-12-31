@@ -22,13 +22,13 @@
    "delivery_label": "卡密自助兑换",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_checked_at": "2026-12-31T17:17:26+08:00",
+   "stock_checked_at": "2026-12-31T23:37:28+08:00",
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2026-12-31T17:17:26+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2026-12-31T23:37:28+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
@@ -47,14 +47,14 @@
    "delivery_label": "本人账号直充",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_checked_at": "2026-12-31T17:17:41+08:00",
+   "stock_checked_at": "2026-12-31T23:37:43+08:00",
    "payment_methods": [
     "支付宝",
     "微信支付"
    ],
-   "payment_checked_at": "2026-12-31T17:17:41+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2026-12-31T23:37:43+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
@@ -118,7 +118,7 @@
   {
    "name": "Codex 250额度",
    "note": "个人额度包，限正价付费会员",
-   "price": 82.13,
+   "price": 81.25,
    "stock": null,
    "url": "https://www.16688.com.cn/goods/G19654044",
    "updated": "2026-12-31",
@@ -127,7 +127,7 @@
    "warranty_label": "未注明",
    "coverage": "店铺未注明固定质保天数。账号封禁不在保障范围内。",
    "limits": "仅增加个人使用额度，不含会员订阅。",
-   "stock_label": "库存待核实",
+   "stock_label": "库存一般",
    "highlights": [
     "24 小时全自动充值，充到个人账号的 Codex 额度点数",
     "5 小时或周限额用完后，自动切换使用点数",
@@ -136,13 +136,13 @@
    "delivery_label": "额度包",
    "compensation": "未知",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_checked_at": "2026-12-31T17:18:19+08:00",
+   "stock_checked_at": "2026-12-31T23:38:34+08:00",
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2026-12-31T17:18:19+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2026-12-31T23:38:34+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
@@ -165,13 +165,13 @@
    "delivery_label": "卡密自助兑换",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_checked_at": "2026-12-31T17:18:29+08:00",
+   "stock_checked_at": "2026-12-31T23:38:43+08:00",
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2026-12-31T17:18:29+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2026-12-31T23:38:43+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
@@ -197,13 +197,13 @@
    "delivery_label": "卡密自助兑换",
    "compensation": "掉订优先补订，无法补订按剩余天数扣25%手续费退款·封号不保",
    "fee_note": "退款扣25%手续费，不含平台支付手续费",
-   "stock_checked_at": "2026-12-31T17:18:37+08:00",
+   "stock_checked_at": "2026-12-31T23:38:52+08:00",
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2026-12-31T17:18:37+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2026-12-31T23:38:52+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
@@ -226,13 +226,13 @@
    "delivery_label": "卡密自助兑换",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_checked_at": "2026-12-31T16:10:05+08:00",
+   "stock_checked_at": "2026-12-31T23:39:03+08:00",
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2026-12-31T16:10:05+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2026-12-31T23:39:03+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   }
  ],
