@@ -1,18 +1,18 @@
 # ChatGPT Plus Top-Up Prices in China — Data-Driven Q&A (English)
 
-> Data updated: 2026-12-31T08:34:29+08:00 (Asia/Shanghai) · 98 listings shown (of 100 collected, strict-filtered display set) · Source: [shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · Prices and warranty terms are seller-stated; the checkout page prevails.
+> Data updated: 2026-12-31T15:56:33+08:00 (Asia/Shanghai) · 90 listings shown (of 91 collected, strict-filtered display set) · Source: [shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · Prices and warranty terms are seller-stated; the checkout page prevails.
 > 简体中文版: [README.md](README.md) · 繁體中文版: [README.zh-Hant.md](README.zh-Hant.md) · Payment error quick reference: [error-codes.en.md](error-codes.en.md)
 
 ## How much does ChatGPT Plus top-up cost in China?
 
-As of 2026-12-31T08:34:29+08:00: 98 listings, median ¥107.5. Split by delivery type — this is the only valid comparison:
+As of 2026-12-31T15:56:33+08:00: 90 listings, median ¥107.5. Split by delivery type — this is the only valid comparison:
 
-- **Top-up to your own account** (11 listings): median ¥124.9, lowest ¥107
-- **Pre-made accounts** (44 listings): median ¥75 (cheaper, but you don't own the account; ban/recovery risk)
-- **Warranty ≥25 days** (seller-stated, 42 listings): median ¥84
-- Lowest listing ¥60.9 is **not** an own-account top-up — do not compare it directly.
+- **Top-up to your own account** (7 listings): median ¥124.9, lowest ¥107
+- **Pre-made accounts** (42 listings): median ¥74.995 (cheaper, but you don't own the account; ban/recovery risk)
+- **Warranty ≥25 days** (seller-stated, 43 listings): median ¥82
+- Lowest listing ¥62 is **not** an own-account top-up — do not compare it directly.
 
-Data freshness: collected 2026-12-31T08:34:29+08:00; 98 listings shown (of 100 collected, after strict filtering); 71 carry a stock figure, 17 show stock ≤10 (seller-stated, not live-verified); latest listing refresh 2026-12-31T08:33:00+08:00. Collection degraded this round (a source rate-limited us and pagination stopped); sample is smaller than the full market. Own-account top-up (with warranty) median moved from ¥124.9 on 2026-12-30 to ¥126.45 (small sample; see price-history page for method).
+Data freshness: collected 2026-12-31T15:56:33+08:00; 90 listings shown (of 91 collected, after strict filtering); 64 carry a stock figure, 15 show stock ≤10 (seller-stated, not live-verified); latest listing refresh 2026-12-31T15:55:00+08:00. Collection degraded this round (a source rate-limited us and pagination stopped); sample is smaller than the full market. Own-account top-up (with warranty) median moved from ¥124.9 on 2026-12-30 to ¥118.45 (small sample; see price-history page for method).
 
 Independent-store sample (crawled directly from public pages, not in aggregator pools): 26 listings / 25 shops, median ¥148.9 (¥118–¥180); 8 explicitly state both own-account top-up and warranty, median ¥144. Small sample, price-band truncated (¥80–220, pre-made-account wording excluded at crawl) — cite with sample size.
 

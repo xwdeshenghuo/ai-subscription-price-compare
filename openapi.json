@@ -126,6 +126,24 @@
     }
    }
   },
+  "/api/source-health.json": {
+   "get": {
+    "summary": "采集健康状态",
+    "description": "来源样本数、各品类数据时间和过期状态；不代表购买成功。",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/categories.json": {
    "get": {
     "summary": "多品类实时行情",

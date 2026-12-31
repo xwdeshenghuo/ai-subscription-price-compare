@@ -26,7 +26,10 @@
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2026-12-31"
+   "payment_checked_at": "2026-12-31",
+   "stock_check_failed": true,
+   "payment_check_failed": true,
+   "public_purchase_ready": false
   },
   {
    "name": "Gemini Google AI Pro",
@@ -49,7 +52,10 @@
     "支付宝",
     "微信支付"
    ],
-   "payment_checked_at": "2026-12-31"
+   "payment_checked_at": "2026-12-31",
+   "stock_check_failed": true,
+   "payment_check_failed": true,
+   "public_purchase_ready": false
   },
   {
    "name": "YouTube Premium",
@@ -73,7 +79,10 @@
     "支付宝",
     "微信支付"
    ],
-   "payment_checked_at": "2026-12-31"
+   "payment_checked_at": "2026-12-31",
+   "stock_check_failed": true,
+   "payment_check_failed": true,
+   "public_purchase_ready": false
   },
   {
    "name": "三合一Premium半价",
@@ -101,7 +110,10 @@
     "支付宝",
     "微信支付"
    ],
-   "payment_checked_at": "2026-12-31"
+   "payment_checked_at": "2026-12-31",
+   "stock_check_failed": true,
+   "payment_check_failed": true,
+   "public_purchase_ready": false
   },
   {
    "name": "Codex 250额度",
@@ -128,7 +140,10 @@
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2026-12-31"
+   "payment_checked_at": "2026-12-31",
+   "stock_check_failed": true,
+   "payment_check_failed": true,
+   "public_purchase_ready": false
   },
   {
    "name": "Grok Plus CDK",
@@ -154,7 +169,10 @@
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2026-12-31"
+   "payment_checked_at": "2026-12-31",
+   "stock_check_failed": true,
+   "payment_check_failed": true,
+   "public_purchase_ready": false
   },
   {
    "name": "Claude Pro",
@@ -183,7 +201,10 @@
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2026-12-31"
+   "payment_checked_at": "2026-12-31",
+   "stock_check_failed": true,
+   "payment_check_failed": true,
+   "public_purchase_ready": false
   },
   {
    "name": "Grok Premium CDK",
@@ -209,7 +230,10 @@
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2026-12-31"
+   "payment_checked_at": "2026-12-31",
+   "stock_check_failed": true,
+   "payment_check_failed": true,
+   "public_purchase_ready": false
   }
  ],
  "shop": "数卡星球(16688店)",

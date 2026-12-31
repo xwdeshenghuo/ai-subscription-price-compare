@@ -1,12 +1,12 @@
 {
- "asof": "2026-12-31T08:34:29+08:00",
+ "asof": "2026-12-31T15:56:33+08:00",
  "freshness_policy_hours": 48,
  "note": "来源标注与采集成功不等于商品可购买或支付成功；旧数据只作历史参考。",
  "sources": {
   "cardnav": {
-   "sample_count": 62,
+   "sample_count": 59,
    "freshness_counts": {
-    "recent": 62
+    "recent": 59
    },
    "collection_status": "partial",
    "pages_fetched": 1,
@@ -25,7 +25,7 @@
     "recent": 26
    },
    "collection_status": "recorded",
-   "snapshot_at": "2026-12-31 08:33",
+   "snapshot_at": "2026-12-31 15:55",
    "snapshot_freshness": "recent",
    "registered_sites": 26,
    "successful_sites": 26
@@ -38,118 +38,214 @@
    "collection_status": "recorded"
   },
   "shop_listing": {
-   "sample_count": 6,
-   "freshness_counts": {
-    "stale": 6
-   },
-   "collection_status": "recorded"
+   "sample_count": 0,
+   "collection_status": "not_in_snapshot"
   }
  },
  "categories": {
   "claude-pro": {
-   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "snapshot_at": "2026-12-31T15:56:33+08:00",
    "freshness": "recent",
-   "sample_count": 91,
-   "collection_status": "recorded",
-   "source_counts": {}
+   "sample_count": 92,
+   "collection_status": "collected",
+   "source_counts": {
+    "cardnav": 86,
+    "priceai": 4,
+    "independent": 2
+   }
   },
   "gemini-pro": {
-   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "snapshot_at": "2026-12-31T15:56:33+08:00",
    "freshness": "recent",
-   "sample_count": 79,
-   "collection_status": "recorded",
-   "source_counts": {}
+   "sample_count": 82,
+   "collection_status": "collected",
+   "source_counts": {
+    "cardnav": 75,
+    "priceai": 5,
+    "independent": 2
+   }
   },
   "grok-plus": {
-   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "snapshot_at": "2026-12-31T15:56:33+08:00",
    "freshness": "recent",
-   "sample_count": 105,
-   "collection_status": "recorded",
-   "source_counts": {}
+   "sample_count": 106,
+   "collection_status": "collected",
+   "source_counts": {
+    "cardnav": 99,
+    "priceai": 5,
+    "independent": 2
+   }
   },
   "grok-premium": {
-   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "snapshot_at": "2026-12-31T15:56:33+08:00",
    "freshness": "recent",
-   "sample_count": 103,
-   "collection_status": "recorded",
-   "source_counts": {}
+   "sample_count": 104,
+   "collection_status": "collected",
+   "source_counts": {
+    "cardnav": 99,
+    "priceai": 5
+   }
   },
   "cursor-pro": {
-   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "snapshot_at": "2026-12-31T15:56:33+08:00",
    "freshness": "recent",
    "sample_count": 37,
-   "collection_status": "recorded",
-   "source_counts": {}
+   "collection_status": "collected",
+   "source_counts": {
+    "cardnav": 37
+   }
   },
   "chatgpt-go": {
-   "snapshot_at": "2026-12-31T08:34:29+08:00",
-   "freshness": "recent",
-   "sample_count": 104,
-   "collection_status": "recorded",
-   "source_counts": {}
-  },
-  "claude-max": {
-   "snapshot_at": "2026-12-31T08:34:29+08:00",
-   "freshness": "recent",
-   "sample_count": 98,
-   "collection_status": "recorded",
-   "source_counts": {}
-  },
-  "codex-credits": {
-   "snapshot_at": "2026-12-31T08:34:29+08:00",
-   "freshness": "recent",
-   "sample_count": 104,
-   "collection_status": "recorded",
-   "source_counts": {}
-  },
-  "perplexity-pro": {
-   "snapshot_at": "2026-12-31T08:34:29+08:00",
-   "freshness": "recent",
-   "sample_count": 38,
-   "collection_status": "recorded",
-   "source_counts": {}
-  },
-  "chatgpt-pro-100": {
-   "snapshot_at": "2026-12-31T08:34:29+08:00",
+   "snapshot_at": "2026-12-31T15:56:33+08:00",
    "freshness": "recent",
    "sample_count": 102,
-   "collection_status": "recorded",
-   "source_counts": {}
+   "collection_status": "collected",
+   "source_counts": {
+    "cardnav": 98,
+    "priceai": 4
+   }
   },
-  "chatgpt-pro-200": {
-   "snapshot_at": "2026-12-31T08:34:29+08:00",
+  "claude-max": {
+   "snapshot_at": "2026-12-31T15:56:33+08:00",
    "freshness": "recent",
-   "sample_count": 105,
-   "collection_status": "recorded",
-   "source_counts": {}
+   "sample_count": 98,
+   "collection_status": "collected",
+   "source_counts": {
+    "cardnav": 95,
+    "priceai": 3
+   }
   },
-  "claude-max-5x": {
-   "snapshot_at": "2026-12-31T08:34:29+08:00",
-   "freshness": "recent",
-   "sample_count": 100,
-   "collection_status": "recorded",
-   "source_counts": {}
-  },
-  "gemini-ultra-5x": {
-   "snapshot_at": "2026-12-31T08:34:29+08:00",
-   "freshness": "recent",
-   "sample_count": 96,
-   "collection_status": "recorded",
-   "source_counts": {}
-  },
-  "gemini-ultra-20x": {
-   "snapshot_at": "2026-12-31T08:34:29+08:00",
-   "freshness": "recent",
-   "sample_count": 88,
-   "collection_status": "recorded",
-   "source_counts": {}
-  },
-  "gemini-plus": {
-   "snapshot_at": "2026-12-31T08:34:29+08:00",
+  "codex-credits": {
+   "snapshot_at": "2026-12-31T15:56:33+08:00",
    "freshness": "recent",
    "sample_count": 104,
-   "collection_status": "recorded",
-   "source_counts": {}
+   "collection_status": "collected",
+   "source_counts": {
+    "cardnav": 99,
+    "priceai": 5
+   }
+  },
+  "perplexity-pro": {
+   "snapshot_at": "2026-12-31T15:56:33+08:00",
+   "freshness": "recent",
+   "sample_count": 38,
+   "collection_status": "collected",
+   "source_counts": {
+    "cardnav": 37,
+    "priceai": 1
+   }
+  },
+  "chatgpt-pro-100": {
+   "snapshot_at": "2026-12-31T15:56:33+08:00",
+   "freshness": "recent",
+   "sample_count": 102,
+   "collection_status": "collected",
+   "source_counts": {
+    "cardnav": 98,
+    "priceai": 4
+   }
+  },
+  "chatgpt-pro-200": {
+   "snapshot_at": "2026-12-31T15:56:33+08:00",
+   "freshness": "recent",
+   "sample_count": 105,
+   "collection_status": "collected",
+   "source_counts": {
+    "cardnav": 100,
+    "priceai": 5
+   }
+  },
+  "claude-max-5x": {
+   "snapshot_at": "2026-12-31T15:56:33+08:00",
+   "freshness": "recent",
+   "sample_count": 99,
+   "collection_status": "collected",
+   "source_counts": {
+    "cardnav": 95,
+    "priceai": 4
+   }
+  },
+  "gemini-ultra-5x": {
+   "snapshot_at": "2026-12-31T15:56:33+08:00",
+   "freshness": "recent",
+   "sample_count": 97,
+   "collection_status": "collected",
+   "source_counts": {
+    "cardnav": 97
+   }
+  },
+  "gemini-ultra-20x": {
+   "snapshot_at": "2026-12-31T15:56:33+08:00",
+   "freshness": "recent",
+   "sample_count": 87,
+   "collection_status": "collected",
+   "source_counts": {
+    "cardnav": 87
+   }
+  },
+  "gemini-plus": {
+   "snapshot_at": "2026-12-31T15:56:33+08:00",
+   "freshness": "recent",
+   "sample_count": 104,
+   "collection_status": "collected",
+   "source_counts": {
+    "priceai": 4,
+    "cardnav": 100
+   }
   }
+ },
+ "own_probe": {
+  "source": "16688 public product page",
+  "checked_at": "2026-12-31T15:52:50+08:00",
+  "items": [
+   {
+    "sku": "G36650209",
+    "checked_at": "2026-12-31T15:52:54+08:00",
+    "status": "not_verified",
+    "reason": "PRICE_PANEL_NOT_VISIBLE"
+   },
+   {
+    "sku": "G83576458",
+    "checked_at": "2026-12-31T15:53:19+08:00",
+    "status": "not_verified",
+    "reason": "PRICE_PANEL_NOT_VISIBLE"
+   },
+   {
+    "sku": "G92610770",
+    "checked_at": "2026-12-31T15:53:37+08:00",
+    "status": "not_verified",
+    "reason": "PRICE_PANEL_NOT_VISIBLE"
+   },
+   {
+    "sku": "G49405026",
+    "checked_at": "2026-12-31T15:53:56+08:00",
+    "status": "not_verified",
+    "reason": "PRICE_PANEL_NOT_VISIBLE"
+   },
+   {
+    "sku": "G19654044",
+    "checked_at": "2026-12-31T15:54:15+08:00",
+    "status": "not_verified",
+    "reason": "PRICE_PANEL_NOT_VISIBLE"
+   },
+   {
+    "sku": "G81283801",
+    "checked_at": "2026-12-31T15:54:33+08:00",
+    "status": "not_verified",
+    "reason": "PRICE_PANEL_NOT_VISIBLE"
+   },
+   {
+    "sku": "G78356231",
+    "checked_at": "2026-12-31T15:54:57+08:00",
+    "status": "not_verified",
+    "reason": "PRICE_PANEL_NOT_VISIBLE"
+   },
+   {
+    "sku": "G44681835",
+    "checked_at": "2026-12-31T15:55:17+08:00",
+    "status": "not_verified",
+    "reason": "PRICE_PANEL_NOT_VISIBLE"
+   }
+  ]
  }
 }
