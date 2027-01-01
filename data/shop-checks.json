@@ -2,5 +2,7 @@
  "checked": "2027-01-01",
  "ledger": "2027-01-01",
  "source": "https://www.16688.com.cn/shop/S833876",
- "observations": {}
+ "observations": {
+  "chatgpt-plus": 128.0
+ }
 }

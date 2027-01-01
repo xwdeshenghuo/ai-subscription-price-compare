@@ -3,11 +3,11 @@
 
 [![ChatGPT Plus 代充行情](https://shukaplanet.com/badge/plus.svg)](https://shukaplanet.com/embed/?utm_source=badge&utm_medium=github-readme&ref=ai-subscription-price-compare)
 
-> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**2027-01-01 11:20（北京时间）** ｜ GitHub Actions 每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动更新并通过单元测试校验。
+> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**2027-01-01 16:42（北京时间）** ｜ GitHub Actions 每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动更新并通过单元测试校验。
 
 ## ChatGPT Plus 充到自己账号，怎么比价？
 
-本期 69 条报价中，9 条标为本人账号直充，其中 6 条的质保字段明确写了 30 天。按报价计数，同店可能有多款。标注不代表现货或履约保证。
+本期 71 条报价中，7 条标为本人账号直充，其中 4 条的质保字段明确写了 30 天。按报价计数，同店可能有多款。标注不代表现货或履约保证。
 
 - **首次开通或用过试用** · [核对账号资格](https://shukaplanet.com/tools/eligibility-checklist/?utm_source=github&utm_campaign=checklist)
 - **想保留原账号续费** · [核对原订阅渠道与续费条件](https://shukaplanet.com/databases/renewal-compatibility/?utm_source=github&utm_campaign=renewal)
@@ -19,22 +19,22 @@
 
 | AI 订阅品类 | 官方参考价 | 本人号直充带质保（按商家去重） | 成品账号中位价 | 当日严选样本 | 详细报告与复算 |
 |---|---|---|---|---|---|
-| **ChatGPT Plus** | $20/月 | **¥117.95**（6 店 / 7 条） | ¥75（42 条） | 69 条 / 65 店 | [Plus 报价报告](https://shukaplanet.com/reports/chatgpt-plus-price-report/) |
-| **Claude Pro** | $20/月 | **¥150.45**（2 店 / 2 条） | ¥300（59 条） | 93 条 / 85 店 | [Claude Pro 报告](https://shukaplanet.com/reports/claude-pro-price-report/) |
-| **Gemini Google AI Pro** | $19.99/月 | **¥134.89**（3 店 / 3 条） | ¥94（35 条） | 84 条 / 82 店 | [Gemini Google AI Pro 报告](https://shukaplanet.com/reports/gemini-pro-price-report/) |
-| **Grok Plus** | 见官网 | **¥62**（4 店 / 4 条） | ¥74.42（16 条） | 103 条 / 101 店 | [Grok Plus 报告](https://shukaplanet.com/reports/grok-plus-price-report/) |
-| **Grok Premium** | $30/月 | **¥265.18**（10 店 / 10 条） | ¥237.6（4 条） | 104 条 / 98 店 | [Grok Premium 报告](https://shukaplanet.com/reports/grok-premium-price-report/) |
+| **ChatGPT Plus** | $20/月 | **¥124.9**（4 店 / 5 条） | ¥75（44 条） | 71 条 / 67 店 | [Plus 报价报告](https://shukaplanet.com/reports/chatgpt-plus-price-report/) |
+| **Claude Pro** | $20/月 | **¥150.45**（2 店 / 2 条） | ¥310（57 条） | 93 条 / 85 店 | [Claude Pro 报告](https://shukaplanet.com/reports/claude-pro-price-report/) |
+| **Gemini Google AI Pro** | $19.99/月 | **¥134.89**（3 店 / 3 条） | ¥94.5（34 条） | 76 条 / 75 店 | [Gemini Google AI Pro 报告](https://shukaplanet.com/reports/gemini-pro-price-report/) |
+| **Grok Plus** | 见官网 | **¥62**（4 店 / 4 条） | ¥49（20 条） | 105 条 / 104 店 | [Grok Plus 报告](https://shukaplanet.com/reports/grok-plus-price-report/) |
+| **Grok Premium** | $30/月 | **¥265.18**（10 店 / 10 条） | ¥242（3 条） | 104 条 / 98 店 | [Grok Premium 报告](https://shukaplanet.com/reports/grok-premium-price-report/) |
 | **Cursor Pro** | $20/月 | 暂无直充带质保样本 | ¥284.95（2 条） | 23 条 / 14 店 | [Cursor Pro 报告](https://shukaplanet.com/reports/cursor-pro-price-report/) |
 | **ChatGPT Go** | 见官网 | **¥38**（21 店 / 21 条） | ¥764.9（2 条） | 104 条 / 102 店 | [ChatGPT Go 报告](https://shukaplanet.com/reports/chatgpt-go-price-report/) |
-| **Claude Max 20x** | 见官网 | **¥1,950**（5 店 / 5 条） | ¥2,353.13（44 条） | 98 条 / 90 店 | [Claude Max 20x 报告](https://shukaplanet.com/reports/claude-max-price-report/) |
-| **Codex 额度** | 见官网 | 暂无直充带质保样本 | ¥302.5（1 条） | 102 条 / 86 店 | [Codex 额度 报告](https://shukaplanet.com/reports/codex-credits-price-report/) |
-| **Perplexity Pro** | $20/月 | 暂无直充带质保样本 | ¥201.6（3 条） | 23 条 / 18 店 | [Perplexity Pro 报告](https://shukaplanet.com/reports/perplexity-pro-price-report/) |
-| **ChatGPT Pro 100** | $100/月 | **¥638**（17 店 / 19 条） | ¥650（7 条） | 101 条 / 98 店 | [ChatGPT Pro 100 报告](https://shukaplanet.com/reports/chatgpt-pro-100-price-report/) |
+| **Claude Max 20x** | 见官网 | **¥1,950**（5 店 / 5 条） | ¥2,330.1（46 条） | 98 条 / 90 店 | [Claude Max 20x 报告](https://shukaplanet.com/reports/claude-max-price-report/) |
+| **Codex 额度** | 见官网 | 暂无直充带质保样本 | ¥302.5（1 条） | 102 条 / 83 店 | [Codex 额度 报告](https://shukaplanet.com/reports/codex-credits-price-report/) |
+| **Perplexity Pro** | $20/月 | 暂无直充带质保样本 | ¥120.8（2 条） | 22 条 / 17 店 | [Perplexity Pro 报告](https://shukaplanet.com/reports/perplexity-pro-price-report/) |
+| **ChatGPT Pro 100** | $100/月 | **¥634**（18 店 / 20 条） | ¥650（7 条） | 101 条 / 97 店 | [ChatGPT Pro 100 报告](https://shukaplanet.com/reports/chatgpt-pro-100-price-report/) |
 | **ChatGPT Pro 200** | $200/月 | **¥1,050**（9 店 / 9 条） | ¥1,013.5（18 条） | 105 条 / 97 店 | [ChatGPT Pro 200 报告](https://shukaplanet.com/reports/chatgpt-pro-200-price-report/) |
-| **Claude Max 5x** | $100/月 | **¥838.44**（6 店 / 6 条） | ¥1,298（31 条） | 98 条 / 88 店 | [Claude Max 5x 报告](https://shukaplanet.com/reports/claude-max-5x-price-report/) |
-| **Gemini Ultra 5x** | $100/月 | **¥689**（15 店 / 16 条） | ¥780（11 条） | 95 条 / 88 店 | [Gemini Ultra 5x 报告](https://shukaplanet.com/reports/gemini-ultra-5x-price-report/) |
-| **Gemini Ultra 20x** | $200/月 | **¥1,385**（12 店 / 12 条） | ¥1,295（17 条） | 89 条 / 86 店 | [Gemini Ultra 20x 报告](https://shukaplanet.com/reports/gemini-ultra-20x-price-report/) |
-| **Gemini Plus** | $7.99/月 | **¥41**（4 店 / 4 条） | — | 102 条 / 91 店 | [Gemini Plus 报告](https://shukaplanet.com/reports/gemini-plus-price-report/) |
+| **Claude Max 5x** | $100/月 | **¥864.47**（7 店 / 7 条） | ¥1,298.75（34 条） | 99 条 / 89 店 | [Claude Max 5x 报告](https://shukaplanet.com/reports/claude-max-5x-price-report/) |
+| **Gemini Ultra 5x** | $100/月 | **¥689.5**（16 店 / 17 条） | ¥780（10 条） | 95 条 / 87 店 | [Gemini Ultra 5x 报告](https://shukaplanet.com/reports/gemini-ultra-5x-price-report/) |
+| **Gemini Ultra 20x** | $200/月 | **¥1,385**（12 店 / 12 条） | ¥1,147.5（16 条） | 89 条 / 86 店 | [Gemini Ultra 20x 报告](https://shukaplanet.com/reports/gemini-ultra-20x-price-report/) |
+| **Gemini Plus** | $7.99/月 | **¥41**（4 店 / 4 条） | — | 100 条 / 89 店 | [Gemini Plus 报告](https://shukaplanet.com/reports/gemini-plus-price-report/) |
 
 - **原创结构化数据库（差异化信源）**：[AI 订阅真实履约库](https://shukaplanet.com/databases/fulfillment/) · [AI 订阅政策变更库](https://shukaplanet.com/databases/policy-changes/) · [跨渠道续费兼容库](https://shukaplanet.com/databases/renewal-compatibility/) · [商家质保条款历史档案](https://shukaplanet.com/databases/warranty-history/) · [买号与代充避坑指南](https://shukaplanet.com/guide/chatgpt-buy-guide/)
 - **开放数据接口（免密钥直读）**：[ChatGPT Plus 明细 JSON](https://shukaplanet.com/api/prices.json) · [多品类实时汇总 JSON](https://shukaplanet.com/api/categories.json) · [逐日历史走势 JSON](https://shukaplanet.com/api/history.json) · [MCP 查价服务](examples/mcp_price_server.py) · [Plus 价格问答（每日数据驱动）](qa/README.md)

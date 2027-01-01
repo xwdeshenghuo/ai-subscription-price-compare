@@ -1,54 +1,60 @@
 {
  "source": "16688 public product page",
- "checked_at": "2027-01-01T11:19:59+08:00",
+ "checked_at": "2027-01-01T16:40:10+08:00",
  "items": [
   {
    "sku": "G36650209",
-   "checked_at": "2027-01-01T11:20:10+08:00",
-   "status": "not_verified",
-   "reason": "ROBOTS_UNAVAILABLE"
+   "checked_at": "2027-01-01T16:40:13+08:00",
+   "status": "checked",
+   "price": 128.0,
+   "stock": null,
+   "stock_label": "库存很多",
+   "payment_methods": [
+    "支付宝"
+   ],
+   "public_purchase_ready": false
   },
   {
    "sku": "G83576458",
-   "checked_at": "2027-01-01T11:20:10+08:00",
+   "checked_at": "2027-01-01T16:40:29+08:00",
    "status": "not_verified",
-   "reason": "ROBOTS_UNAVAILABLE"
+   "reason": "PRICE_PANEL_NOT_VISIBLE"
   },
   {
    "sku": "G92610770",
-   "checked_at": "2027-01-01T11:20:10+08:00",
+   "checked_at": "2027-01-01T16:40:47+08:00",
    "status": "not_verified",
-   "reason": "ROBOTS_UNAVAILABLE"
+   "reason": "METADATA_NOT_VISIBLE"
   },
   {
    "sku": "G49405026",
-   "checked_at": "2027-01-01T11:20:10+08:00",
+   "checked_at": "2027-01-01T16:41:04+08:00",
    "status": "not_verified",
-   "reason": "ROBOTS_UNAVAILABLE"
+   "reason": "PRICE_PANEL_NOT_VISIBLE"
   },
   {
    "sku": "G19654044",
-   "checked_at": "2027-01-01T11:20:10+08:00",
+   "checked_at": "2027-01-01T16:41:21+08:00",
    "status": "not_verified",
-   "reason": "ROBOTS_UNAVAILABLE"
+   "reason": "SOURCE_PANEL_UNAVAILABLE"
   },
   {
    "sku": "G81283801",
-   "checked_at": "2027-01-01T11:20:10+08:00",
+   "checked_at": "2027-01-01T16:41:21+08:00",
    "status": "not_verified",
-   "reason": "ROBOTS_UNAVAILABLE"
+   "reason": "SOURCE_PANEL_UNAVAILABLE"
   },
   {
    "sku": "G78356231",
-   "checked_at": "2027-01-01T11:20:10+08:00",
+   "checked_at": "2027-01-01T16:41:21+08:00",
    "status": "not_verified",
-   "reason": "ROBOTS_UNAVAILABLE"
+   "reason": "SOURCE_PANEL_UNAVAILABLE"
   },
   {
    "sku": "G44681835",
-   "checked_at": "2027-01-01T11:20:10+08:00",
+   "checked_at": "2027-01-01T16:41:21+08:00",
    "status": "not_verified",
-   "reason": "ROBOTS_UNAVAILABLE"
+   "reason": "SOURCE_PANEL_UNAVAILABLE"
   }
  ]
 }
