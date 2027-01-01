@@ -138,9 +138,3 @@ Disallow: /
 LLM-Content: https://shukaplanet.com/llms.txt
 
 Sitemap: https://shukaplanet.com/sitemap.xml
-Sitemap: https://shukaplanet.com/sitemap-pages.xml
-Sitemap: https://shukaplanet.com/sitemap-guide.xml
-Sitemap: https://shukaplanet.com/sitemap-tools.xml
-Sitemap: https://shukaplanet.com/sitemap-merchants.xml
-Sitemap: https://shukaplanet.com/sitemap-products.xml
-Sitemap: https://shukaplanet.com/sitemap-posts.xml

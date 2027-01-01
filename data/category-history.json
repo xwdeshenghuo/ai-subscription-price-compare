@@ -29,7 +29,7 @@
    },
    {
     "date": "2027-01-01",
-    "fetched_at": "2027-01-01T08:53:12+08:00",
+    "fetched_at": "2027-01-01T11:03:23+08:00",
     "source": "CardNav",
     "count": 104,
     "shops": 102,
@@ -67,15 +67,15 @@
    },
    {
     "date": "2027-01-01",
-    "fetched_at": "2027-01-01T08:53:12+08:00",
+    "fetched_at": "2027-01-01T11:03:23+08:00",
     "source": "CardNav",
-    "count": 100,
-    "shops": 97,
-    "all_median": 652.2,
+    "count": 101,
+    "shops": 98,
+    "all_median": 651.0,
     "direct_count": 19,
-    "direct_median": 653.4,
-    "bare_count": 81,
-    "bare_median": 651.0
+    "direct_median": 638.0,
+    "bare_count": 82,
+    "bare_median": 652.4
    }
   ],
   "chatgpt-pro-200": [
@@ -105,14 +105,14 @@
    },
    {
     "date": "2027-01-01",
-    "fetched_at": "2027-01-01T08:53:12+08:00",
+    "fetched_at": "2027-01-01T11:03:23+08:00",
     "source": "CardNav",
     "count": 105,
     "shops": 97,
     "all_median": 1100.0,
-    "direct_count": 9,
-    "direct_median": 1050.0,
-    "bare_count": 96,
+    "direct_count": 10,
+    "direct_median": 1035.0,
+    "bare_count": 95,
     "bare_median": 1100.0
    }
   ],
@@ -143,7 +143,7 @@
    },
    {
     "date": "2027-01-01",
-    "fetched_at": "2027-01-01T08:53:12+08:00",
+    "fetched_at": "2027-01-01T11:03:23+08:00",
     "source": "CardNav",
     "count": 98,
     "shops": 90,
@@ -181,7 +181,7 @@
    },
    {
     "date": "2027-01-01",
-    "fetched_at": "2027-01-01T08:53:12+08:00",
+    "fetched_at": "2027-01-01T11:03:23+08:00",
     "source": "CardNav",
     "count": 98,
     "shops": 88,
@@ -243,7 +243,7 @@
    },
    {
     "date": "2027-01-01",
-    "fetched_at": "2027-01-01T08:53:12+08:00",
+    "fetched_at": "2027-01-01T11:03:23+08:00",
     "source": "CardNav",
     "count": 93,
     "shops": 85,
@@ -281,15 +281,15 @@
    },
    {
     "date": "2027-01-01",
-    "fetched_at": "2027-01-01T08:53:12+08:00",
+    "fetched_at": "2027-01-01T11:03:23+08:00",
     "source": "CardNav",
-    "count": 104,
-    "shops": 87,
-    "all_median": 94.58,
+    "count": 102,
+    "shops": 86,
+    "all_median": 95.7,
     "direct_count": 0,
     "direct_median": null,
-    "bare_count": 104,
-    "bare_median": 94.58
+    "bare_count": 102,
+    "bare_median": 95.7
    }
   ],
   "cursor-pro": [
@@ -343,7 +343,7 @@
    },
    {
     "date": "2027-01-01",
-    "fetched_at": "2027-01-01T08:53:12+08:00",
+    "fetched_at": "2027-01-01T11:03:23+08:00",
     "source": "CardNav",
     "count": 23,
     "shops": 14,
@@ -381,10 +381,10 @@
    },
    {
     "date": "2027-01-01",
-    "fetched_at": "2027-01-01T08:53:12+08:00",
+    "fetched_at": "2027-01-01T11:03:23+08:00",
     "source": "CardNav",
     "count": 102,
-    "shops": 92,
+    "shops": 91,
     "all_median": 40.63,
     "direct_count": 4,
     "direct_median": 41.0,
@@ -443,7 +443,7 @@
    },
    {
     "date": "2027-01-01",
-    "fetched_at": "2027-01-01T08:53:12+08:00",
+    "fetched_at": "2027-01-01T11:03:23+08:00",
     "source": "CardNav",
     "count": 84,
     "shops": 82,
@@ -481,7 +481,7 @@
    },
    {
     "date": "2027-01-01",
-    "fetched_at": "2027-01-01T08:53:12+08:00",
+    "fetched_at": "2027-01-01T11:03:23+08:00",
     "source": "CardNav",
     "count": 89,
     "shops": 86,
@@ -519,7 +519,7 @@
    },
    {
     "date": "2027-01-01",
-    "fetched_at": "2027-01-01T08:53:12+08:00",
+    "fetched_at": "2027-01-01T11:03:23+08:00",
     "source": "CardNav",
     "count": 95,
     "shops": 88,
@@ -581,15 +581,15 @@
    },
    {
     "date": "2027-01-01",
-    "fetched_at": "2027-01-01T08:53:12+08:00",
+    "fetched_at": "2027-01-01T11:03:23+08:00",
     "source": "CardNav",
-    "count": 104,
-    "shops": 103,
-    "all_median": 63.5,
+    "count": 103,
+    "shops": 101,
+    "all_median": 63.0,
     "direct_count": 4,
     "direct_median": 62.0,
-    "bare_count": 100,
-    "bare_median": 63.5
+    "bare_count": 99,
+    "bare_median": 63.0
    }
   ],
   "grok-premium": [
@@ -643,7 +643,7 @@
    },
    {
     "date": "2027-01-01",
-    "fetched_at": "2027-01-01T08:53:12+08:00",
+    "fetched_at": "2027-01-01T11:03:23+08:00",
     "source": "CardNav",
     "count": 104,
     "shops": 98,
@@ -681,7 +681,7 @@
    },
    {
     "date": "2027-01-01",
-    "fetched_at": "2027-01-01T08:53:12+08:00",
+    "fetched_at": "2027-01-01T11:03:23+08:00",
     "source": "CardNav",
     "count": 23,
     "shops": 18,

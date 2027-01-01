@@ -215,13 +215,13 @@
   },
   {
    "date": "2027-01-01",
-   "fetched_at": "2027-01-01T08:53:12+08:00",
-   "n_listings_60_300": 66,
-   "headline_median_cny": 88.5,
+   "fetched_at": "2027-01-01T11:03:23+08:00",
+   "n_listings_60_300": 67,
+   "headline_median_cny": 89.0,
    "sources_note": [
     "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
     "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条",
-    "独立站商家直爬快照 2027-01-01 08:52 Plus报价 11 条",
+    "独立站商家直爬快照 2027-01-01 11:02 Plus报价 11 条",
     "数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json"
    ]
   }
@@ -306,7 +306,7 @@
    "unchanged": 32,
    "up": 0,
    "down": 1,
-   "median_change_cny": 0
+   "median_change_cny": 0.0
   },
   {
    "from": "2026-12-24",
@@ -351,7 +351,7 @@
    "unchanged": 59,
    "up": 4,
    "down": 2,
-   "median_change_cny": 0
+   "median_change_cny": 0.0
   },
   {
    "from": "2026-12-29",
@@ -374,19 +374,19 @@
   {
    "from": "2026-12-31",
    "to": "2027-01-01",
-   "matched_urls": 55,
-   "unchanged": 53,
+   "matched_urls": 54,
+   "unchanged": 52,
    "up": 1,
    "down": 1,
    "median_change_cny": 0.0
   }
  ],
  "totals": {
-  "matched": 1281,
-  "unchanged": 1151,
+  "matched": 1280,
+  "unchanged": 1150,
   "up": 57,
   "down": 73,
-  "unchanged_share_pct": 89.9
+  "unchanged_share_pct": 89.8
  },
  "by_delivery_group": {
   "共享账号": {
@@ -396,8 +396,8 @@
   },
   "待核实商品": {
    "matched": 512,
-   "up": 11,
    "unchanged": 490,
+   "up": 11,
    "down": 11,
    "unchanged_share_pct": 95.7
   },
@@ -409,8 +409,8 @@
    "unchanged_share_pct": 84.5
   },
   "本人账号直充": {
-   "matched": 218,
-   "unchanged": 191,
+   "matched": 217,
+   "unchanged": 190,
    "up": 12,
    "down": 15,
    "unchanged_share_pct": 87.6
