@@ -24,6 +24,12 @@ def load(rel):
     return json.loads(read(rel))
 
 
+def sitemap_text():
+    # sitemap.xml 已是分片索引(2027-01-01 批次6),页面 URL 在各分片里
+    return "".join(p.read_text(encoding="utf8")
+                   for p in sorted(ROOT.glob("sitemap-*.xml")))
+
+
 class ArtifactFreshness(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -70,14 +76,14 @@ class ArtifactFreshness(unittest.TestCase):
 
     def test_sitemap_covers_all_published_routes(self):
         locs = set(re.findall(r"<loc>https://shukaplanet\.com([^<]*)</loc>",
-                              read("sitemap.xml")))
+                              sitemap_text()))
         routes = {item[1] for item in load("assets/search-v5.json")}
         self.assertEqual(locs, routes)
 
     def test_sitemap_product_lastmod_is_data_date(self):
         entries = dict(re.findall(
             r"<loc>(https://shukaplanet\.com[^<]*)</loc><lastmod>([^<]+)</lastmod>",
-            read("sitemap.xml")))
+            sitemap_text()))
         cats = load("api/categories.json")
         cat_date = cats["fetched_at"][:10]
         # Plus 数据为当日采集,lastmod 应为当日

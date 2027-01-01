@@ -1053,9 +1053,13 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     _known = {e[1] for e in _entries}
     _prev_lastmod = {}
     try:
-        _prev_lastmod = dict(_re.findall(
-            r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>",
-            open(out_sitemap, encoding="utf-8").read()))
+        # sitemap 已分片(2027-01-01 批次6):上一版 lastmod 在各分片里,
+        # 索引 sitemap.xml 只有分片 URL;全扫 sitemap*.xml 兼容旧单文件。
+        for _sm_path in sorted(_glob.glob(os.path.join(
+                os.path.dirname(out_sitemap) or BASE, "sitemap*.xml"))):
+            _prev_lastmod.update(dict(_re.findall(
+                r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>",
+                open(_sm_path, encoding="utf-8").read())))
     except Exception:
         pass
     for _page in sorted(pathlib.Path(BASE).rglob("index.html")):
@@ -1101,14 +1105,45 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     except Exception as _e:
         print("商家子页 sitemap 补入失败(已跳过): %s" % _e)
     # sitemap全量提交(2026-12-23恢复):收缩28页未带来收录,全量页面提交,靠真实数据页吃长尾
+    # sitemap分片(2027-01-01批次6):sitemap.xml改为sitemapindex索引,
+    # 按首段路径分6片(pages/guide/tools/merchants/products/posts),
+    # 便于按类型看抓取/收录;URL集合与单文件版一致,一条不丢。
+    _shard_of = {"guide": "guide", "tools": "tools", "calculator": "tools",
+                 "merchant": "merchants", "merchants": "merchants",
+                 "products": "products", "api-prices": "products",
+                 "posts": "posts"}
+    _shards = {name: [] for name in
+               ("pages", "guide", "tools", "merchants", "products", "posts")}
+    for _u in all_urls:
+        _path = _u[0][len(SITE_URL):] if _u[0].startswith(SITE_URL) else _u[0]
+        _seg = _path.strip("/").split("/")[0] if _path.strip("/") else ""
+        _shards[_shard_of.get(_seg, "pages")].append(_u)
+    _out_dir = os.path.dirname(out_sitemap) or BASE
+    _index_entries = []
+    for _name, _urls in _shards.items():
+        _shard_path = os.path.join(_out_dir, "sitemap-%s.xml" % _name)
+        if not _urls:  # 空片不进索引,旧文件一并清掉防孤儿分片被抓
+            if os.path.exists(_shard_path):
+                os.remove(_shard_path)
+            continue
+        _xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + "".join('  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq>'
+                          '<priority>%s</priority></url>\n' % u for u in _urls)
+                + '</urlset>\n')
+        with open(_shard_path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(_xml)
+        _index_entries.append((SITE_URL + "sitemap-%s.xml" % _name,
+                               max(u[1] for u in _urls)))
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-               + "".join('  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq>'
-                         '<priority>%s</priority></url>\n' % u for u in all_urls)
-               + '</urlset>\n')
+               '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+               + "".join('  <sitemap><loc>%s</loc><lastmod>%s</lastmod></sitemap>\n' % e
+                         for e in _index_entries)
+               + '</sitemapindex>\n')
     with open(out_sitemap, "w", encoding="utf-8", newline="\n") as f:
         f.write(sitemap)
-    print("写出: %s" % out_sitemap)
+    print("写出: %s (索引+%d分片,共%d条URL)"
+          % (out_sitemap, len(_index_entries), len(all_urls)))
     return res
 
 

@@ -317,7 +317,9 @@ class PublicPages(unittest.TestCase):
         v5_data.validate(self.m)
 
     def test_all_routes(self):
-        urls=[node.text for node in ET.parse(ROOT/'sitemap.xml').findall('.//{*}loc')]
+        # sitemap.xml 已是分片索引(2027-01-01 批次6),页面 URL 在各分片里
+        urls=[node.text for shard in sorted(ROOT.glob('sitemap-*.xml'))
+              for node in ET.parse(shard).findall('.//{*}loc')]
         index=json.loads((ROOT/'assets/search-v5.json').read_text(encoding='utf8'))
         # The curated sitemap is a subset. Check the complete published tree separately.
         origin = "https://shukaplanet.com"
