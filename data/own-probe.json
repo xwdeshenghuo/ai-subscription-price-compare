@@ -1,91 +1,54 @@
 {
  "source": "16688 public product page",
- "checked_at": "2027-01-01T04:40:08+08:00",
+ "checked_at": "2027-01-01T08:51:36+08:00",
  "items": [
   {
    "sku": "G36650209",
-   "checked_at": "2027-01-01T04:40:10+08:00",
-   "status": "checked",
-   "price": 128.0,
-   "stock": null,
-   "stock_label": "库存很多",
-   "payment_methods": [
-    "支付宝"
-   ],
-   "public_purchase_ready": false
+   "checked_at": "2027-01-01T08:51:43+08:00",
+   "status": "not_verified",
+   "reason": "PRICE_PANEL_NOT_VISIBLE"
   },
   {
    "sku": "G83576458",
-   "checked_at": "2027-01-01T04:40:18+08:00",
-   "status": "checked",
-   "price": 117.0,
-   "stock": null,
-   "stock_label": "库存很多",
-   "payment_methods": [
-    "支付宝",
-    "微信支付"
-   ],
-   "public_purchase_ready": false
+   "checked_at": "2027-01-01T08:52:04+08:00",
+   "status": "not_verified",
+   "reason": "PRICE_PANEL_NOT_VISIBLE"
   },
   {
    "sku": "G92610770",
-   "checked_at": "2027-01-01T04:40:25+08:00",
+   "checked_at": "2027-01-01T08:52:25+08:00",
    "status": "not_verified",
-   "reason": "METADATA_NOT_VISIBLE"
+   "reason": "SOURCE_PANEL_UNAVAILABLE"
   },
   {
    "sku": "G49405026",
-   "checked_at": "2027-01-01T04:40:36+08:00",
+   "checked_at": "2027-01-01T08:52:25+08:00",
    "status": "not_verified",
-   "reason": "METADATA_NOT_VISIBLE"
+   "reason": "SOURCE_PANEL_UNAVAILABLE"
   },
   {
    "sku": "G19654044",
-   "checked_at": "2027-01-01T04:40:48+08:00",
-   "status": "checked",
-   "price": 81.25,
-   "stock": null,
-   "stock_label": "库存一般",
-   "payment_methods": [
-    "支付宝"
-   ],
-   "public_purchase_ready": false
+   "checked_at": "2027-01-01T08:52:25+08:00",
+   "status": "not_verified",
+   "reason": "SOURCE_PANEL_UNAVAILABLE"
   },
   {
    "sku": "G81283801",
-   "checked_at": "2027-01-01T04:40:55+08:00",
-   "status": "checked",
-   "price": 63.75,
-   "stock": null,
-   "stock_label": "库存很多",
-   "payment_methods": [
-    "支付宝"
-   ],
-   "public_purchase_ready": false
+   "checked_at": "2027-01-01T08:52:25+08:00",
+   "status": "not_verified",
+   "reason": "SOURCE_PANEL_UNAVAILABLE"
   },
   {
    "sku": "G78356231",
-   "checked_at": "2027-01-01T04:41:01+08:00",
-   "status": "checked",
-   "price": 153.36,
-   "stock": null,
-   "stock_label": "库存很多",
-   "payment_methods": [
-    "支付宝"
-   ],
-   "public_purchase_ready": false
+   "checked_at": "2027-01-01T08:52:25+08:00",
+   "status": "not_verified",
+   "reason": "SOURCE_PANEL_UNAVAILABLE"
   },
   {
    "sku": "G44681835",
-   "checked_at": "2027-01-01T04:41:08+08:00",
-   "status": "checked",
-   "price": 219.0,
-   "stock": null,
-   "stock_label": "库存很多",
-   "payment_methods": [
-    "支付宝"
-   ],
-   "public_purchase_ready": false
+   "checked_at": "2027-01-01T08:52:25+08:00",
+   "status": "not_verified",
+   "reason": "SOURCE_PANEL_UNAVAILABLE"
   }
  ]
 }

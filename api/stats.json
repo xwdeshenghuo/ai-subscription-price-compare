@@ -2,10 +2,10 @@
  "source": "shukaplanet.com",
  "date": "2027-01-01",
  "direct_warranty": {
-  "count": 8,
-  "median_cny": 118.45,
+  "count": 6,
+  "median_cny": 117.95,
   "min_cny": 107.0,
-  "max_cny": 150.0
+  "max_cny": 128.0
  },
  "own_plus_cny": 128.0,
  "own_warranty_days": 30,
