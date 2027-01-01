@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2027-01-01T11:17:28+08:00",
+ "fetched_at": "2027-01-01T11:20:58+08:00",
  "source": "CardNav（单品类失败时 PriceAI feed 兜底，见各品类 source）",
  "categories": {
   "claude-pro": {
@@ -14,7 +14,7 @@
     "independent": 2
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2027-01-01T11:17:28+08:00",
+   "fetched_at": "2027-01-01T11:20:58+08:00",
    "freshness": "recent",
    "crawled": 106,
    "count": 93,
@@ -173,7 +173,7 @@
      "stock": "20",
      "url": "https://www.16688.com.cn/goods/G43609172",
      "source": "cardnav",
-     "refreshed": "2027-01-01T10:19:45+08:00",
+     "refreshed": "2027-01-01T11:10:08+08:00",
      "own": false
     },
     {
@@ -218,7 +218,7 @@
     "independent": 2
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2027-01-01T11:17:28+08:00",
+   "fetched_at": "2027-01-01T11:20:58+08:00",
    "freshness": "recent",
    "crawled": 107,
    "count": 84,
@@ -323,7 +323,7 @@
      "stock": "6",
      "url": "https://rentokenai.com/item/61",
      "source": "cardnav",
-     "refreshed": "2027-01-01T10:10:08+08:00",
+     "refreshed": "2027-01-01T11:01:07+08:00",
      "own": false
     },
     {
@@ -438,7 +438,7 @@
     "independent": 2
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2027-01-01T11:17:28+08:00",
+   "fetched_at": "2027-01-01T11:20:58+08:00",
    "freshness": "recent",
    "crawled": 105,
    "count": 103,
@@ -669,7 +669,7 @@
     "priceai": 5
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2027-01-01T11:17:28+08:00",
+   "fetched_at": "2027-01-01T11:20:58+08:00",
    "freshness": "recent",
    "crawled": 104,
    "count": 104,
@@ -912,7 +912,7 @@
     "cardnav": 23
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2027-01-01T11:17:28+08:00",
+   "fetched_at": "2027-01-01T11:20:58+08:00",
    "freshness": "recent",
    "crawled": 32,
    "count": 23,
@@ -1083,7 +1083,7 @@
     "cardnav": 99
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2027-01-01T11:17:28+08:00",
+   "fetched_at": "2027-01-01T11:20:58+08:00",
    "freshness": "recent",
    "crawled": 105,
    "count": 104,
@@ -1329,7 +1329,7 @@
     "priceai": 3
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2027-01-01T11:17:28+08:00",
+   "fetched_at": "2027-01-01T11:20:58+08:00",
    "freshness": "recent",
    "crawled": 103,
    "count": 98,
@@ -1572,7 +1572,7 @@
     "cardnav": 99
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2027-01-01T11:17:28+08:00",
+   "fetched_at": "2027-01-01T11:20:58+08:00",
    "freshness": "recent",
    "crawled": 105,
    "count": 102,
@@ -1702,7 +1702,7 @@
      "stock": "10",
      "url": "https://www.16688.com.cn/goods/G79983632",
      "source": "priceai",
-     "refreshed": "2027-01-01T10:31:28.860000+08:00",
+     "refreshed": "2027-01-01T11:06:25.191000+08:00",
      "own": false
     },
     {
@@ -1746,7 +1746,7 @@
     "priceai": 1
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2027-01-01T11:17:28+08:00",
+   "fetched_at": "2027-01-01T11:20:58+08:00",
    "freshness": "recent",
    "crawled": 23,
    "count": 23,
@@ -1918,7 +1918,7 @@
     "priceai": 3
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2027-01-01T11:17:28+08:00",
+   "fetched_at": "2027-01-01T11:20:58+08:00",
    "freshness": "recent",
    "crawled": 103,
    "count": 101,
@@ -2162,7 +2162,7 @@
     "priceai": 5
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2027-01-01T11:17:28+08:00",
+   "fetched_at": "2027-01-01T11:20:58+08:00",
    "freshness": "recent",
    "crawled": 105,
    "count": 105,
@@ -2361,10 +2361,10 @@
      "warranty": "30天",
      "mode": "直充带质保",
      "platform": "16688",
-     "stock": "400",
+     "stock": "398",
      "url": "https://www.16688.com.cn/goods/G25707606",
      "source": "cardnav",
-     "refreshed": "2027-01-01T09:01:42+08:00",
+     "refreshed": "2027-01-01T11:09:26+08:00",
      "own": false
     },
     {
@@ -2408,7 +2408,7 @@
     "priceai": 4
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2027-01-01T11:17:28+08:00",
+   "fetched_at": "2027-01-01T11:20:58+08:00",
    "freshness": "recent",
    "crawled": 103,
    "count": 98,
@@ -2651,7 +2651,7 @@
     "cardnav": 95
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2027-01-01T11:17:28+08:00",
+   "fetched_at": "2027-01-01T11:20:58+08:00",
    "freshness": "recent",
    "crawled": 105,
    "count": 95,
@@ -2894,7 +2894,7 @@
     "cardnav": 89
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2027-01-01T11:17:28+08:00",
+   "fetched_at": "2027-01-01T11:20:58+08:00",
    "freshness": "recent",
    "crawled": 105,
    "count": 89,
@@ -2906,60 +2906,60 @@
     "median": 1400.0
    },
    "direct": {
-    "count": 11,
+    "count": 12,
     "min": 1340.0,
     "max": 1539.99,
-    "median": 1380.0
+    "median": 1385.0
    },
    "direct_by_shop": {
-    "shops": 11,
+    "shops": 12,
     "min": 1340.0,
     "max": 1539.99,
-    "median": 1380.0
+    "median": 1385.0
    },
    "finished": {
-    "count": 18,
+    "count": 17,
     "min": 799.0,
     "max": 1562.5,
-    "median": 1297.5
+    "median": 1295.0
    },
    "bare": {
-    "count": 78,
+    "count": 77,
     "min": 799.0,
     "max": 2167.5,
-    "median": 1402.5
+    "median": 1400.0
    },
    "distribution": {
     "direct": {
-     "count": 11,
+     "count": 12,
      "min": 1340.0,
      "max": 1539.99,
-     "median": 1380.0,
-     "q1": 1369.5,
-     "q3": 1420.0
+     "median": 1385.0,
+     "q1": 1374.25,
+     "q3": 1435.2
     },
     "direct_by_shop": {
-     "shops": 11,
+     "shops": 12,
      "min": 1340.0,
      "max": 1539.99,
-     "median": 1380.0,
-     "q1": 1369.5,
-     "q3": 1420.0
+     "median": 1385.0,
+     "q1": 1374.25,
+     "q3": 1435.2
     },
     "finished": {
-     "count": 18,
+     "count": 17,
      "min": 799.0,
      "max": 1562.5,
-     "median": 1297.5,
+     "median": 1295.0,
      "q1": 935.0,
-     "q3": 1439.88
+     "q3": 1409.5
     },
     "bare": {
-     "count": 78,
+     "count": 77,
      "min": 799.0,
      "max": 2167.5,
-     "median": 1402.5,
-     "q1": 1296.0,
+     "median": 1400.0,
+     "q1": 1295.0,
      "q3": 1480.0
     },
     "all": {
@@ -2968,13 +2968,13 @@
      "max": 2167.5,
      "median": 1400.0,
      "q1": 1300.0,
-     "q3": 1480.0
+     "q3": 1475.0
     }
    },
    "delivery_counts": {
-    "成品账号": 18,
+    "成品账号": 17,
     "待核实商品": 44,
-    "本人账号直充": 18,
+    "本人账号直充": 19,
     "共享账号": 9
    },
    "platform_counts": {
@@ -3066,7 +3066,7 @@
      "stock": "12",
      "url": "https://wzyp.cn/item/wds8wu",
      "source": "cardnav",
-     "refreshed": "2027-01-01T04:15:21+08:00",
+     "refreshed": "2027-01-01T11:16:28+08:00",
      "own": false
     },
     {
@@ -3138,7 +3138,7 @@
     "priceai": 5
    },
    "priceai_collection_status": "live",
-   "fetched_at": "2027-01-01T11:17:28+08:00",
+   "fetched_at": "2027-01-01T11:20:58+08:00",
    "freshness": "recent",
    "crawled": 105,
    "count": 102,

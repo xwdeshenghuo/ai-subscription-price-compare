@@ -3,7 +3,7 @@
 
 [![ChatGPT Plus 代充行情](https://shukaplanet.com/badge/plus.svg)](https://shukaplanet.com/embed/?utm_source=badge&utm_medium=github-readme&ref=ai-subscription-price-compare)
 
-> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**2027-01-01 11:17（北京时间）** ｜ GitHub Actions 每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动更新并通过单元测试校验。
+> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**2027-01-01 11:20（北京时间）** ｜ GitHub Actions 每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动更新并通过单元测试校验。
 
 ## ChatGPT Plus 充到自己账号，怎么比价？
 
@@ -33,7 +33,7 @@
 | **ChatGPT Pro 200** | $200/月 | **¥1,050**（9 店 / 9 条） | ¥1,013.5（18 条） | 105 条 / 97 店 | [ChatGPT Pro 200 报告](https://shukaplanet.com/reports/chatgpt-pro-200-price-report/) |
 | **Claude Max 5x** | $100/月 | **¥838.44**（6 店 / 6 条） | ¥1,298（31 条） | 98 条 / 88 店 | [Claude Max 5x 报告](https://shukaplanet.com/reports/claude-max-5x-price-report/) |
 | **Gemini Ultra 5x** | $100/月 | **¥689**（15 店 / 16 条） | ¥780（11 条） | 95 条 / 88 店 | [Gemini Ultra 5x 报告](https://shukaplanet.com/reports/gemini-ultra-5x-price-report/) |
-| **Gemini Ultra 20x** | $200/月 | **¥1,380**（11 店 / 11 条） | ¥1,297.5（18 条） | 89 条 / 86 店 | [Gemini Ultra 20x 报告](https://shukaplanet.com/reports/gemini-ultra-20x-price-report/) |
+| **Gemini Ultra 20x** | $200/月 | **¥1,385**（12 店 / 12 条） | ¥1,295（17 条） | 89 条 / 86 店 | [Gemini Ultra 20x 报告](https://shukaplanet.com/reports/gemini-ultra-20x-price-report/) |
 | **Gemini Plus** | $7.99/月 | **¥41**（4 店 / 4 条） | — | 102 条 / 91 店 | [Gemini Plus 报告](https://shukaplanet.com/reports/gemini-plus-price-report/) |
 
 - **原创结构化数据库（差异化信源）**：[AI 订阅真实履约库](https://shukaplanet.com/databases/fulfillment/) · [AI 订阅政策变更库](https://shukaplanet.com/databases/policy-changes/) · [跨渠道续费兼容库](https://shukaplanet.com/databases/renewal-compatibility/) · [商家质保条款历史档案](https://shukaplanet.com/databases/warranty-history/) · [买号与代充避坑指南](https://shukaplanet.com/guide/chatgpt-buy-guide/)

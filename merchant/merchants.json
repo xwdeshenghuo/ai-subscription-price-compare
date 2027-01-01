@@ -1,6 +1,6 @@
 {
  "source": "数卡星球 https://shukaplanet.com",
- "fetched_at": "2027-01-01 11:17",
+ "fetched_at": "2027-01-01 11:20",
  "note": "商家主报价=直充带质保内最低价（无则全模式最低）；排名为同模式样本内按价排序，不代表质量背书；认领免费且不加分。",
  "merchants": [
   {
@@ -406,7 +406,7 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/wzyp-leolab.json",
    "price": 73.0,
    "mode": "裸低价",
-   "rank_in_mode": 18,
+   "rank_in_mode": 19,
    "mode_sample": 63,
    "listings": 1,
    "own": false,
@@ -423,7 +423,7 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/wzyp-niuniushop.json",
    "price": 73.0,
    "mode": "裸低价",
-   "rank_in_mode": 19,
+   "rank_in_mode": 20,
    "mode_sample": 63,
    "listings": 1,
    "own": false,

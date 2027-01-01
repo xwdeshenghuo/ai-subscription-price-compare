@@ -1,52 +1,52 @@
 {
  "source": "16688 public product page",
- "checked_at": "2027-01-01T11:16:32+08:00",
+ "checked_at": "2027-01-01T11:19:59+08:00",
  "items": [
   {
    "sku": "G36650209",
-   "checked_at": "2027-01-01T11:16:37+08:00",
+   "checked_at": "2027-01-01T11:20:10+08:00",
    "status": "not_verified",
    "reason": "ROBOTS_UNAVAILABLE"
   },
   {
    "sku": "G83576458",
-   "checked_at": "2027-01-01T11:16:37+08:00",
+   "checked_at": "2027-01-01T11:20:10+08:00",
    "status": "not_verified",
    "reason": "ROBOTS_UNAVAILABLE"
   },
   {
    "sku": "G92610770",
-   "checked_at": "2027-01-01T11:16:37+08:00",
+   "checked_at": "2027-01-01T11:20:10+08:00",
    "status": "not_verified",
    "reason": "ROBOTS_UNAVAILABLE"
   },
   {
    "sku": "G49405026",
-   "checked_at": "2027-01-01T11:16:37+08:00",
+   "checked_at": "2027-01-01T11:20:10+08:00",
    "status": "not_verified",
    "reason": "ROBOTS_UNAVAILABLE"
   },
   {
    "sku": "G19654044",
-   "checked_at": "2027-01-01T11:16:37+08:00",
+   "checked_at": "2027-01-01T11:20:10+08:00",
    "status": "not_verified",
    "reason": "ROBOTS_UNAVAILABLE"
   },
   {
    "sku": "G81283801",
-   "checked_at": "2027-01-01T11:16:37+08:00",
+   "checked_at": "2027-01-01T11:20:10+08:00",
    "status": "not_verified",
    "reason": "ROBOTS_UNAVAILABLE"
   },
   {
    "sku": "G78356231",
-   "checked_at": "2027-01-01T11:16:37+08:00",
+   "checked_at": "2027-01-01T11:20:10+08:00",
    "status": "not_verified",
    "reason": "ROBOTS_UNAVAILABLE"
   },
   {
    "sku": "G44681835",
-   "checked_at": "2027-01-01T11:16:37+08:00",
+   "checked_at": "2027-01-01T11:20:10+08:00",
    "status": "not_verified",
    "reason": "ROBOTS_UNAVAILABLE"
   }
