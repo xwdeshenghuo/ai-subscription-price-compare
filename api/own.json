@@ -42,20 +42,17 @@
    "warranty_label": "30天",
    "coverage": "保障订阅 30 天。因账号已有订阅导致未到账、账号封禁均不在保障范围内。",
    "limits": "商品页未列明补开或退款方式，请在订单中核对处理规则。",
-   "stock_label": "库存很多",
+   "stock_label": "库存待核实",
    "delivery_label": "本人账号直充",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
    "stock_checked_at": "2027-01-01T23:32:49+08:00",
-   "payment_methods": [
-    "支付宝",
-    "微信支付"
-   ],
+   "payment_methods": [],
    "payment_checked_at": "2027-01-01T23:32:49+08:00",
-   "stock_check_failed": false,
-   "payment_check_failed": false,
+   "stock_check_failed": true,
+   "payment_check_failed": true,
    "public_purchase_ready": false,
-   "stock_state": "in"
+   "stock_state": "unknown"
   },
   {
    "name": "YouTube Premium",
@@ -133,12 +130,10 @@
    "compensation": "未知",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
    "stock_checked_at": "2027-01-01T23:33:35+08:00",
-   "payment_methods": [
-    "支付宝"
-   ],
+   "payment_methods": [],
    "payment_checked_at": "2027-01-01T23:33:35+08:00",
-   "stock_check_failed": false,
-   "payment_check_failed": false,
+   "stock_check_failed": true,
+   "payment_check_failed": true,
    "public_purchase_ready": false,
    "stock_state": "unknown"
   },
@@ -154,7 +149,7 @@
    "warranty_label": "30天",
    "coverage": "保障 30 天内订阅提前失效，账号封禁不在保障范围内。",
    "limits": "商品页未明确补开或退款方式，请在订单中核对处理规则。",
-   "stock_label": "库存很多",
+   "stock_label": "库存待核实",
    "highlights": [
     "卡付充值，带官方账单，可在「设置 → 账单」查看",
     "30 天质保掉订阅"
@@ -163,14 +158,12 @@
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
    "stock_checked_at": "2027-01-01T23:33:48+08:00",
-   "payment_methods": [
-    "支付宝"
-   ],
+   "payment_methods": [],
    "payment_checked_at": "2027-01-01T23:33:48+08:00",
-   "stock_check_failed": false,
-   "payment_check_failed": false,
+   "stock_check_failed": true,
+   "payment_check_failed": true,
    "public_purchase_ready": false,
-   "stock_state": "in"
+   "stock_state": "unknown"
   },
   {
    "name": "Claude Pro",
@@ -215,7 +208,7 @@
    "warranty_label": "30天",
    "coverage": "保障 30 天内订阅提前失效，账号封禁不在保障范围内。",
    "limits": "商品页未明确补开或退款方式，请在订单中核对处理规则。",
-   "stock_label": "库存很多",
+   "stock_label": "库存待核实",
    "highlights": [
     "卡付充值，带官方账单，可在「设置 → 账单」查看",
     "30 天质保掉订阅"
@@ -224,14 +217,12 @@
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
    "stock_checked_at": "2027-01-01T23:34:16+08:00",
-   "payment_methods": [
-    "支付宝"
-   ],
+   "payment_methods": [],
    "payment_checked_at": "2027-01-01T23:34:16+08:00",
-   "stock_check_failed": false,
-   "payment_check_failed": false,
+   "stock_check_failed": true,
+   "payment_check_failed": true,
    "public_purchase_ready": false,
-   "stock_state": "in"
+   "stock_state": "unknown"
   }
  ],
  "shop": "数卡星球(16688店)",

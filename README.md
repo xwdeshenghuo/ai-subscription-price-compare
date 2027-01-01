@@ -3,7 +3,7 @@
 
 [![ChatGPT Plus 代充行情](https://shukaplanet.com/badge/plus.svg)](https://shukaplanet.com/embed/?utm_source=badge&utm_medium=github-readme&ref=ai-subscription-price-compare)
 
-> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**2027-01-01 23:35（北京时间）** ｜ GitHub Actions 每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动更新并通过单元测试校验。
+> 官网：https://shukaplanet.com/ ｜ 最近自动采集：**2027-01-02 00:00（北京时间）** ｜ GitHub Actions 每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动更新并通过单元测试校验。
 
 ## ChatGPT Plus 充到自己账号，怎么比价？
 
@@ -20,9 +20,9 @@
 | AI 订阅品类 | 官方参考价 | 本人号直充带质保（按商家去重） | 成品账号中位价 | 当日严选样本 | 详细报告与复算 |
 |---|---|---|---|---|---|
 | **ChatGPT Plus** | $20/月 | **¥110.5**（8 店 / 9 条） | ¥75（43 条） | 72 条 / 68 店 | [Plus 报价报告](https://shukaplanet.com/reports/chatgpt-plus-price-report/) |
-| **Claude Pro** | $20/月 | **¥150.45**（2 店 / 2 条） | ¥316（57 条） | 93 条 / 85 店 | [Claude Pro 报告](https://shukaplanet.com/reports/claude-pro-price-report/) |
-| **Gemini Google AI Pro** | $19.99/月 | **¥134.89**（3 店 / 3 条） | ¥94（28 条） | 80 条 / 77 店 | [Gemini Google AI Pro 报告](https://shukaplanet.com/reports/gemini-pro-price-report/) |
-| **Grok Plus** | 见官网 | **¥62**（4 店 / 4 条） | ¥49（20 条） | 104 条 / 102 店 | [Grok Plus 报告](https://shukaplanet.com/reports/grok-plus-price-report/) |
+| **Claude Pro** | $20/月 | **¥150.45**（2 店 / 2 条） | ¥316（57 条） | 92 条 / 84 店 | [Claude Pro 报告](https://shukaplanet.com/reports/claude-pro-price-report/) |
+| **Gemini Google AI Pro** | $19.99/月 | **¥134.89**（3 店 / 3 条） | ¥94（28 条） | 79 条 / 76 店 | [Gemini Google AI Pro 报告](https://shukaplanet.com/reports/gemini-pro-price-report/) |
+| **Grok Plus** | 见官网 | **¥62**（4 店 / 4 条） | ¥49（20 条） | 103 条 / 101 店 | [Grok Plus 报告](https://shukaplanet.com/reports/grok-plus-price-report/) |
 | **Grok Premium** | $30/月 | **¥265.18**（10 店 / 10 条） | ¥242（3 条） | 104 条 / 100 店 | [Grok Premium 报告](https://shukaplanet.com/reports/grok-premium-price-report/) |
 | **Cursor Pro** | $20/月 | 暂无直充带质保样本 | ¥284.95（2 条） | 23 条 / 14 店 | [Cursor Pro 报告](https://shukaplanet.com/reports/cursor-pro-price-report/) |
 | **ChatGPT Go** | 见官网 | **¥36.5**（20 店 / 20 条） | ¥764.9（2 条） | 104 条 / 102 店 | [ChatGPT Go 报告](https://shukaplanet.com/reports/chatgpt-go-price-report/) |

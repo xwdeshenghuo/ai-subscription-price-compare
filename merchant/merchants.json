@@ -1,6 +1,6 @@
 {
  "source": "数卡星球 https://shukaplanet.com",
- "fetched_at": "2027-01-01 23:35",
+ "fetched_at": "2027-01-02 00:00",
  "note": "商家主报价=直充带质保内最低价（无则全模式最低）；排名为同模式样本内按价排序，不代表质量背书；认领免费且不加分。",
  "merchants": [
   {
@@ -787,23 +787,6 @@
    "claimed": false
   },
   {
-   "slug": "m-cb417f5bfc",
-   "shop": "科技喵仔AI-企业店铺-分销码MIAOZAI911",
-   "platforms": [
-    "16688"
-   ],
-   "page": "https://shukaplanet.com/merchant/m-cb417f5bfc/",
-   "badge_svg": "https://shukaplanet.com/badge/merchant/m-cb417f5bfc.svg",
-   "badge_json": "https://shukaplanet.com/badge/merchant/m-cb417f5bfc.json",
-   "price": 107.66,
-   "mode": "裸低价",
-   "rank_in_mode": 42,
-   "mode_sample": 65,
-   "listings": 1,
-   "own": false,
-   "claimed": false
-  },
-  {
    "slug": "m-db15b6561b",
    "shop": "邪恶美羊羊的AI小店",
    "platforms": [
@@ -813,6 +796,23 @@
    "badge_svg": "https://shukaplanet.com/badge/merchant/m-db15b6561b.svg",
    "badge_json": "https://shukaplanet.com/badge/merchant/m-db15b6561b.json",
    "price": 107.68,
+   "mode": "裸低价",
+   "rank_in_mode": 42,
+   "mode_sample": 65,
+   "listings": 1,
+   "own": false,
+   "claimed": false
+  },
+  {
+   "slug": "m-f5da2e16fe",
+   "shop": "奥特曼 ai【源头批发商】招批量代理",
+   "platforms": [
+    "16688"
+   ],
+   "page": "https://shukaplanet.com/merchant/m-f5da2e16fe/",
+   "badge_svg": "https://shukaplanet.com/badge/merchant/m-f5da2e16fe.svg",
+   "badge_json": "https://shukaplanet.com/badge/merchant/m-f5da2e16fe.json",
+   "price": 107.71,
    "mode": "裸低价",
    "rank_in_mode": 43,
    "mode_sample": 65,
@@ -940,14 +940,14 @@
    "claimed": false
   },
   {
-   "slug": "m-4ed827f6c2",
-   "shop": "瑶瑶ai训练师",
+   "slug": "m-54ea4dcb29",
+   "shop": "奶糖小店",
    "platforms": [
     "独立站"
    ],
-   "page": "https://shukaplanet.com/merchant/m-4ed827f6c2/",
-   "badge_svg": "https://shukaplanet.com/badge/merchant/m-4ed827f6c2.svg",
-   "badge_json": "https://shukaplanet.com/badge/merchant/m-4ed827f6c2.json",
+   "page": "https://shukaplanet.com/merchant/m-54ea4dcb29/",
+   "badge_svg": "https://shukaplanet.com/badge/merchant/m-54ea4dcb29.svg",
+   "badge_json": "https://shukaplanet.com/badge/merchant/m-54ea4dcb29.json",
    "price": 129.0,
    "mode": "裸低价",
    "rank_in_mode": 51,

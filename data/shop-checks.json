@@ -2,10 +2,5 @@
  "checked": "2027-01-01",
  "ledger": "2027-01-01",
  "source": "https://www.16688.com.cn/shop/S833876",
- "observations": {
-  "gemini-pro": 117.0,
-  "codex-credits": 81.25,
-  "grok-plus": 63.75,
-  "grok-premium": 219.0
- }
+ "observations": {}
 }

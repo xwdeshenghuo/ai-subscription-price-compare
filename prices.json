@@ -1,13 +1,13 @@
 {
   "meta": {
     "category": "ChatGPT Plus 代充",
-    "fetched_at": "2027-01-01T23:35:18+08:00",
+    "fetched_at": "2027-01-02T00:00:09+08:00",
     "tracker_date": "",
     "catalog_date": "2027-01-01",
     "sources": [
       "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
       "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条",
-      "独立站商家直爬快照 2027-01-01 23:34 Plus报价 10 条",
+      "独立站商家直爬快照 2027-01-01 23:59 Plus报价 10 条",
       "数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json"
     ],
     "cardnav_total_items": null,
@@ -974,13 +974,13 @@
       "variant": "ChatGPT Plus 正价代充",
       "price": 107.65,
       "currency": "CNY",
-      "stock": "92",
+      "stock": "73",
       "score": null,
       "score_type": "product",
       "platform": "16688",
       "source": "priceai",
       "url": "https://www.16688.com.cn/goods/G53932615",
-      "refreshed": "2027-01-01T23:23:44.662000+08:00"
+      "refreshed": "2027-01-01T23:54:00.548000+08:00"
     },
     {
       "rank": null,
@@ -990,13 +990,13 @@
       "variant": "ChatGPT Plus 正价代充",
       "price": 107.66,
       "currency": "CNY",
-      "stock": "328",
+      "stock": "325",
       "score": null,
       "score_type": "product",
       "platform": "16688",
       "source": "priceai",
       "url": "https://www.16688.com.cn/goods/G46172207",
-      "refreshed": "2027-01-01T23:30:30.046000+08:00"
+      "refreshed": "2027-01-01T23:53:50.955000+08:00"
     },
     {
       "rank": null,
@@ -1006,29 +1006,13 @@
       "variant": "ChatGPT Plus 正价代充",
       "price": 107.66,
       "currency": "CNY",
-      "stock": "15",
+      "stock": "3",
       "score": null,
       "score_type": "product",
       "platform": "16688",
       "source": "priceai",
       "url": "https://www.16688.com.cn/goods/G49307465",
-      "refreshed": "2027-01-01T23:27:07.493000+08:00"
-    },
-    {
-      "rank": null,
-      "shop": "科技喵仔AI-企业店铺-分销码MIAOZAI911",
-      "shop_url": "",
-      "title": "💥【官方直充】GT-P Plus 1个月会员充自己号（1号1卡1付）同步官方售后 可开票",
-      "variant": "ChatGPT Plus 正价代充",
-      "price": 107.66,
-      "currency": "CNY",
-      "stock": "17",
-      "score": null,
-      "score_type": "product",
-      "platform": "16688",
-      "source": "priceai",
-      "url": "https://www.16688.com.cn/goods/G48041614",
-      "refreshed": "2027-01-01T23:26:34.802000+08:00"
+      "refreshed": "2027-01-01T23:53:46.715000+08:00"
     },
     {
       "rank": null,
@@ -1044,11 +1028,27 @@
       "platform": "16688",
       "source": "priceai",
       "url": "https://www.16688.com.cn/goods/G32002527",
-      "refreshed": "2027-01-01T23:28:26.409000+08:00"
+      "refreshed": "2027-01-01T23:53:48.876000+08:00"
     },
     {
       "rank": null,
-      "shop": "瑶瑶ai训练师",
+      "shop": "奥特曼 ai【源头批发商】招批量代理",
+      "shop_url": "",
+      "title": "🔥🔥🔥【官网直充】GT-P Plus 1个月会员充自己号 同步官方售后 24小时全自动充值",
+      "variant": "ChatGPT Plus 正价代充",
+      "price": 107.71,
+      "currency": "CNY",
+      "stock": "102",
+      "score": null,
+      "score_type": "product",
+      "platform": "16688",
+      "source": "priceai",
+      "url": "https://www.16688.com.cn/goods/G31821846",
+      "refreshed": "2027-01-01T23:54:21.651000+08:00"
+    },
+    {
+      "rank": null,
+      "shop": "奶糖小店",
       "shop_url": "",
       "title": "ChatGPT Plus 月付 ¥129档（独立站公开页标价，规格以商家页为准）",
       "variant": "独立站",
@@ -1059,8 +1059,8 @@
       "score_type": "product",
       "platform": "独立站",
       "source": "independent",
-      "url": "https://kw.yaoyao.chat/",
-      "refreshed": "2027-01-01T23:34:00+08:00"
+      "url": "https://getai.trade/",
+      "refreshed": "2027-01-01T23:59:00+08:00"
     },
     {
       "rank": null,
@@ -1076,7 +1076,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://pay2gpt.com/",
-      "refreshed": "2027-01-01T23:34:00+08:00"
+      "refreshed": "2027-01-01T23:59:00+08:00"
     },
     {
       "rank": null,
@@ -1092,7 +1092,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://getvip.pro/chatgpt-plus",
-      "refreshed": "2027-01-01T23:34:00+08:00"
+      "refreshed": "2027-01-01T23:59:00+08:00"
     },
     {
       "rank": null,
@@ -1108,7 +1108,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://pluskoala.com/",
-      "refreshed": "2027-01-01T23:34:00+08:00"
+      "refreshed": "2027-01-01T23:59:00+08:00"
     },
     {
       "rank": null,
@@ -1124,7 +1124,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://pluskoala.com/",
-      "refreshed": "2027-01-01T23:34:00+08:00"
+      "refreshed": "2027-01-01T23:59:00+08:00"
     },
     {
       "rank": null,
@@ -1140,7 +1140,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://oksub.net/",
-      "refreshed": "2027-01-01T23:34:00+08:00"
+      "refreshed": "2027-01-01T23:59:00+08:00"
     },
     {
       "rank": null,
@@ -1156,7 +1156,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://12gpt.com/",
-      "refreshed": "2027-01-01T23:34:00+08:00"
+      "refreshed": "2027-01-01T23:59:00+08:00"
     },
     {
       "rank": null,
@@ -1172,7 +1172,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://oachong.com/",
-      "refreshed": "2027-01-01T23:34:00+08:00"
+      "refreshed": "2027-01-01T23:59:00+08:00"
     },
     {
       "rank": null,
@@ -1188,7 +1188,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://cgptplus.com/",
-      "refreshed": "2027-01-01T23:34:00+08:00"
+      "refreshed": "2027-01-01T23:59:00+08:00"
     },
     {
       "rank": null,
@@ -1204,7 +1204,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://www.shichangstore.com/chatgpt-daichong/",
-      "refreshed": "2027-01-01T23:34:00+08:00"
+      "refreshed": "2027-01-01T23:59:00+08:00"
     },
     {
       "rank": null,

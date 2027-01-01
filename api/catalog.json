@@ -1,6 +1,6 @@
 {
  "version": 1,
- "asof": "2027-01-01T23:35:18+08:00",
+ "asof": "2027-01-02T00:00:09+08:00",
  "currency": "CNY",
  "official_currency": "USD",
  "source": "https://shukaplanet.com",
@@ -72,14 +72,11 @@
    "warranty": "30天",
    "terms": "保障订阅 30 天。因账号已有订阅导致未到账、账号封禁均不在保障范围内。",
    "conditions": "iOS 渠道，30 天订阅保障",
-   "stock": "库存很多",
+   "stock": "库存待核实",
    "stock_count": null,
-   "stock_state": "in",
+   "stock_state": "unknown",
    "stock_checked_at": "2027-01-01T23:32:49+08:00",
-   "payment_methods": [
-    "支付宝",
-    "微信支付"
-   ],
+   "payment_methods": [],
    "payment_checked_at": "2027-01-01T23:32:49+08:00",
    "shop": "数卡星球(16688店)",
    "url": "https://www.16688.com.cn/goods/G83576458",
@@ -159,13 +156,11 @@
    "warranty": "30天",
    "terms": "保障 30 天内订阅提前失效，账号封禁不在保障范围内。",
    "conditions": "美区半价资格专用，不含 Bot",
-   "stock": "库存很多",
+   "stock": "库存待核实",
    "stock_count": null,
-   "stock_state": "in",
+   "stock_state": "unknown",
    "stock_checked_at": "2027-01-01T23:33:48+08:00",
-   "payment_methods": [
-    "支付宝"
-   ],
+   "payment_methods": [],
    "payment_checked_at": "2027-01-01T23:33:48+08:00",
    "shop": "数卡星球(16688店)",
    "url": "https://www.16688.com.cn/goods/G81283801",
@@ -189,13 +184,11 @@
    "warranty": "30天",
    "terms": "保障 30 天内订阅提前失效，账号封禁不在保障范围内。",
    "conditions": "美区兑换码，不可叠加已有会员",
-   "stock": "库存很多",
+   "stock": "库存待核实",
    "stock_count": null,
-   "stock_state": "in",
+   "stock_state": "unknown",
    "stock_checked_at": "2027-01-01T23:34:16+08:00",
-   "payment_methods": [
-    "支付宝"
-   ],
+   "payment_methods": [],
    "payment_checked_at": "2027-01-01T23:34:16+08:00",
    "shop": "数卡星球(16688店)",
    "url": "https://www.16688.com.cn/goods/G44681835",
@@ -223,9 +216,7 @@
    "stock_count": null,
    "stock_state": "unknown",
    "stock_checked_at": "2027-01-01T23:33:35+08:00",
-   "payment_methods": [
-    "支付宝"
-   ],
+   "payment_methods": [],
    "payment_checked_at": "2027-01-01T23:33:35+08:00",
    "shop": "数卡星球(16688店)",
    "url": "https://www.16688.com.cn/goods/G19654044",

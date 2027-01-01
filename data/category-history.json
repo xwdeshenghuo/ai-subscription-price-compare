@@ -38,6 +38,18 @@
     "direct_median": 36.5,
     "bare_count": 84,
     "bare_median": 35.5
+   },
+   {
+    "date": "2027-01-02",
+    "fetched_at": "2027-01-02T00:00:09+08:00",
+    "source": "CardNav",
+    "count": 104,
+    "shops": 102,
+    "all_median": 35.5,
+    "direct_count": 20,
+    "direct_median": 36.5,
+    "bare_count": 84,
+    "bare_median": 35.5
    }
   ],
   "chatgpt-pro-100": [
@@ -68,6 +80,18 @@
    {
     "date": "2027-01-01",
     "fetched_at": "2027-01-01T23:35:18+08:00",
+    "source": "CardNav",
+    "count": 103,
+    "shops": 98,
+    "all_median": 653.79,
+    "direct_count": 22,
+    "direct_median": 630.0,
+    "bare_count": 81,
+    "bare_median": 658.9
+   },
+   {
+    "date": "2027-01-02",
+    "fetched_at": "2027-01-02T00:00:09+08:00",
     "source": "CardNav",
     "count": 103,
     "shops": 98,
@@ -114,6 +138,18 @@
     "direct_median": 1035.0,
     "bare_count": 95,
     "bare_median": 1100.0
+   },
+   {
+    "date": "2027-01-02",
+    "fetched_at": "2027-01-02T00:00:09+08:00",
+    "source": "CardNav",
+    "count": 105,
+    "shops": 97,
+    "all_median": 1100.0,
+    "direct_count": 10,
+    "direct_median": 1035.0,
+    "bare_count": 95,
+    "bare_median": 1100.0
    }
   ],
   "claude-max": [
@@ -152,6 +188,18 @@
     "direct_median": 2020.0,
     "bare_count": 92,
     "bare_median": 2095.0
+   },
+   {
+    "date": "2027-01-02",
+    "fetched_at": "2027-01-02T00:00:09+08:00",
+    "source": "CardNav",
+    "count": 98,
+    "shops": 90,
+    "all_median": 2090.0,
+    "direct_count": 6,
+    "direct_median": 2020.0,
+    "bare_count": 92,
+    "bare_median": 2095.0
    }
   ],
   "claude-max-5x": [
@@ -182,6 +230,18 @@
    {
     "date": "2027-01-01",
     "fetched_at": "2027-01-01T23:35:18+08:00",
+    "source": "CardNav",
+    "count": 98,
+    "shops": 88,
+    "all_median": 990.0,
+    "direct_count": 7,
+    "direct_median": 864.47,
+    "bare_count": 91,
+    "bare_median": 990.0
+   },
+   {
+    "date": "2027-01-02",
+    "fetched_at": "2027-01-02T00:00:09+08:00",
     "source": "CardNav",
     "count": 98,
     "shops": 88,
@@ -252,6 +312,18 @@
     "direct_median": 150.45,
     "bare_count": 91,
     "bare_median": 268.0
+   },
+   {
+    "date": "2027-01-02",
+    "fetched_at": "2027-01-02T00:00:09+08:00",
+    "source": "CardNav",
+    "count": 92,
+    "shops": 84,
+    "all_median": 264.0,
+    "direct_count": 2,
+    "direct_median": 150.45,
+    "bare_count": 90,
+    "bare_median": 271.5
    }
   ],
   "codex-credits": [
@@ -282,6 +354,18 @@
    {
     "date": "2027-01-01",
     "fetched_at": "2027-01-01T23:35:18+08:00",
+    "source": "CardNav",
+    "count": 102,
+    "shops": 83,
+    "all_median": 97.5,
+    "direct_count": 0,
+    "direct_median": null,
+    "bare_count": 102,
+    "bare_median": 97.5
+   },
+   {
+    "date": "2027-01-02",
+    "fetched_at": "2027-01-02T00:00:09+08:00",
     "source": "CardNav",
     "count": 102,
     "shops": 83,
@@ -352,6 +436,18 @@
     "direct_median": null,
     "bare_count": 23,
     "bare_median": 119.0
+   },
+   {
+    "date": "2027-01-02",
+    "fetched_at": "2027-01-02T00:00:09+08:00",
+    "source": "CardNav",
+    "count": 23,
+    "shops": 14,
+    "all_median": 119.0,
+    "direct_count": 0,
+    "direct_median": null,
+    "bare_count": 23,
+    "bare_median": 119.0
    }
   ],
   "gemini-plus": [
@@ -382,6 +478,18 @@
    {
     "date": "2027-01-01",
     "fetched_at": "2027-01-01T23:35:18+08:00",
+    "source": "CardNav",
+    "count": 100,
+    "shops": 89,
+    "all_median": 41.65,
+    "direct_count": 4,
+    "direct_median": 41.0,
+    "bare_count": 96,
+    "bare_median": 41.65
+   },
+   {
+    "date": "2027-01-02",
+    "fetched_at": "2027-01-02T00:00:09+08:00",
     "source": "CardNav",
     "count": 100,
     "shops": 89,
@@ -452,6 +560,18 @@
     "direct_median": 134.89,
     "bare_count": 77,
     "bare_median": 117.0
+   },
+   {
+    "date": "2027-01-02",
+    "fetched_at": "2027-01-02T00:00:09+08:00",
+    "source": "CardNav",
+    "count": 79,
+    "shops": 76,
+    "all_median": 119.9,
+    "direct_count": 3,
+    "direct_median": 134.89,
+    "bare_count": 76,
+    "bare_median": 116.25
    }
   ],
   "gemini-ultra-20x": [
@@ -490,6 +610,18 @@
     "direct_median": 1385.0,
     "bare_count": 77,
     "bare_median": 1400.0
+   },
+   {
+    "date": "2027-01-02",
+    "fetched_at": "2027-01-02T00:00:09+08:00",
+    "source": "CardNav",
+    "count": 89,
+    "shops": 86,
+    "all_median": 1400.0,
+    "direct_count": 12,
+    "direct_median": 1385.0,
+    "bare_count": 77,
+    "bare_median": 1400.0
    }
   ],
   "gemini-ultra-5x": [
@@ -520,6 +652,18 @@
    {
     "date": "2027-01-01",
     "fetched_at": "2027-01-01T23:35:18+08:00",
+    "source": "CardNav",
+    "count": 95,
+    "shops": 89,
+    "all_median": 700.0,
+    "direct_count": 14,
+    "direct_median": 689.5,
+    "bare_count": 81,
+    "bare_median": 700.0
+   },
+   {
+    "date": "2027-01-02",
+    "fetched_at": "2027-01-02T00:00:09+08:00",
     "source": "CardNav",
     "count": 95,
     "shops": 89,
@@ -590,6 +734,18 @@
     "direct_median": 62.0,
     "bare_count": 100,
     "bare_median": 63.5
+   },
+   {
+    "date": "2027-01-02",
+    "fetched_at": "2027-01-02T00:00:09+08:00",
+    "source": "CardNav",
+    "count": 103,
+    "shops": 101,
+    "all_median": 63.0,
+    "direct_count": 4,
+    "direct_median": 62.0,
+    "bare_count": 99,
+    "bare_median": 63.0
    }
   ],
   "grok-premium": [
@@ -652,6 +808,18 @@
     "direct_median": 265.18,
     "bare_count": 94,
     "bare_median": 232.19
+   },
+   {
+    "date": "2027-01-02",
+    "fetched_at": "2027-01-02T00:00:09+08:00",
+    "source": "CardNav",
+    "count": 104,
+    "shops": 100,
+    "all_median": 232.7,
+    "direct_count": 10,
+    "direct_median": 265.18,
+    "bare_count": 94,
+    "bare_median": 232.19
    }
   ],
   "perplexity-pro": [
@@ -682,6 +850,18 @@
    {
     "date": "2027-01-01",
     "fetched_at": "2027-01-01T23:35:18+08:00",
+    "source": "CardNav",
+    "count": 22,
+    "shops": 17,
+    "all_median": 198.0,
+    "direct_count": 0,
+    "direct_median": null,
+    "bare_count": 22,
+    "bare_median": 198.0
+   },
+   {
+    "date": "2027-01-02",
+    "fetched_at": "2027-01-02T00:00:09+08:00",
     "source": "CardNav",
     "count": 22,
     "shops": 17,

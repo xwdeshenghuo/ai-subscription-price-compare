@@ -13,4 +13,4 @@
 
 - [Gemini地区与家庭组](https://shukaplanet.com/guide/gemini-region/)
 
-来源：数卡星球 shukaplanet.com，数据日期 2027-01-01
+来源：数卡星球 shukaplanet.com，数据日期 2027-01-02
