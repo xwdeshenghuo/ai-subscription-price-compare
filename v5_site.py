@@ -117,6 +117,8 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
     return f'''<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8">
+<meta name="baidu-site-verification" content="codeva-xv6vTY4aB7" />
+
 <meta name="sogou_site_verification" content="fAqfYla3PD" />
 
 <meta name="bytedance-verification-code" content="2/hLPpy/4Rf7ZGbPVciI" />
