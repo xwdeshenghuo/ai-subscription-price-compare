@@ -26,10 +26,10 @@
   "unknown_direct_only": 5,
   "unknown_warranty_only": 0,
   "no_context": 0,
-  "snapshot_at": "2027-01-01 11:02",
+  "snapshot_at": "2027-01-01 11:16",
   "method": "按独立站公开页原文片段明示词分层（直充+质保两项都明示才算直充带质保，成品号只认价格紧邻原文，其余规格未知不猜）；抓取价带 ¥80–220 且排除成品号语境，成品号层天然被截断，样本小，中位只作量级参考，引用须带样本数"
  },
- "fetched_at": "2027-01-01T11:03:23+08:00",
+ "fetched_at": "2027-01-01T11:17:28+08:00",
  "category": "ChatGPT Plus 代充",
  "total": 69,
  "raw_total": 70,
@@ -48,9 +48,9 @@
    "max": 165.0
   },
   "待核实商品": {
-   "count": 18,
+   "count": 17,
    "min": 107.0,
-   "median": 131.0,
+   "median": 133.0,
    "max": 180.0
   },
   "成品账号": {
@@ -60,9 +60,9 @@
    "max": 538.88
   },
   "本人账号直充": {
-   "count": 8,
+   "count": 9,
    "min": 107.0,
-   "median": 121.65,
+   "median": 118.4,
    "max": 150.0
   }
  },
@@ -104,14 +104,14 @@
  "sources": [
   "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
   "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 4 条",
-  "独立站商家直爬快照 2027-01-01 11:02 Plus报价 11 条",
+  "独立站商家直爬快照 2027-01-01 11:16 Plus报价 11 条",
   "数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json"
  ],
  "finished_tiers": {
   "整月": {
    "count": 14,
    "min": 62.0,
-   "median": 72.4,
+   "median": 72.5,
    "max": 187.0
   },
   "残期/短周期": {
@@ -141,9 +141,9 @@
  },
  "filter_truncation": "最低价受过滤阈值截断：本池剔除标价<¥60 的条目（本轮剔除 16 条），所以池内最低价贴近 ¥60 是过滤地板、不是市场最低价，池外更低标价通常对应只保首登/残期/资格限制等不同规格。",
  "direct_median_anchor": {
-  "sample": 8,
-  "at_median": 0,
-  "note": "直充中位 ¥121.65 来自 8 条样本、其中 0 条恰好挂在这个价上，样本小且含多日未刷新的静态挂牌，中位是单点锚定而非精确市场中位，样本构成一变就会跳，引用时请带样本数。"
+  "sample": 9,
+  "at_median": 1,
+  "note": "直充中位 ¥118.4 来自 9 条样本、其中 1 条恰好挂在这个价上，样本小且含多日未刷新的静态挂牌，中位是单点锚定而非精确市场中位，样本构成一变就会跳，引用时请带样本数。"
  },
  "own_listing": [
   {
@@ -156,7 +156,7 @@
  ],
  "stock_known": 58,
  "stock_low_le_10": 16,
- "refreshed_latest": "2027-01-01T11:02:00+08:00",
+ "refreshed_latest": "2027-01-01T11:16:00+08:00",
  "degraded": "CardNav 第2页抓取失败(403)，停止分页",
  "note": "价格/库存/质保为商家标注与采集记录，以下单页为准；不代表实时核验。"
 }
