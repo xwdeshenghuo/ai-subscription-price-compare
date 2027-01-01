@@ -8,6 +8,7 @@
 <meta property="og:title" content="AI订阅商家单笔利润与掉订风险测算器 · 数卡星球">
 <meta property="og:description" content="售价减成本不是利润。把平台费、优惠、分佣、掉订按天退款和上游赔付一起算。">
 <meta property="og:url" content="https://shukaplanet.com/tools/merchant-margin/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"AI订阅商家单笔利润与掉订风险测算器","url":"https://shukaplanet.com/tools/merchant-margin/","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"测算AI订阅代充单笔净利、掉订净损失、覆盖单数与优惠分佣上限，浏览器本地计算，不上传数据。"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"掉订一次要几单才能补回来？","acceptedAnswer":{"@type":"Answer","text":"先算掉订净损失（按天应退买家减上游预计赔回），再除以单笔净利，就是覆盖单数；本页第3节按你填的参数直接给出。单笔已经亏损时，靠单量补不回来。"}},{"@type":"Question","name":"平台费按什么口径算？","acceptedAnswer":{"@type":"Answer","text":"本工具按优惠后实收计平台费；掉订退款=实收×剩余天数÷质保天数；上游赔回=供货价×剩余比例×上游赔付比例。平台或上游实际规则不同时改对应输入，不要把测算当承诺。"}},{"@type":"Question","name":"售价减供货价为什么不是利润？","acceptedAnswer":{"@type":"Answer","text":"还要扣平台与支付费率、优惠券、分佣，并预留掉订按天退款的损失；利润冻结期间也不能当可用现金。本工具把这几项一起算，毛差只作对照。"}},{"@type":"Question","name":"优惠券和分佣最多能给多少？","acceptedAnswer":{"@type":"Answer","text":"第4节按你填的每单至少留存金额，给出优惠券与分佣合计上限和最高可接受供货价；超过上限，这一单就达不到你的留存目标。"}},{"@type":"Question","name":"掉订率应该填多少？","acceptedAnswer":{"@type":"Answer","text":"没有真实样本时填0，先看确定的净损失和覆盖单数，不要填猜的掉订率。攒够自己店铺的真实掉订记录后，再填入算期望净利。"}},{"@type":"Question","name":"钱包余额要留多少缓冲？","acceptedAnswer":{"@type":"Answer","text":"至少能覆盖一次按天退款，否则退款先扣商家、余额不足还会影响其他订单。本页第3节会算当前钱包余额可覆盖几次全额按天退款。"}},{"@type":"Question","name":"填的数据会上传吗？","acceptedAnswer":{"@type":"Answer","text":"不会。计算在浏览器本地完成，预设只保存在本浏览器；页面默认值是通用示例数值，请改成你自己的参数，不含本站经营数据。"}}]}]}</script>
 
 <style>
 :root{--bg:#0f172a;--card:#fff;--ink:#0f172a;--mut:#64748b;--acc:#2563eb;--good:#059669;--bad:#dc2626;--line:#e2e8f0}
@@ -30,7 +31,7 @@ button.ghost{background:#e2e8f0;color:var(--ink)}table{width:100%;border-collaps
   <!-- /shuka-analytics -->
 </head><body>
 <header><h1>AI订阅商家 · 单笔利润与掉订风险测算器</h1>
-<p>售价减成本不是利润。把平台费、优惠券、分佣、掉订按天退款、上游赔付和冻结一起算。全部在本地浏览器计算，不上传、不需要任何商家账号或客户数据。</p></header>
+<p>售价减成本不是利润。把平台费、优惠券、分佣、掉订按天退款、上游赔付和冻结一起算。全部在本地浏览器计算，不上传、不需要任何商家账号或客户数据。<p>卖AI订阅代充，单笔到底赚多少、掉订一次亏多少，多数商家是拍脑袋。这个测算器把四笔账一次算清：单笔净利、掉订净损失、覆盖单数（掉一次要几单补回）、优惠券与分佣合计上限。填售价、供货价、平台费率、质保天数即可，浏览器本地计算、不上传。口径：平台费按优惠后实收计，掉订退款=实收×剩余天数÷质保天数，上游赔回按供货价×剩余比例×赔付比例。数卡星球同时经营自营店，本工具参数为通用示例，不含本站经营数据。</p></header>
 <main>
 <section class="card"><h2>1、每单参数（示例数值，请改成你自己的）</h2><div class="grid" id="inputs"></div>
 <p class="note">口径：平台费按优惠后实收计；掉订退款=实收×剩余天数÷质保天数；上游赔回=供货价×剩余比例×上游赔付比例。平台/上游实际规则不同时改对应输入，不要把测算当承诺。</p>
@@ -51,6 +52,7 @@ button.ghost{background:#e2e8f0;color:var(--ink)}table{width:100%;border-collaps
 <section class="card" style="grid-column:1/-1"><h2>5、换供货价敏感性（其余参数不变）</h2>
 <table><thead><tr><th>供货价</th><th>单笔净利</th><th>净利率</th><th>日净利(按当前单量)</th><th>掉订净损失</th><th>覆盖单数</th></tr></thead><tbody id="sens"></tbody></table>
 <p class="note">按你当前供货价上下浮动测算，谈价时直接看每一档还剩多少净利。</p></section>
+<section class="card" style="grid-column:1/-1"><h2>6、常见问题</h2><h3 style="font-size:14px;margin:14px 0 4px">掉订一次要几单才能补回来？</h3><p class="note">先算掉订净损失（按天应退买家减上游预计赔回），再除以单笔净利，就是覆盖单数；本页第3节按你填的参数直接给出。单笔已经亏损时，靠单量补不回来。</p><h3 style="font-size:14px;margin:14px 0 4px">平台费按什么口径算？</h3><p class="note">本工具按优惠后实收计平台费；掉订退款=实收×剩余天数÷质保天数；上游赔回=供货价×剩余比例×上游赔付比例。平台或上游实际规则不同时改对应输入，不要把测算当承诺。</p><h3 style="font-size:14px;margin:14px 0 4px">售价减供货价为什么不是利润？</h3><p class="note">还要扣平台与支付费率、优惠券、分佣，并预留掉订按天退款的损失；利润冻结期间也不能当可用现金。本工具把这几项一起算，毛差只作对照。</p><h3 style="font-size:14px;margin:14px 0 4px">优惠券和分佣最多能给多少？</h3><p class="note">第4节按你填的每单至少留存金额，给出优惠券与分佣合计上限和最高可接受供货价；超过上限，这一单就达不到你的留存目标。</p><h3 style="font-size:14px;margin:14px 0 4px">掉订率应该填多少？</h3><p class="note">没有真实样本时填0，先看确定的净损失和覆盖单数，不要填猜的掉订率。攒够自己店铺的真实掉订记录后，再填入算期望净利。</p><h3 style="font-size:14px;margin:14px 0 4px">钱包余额要留多少缓冲？</h3><p class="note">至少能覆盖一次按天退款，否则退款先扣商家、余额不足还会影响其他订单。本页第3节会算当前钱包余额可覆盖几次全额按天退款。</p><h3 style="font-size:14px;margin:14px 0 4px">填的数据会上传吗？</h3><p class="note">不会。计算在浏览器本地完成，预设只保存在本浏览器；页面默认值是通用示例数值，请改成你自己的参数，不含本站经营数据。</p><nav aria-label="相关工具与指南" class="note" style="margin-top:16px">相关工具与指南：<a href="/tools/cost-calculator/">AI订阅实际付款成本计算器</a> · <a href="/tools/warranty-checker/">质保到期检查</a> · <a href="/tools/quote-compare/">报价对比</a> · <a href="/guide/chatgpt-plus-platform-compare/">代充平台对比</a> · <a href="/guide/price-index/">ChatGPT Plus价格指数</a> · <a href="/partners/">商家认领、价格纠错与合作</a></nav></section>
 </main>
 <script>
 /*CALC-START*/
