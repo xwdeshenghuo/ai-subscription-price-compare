@@ -486,6 +486,9 @@ def _blog_shell(title, desc, body, root, url=""):
   <meta property="og:description" content="{desc}" />
   <meta property="og:url" content="{url}" />
   <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{title} · 数卡星球" />
+  <meta name="twitter:description" content="{desc}" />
   <meta name="theme-color" content="#f6f6f4" />
   <link rel="stylesheet" href="{root}assets/site-v5.css" />{umami}
 </head>
