@@ -130,6 +130,7 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
 <meta name="theme-color" content="#ffffff"><meta property="og:site_name" content="数卡星球">
 <meta property="og:title" content="{full}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="{'article' if active=='/guide/' else 'website'}"><meta property="og:url" content="{DOMAIN+route}"><meta property="og:image" content="{share}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{full}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{share}">
 <link rel="stylesheet" href="/assets/market-v5.css"><link rel="stylesheet" href="/assets/reading-v5.css"><link rel="stylesheet" href="/assets/v5-trend.css">
 <script type="application/ld+json">{script_data({'@context':'https://schema.org','@graph':nodes})}</script>
 {analytics.head_snippet()}
