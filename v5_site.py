@@ -141,7 +141,7 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
 <section><h2>数据与方法</h2><a href="/support/#method">来源与分类</a><a href="/merchants/">商家报价档案</a><a href="/merchants/independent/">独立站直爬报价</a><a href="/support/#disclosure">利益披露</a><a href="/api/schema/">行情数据接口</a><a href="/submit/">报价纠错</a><a href="/merchant/feed-check/">商家feed自检</a></section>
 <section><h2>帮助中心</h2><a href="/guide/">排障与工具</a><a href="/posts/">文章列表</a><a href="/accounts/">防骗核验</a><a href="/support/#terms" data-event="support_click">售后与退款规则</a><a href="/support/#privacy">隐私政策</a><a href="/guide/promoter-alliance/">推广者联盟</a><a href="/developers/mcp/">MCP查价接口</a><a href="/partners/">合作伙伴</a><a href="/privacy/">隐私说明</a><a href="/en/cancel-chatgpt-plus/">Cancel ChatGPT Plus (EN)</a></section>
 </div><div class="legal"><span>© 2026 数卡星球　Shuka Planet</span><span>价格与库存以原页面为准</span>
-<a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="noopener" data-event="own_shop_click" data-channel="16688" data-category="shop">16688 店铺信息 {icon('ArrowUpRight')}</a>
+<a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="noopener" data-event="own_shop_click" data-channel="16688" data-category="shop">进入 16688 自营店 {icon('ArrowUpRight')}</a>
 <a href="https://t.me/wzrjjl" target="_blank" rel="noopener noreferrer">Telegram 免费额度雷达 @wzrjjl {icon('ArrowUpRight')}</a></div>
 <div class="foot-badges" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;font-size:12px;opacity:.85"><span>Featured on</span><a href="https://aitoolcenter.com/">AI Tool Center</a><a href="https://allinai.tools">All in AI Tools</a><a href="https://dododirectory.com"><img src="https://dododirectory.com/badge/dododirectory-badge-light.svg" alt="Featured on DodoDirectory" height="28" loading="lazy"></a><a href="https://hx-std.com/">Product Tower</a><a href="https://saascubes.com/">SaaS Cubes</a><a href="https://uno.directory">Listed on uno directory</a><a href="https://twelve.tools/"><img src="https://twelve.tools/badge1-light.svg" alt="Featured on Twelve Tools" height="28" loading="lazy"></a><a href="https://easylaunch.dev/">EasyLaunch</a><a href="https://kittylaunch.com/">KittyLaunch</a><a href="https://skylaun.ch/ai/shukaplanet"><img src="https://skylaun.ch/badge/skylaunch-badge-light.svg" alt="Featured on Sky Launch" height="28" loading="lazy"></a></div>
 </div></footer>
@@ -176,7 +176,7 @@ def conflict(p):
     return f'<span class="conflict">{checks["checked"]} 店铺展示 {money(seen)}，与本站报价不同，以店铺展示价为准。</span>'
 
 def product_tile(p):
-    return f'''<a href="{path(p)}" data-product="{p['id']}" data-event="own_product_view" data-channel="own" class="product-tile">
+    return f'''<a {entry_attrs(p)} class="product-tile">
        <div class="named">{logo(p['id'])}<h3>{esc(p["name"])}</h3>{icon("ChevronRight")}</div>
        <div class="tile-price">{money(p["price"])} <small>/ {esc(p["period"])}</small></div>
        <p>{esc(p["conditions"]).replace(",","，")} · {esc(p["stock"])} · 核价 {esc(p["collected_at"][:10])}{conflict(p)}</p></a>'''
@@ -185,8 +185,8 @@ def hot_list(m):
     items={p['id']:p for p in m['own']}
     # Homepage picks: listings that do not ask for the buyer's password (see buyable).
     picks=[p for pid in ('claude-pro','gemini-pro','grok-plus','chatgpt-go','grok-premium','codex-credits')
-           if (p:=items.get(pid)) and listed_link(p) and not p['credentials_required']][:4]
-    rows=''.join(f'''<a href="{path(p)}" class="hot-row" data-event="own_product_view" data-product="{p['id']}" data-channel="own">
+           if (p:=items.get(pid)) and goods_url(p) and not p['credentials_required']][:4]
+    rows=''.join(f'''<a {entry_attrs(p)} class="hot-row">
        {logo(p['id'])}<strong>{esc(p['name'])}</strong>
        <b>{money(p['price'])}<span class="hot-unit"> / {esc(p['period'])}</span></b>
        <small><span class="hot-state" data-state="{esc(p['stock_state'])}">{esc(p['stock'])}</span><span>核价 {esc(p['collected_at'][:10])}</span></small>{icon('ChevronRight')}</a>'''
@@ -194,8 +194,8 @@ def hot_list(m):
     return f'''<section class="paper hot">{section("热门订阅","全部商品","/products/")}
       {rows}<p class="source-line">自营售价 · 各商品标注核价日期　{"部分价格有差异，见详情" if any(conflict(p) for p in m["own"]) else "以商品页为准"}</p></section>'''
 
-def price_header():
-    return f'''<a href="/products/chatgpt-plus/" class="named">{logo(PLUS)}<h2>ChatGPT Plus</h2>{icon('ArrowUpRight')}</a>'''
+def price_header(own):
+    return f'''<a {entry_attrs(own)} class="named">{logo(PLUS)}<h2>ChatGPT Plus</h2>{icon('ArrowUpRight')}</a>'''
 
 def median_note(m):
     prices=sorted(q['price'] for q in m['quotes'] if q['direct'])
@@ -239,9 +239,9 @@ def lead(m):
     dedup=(f"<span>按商家去重中位 {money(_ds['median'])}（{_ds['shops']} 店）</span>"
            if _ds.get('shops') and _ds.get('median') is not None else '')
     return f'''<section class="paper main-price">
-       <div class="sec-head">{price_header()}{median_note(m)}</div>
+       <div class="sec-head">{price_header(own)}{median_note(m)}</div>
        <div class="focus-data dual-price">
-         <a class="my-price" href="{path(own)}" data-event="own_product_view" data-channel="own" data-product="{PLUS}">
+         <a class="my-price" {entry_attrs(own)}>
            <p>自营售价 / 月</p><div class="hero-value">{price}</div>
            <span>{icon("ShieldCheck")}{esc(label)}</span><small class="hero-stock" data-state="{esc(own['stock_state'])}">{esc(own['stock'] if buyable(own) else own_status_note(own))}</small></a>
          <div class="market-price"><p>直充带质保中位价</p><div class="hero-value">{money(s["median"])}</div>
@@ -339,7 +339,7 @@ def trust_section(m):
 
 def shop_section(m):
     indexed={p['id']:p for p in m['own']}
-    tiles=''.join(product_tile(indexed[k]) for k in (PLUS,'claude-pro','gemini-pro','chatgpt-go') if k in indexed and listed_link(indexed[k]) and not indexed[k]['credentials_required'])
+    tiles=''.join(product_tile(indexed[k]) for k in (PLUS,'claude-pro','gemini-pro','chatgpt-go') if k in indexed and goods_url(indexed[k]) and not indexed[k]['credentials_required'])
     return f'''<section class="block" id="direct-express">
     {section('自营商城','查看全部','/own/', '数卡星球独立提供服务')}
     <div class="paper tiles" id="vendors">{tiles}</div><a class="after-link" href="/support/#terms">{icon("ShieldCheck")}查看自营售后范围与退款说明{icon("ChevronRight")}</a>
@@ -543,7 +543,7 @@ def home(m):
     own_plus=next((p for p in m['products'] if p['id']==PLUS),None)
     # Mobile sticky buy bar, same as the Plus/report pages: the home page is long and
     # its only priced buy CTA sits in the hero, so scrolled readers had no buy path.
-    if own_plus and buyable(own_plus):
+    if own_plus:
         body+=(f'<div class="phone-dock"><small>自营 {money(own_plus["price"])} · 本人号直充 · 质保{esc(own_plus["warranty"])} · 需无有效订阅</small>{store_link(own_plus,True,with_price=True)}'
                +btn("购买条件",path(own_plus),i="ChevronRight",
                     event="article_to_product",pid=PLUS,channel="site")+'</div>')
@@ -560,7 +560,10 @@ def intro(title,desc,side=''):
 
 def listed_link(p):
     """The own goods URL while the listing is on sale; '' otherwise."""
-    url=p.get('url','')
+    from build_static import parse_stock
+    if p.get('stock_state') == 'out' or parse_stock(p.get('stock'))[0] == 'out':
+        return ''
+    url=p.get('url') or ''
     if (p['price'] is None or p.get('stock_count')==0 or p.get('stock')=='缺货'
         or not re.fullmatch(r'https://www\.16688\.com\.cn/goods/G[0-9]+',url)):
         return ''
@@ -568,12 +571,15 @@ def listed_link(p):
 
 def own_status_note(p):
     """Explain the actual reason a public offer cannot be verified."""
+    from build_static import parse_stock
+    if p.get('stock_count') == 0 or parse_stock(p.get('stock'))[0]=='out' or p.get('stock_state')=='out':
+        return '本款暂时缺货，可到商品页查看补货情况。'
     if conflict(p):
         return '店铺展示价与本站记录不一致，价格待核实。'
-    if p.get('stock_state') == 'out':
-        return '商品页显示缺货。'
+    if not goods_url(p):
+        return '商品链接待核实，可进店查看其他商品。'
     if p.get('stock_state') != 'in':
-        return '当前库存待核实，暂不提供直接购买提示。'
+        return '库存待核实，库存和付款方式以店铺页面为准。'
     if p.get('public_purchase_ready') is False or not p.get('payment_methods'):
         return '付款入口或支付方式待核实。'
     return '当前商品状态待核实，请查看说明。'
@@ -591,22 +597,39 @@ def buyable(p):
     stock=p.get('stock') or ''
     from build_static import parse_stock
     in_stock=parse_stock(stock)[0]=="in"
-    return in_stock and bool(p.get('payment_methods')) and p.get('public_purchase_ready') is not False and bool(listed_link(p)) and not p.get('credentials_required') and not conflict(p)
+    return in_stock and p.get("stock_state","in")=="in" and bool(p.get('payment_methods')) and p.get('public_purchase_ready') is not False and bool(listed_link(p)) and not p.get('credentials_required') and not conflict(p)
 
 def own_checked(m):
     """Latest per-item own price check date; items are checked on different days."""
     return max((p['collected_at'][:10] for p in m['own'] if p.get('collected_at')), default=m['own_data']['updated'])
 
+SHOP_URL='https://www.16688.com.cn/shop/S833876'
+
+def goods_url(p):
+    url=p.get('url') or ''
+    return url if re.fullmatch(r'https://www[.]16688[.]com[.]cn/goods/G[0-9]+',url) else ''
+
+def entry_attrs(p):
+    url=goods_url(p)
+    event='own_listing_click' if url else 'own_shop_click'
+    return f'href="{url or SHOP_URL}" target="_blank" rel="noopener" data-event="{event}" data-channel="16688" data-product="{esc(p["id"])}"'
+
+def shop_entry(p):
+    return btn('进入自营店',SHOP_URL,'btn primary','ArrowUpRight','own_shop_click',p['id'],'16688')
+
 def store_link(p, compact=False, with_price=False):
-    """Link only to the matching own listing."""
-    url=listed_link(p)
+    url=goods_url(p)
     if not url:
-        return ''
-    offer=buyable(p)
-    label=('去 16688 购买' if compact else '16688 自营购买') if offer else '16688 自营详情'
-    if with_price and offer:
-        label=f"{money(p['price'])} {label}"
-    return btn(label,url,'btn primary' if offer else 'btn','ArrowUpRight','own_product_click' if offer else 'own_listing_click',p['id'],'16688')
+        return shop_entry(p)
+    if buyable(p):
+        label='去 16688 购买' if compact else '16688 自营购买'
+        if with_price:
+            label=f"{money(p['price'])} {label}"
+        event='own_product_click'
+    else:
+        label='去店铺查看 Plus' if p['id']==PLUS else '去店铺查看商品'
+        event='own_listing_click'
+    return btn(label,url,'btn primary','ArrowUpRight',event,p['id'],'16688')
 
 def selling_points(p):
     """What the shop states about its own listing. Only ledger text, never invented claims,
@@ -662,7 +685,7 @@ def own(m):
         <div><dt>库存状态</dt><dd>{esc(p['stock'])}（记录日期 {esc(p['stock_checked_at'] or '未知')}）</dd></div><div><dt>支付方式</dt><dd>{esc(payment_label(p))}</dd></div>
         <div><dt>核价日期</dt><dd>{esc(p['collected_at'][:10])}</dd></div></dl>{usage}{more}
         <div class="spread">{detail}{store_link(p,True,with_price=True)}</div></article>''')
-    after=btn('售后与退款','/support/#terms','btn','ArrowRight','support_click')
+    after=shop_entry({'id':''})+btn('售后与退款','/support/#terms','btn','ArrowRight','support_click')
     body=intro('自营商城',f'由数卡星球独立提供服务 · 逐件核价至 {own_checked(m)}（每件日期见商品卡）· 价格与库存以 16688 商品页为准',after)
     body+=f'''<div class="shop-filter"><div class="seg">
      <button aria-pressed="true" data-show="all">全部 {len(cards)}</button>
@@ -746,11 +769,11 @@ def product(m,p):
     caution='<small>商品说明涉及账号密码，请勿分享登录凭据</small>' if p['credentials_required'] else ''
     if listed and not buyable(p):
         actions='<p class="offer-status" role="status">'+esc(own_status_note(p))+'</p>'+actions
-    if not direct:
+    if not listed:
         actions+=btn('自营商城','/own/','btn','ChevronRight','own_product_view','','own')
     points=selling_points(p)
     eligibility=''
-    if (plus and listed and direct and p['stock_count'] != 0 and not p['credentials_required']
+    if (plus and listed and listed_link(p) and p['stock_count'] != 0 and not p['credentials_required']
         and p['url']=='https://www.16688.com.cn/goods/G36650209'
         and risk=='需使用个人免费账号，无有效订阅或自动续费，且没有零元、试用或异常低价开通记录。'):
         eligibility='''<div id="plus-check-v1" hidden><details class="conditions">

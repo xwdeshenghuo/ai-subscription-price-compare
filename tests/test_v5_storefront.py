@@ -52,15 +52,17 @@ class PublicPages(unittest.TestCase):
     def test_store_link(self):
         p=next(x for x in self.m['own'] if x['id']=='chatgpt-plus')
         for values in ({'url':'https://www.16688.com.cn/shop/S833876'},
-                       {'url':'https://other.example/goods/G123'},{'stock_count':0},{'price':None},{'stock':'缺货'}):
-            self.assertFalse(store_link({**p,**values}))
+                       {'url':'https://other.example/goods/G123'}):
+            link=store_link({**p,**values})
+            self.assertIn('/shop/S833876',link)
+            self.assertNotIn('/goods/',link)
         # A link may offer a purchase only while the listing was seen in stock, does not ask for
         # the buyer's password and agrees with the latest shop price.
         self.assertEqual('购买' in store_link(p),buyable(p))
         self.assertEqual('购买' in store_link(p,True),buyable(p))
         for values in ({'credentials_required':True},{'stock':'以商品页为准'}):
             link=store_link({**p,**values})
-            self.assertEqual(bool(link),p['stock_count']!=0 and p['stock']!='缺货')
+            self.assertIn('btn primary',link)
             self.assertNotIn('购买',link)
         for x in self.m['own']:
             from build_static import parse_stock
@@ -72,13 +74,29 @@ class PublicPages(unittest.TestCase):
         for p in self.m['own']:
             link=store_link(p)
             if link:
-                event='own_product_click' if buyable(p) else 'own_listing_click'
+                event='own_shop_click' if '/shop/S833876' in link else ('own_product_click' if buyable(p) else 'own_listing_click')
                 self.assertIn('data-event="'+event+'"',link)
                 if not buyable(p):
-                    self.assertNotIn('btn primary',link)
+                    check=bool(re.fullmatch(r'https://www[.]16688[.]com[.]cn/goods/G[0-9]+',p.get('url') or ''))
+                    self.assertIn('btn primary',link)
+                    self.assertEqual('去店铺查看' in link,check)
+                    self.assertNotIn('购买',link)
         self.assertIn('data-event="own_shop_click"',doc('/'))
         guide=doc('/guide/ai-subscription-alipay-wechat/')
         self.assertNotIn('ref=shuka-alipay-guide',guide)
+
+    def test_stock_button(self):
+        p=dict(next(x for x in self.m['own'] if x['id']=='chatgpt-plus'),stock_state='unknown',stock='库存待核实',stock_count=None,credentials_required=False,collected_at='2099-01-01')
+        self.assertIn('去店铺查看',store_link(p))
+        self.assertNotIn('购买',store_link(dict(p,credentials_required=True)))
+        for change in (dict(stock_state='out'),dict(stock='售罄'),dict(stock_count=0)):
+            self.assertIn('/goods/G36650209',store_link(dict(p,**change)))
+            self.assertIn('own_listing_click',store_link(dict(p,**change)))
+        for change in (dict(url=''),dict(url=None),dict(url='https://example.org')):
+            self.assertIn('/shop/S833876',store_link(dict(p,**change)))
+        available=dict(p,stock_state='in',stock='库存很多',payment_methods=['支付宝'],public_purchase_ready=True)
+        self.assertIn('own_product_click',store_link(available))
+        self.assertNotIn('购买',store_link(dict(available,payment_methods=[])))
 
     def test_own_routes(self):
         """Own keeps its flag and independent entry, but ranks by price like everyone else."""
@@ -86,10 +104,12 @@ class PublicPages(unittest.TestCase):
         for u in ('/','/products/chatgpt-plus/'):
             text=doc(u)
             # Independent own entry (hero / own shop) stays above the comparison table.
-            if plus['stock_state']=='out':
-                self.assertNotIn(plus['url'],text.split('<main',1)[1].split('</main>',1)[0])
-            else:
-                self.assertLess(text.index(plus['url']),text.index('id="quotes"'))
+            self.assertLess(text.index(plus['url']),text.index('id="quotes"'))
+            if u=='/':
+                hero=text.split('class="paper main-price"',1)[1].split('</section>',1)[0]
+                for kind in ('named','my-price','btn primary'):
+                    tag=next(t for t in re.findall('<a [^>]*>',hero) if 'class="'+kind+'"' in t)
+                    self.assertIn('href="https://www.16688.com.cn/goods/G36650209"',tag)
             self.assertIn('href="/own/"',text)
             self.assertEqual(text.count('class="is-own"'),int(plus['stock_state']!='out'))  # 仅16688自营带标识,链动店按普通商家
             body=text.split('id="qBody"',1)[1].split('</tbody>',1)[0]
@@ -186,7 +206,7 @@ class PublicPages(unittest.TestCase):
                 self.assertEqual(flag,'1' if expected else '0',(u,stock))
         home=doc('/')
         if not buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')):
-            self.assertNotIn('class="phone-dock"',home)
+            self.assertIn(store_link(next(x for x in self.m['own'] if x['id']=='chatgpt-plus'),True,True),home.split('class="phone-dock"',1)[1])
             return
         dock=home.split('class="phone-dock"',1)[1].split('</div>',1)[0]
         self.assertIn('/goods/G36650209',dock)

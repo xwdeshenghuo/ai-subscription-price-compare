@@ -47,7 +47,7 @@ def _own_card(p,english):
             note=('The price, stock or payment status is not currently confirmed. Read the listing notice before paying.' if english
                   else ui.own_status_note(p))
         name=f'<b><a href="{path(p)}">{esc(p["name"])}</a></b>'
-        return f'<div class="own-offer">{name}<small>{note}</small>{btn("Read the notice" if english else "查看说明",path(p))}</div>'
+        return f'<div class="own-offer">{name}<small>{note}</small>{ui.shop_entry(p)}{btn("Read the notice" if english else "查看说明",path(p))}</div>'
     note='This plan has no own listing yet.' if english else '这款商品暂无自营报价。'
     label='Own store' if english else '逛自营商城'
     return f'<div class="own-offer"><small>{note}</small>{btn(label,"/own/","btn primary",i="ArrowRight",event="own_product_view",channel="own")}</div>'
@@ -122,8 +122,9 @@ def support(m):
 def catalog(m):
     rows=[]
     for p in m['products']:
-        buy=ui.store_link(p,True,with_price=True) if ui.buyable(p) else ''
-        rows.append(f'''<div class="catalog-row"><a class="catalog-main" href="{path(p)}">{ui.logo(p['id'])}
+        buy=ui.store_link(p,True,with_price=True)
+        attrs=ui.entry_attrs(p) if ui.goods_url(p) else f'href="{path(p)}"'
+        rows.append(f'''<div class="catalog-row"><a class="catalog-main" {attrs}>{ui.logo(p['id'])}
         <strong>{esc(p['name'])}</strong><span>{esc(p['conditions']).replace(',', '，')}{ui.conflict(p)}</span>
         <b>{ui.money(p['price'])}</b>{icon('ChevronRight')}</a>{buy}</div>''')
     main=intro('全部订阅与额度','自营售价 · 逐件核价至 '+ui.own_checked(m)+'　可直接购买，或进入详情查看交付条件与官方渠道。',ui.search())
