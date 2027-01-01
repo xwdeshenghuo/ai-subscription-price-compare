@@ -116,7 +116,10 @@ def shell(route,title,desc,body,active='/',parents=(),crumb=None,graph=None,extr
     share=DOMAIN+'/assets/og-card.png'
     return f'''<!doctype html>
 <html lang="{lang}"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="bytedance-verification-code" content="2/hLPpy/4Rf7ZGbPVciI" />
+<meta name="shenma-site-verification" content="2af3b3260e53c1144153e2deb862b612_1798772405">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{full}</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{DOMAIN+route}">{hreflang}<link rel="alternate" type="application/rss+xml" title="数卡星球 · ChatGPT Plus 中国挂牌价指数" href="https://shukaplanet.com/price-index.xml">{opensearch}<link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
 <script>if(location.hostname==='xwdeshenghuo.github.io' && location.pathname.startsWith('/ai-subscription-price-compare/'))location.replace(document.querySelector('link[rel=canonical]').href+location.hash)</script>
