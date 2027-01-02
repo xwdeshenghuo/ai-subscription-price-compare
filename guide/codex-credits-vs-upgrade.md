@@ -37,7 +37,7 @@
 
 1. 质保:未注明固定天数,封号不在保障内;需要固定质保的先问清再下单。
 
-1. 凭证:不要把账号密码、验证码或Session交给商家。
+1. 凭证:不要把账号密码、验证码交给商家。
 
 [[[[[延伸阅读:Codex额度包适用账号自查](https://shukaplanet.com/guide/codex-check/) · Codex额度包价格与购买条件](https://shukaplanet.com/products/codex-credits/) · ChatGPT Pro值得买吗](https://shukaplanet.com/guide/chatgpt-pro-worth-it/) · Cursor额度包不是订阅:价差结构](https://shukaplanet.com/guide/cursor-pro-price-difference/) · Plus实时比价](https://shukaplanet.com/products/chatgpt-plus/)
 

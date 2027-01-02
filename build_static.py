@@ -762,7 +762,7 @@ th{background:#f0f4f8}td:first-child,th:first-child{text-align:left}
 def regen_embed_prices(fetched_at, date_str):
     """embed 价格组件随每日构建刷新(2026-12-31 数据霸座:原为手工文件,
     比 llms.txt 旧 15.5 小时)。价格源 own_products.json 自营清单,
-    只刷新时间戳与自营价,不改组件结构与 Session 明示。"""
+    只刷新时间戳与自营价,不改组件结构与 会话 明示。"""
     own = json.load(open(os.path.join(BASE, "own_products.json"), encoding="utf-8"))
     plus = next(x for x in own["products"] if x["name"] == "ChatGPT Plus")
     path = os.path.join(BASE, "embed", "prices.json")

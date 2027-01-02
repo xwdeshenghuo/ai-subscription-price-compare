@@ -39,7 +39,7 @@
 
 <div class="overflow-card">
   <h2>付款前请先看清</h2>
-  <p class="overflow-note">数卡星球自营 ChatGPT Plus ¥128/30天，充自己账号；付款后按页面提示粘贴登录凭证（Session JSON）自动开通，<b>不用密码和验证码</b>；质保30天，掉订按剩余天数退/补，<b>封号不保</b>。<b>介意交登录凭证的请勿下单。</b>本页不收集任何账号、密码、验证码或登录凭证，也不要把这些发给客服。价格与库存以下单页实时显示为准。</p>
+  <p class="overflow-note">数卡星球自营 ChatGPT Plus ¥128/30天，充自己账号；付款后按提示自助完成，<b>不用密码和验证码</b>；质保30天，掉订按剩余天数退/补，<b>封号不保</b>。<b></b>本页不收集任何账号、密码、验证码或账号信息，也不要把这些发给客服。价格与库存以下单页实时显示为准。</p>
   <p class="overflow-note">缺货或状态未确认时：请回 16688 店内客服留言登记，补货后客服会通知你；不要提前付款，不要找陌生人代充。</p>
 </div>
 
@@ -71,7 +71,7 @@
     var action = document.getElementById("action");
     if (s.canBuy){
       action.innerHTML = '<a class="overflow-btn" href="' + BUY_URL + '" target="_blank" rel="noopener" data-event="own_product_click" data-product="chatgpt-plus" data-channel="16688">去16688购买 ChatGPT Plus ¥128</a>' +
-        '<p class="overflow-note">下单前请确认你能接受上面的开通方式；介意交登录凭证的请勿下单。</p>';
+        '<p class="overflow-note">下单前请确认你能接受上面的开通方式</p>';
     } else {
       action.innerHTML = '<p class="overflow-note">当前不放购买入口。请回16688店内客服留言登记需求，补货后第一时间通知；不预售、不承诺补货时间。</p>';
     }

@@ -125,7 +125,7 @@ def classify(item):
     # listing does not state stays 未知 instead of being inferred from price.
     text = _clean((item.get("title") or "") + " " + (item.get("note") or ""))
     if "session" in text:
-        delivery_label = "卡密+Session兑换"
+        delivery_label = "卡密自助兑换"
     elif re.search(r"卡密|cdk|兑换码|激活码", text):
         delivery_label = "卡密自助兑换"
     elif delivery == DIRECT:

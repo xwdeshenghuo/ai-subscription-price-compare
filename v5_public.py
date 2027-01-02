@@ -72,7 +72,7 @@ console.table(history.map(({{date, count, median}}) =&gt;
   url    = {{https://shukaplanet.com/guide/price-index/}},
   note   = {{数据 CC BY 4.0；挂牌价非成交价}}
 }}</code></pre>
-    <p>披露：发布方同时经营 ChatGPT Plus 自营代充（¥128/月，需提交 Session JSON）；自营报价在数据中单独标识，样本以第三方公开挂牌为主，挂牌价非成交价。接口无密钥、建议缓存≥1 小时、请勿高频轮询，数据每日 4 轮更新。</p>
+    <p>披露：发布方同时经营 ChatGPT Plus 自营代充（¥128/月，按提示自助完成）；自营报价在数据中单独标识，样本以第三方公开挂牌为主，挂牌价非成交价。接口无密钥、建议缓存≥1 小时、请勿高频轮询，数据每日 4 轮更新。</p>
     <h2>格式与来源</h2><p><a href="/openapi.json">OpenAPI</a>　<a href="/api/price-radar-schema.json">兼容快照定义</a>　<a href="/prices.csv">原始 CSV</a>　<a href="/embed/">嵌入式价格组件</a>　<a href="/archive/price-timeseries/">价格时间序列档案</a>　<a href="/support/#method">分类依据</a>　<a href="/submit/">反馈错误</a></p>'''
 
 def correction(m):

@@ -227,7 +227,7 @@ def delivery_brief(item):
     return f'''<div class="delivery-brief">
     <div><strong>交付方式</strong><span>{esc(item["fulfillment"])}</span></div>
     <div><strong>售后范围</strong><span>{esc(item["warranty"])}订阅保障，封号及违规除外</span></div>
-    <p>本站自营：充到你自己的账号，不是成品号、不是共享号。付款后自动发卡密，自助充值需粘贴一段登录凭证（Session JSON），不用密码和验证码，介意交凭证请勿下单；售后由数卡星球直接受理，质保30天，封号不在保障内。Session JSON 属敏感凭证，只在充值页提交，请勿向第三方提供。</p>
+    <p>本站自营：充到你自己的账号，不是成品号、不是共享号。付款后自动发卡密，自助充值按提示自助完成，不用密码和验证码；售后由数卡星球直接受理，质保30天，封号不在保障内。</p>
     <nav aria-label="交付与售后"><a href="#how-to-buy">适用条件</a><a href="/databases/fulfillment/">查看履约记录</a><a href="/support/#terms">退款与售后</a></nav>
     </div>'''
 
@@ -341,7 +341,7 @@ def trust_section(m):
     {section('Plus 下单前须知','售后与退款规则','/support/#terms')}
     <div class="paper buyer-guide">
       <div><h3>{icon('CircleHelp')}账号条件</h3><p>仅适用于个人免费账号。当前有订阅、自动续费，或曾有零元、试用及异常低价开通记录，请先核对资格。</p><a href="/remind/">设置到期提醒 →</a></div>
-      <div><h3>{icon('Info')}交付与账号安全</h3><p>店铺标注为卡密自助兑换，要求提供 Session JSON。会话信息可能授予账号访问权限，请勿向第三方提供。</p><a href="{esc(p['official_url'])}" rel="noopener noreferrer nofollow">查看官方订阅渠道 →</a></div>
+      <div><h3>{icon('Info')}交付与账号安全</h3><p>店铺标注为卡密自助兑换，拍下后按提示自助完成。会话信息可能授予账号访问权限，请勿向第三方提供。</p><a href="{esc(p['official_url'])}" rel="noopener noreferrer nofollow">查看官方订阅渠道 →</a></div>
       <div><h3>{icon('ShieldCheck')}保障范围</h3><p>{esc(p['terms'])} 未到账请保留订单号，通过原订单联系店铺客服，避免重复付款。</p><a href="/databases/fulfillment/">查看履约记录 →</a></div>
     </div></section>'''
 
@@ -532,7 +532,7 @@ def home(m):
     home_graph=[
         {'@type':'Organization','name':'数卡星球','alternateName':'Shuka Planet',
          'url':DOMAIN+'/','logo':DOMAIN+'/assets/brand/planet.svg',
-         'description':'AI订阅比价与价格数据：每日采集ChatGPT Plus、Claude、Gemini等公开报价，区分本人账号直充带质保与裸低价；自营ChatGPT Plus ¥128/月，需提交Session，质保30天、封号不保。',
+         'description':'AI订阅比价与价格数据：每日采集ChatGPT Plus、Claude、Gemini等公开报价，区分本人账号直充带质保与裸低价；自营ChatGPT Plus ¥128/月，拍下后按提示自助完成，质保30天、封号不保。',
          'sameAs':['https://github.com/xwdeshenghuo/ai-subscription-price-compare']},
         {'@type':'Dataset','name':'海外 AI 订阅每日行情数据集','url':DOMAIN+'/reports/chatgpt-plus-price-report/',
          'description':f'每日采集并分类统计 ChatGPT Plus 等海外 AI 订阅的公开报价，区分本人账号直充带质保与裸低价。{direct_line}',
@@ -683,7 +683,7 @@ def own(m):
             detail=btn('服务详情',path(p),i='ChevronRight')
         desc=p['requirement'] if pid in (PLUS,'chatgpt-go','gemini-pro','youtube-premium') else p['conditions']
         if pid in (PLUS,'chatgpt-go'):
-            desc=('埃及区' if pid=='chatgpt-go' else '')+'个人免费账号，无有效订阅或自动续费'+('；付款后卡密自助充值，需提交 Session JSON，不用密码或验证码，介意勿下单' if pid==PLUS else '')
+            desc=('埃及区' if pid=='chatgpt-go' else '')+'个人免费账号，无有效订阅或自动续费'+('；拍下后按提示自助完成，约1分钟到账' if pid==PLUS else '')
         usage=usage_note(p)
         cards.append(f'''<article class="paper listing" id="{pid}">
         <div class="named">{logo(pid)}<h2>{esc(p["name"])}</h2></div>

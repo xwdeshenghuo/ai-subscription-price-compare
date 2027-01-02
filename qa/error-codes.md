@@ -26,4 +26,4 @@
 - Google：[Fix problems with subscriptions](https://support.google.com/googleplay/answer/9818348) · [Manage recurring payments and subscriptions](https://support.google.com/googlepay/answer/7644008)
 
 ---
-利益披露：本仓由数卡星球维护，数卡星球在比价池中有自营条目（数卡星球(16688店) ¥128、本人账号直充、质保30天（商家标注））。官方渠道能付通时优先官方；实在付不了再比较直充渠道的交付类型与质保口径，不要把账号密码、验证码或 Session 交给任何商家。
+利益披露：本仓由数卡星球维护，数卡星球在比价池中有自营条目（数卡星球(16688店) ¥128、本人账号直充、质保30天（商家标注））。官方渠道能付通时优先官方；实在付不了再比较直充渠道的交付类型与质保口径，不要把账号密码、验证码或 会话 交给任何商家。

@@ -4,7 +4,7 @@
  * <script src="https://shukaplanet.com/embed/embed.js" data-ref="your-site" data-coupon="YOUR5" data-target="#shuka-price-widget" defer></script>
  * 数据获取：先 fetch prices.json（本站已配 CORS Access-Control-Allow-Origin: *），
  * 失败时自动改用 script 引入 prices.js 兜底，跨站可用。
- * 说明：购买链接含合作归因参数，须披露分佣；ChatGPT Plus 充值需提交 Session JSON。
+ * 说明：购买链接含合作归因参数，须披露分佣；ChatGPT Plus 充值按提示自助完成。
  */
 (function (global) {
   "use strict";
@@ -38,7 +38,7 @@
       '<table style="width:100%;border-collapse:collapse" border="1" cellpadding="8" cellspacing="0">' +
       "<thead><tr><th>产品</th><th>套餐</th><th>价格</th><th>充值要求</th><th>购买</th></tr></thead><tbody>" +
       rows + "</tbody></table>" +
-      '<p style="color:#b00;margin:10px 0 4px">重要：ChatGPT Plus 充值需在自助充值中心提交 Session JSON，不是只需邮箱；介意提交 Session 的请勿下单。</p>' +
+      '<p style="color:#b00;margin:10px 0 4px">重要：ChatGPT Plus 充值需在自助充值中心提交 账号信息</p>' +
       '<p style="color:#666;font-size:13px;margin:4px 0">' + esc(data.disclaimer || "") + "</p>" +
       '<p style="color:#666;font-size:13px;margin:4px 0">披露：购买链接含合作归因参数（ref=' + esc(ref) +
       "），本站可能获得分佣，不影响你的购买价格（券码优惠以购买页为准）。</p></div>";

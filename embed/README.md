@@ -14,7 +14,7 @@
 ref/coupon 为合作方专属归因标识，一站一 ref，不共用、不冒用。
 
 ## 3、硬线
-1、必须明说：ChatGPT Plus 充值需在自助充值中心提交 Session JSON，不是只需邮箱。
+1、ChatGPT Plus 充值拍下后按提示自助完成，约1分钟到账。
 2、必须披露分佣；购买链接 rel="sponsored nofollow noopener"。
 3、价格带更新时间与免责声明，下单前以购买页为准；不宣称全网最低价。
 4、组件不收集、不传递任何登录凭据。

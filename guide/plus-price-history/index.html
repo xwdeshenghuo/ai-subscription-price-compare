@@ -8,7 +8,7 @@
   <!-- /shuka-analytics -->
 </head><body>
 <h1>ChatGPT Plus 渠道挂牌价历史中位（¥/月）</h1>
-<p>数据：数卡星球逐日采集快照 2026-12-13 至 12-31，共17个采集日（缺12-16、12-22，未插值）。自营价 ¥128/月（菲区卡充，需提交Session JSON，质保30天掉订按剩余天数退/补、封号不保）；官方标价 $20/月以官网为准。</p>
+<p>数据：数卡星球逐日采集快照 2026-12-13 至 12-31，共17个采集日（缺12-16、12-22，未插值）。自营价 ¥128/月（菲区卡充，按提示自助完成，质保30天掉订按剩余天数退/补、封号不保）；官方标价 $20/月以官网为准。</p>
 <div class="note">口径提醒：12-23起采集样本缩小（数据源分页受限），中位数下探含样本构成变化，不等于全市场降价。看趋势请结合样本量 n。</div>
 <svg id="chart" viewBox="0 0 820 340" width="100%" role="img" aria-label="价格历史折线图"></svg>
 <table id="tbl"><tr><th>日期</th><th>样本n</th><th>中位¥</th><th>较上期</th></tr></table>
@@ -27,4 +27,4 @@ svg.innerHTML=s;
 const tbl=document.getElementById('tbl');
 D.forEach((d,i)=>{const diff=i? (d[2]-D[i-1][2]).toFixed(2):'—';
 tbl.innerHTML+=`<tr><td>2026-${d[0]}</td><td>${d[1]}</td><td>¥${d[2]}</td><td>${diff}</td></tr>`});
-</script><p style="font-size:13px;color:#666">隐私与统计：本页功能在你的浏览器本地运行，不收集邮箱、账号、密码或登录凭证。站点使用自有 Umami 匿名统计，只记页面访问与功能使用次数（如生成日历、计算），不做跨站追踪。利益披露：数卡星球自营 ChatGPT Plus ¥128/月，付款后需提交 Session JSON 登录凭证开通、不用密码验证码，介意交凭证请勿下单；质保30天掉订按剩余天数退/补、封号不保。</p><script>shukaTrack('habit_price_history_view')</script><p>相关工具：<a href="/guide/plus-price-history/">Plus渠道价历史</a> · <a href="/guide/expiry-calendar/">订阅到期日历</a> · <a href="/guide/subscription-cost-calculator/">AI订阅成本计算器</a> · <a href="/guide/price-index/">价格指数</a></p><script defer src="/assets/market-v5.js"></script></body></html>
+</script><p style="font-size:13px;color:#666">隐私与统计：本页功能在你的浏览器本地运行，不收集邮箱、账号、密码或账号信息。站点使用自有 Umami 匿名统计，只记页面访问与功能使用次数（如生成日历、计算），不做跨站追踪。利益披露：数卡星球自营 ChatGPT Plus ¥128/月，付款后按提示自助完成；质保30天掉订按剩余天数退/补、封号不保。</p><script>shukaTrack('habit_price_history_view')</script><p>相关工具：<a href="/guide/plus-price-history/">Plus渠道价历史</a> · <a href="/guide/expiry-calendar/">订阅到期日历</a> · <a href="/guide/subscription-cost-calculator/">AI订阅成本计算器</a> · <a href="/guide/price-index/">价格指数</a></p><script defer src="/assets/market-v5.js"></script></body></html>

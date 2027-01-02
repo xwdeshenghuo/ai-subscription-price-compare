@@ -109,7 +109,7 @@ ERROR_ZH = '''# AI 订阅付款报错/错误码速查（ChatGPT / Claude / Googl
 - Google：[Fix problems with subscriptions](https://support.google.com/googleplay/answer/9818348) · [Manage recurring payments and subscriptions](https://support.google.com/googlepay/answer/7644008)
 
 ---
-利益披露：本仓由数卡星球维护，数卡星球在比价池中有自营条目（__OWN__）。官方渠道能付通时优先官方；实在付不了再比较直充渠道的交付类型与质保口径，不要把账号密码、验证码或 Session 交给任何商家。
+利益披露：本仓由数卡星球维护，数卡星球在比价池中有自营条目（__OWN__）。官方渠道能付通时优先官方；实在付不了再比较直充渠道的交付类型与质保口径，不要把账号密码、验证码或 会话 交给任何商家。
 '''
 
 ERROR_EN = '''# AI Subscription Payment Error Quick Reference (ChatGPT / Claude / Google)

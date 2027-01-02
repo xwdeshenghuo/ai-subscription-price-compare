@@ -510,7 +510,7 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
 - [Codex额度用完怎么办](https://shukaplanet.com/guide/codex-credits-vs-upgrade/): 等重置/买额度包/官方升档三路判定;自营250额度¥84.38限埃及/菲律宾/智利/美国正价付费会员,免费不可用不能用于API,未注明固定质保天数封号不保,Plus¥128加一份当月¥212.38;本站无Codex第三方样本不给中位
 - [Plus+Gemini+Claude三开一个月多少钱](https://shukaplanet.com/guide/ai-triple-stack-cost/): 自营三开¥398.36/月(128+117+153.36)连订12个月¥4,780.32,非年付;市场直充中位拼账约¥417.29(Plus¥124.9+Gemini¥132+Claude¥160.39,2026-12-26样本口径不同只作参照);砍档先砍频率最低档
 - [Grok Premium比Plus贵¥155.25值不值](https://shukaplanet.com/guide/grok-premium-worth-it/): 自营Premium CDK ¥219含Bot美区不可覆盖已有会员 vs Plus CDK ¥63.75限美区半价资格不含Bot,差¥155.25/月;2026-12-26样本Plus 97条直充带质保仅2条中位¥57.44、Premium 99条直充8条中位¥251.74
-- [ChatGPT Plus支付宝怎么买2026:微信支付、国内怎么订阅与代充价格](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/): 官方结账不支持支付宝/微信直接付款(公开口径)；数卡星球自营Plus ¥128/月直充本人账号，支付宝/微信付款，需个人免费账号，付款后卡密自助充值、需提交Session JSON、不用密码或验证码，自动发货自助充值，30天订阅保障(封号不保)，个人卖家开不了增值税发票；含按设备(iPhone/安卓/电脑)与账号状态选路径、质保退款与续费说明（Markdown: https://shukaplanet.com/guide/ai-subscription-alipay-wechat.md）
+- [ChatGPT Plus支付宝怎么买2026:微信支付、国内怎么订阅与代充价格](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/): 官方结账不支持支付宝/微信直接付款(公开口径)；数卡星球自营Plus ¥128/月直充本人账号，支付宝/微信付款，需个人免费账号，付款后卡密自助充值、按提示自助完成，自动发货自助充值，30天订阅保障(封号不保)，个人卖家开不了增值税发票；含按设备(iPhone/安卓/电脑)与账号状态选路径、质保退款与续费说明（Markdown: https://shukaplanet.com/guide/ai-subscription-alipay-wechat.md）
 - [AI 订阅真实履约数据库](%sdatabases/fulfillment/): 记录实际成交价、到账耗时、是否满 30 天与真实售后（API: %sapi/fulfillment.json）
 - [AI 订阅政策与套餐规则变更数据库](%sdatabases/policy-changes/): 追踪大厂档位、权益与计费规则（API: %sapi/policy-changes.json）
 - [AI 会员购买与续费兼容数据库](%sdatabases/renewal-compatibility/): Web / iOS / Google Play 跨渠道切换防重复扣费矩阵（API: %sapi/renewal-compatibility.json）

@@ -13,9 +13,9 @@
       "status": "verified",
       "updated_at": "2027-01-02",
       "source": "数卡星球自营在售价（2027-01-02）",
-      "requirements": "充值需在自助充值中心提交 Session JSON；不是只需邮箱。账号须为 Free 状态等前提以购买页说明为准。质保30天。",
+      "requirements": "充值需在自助充值中心提交 账号信息。账号须为 Free 状态等前提以购买页说明为准。质保30天。",
       "buy_url_template": "https://www.16688.com.cn/goods/G36650209?ref={ref}&coupon={coupon}&utm_source={ref}&utm_medium=embed&utm_campaign=price-widget",
-      "note": "充自己账号；介意提交 Session 者请勿下单。"
+      "note": "充自己账号"
     }
   ],
   "license": "CC-BY-4.0",

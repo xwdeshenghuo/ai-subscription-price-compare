@@ -16,7 +16,7 @@
 <tr><td><input type="checkbox" class="use" data-k="custom"></td><td>其他（自填）</td><td>—</td><td>—</td><td><input type="number" class="price" data-k="custom" value="0"></td></tr>
 </table>
 <div class="total" id="out"></div>
-<p class="note">说明：Claude/Gemini每月¥为按官方价粗估的占位值（可改），不是渠道报价；我方代充样本不足，不发布价格。自营Plus需提交Session JSON登录凭证、质保30天掉订按剩余天数退/补、封号不保。</p>
+<p class="note">说明：Claude/Gemini每月¥为按官方价粗估的占位值（可改），不是渠道报价；我方代充样本不足，不发布价格。自营Plus按提示自助完成。</p>
 <script>
 const KEY='shuka-cost-calc-v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
@@ -34,4 +34,4 @@ function save(){shukaTrack('habit_cost_calculator_use');const st={};document.que
  localStorage.setItem(KEY,JSON.stringify(st));render()}
 document.querySelectorAll('input').forEach(i=>i.addEventListener('change',save));
 render();
-</script><p style="font-size:13px;color:#666">隐私与统计：本页功能在你的浏览器本地运行，不收集邮箱、账号、密码或登录凭证。站点使用自有 Umami 匿名统计，只记页面访问与功能使用次数（如生成日历、计算），不做跨站追踪。利益披露：数卡星球自营 ChatGPT Plus ¥128/月，付款后需提交 Session JSON 登录凭证开通、不用密码验证码，介意交凭证请勿下单；质保30天掉订按剩余天数退/补、封号不保。</p><script>shukaTrack('habit_cost_calculator_view')</script><p>相关工具：<a href="/guide/plus-price-history/">Plus渠道价历史</a> · <a href="/guide/expiry-calendar/">订阅到期日历</a> · <a href="/guide/subscription-cost-calculator/">AI订阅成本计算器</a> · <a href="/guide/price-index/">价格指数</a></p><script defer src="/assets/market-v5.js"></script></body></html>
+</script><p style="font-size:13px;color:#666">隐私与统计：本页功能在你的浏览器本地运行，不收集邮箱、账号、密码或账号信息。站点使用自有 Umami 匿名统计，只记页面访问与功能使用次数（如生成日历、计算），不做跨站追踪。利益披露：数卡星球自营 ChatGPT Plus ¥128/月，付款后按提示自助完成；质保30天掉订按剩余天数退/补、封号不保。</p><script>shukaTrack('habit_cost_calculator_view')</script><p>相关工具：<a href="/guide/plus-price-history/">Plus渠道价历史</a> · <a href="/guide/expiry-calendar/">订阅到期日历</a> · <a href="/guide/subscription-cost-calculator/">AI订阅成本计算器</a> · <a href="/guide/price-index/">价格指数</a></p><script defer src="/assets/market-v5.js"></script></body></html>

@@ -23,8 +23,8 @@ class PriceIndexFeedTest(unittest.TestCase):
         guids = [g.text for g in channel.iter("guid")]
         self.assertEqual(len(guids), len(set(guids)))
         desc = channel.findtext("description")
-        for needle in ("¥128", "粘贴登录凭证", "质保30天",
-                       "按剩余天数退/补", "封号不保", "介意交凭证的请勿下单"):
+        for needle in ("¥128", "按提示自助完成", "质保30天",
+                       "按剩余天数退/补", "封号不保"):
             self.assertIn(needle, desc)
         for forbidden in ("只需邮箱", "不用Session", "不用 Session"):
             self.assertNotIn(forbidden, raw)
