@@ -208,7 +208,7 @@ def render_merchant_page(m, fetched_at, claimed):
        m["mode_total"], m["rank"], esc(fetched_at), esc(page_url), slug, esc(m["shop"]),
        rows, esc(m["shop"]), badge_url, page_url, page_url, badge_url, esc(m["shop"]),
        SITE, slug,
-       "本站自营店，利益关系在此披露；自营报价不置顶、不加分。" if m["own"]
+       "本站自营店，利益关系在此披露；站内比价表自营行置顶并标注，商家徽章排名按公开报价价格计算、不加分。" if m["own"]
        else "本页由公开报价自动生成，未认领前不代表商家背书。",
        "" if m["own"] else claim_block(m))
     desc = "%s ChatGPT Plus 公开报价 ¥%g（%s），数卡星球比价收录第%d/%d，商家可免费认领贴实时价格徽章。" % (
@@ -236,7 +236,7 @@ def render_index(merchants, fetched_at, claimed):
 <li><strong>免费、不收费</strong>；<strong>认领不加分</strong>，排名只按公开报价价格（同交付模式内），不承诺排名与曝光。</li>
 <li>徽章数字由本站生成、商家改不了；买家点徽章回到你的商家页核对报价与刷新时间。</li>
 <li>报价错了走<a href="/submit/">纠错通道</a>附公开证据，我们核对后修正采集口径。</li>
-<li>本站同时经营自营店（目录中标注「自营」），自营报价不置顶、不加分，与其他商家同一口径。</li>
+<li>本站同时经营自营店（目录中标注「自营」）；站内比价表自营行置顶并标注，商家徽章排名按公开报价价格计算、不加分。</li>
 </ul></div>
 <h2>免费 feed 自检（不用认领也能用）</h2>
 <p>把你的报价 feed（JSON 或 CSV）粘贴到<a href="/merchant/feed-check/">feed 自检页</a>，立刻得到逐行 errors/warnings：

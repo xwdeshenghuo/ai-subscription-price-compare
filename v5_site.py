@@ -270,13 +270,13 @@ def comp(m,all_products=True):
     rows=[]
     own=next((p for p in m['own'] if p['id']==PLUS),None)
     visible=0
-    # Own and third-party quotes share one rule: pure price order, no pinning.
-    # The own row is only flagged; position stays the price-order index.
-    for position,q in sorted(enumerate(m['quotes']),key=lambda item:item[1]['price']):
-        visible+=int(q['direct'])
-        hidden='' if q['direct'] and visible<=8 else ' hidden' 
+    # Evan 2027-01-02: own row pinned first, labelled 本站自营·置顶;
+    # third-party quotes keep honest price order, no paid ranking.
+    for position,q in sorted(enumerate(m['quotes']),key=lambda item:(not item[1]['own'],item[1]['price'])):
+        visible+=int(q['direct'] and not q['own'])
+        hidden='' if q['own'] or (q['direct'] and visible<=8) else ' hidden' 
         label=seller_name(q['shop'])
-        extra='<span class="own-flag">本站自营</span>' if q['own'] else ''
+        extra='<span class="own-flag">本站自营·置顶</span>' if q['own'] else ''
         # A more recent shop check can supplement the live table, never past days.
         if (q['own'] and own and q['platform']=='16688' and q['price']==own['price']
             and own['collected_at'] >= m['asof'][:10] and own['url']==q['url']):
@@ -328,7 +328,7 @@ def comp(m,all_products=True):
         <select aria-label="交付类型" class="delivery"><option value="all">全部交付方式</option>{types}</select>
         <select aria-label="排序" class="sorting"><option value="asc">价格从低到高</option><option value="desc">价格从高到低</option></select>
       </div>
-      <div class="context-note">{icon('Info')}<span>充值到本人账号，商家明确写有质保。报价为 {m['asof'][:10]} 采集的商家标注，第三方售后承诺未经本站逐项核验。<a href="/api/source-health.json">查看数据源状态</a></span></div>
+      <div class="context-note">{icon('Info')}<span>本站自营行置顶并标注「本站自营·置顶」，其余第三方报价按真实价格排序，无第三方付费排名。充值到本人账号，商家明确写有质保。报价为 {m['asof'][:10]} 采集的商家标注，第三方售后承诺未经本站逐项核验。<a href="/api/source-health.json">查看数据源状态</a></span></div>
       <table class="quotes"><thead><tr><th>商家 / 库存</th><th>报价（元）</th><th>交付方式</th><th>标注质保</th><th>数据来源</th><th>来源状态</th><th>操作</th></tr></thead>
       <tbody id="qBody">{''.join(rows)}</tbody></table>
       <div class="empty state" hidden>没有符合条件的报价。<button class="text-link" data-reset>清除筛选</button></div>
@@ -825,12 +825,20 @@ def product(m,p):
             cm_d=cat_market['direct']
             cm_ds=cat_market['direct_by_shop']
             cm_f=cat_market['finished']
+            _qs=list({(x.get('url'),x.get('title'),x.get('price')):x for x in cat_market.get('top_quotes',[])[:8]+[x for x in cat_market.get('top_quotes',[]) if x.get('own') or x.get('source')=='shop_listing']}.values())
+            if (listed or pro100_own) and not any(x.get('own') for x in _qs):
+                # Own product exists but is absent from collected quotes: inject its
+                # row so the pin rule holds on every category comparison table.
+                _qs.append({'shop':'数卡星球(16688店)','price':612 if pro100_own else p['price'],
+                            'delivery':'本人账号直充','warranty':p['warranty'] if listed else '30天',
+                            'url':listed_link(p) if listed else 'https://www.16688.com.cn/goods/G33889672',
+                            'own':True,'source':'own','platform':'16688','title':p['name']})
             cm_rows=''.join(
-                f'<tr><td>' + (f'<a href="{esc(q.get("url") or "#")}" target="_blank" rel="nofollow sponsored noopener">{esc(seller_name(q["shop"]))}</a>' + (' <b>自营</b>' if q.get('own') else '') if q.get('own') or q.get('source')=='shop_listing' else esc(seller_name(q["shop"])))
+                f'<tr><td>' + (f'<a href="{esc(q.get("url") or "#")}" target="_blank" rel="nofollow sponsored noopener">{esc(seller_name(q["shop"]))}</a>' + (' <b>本站自营·置顶</b>' if q.get('own') else '') if q.get('own') or q.get('source')=='shop_listing' else esc(seller_name(q["shop"])))
                 + f'</td><td class="quote-price">{money(q["price"])}</td>'
                 f'<td>{esc(q["delivery"])}</td><td>{esc(q["warranty"])}</td>'
                 f'<td>{"自营清单" if q.get("own") else "店铺清单" if q.get("source")=="shop_listing" else {"cardnav":"CardNav","priceai":"PriceAI","independent":"独立站"}.get(q.get("source"),"来源未明")} / {esc(q.get("platform") or "未注明")}</td></tr>'
-                for q in sorted(list({(x.get('url'),x.get('title'),x.get('price')):x for x in cat_market.get('top_quotes',[])[:8]+[x for x in cat_market.get('top_quotes',[]) if x.get('own') or x.get('source')=='shop_listing']}.values()),key=lambda x:x['price'])
+                for q in sorted(_qs,key=lambda x:(not x.get('own'),x['price']))
             )
             direct_txt=(f'中位价 {money(cm_d["median"])}（{cm_d["count"]} 条 / {cm_ds["shops"]} 家独立商家，去重中位 {money(cm_ds["median"])}，区间 {money(cm_d["min"])}–{money(cm_d["max"])}）'
                         if cm_d.get('count') else '本期暂无明确标注质保的本人号直充样本')
@@ -839,7 +847,7 @@ def product(m,p):
             body+=f'''<section class="block" id="market-snapshot">
               <div class="sec-head"><h2>公开市场报价快照（{cm_day}）</h2><span>{esc("历史参考 · 已过期" if cat_market.get("freshness") != "recent" else cat_market.get("source", "公开来源"))} · {cat_market["count"]} 条严选 / {cat_market["shops"]} 家店铺</span>{btn("查看完整报价报告",f"/reports/{pid}-price-report/",i="ChevronRight")}</div>
               <div class="paper grid-box">
-              <div class="context-note">{icon('Info')}<span>{name} 公开样本统计（{cm_day}）：本人账号直充带质保 {direct_txt}；成品账号 {fin_txt}。第三方售后承诺未经本站逐项核验，实际以下单页为准。</span></div>
+              <div class="context-note">{icon('Info')}<span>本站自营行置顶并标注，其余第三方报价按真实价格排序，无第三方付费排名。{name} 公开样本统计（{cm_day}）：本人账号直充带质保 {direct_txt}；成品账号 {fin_txt}。第三方售后承诺未经本站逐项核验，实际以下单页为准。</span></div>
               <table class="quotes"><thead><tr><th>商家</th><th>报价（元）</th><th>交付方式</th><th>标注质保</th><th>数据来源</th></tr></thead>
               <tbody>{cm_rows}</tbody></table>
               </div></section>'''

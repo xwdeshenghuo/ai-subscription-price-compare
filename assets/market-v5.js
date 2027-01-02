@@ -133,15 +133,17 @@
     const limit=()=>mode==='direct'?rows.length:12;
     let mode='direct', page=0;
     const notes={
-      direct:'充值到本人账号，商家明确写有质保。第三方售后承诺未经本站核验。',
+      direct:'本站自营行置顶并标注，其余第三方报价按真实价格排序，无第三方付费排名。充值到本人账号，商家明确写有质保。第三方售后承诺未经本站核验。',
       bare:'成品号需要换号，仅保首次登录的商品可能不保后续掉订。本组也含共享、资格受限或规格不明的报价。',
-      all:'所有交付类型按价格排序，低价可能需要换号或满足特定条件。'
+      all:'本站自营行置顶并标注，其余第三方报价按真实价格排序；低价可能需要换号或满足特定条件。'
     };
     function draw(){
-      const show=rows.filter(r=>(mode==='all'||mode===r.dataset.mode)&&(!stock.checked||r.dataset.stock==='1')&&(type.value==='all'||type.value===r.dataset.kind));
-      const ordered=sort.value==='asc'?rows.slice():rows.slice().reverse();
+      const pin=arr=>[...arr.filter(r=>r.classList.contains('is-own')),...arr.filter(r=>!r.classList.contains('is-own'))];
+      let show=rows.filter(r=>(mode==='all'||mode===r.dataset.mode)&&(!stock.checked||r.dataset.stock==='1')&&(type.value==='all'||type.value===r.dataset.kind));
       if(sort.value==='desc')show.reverse();
-      // Pure price order in both directions; the own row is flagged, never pinned.
+      show=pin(show);
+      const ordered=pin(sort.value==='asc'?rows.slice():rows.slice().reverse());
+      // Own row pinned first and labelled; third-party rows keep price order.
       const size=limit();
       const part=new Set(show.slice(page*size,(page+1)*size));
       for(const r of ordered)r.hidden=!part.has(r);

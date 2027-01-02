@@ -230,7 +230,7 @@ def main():
     own_line = "；".join(f"{o['shop']} {fmt(o['price'])}、{o['delivery']}、质保{o['warranty']}（商家标注）" for o in summary["own_listing"]) or "本次数据未包含自营条目"
     head = f"> 数据更新：{fetched}（Asia/Shanghai）· 样本 {len(items)} 条在售报价（站内展示口径，原始采集 {len(raw_items)} 条）· 来源：[shukaplanet.com/api/prices.json]({API}) · 价格与质保为商家标注，以下单页为准。\n"
     disc = (f"\n---\n利益披露：本仓由数卡星球维护，数卡星球在比价池中有自营条目（{own_line}），"
-            "排序按价格、不置顶自营。数据汇总以 CC BY 4.0 授权，引用请注明出处与更新时间。\n")
+            "自营行置顶并标注、其余第三方报价按价格排序。数据汇总以 CC BY 4.0 授权，引用请注明出处与更新时间。\n")
 
     tier_rows = "\n".join(
         f"| {k} | {v['count']} | {fmt(v['min'])} | {fmt(v['median'])} |" for k, v in tiers.items())

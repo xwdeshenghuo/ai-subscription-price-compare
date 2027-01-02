@@ -35,12 +35,17 @@ class PublicPages(unittest.TestCase):
                         # The priced purchase CTA exists only after passing the public safety gate.
                         if not buyable(p):
                             self.assertNotIn('16688 自营购买',text)
+                elif p['id']=='chatgpt-pro-100':
+                    # Own Pro100 ¥612 listing exists although the catalog price is unset.
+                    self.assertIn('https://www.16688.com.cn/goods/G33889672',text)
+                    self.assertIn('<span>自营售价</span><strong>¥612</strong>',text)
                 else:
                     # Nothing in the page body points at a shop listing; the footer is site-wide.
                     self.assertNotIn('/goods/',text.split('<main',1)[1].split('</main>',1)[0])
                     self.assertNotIn('自营售价',text)
-                self.assertEqual(product.get('offers',{}).get('price'),p['price'])
-                self.assertNotIn('availability',product.get('offers',{}))
+                self.assertEqual(product.get('offers',{}).get('price'),612 if p['id']=='chatgpt-pro-100' and p['price'] is None else p['price'])
+                if p['id']!='chatgpt-pro-100':
+                    self.assertNotIn('availability',product.get('offers',{}))
                 if not p['authorized']:
                     self.assertNotIn('前往自营店',text)
                 self.assertIn(p['official_url'],text)
@@ -99,7 +104,7 @@ class PublicPages(unittest.TestCase):
         self.assertNotIn('购买',store_link(dict(available,payment_methods=[])))
 
     def test_own_routes(self):
-        """Own keeps its flag and independent entry, but ranks by price like everyone else."""
+        """Own row pinned first with label (Evan 2027-01-02); third parties keep price order."""
         plus=next(x for x in self.m['own'] if x['id']=='chatgpt-plus')
         for u in ('/','/products/chatgpt-plus/'):
             text=doc(u)
@@ -115,16 +120,16 @@ class PublicPages(unittest.TestCase):
             body=text.split('id="qBody"',1)[1].split('</tbody>',1)[0]
             rows=re.findall(r'<tr([^>]*)data-price="([0-9.]+)"',body)
             prices=[float(price) for _,price in rows]
-            self.assertEqual(prices,sorted(prices))
             own_rows=[i for i,(attrs,_) in enumerate(rows) if 'is-own' in attrs]
             self.assertEqual(len(own_rows),int(plus['stock_state']!='out'))
-            if not own_rows: continue
+            if not own_rows:
+                self.assertEqual(prices,sorted(prices)); continue
             own_at=own_rows[0]
-            # Position is decided by price alone: every cheaper quote ranks above it.
-            self.assertTrue(all(price<=prices[own_at] for price in prices[:own_at]))
-            self.assertTrue(all(price>=prices[own_at] for price in prices[own_at+1:]))
+            # Own pinned first; remaining third-party quotes stay in price order.
+            self.assertEqual(own_at,0)
+            self.assertEqual(prices[1:],sorted(prices[1:]))
             own_row=body.split('<tr')[1:][own_at].split('</tr>',1)[0]
-            self.assertIn('本站自营',own_row)
+            self.assertIn('本站自营·置顶',own_row)
             self.assertIn('&quot;offer&quot;:'+str(buyable(plus)).lower(),own_row)
         # Only the own shop sees this site as the referrer; other external links stay unlisted.
         official=next(x for x in self.m['products'] if x['id']=='chatgpt-plus')['official_url']
