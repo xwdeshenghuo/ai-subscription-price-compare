@@ -741,10 +741,13 @@ def product(m,p):
     else:
         steps='在官方页面核对套餐权限、计费周期和续费设置，付款后请保留订单凭据。'
         faq=[('有自营商品吗？','目前没有这款商品的自营报价，可通过官方渠道查看可选套餐。')]
+    pro100_own = pid=='chatgpt-pro-100'
+    if pro100_own:
+        faq=[('有自营商品吗？','有。数卡星球自营 Pro100 ¥612/月，充自己账号、自动发货，购买链接见本页自营购买按钮；价格与库存以商品页为准。')]
     if plus:
         faq.append(('为什么有些报价更低？','成品号交付另一个账号，共享账号由多人使用，部分低价商品只保首次登录。请按账号归属和售后范围比较。'))
     risk=p['requirement'] if listed else REFERENCES.get(pid,steps)
-    summary='个人额度包' if p['delivery']=='额度包' else ('月度订阅 · '+p['delivery'] if listed else '套餐与价格参考')
+    summary='个人额度包' if p['delivery']=='额度包' else ('月度订阅 · '+p['delivery'] if listed else '月度订阅 · 自营直充' if pro100_own else '套餐与价格参考')
     if pid=='claude-max': summary='月度订阅 · 20x'
     direct=store_link(p,with_price=True)
     official=btn('官方渠道',p['official_url'],'btn' if direct and not p['credentials_required'] else 'btn primary','ArrowUpRight','official_click',pid,'official')
@@ -760,10 +763,12 @@ def product(m,p):
         _dedup2=(f" · 去重中位 {money(_ds2['median'])}（{_ds2['shops']} 店）"
                  if _ds2.get('shops') and _ds2.get('median') is not None else '')
         price_cells+=f'''<div><span>直充带质保中位价</span><strong>{money(m['summary']['median'])}</strong><small>{m['summary']['count']} 条同类报价{_dedup2}</small></div>'''
+    if pro100_own:
+        price_cells='<div class="our-value"><span>自营售价</span><strong>¥612</strong><small>每月</small></div>'+price_cells
     usd=p['official_price']
     hint='美元 / 月 · 美区' if pid=='youtube-premium' else '美元 / 月'
     price_cells+=f'''<div><span>官方参考价</span><strong>{'$'+number(usd) if usd is not None else '按档位'}</strong><small>{hint if usd is not None else '见官方定价页'}</small></div>'''
-    note=f'自营核价 {p["collected_at"]}' if listed else '官方价格以当地结算页为准'
+    note=f'自营核价 {p["collected_at"]}' if listed else ('数卡星球自营 Pro100 ¥612/月，充自己账号、自动发货；官方价格以当地结算页为准' if pro100_own else '官方价格以当地结算页为准')
     if plus: note+=' · 行情 '+m['asof'][5:16].replace('T',' ')
     protection='售后保障' if p['warranty']!='未注明' else '服务范围'
     tip=esc(p['terms']) if listed else esc(risk)
@@ -777,7 +782,9 @@ def product(m,p):
     caution='<small>商品说明涉及账号密码，请勿分享登录凭据</small>' if p['credentials_required'] else ''
     if listed and not buyable(p):
         actions='<p class="offer-status" role="status">'+esc(own_status_note(p))+'</p>'+actions
-    if not listed:
+    if pro100_own:
+        actions=btn('自营购买 ¥612','https://www.16688.com.cn/goods/G33889672','btn primary','ArrowUpRight','own_product_click',pid,'16688')+official+btn('自营商城','/own/','btn','ChevronRight','own_product_view','','own')
+    elif not listed:
         actions+=btn('自营商城','/own/','btn','ChevronRight','own_product_view','','own')
     points=selling_points(p)
     eligibility=''
@@ -802,8 +809,8 @@ def product(m,p):
     {delivery_brief(p) if plus and listed else ''}<div class="cta">{caution}{actions}</div>
     <div class="tip">{icon("ShieldCheck")}<div><b>{protection if listed else '套餐选择'}</b><p>{tip}</p>{limits}</div></div>
     </section>
-    <aside class="paper purchase"><div class="spread"><h2>{'适用条件' if listed else '官方订阅'}</h2>{service if listed else ''}</div>
-    <p>{esc(risk) if listed else '暂无自营报价。请在官方页面确认当前套餐、账号资格和付款方式。'}{conflict(p)}</p>
+    <aside class="paper purchase"><div class="spread"><h2>{'适用条件' if listed else '自营购买' if pro100_own else '官方订阅'}</h2>{service if listed else ''}</div>
+    <p>{esc(risk) if listed else '数卡星球自营 Pro100 ¥612/月，充自己账号、自动发货。下单前确认账号状态与套餐档位，价格与库存以商品页为准。' if pro100_own else '暂无自营报价。请在官方页面确认当前套餐、账号资格和付款方式。'}{conflict(p)}</p>
     {detail}</aside>
     </div>'''
 
@@ -860,7 +867,7 @@ def product(m,p):
         ]})
     warranty_label=p['warranty'] if p['warranty'].endswith('保障') else p['warranty']+'保障'
     desc=(f"数卡星球自营 {p['name']} {money(p['price'])}/{p['period']}（{p['collected_at'][:10]} 核价，{warranty_label}）。"
-          if listed else '')+steps+' '+risk
+          if listed else '数卡星球自营 ChatGPT Pro 100 ¥612/月，充自己账号、自动发货。' if pro100_own else '')+steps+' '+risk
     title=(p['name']+'直充多少钱？多商家价格、质保与退款条件对比' if p['name']=='ChatGPT Plus' else p['name']+' 价格与购买条件')
     return shell(route,title,desc,body,'/#quotes',[('/products/','订阅比价')],p['name'],schemas)
 

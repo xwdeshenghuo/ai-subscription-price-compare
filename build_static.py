@@ -863,14 +863,23 @@ def regen_matched_panel():
                   '<script type="application/ld+json" id="matched-panel-dataset">'
                   + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "</script>",
                   page, flags=re.S)
-    page = re.sub(r'(<meta name="description" content="ChatGPT Plus代充最近涨了吗？)'
-                  r'[^"]*(">)',
-                  r"\g<1>%s至%s日%d个采集日同商品配对：%d次相邻观测%.1f%%未变价，"
-                  r"全样本中位数%d-%d元的跳动主要是样本构成变化。口径、样本、局限全披露，"
-                  r"可下载CSV/JSON。\g<2>"
-                  % (first, last[8:], len(days), totals["matched"],
-                     totals["unchanged_share_pct"], round(min(medians)), round(max(medians))),
-                  page)
+    _desc = ("ChatGPT Plus代充最近涨了吗？%s至%s共%d个采集日同商品配对：%d次相邻观测%.1f%%未变价，"
+             "全样本中位数%d-%d元的跳动主要是样本构成变化。口径、样本、局限全披露，"
+             "可下载CSV/JSON。"
+             % (first, last, len(days), totals["matched"],
+                totals["unchanged_share_pct"], round(min(medians)), round(max(medians))))
+    page = re.sub(r'(<meta name="description" content=")[^"]*(">)',
+                  r"\g<1>" + _desc + r"\g<2>", page)
+    page = re.sub(r'(<meta property="og:description" content=")[^"]*(">)',
+                  r"\g<1>" + _desc + r"\g<2>", page)
+    page = re.sub(r'(<meta name="twitter:description" content=")[^"]*(">)',
+                  r"\g<1>" + _desc + r"\g<2>", page)
+    _title = "中国AI订阅价格指数：ChatGPT Plus代充价格走势 · 数卡星球"
+    page = re.sub(r"<title>[^<]*</title>", "<title>" + _title + "</title>", page)
+    page = re.sub(r'(<meta property="og:title" content=")[^"]*(">)',
+                  r"\g<1>" + _title + r"\g<2>", page)
+    page = re.sub(r'(<meta name="twitter:title" content=")[^"]*(">)',
+                  r"\g<1>" + _title + r"\g<2>", page)
     with open(page_path, "w", encoding="utf-8") as f:
         f.write(page)
     print("配对面板刷新: %d 采集日 %d 配对 %.1f%% 未变,指数页数字已同步"
