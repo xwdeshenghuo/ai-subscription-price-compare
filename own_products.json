@@ -27,8 +27,8 @@
     "支付宝"
    ],
    "payment_checked_at": "2027-01-02T04:59:18+08:00",
-   "stock_check_failed": false,
-   "payment_check_failed": false,
+   "stock_check_failed": true,
+   "payment_check_failed": true,
    "public_purchase_ready": false
   },
   {
@@ -37,7 +37,7 @@
    "price": 117.0,
    "stock": null,
    "url": "https://www.16688.com.cn/goods/G83576458",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "requirement": "需使用当前没有订阅的 Google 账号。",
    "fulfillment": "自动发货 · iOS 渠道",
    "warranty_label": "30天",
@@ -47,14 +47,11 @@
    "delivery_label": "本人账号直充",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_checked_at": "2027-01-01T23:32:49+08:00",
-   "payment_methods": [
-    "支付宝",
-    "微信支付"
-   ],
-   "payment_checked_at": "2027-01-01T23:32:49+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "stock_checked_at": "2027-01-02T08:52:30+08:00",
+   "payment_methods": [],
+   "payment_checked_at": "2027-01-02T08:52:30+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
@@ -141,8 +138,8 @@
     "支付宝"
    ],
    "payment_checked_at": "2027-01-02T05:00:13+08:00",
-   "stock_check_failed": false,
-   "payment_check_failed": false,
+   "stock_check_failed": true,
+   "payment_check_failed": true,
    "public_purchase_ready": false
   },
   {
@@ -170,8 +167,8 @@
     "支付宝"
    ],
    "payment_checked_at": "2027-01-02T05:00:25+08:00",
-   "stock_check_failed": false,
-   "payment_check_failed": false,
+   "stock_check_failed": true,
+   "payment_check_failed": true,
    "public_purchase_ready": false
   },
   {
@@ -202,8 +199,8 @@
     "支付宝"
    ],
    "payment_checked_at": "2027-01-02T05:00:31+08:00",
-   "stock_check_failed": false,
-   "payment_check_failed": false,
+   "stock_check_failed": true,
+   "payment_check_failed": true,
    "public_purchase_ready": false
   },
   {
@@ -231,8 +228,8 @@
     "支付宝"
    ],
    "payment_checked_at": "2027-01-02T05:00:38+08:00",
-   "stock_check_failed": false,
-   "payment_check_failed": false,
+   "stock_check_failed": true,
+   "payment_check_failed": true,
    "public_purchase_ready": false
   }
  ],
