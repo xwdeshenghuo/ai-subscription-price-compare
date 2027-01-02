@@ -8,8 +8,32 @@
       "title": "ChatGPT Plus 月付直充 本人账号 30天订阅保障",
       "price": 128,
       "status": "in_stock",
-      "stock": 29,
+      "stock": 28,
       "url": "https://16688.store/goods/G36650209"
+    },
+    {
+      "id": "claude-pro",
+      "title": "Claude Pro 官方充值 CDK",
+      "price": 153.36,
+      "status": "in_stock",
+      "stock": 284,
+      "url": "https://16688.store/goods/G78356231"
+    },
+    {
+      "id": "gemini-pro",
+      "title": "Gemini Google AI Pro 官方充值 CDK",
+      "price": 117,
+      "status": "in_stock",
+      "stock": 152,
+      "url": "https://16688.store/goods/G83576458"
+    },
+    {
+      "id": "grok-premium",
+      "title": "Grok Premium CDK",
+      "price": 219,
+      "status": "in_stock",
+      "stock": 125,
+      "url": "https://16688.store/goods/G44681835"
     }
   ]
 }
