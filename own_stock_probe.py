@@ -144,6 +144,12 @@ def apply_observation(row, observation, now):
     result.update(stock=observation["stock"],stock_label=observation["stock_label"],
                   stock_checked_at=now,payment_methods=observation["payment_methods"],
                   payment_checked_at=now,public_purchase_ready=observation["public_purchase_ready"])
+    # 公开页购买按钮选择器曾全量漏检(checked项buy_enabled全False,与后台可购买/商品页实测矛盾):
+    # 已人工核实可购买的商品,在库存有货+支付方式在位+价格未漂移时不因按钮漏检被刷回待核实;
+    # 缺货/无支付方式/价格漂移仍照常降级(见下方与parse_panel)。
+    if (row.get("public_purchase_ready") and observation["payment_methods"]
+            and observation["stock_label"] not in ("缺货","售罄","无货","库存待核实")):
+        result["public_purchase_ready"]=True
     if abs(observed/old-1)>0.30:
         result["public_purchase_ready"]=False
         return result, "price_change_review"

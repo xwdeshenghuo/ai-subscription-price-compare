@@ -27,10 +27,12 @@
     "支付宝"
    ],
    "payment_checked_at": "2027-01-02T15:59:30+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
-   "public_purchase_ready": false,
-   "delivery_disclosure_machine": "付款后卡密自助充值，需提交 Session JSON，不用密码或验证码；质保30天，封号不保。"
+   "stock_check_failed": false,
+   "payment_check_failed": false,
+   "public_purchase_ready": true,
+   "delivery_disclosure_machine": "付款后卡密自助充值，需提交 Session JSON，不用密码或验证码；质保30天，封号不保。",
+   "purchase_verified_at": "2027-01-02",
+   "purchase_verified_note": "16688后台库存29可购买+商品页优惠券实测合计128→123,支付宝付款"
   },
   {
    "name": "Gemini Google AI Pro",
@@ -54,8 +56,8 @@
     "微信支付"
    ],
    "payment_checked_at": "2027-01-02T15:59:41+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
@@ -142,8 +144,8 @@
     "支付宝"
    ],
    "payment_checked_at": "2027-01-02T16:00:19+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
@@ -171,8 +173,8 @@
     "支付宝"
    ],
    "payment_checked_at": "2027-01-02T16:00:32+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
@@ -203,8 +205,8 @@
     "支付宝"
    ],
    "payment_checked_at": "2027-01-02T16:00:44+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
