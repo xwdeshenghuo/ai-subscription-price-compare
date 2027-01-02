@@ -1,10 +1,10 @@
 /* 数卡星球价格对比嵌入组件 v1.0.0（2026-12-31 上线）
- * 一行引入（把 your-site 换成你的专属 ref，YOUR5 换成专属券码）：
+ * 一行引入（把 your-site 换成你的站点标识 ref）：
  * <div id="shuka-price-widget"></div>
- * <script src="https://shukaplanet.com/embed/embed.js" data-ref="your-site" data-coupon="YOUR5" data-target="#shuka-price-widget" defer></script>
+ * <script src="https://shukaplanet.com/embed/embed.js" data-ref="your-site" data-target="#shuka-price-widget" defer></script>
  * 数据获取：先 fetch prices.json（本站已配 CORS Access-Control-Allow-Origin: *），
  * 失败时自动改用 script 引入 prices.js 兜底，跨站可用。
- * 说明：购买链接含合作归因参数，须披露分佣；ChatGPT Plus 充值按提示自助完成。
+ * 说明：购买链接含来源归因参数，组件内披露数据来源与自营关系；ChatGPT Plus 充值按提示自助完成。
  */
 (function (global) {
   "use strict";
@@ -34,14 +34,14 @@
     return '<div class="shuka-widget" style="font-family:system-ui,sans-serif;max-width:760px;border:1px solid #ddd;border-radius:12px;padding:16px">' +
       "<h3 style=\"margin:0 0 8px\">AI 订阅价格对比（数卡星球提供数据）</h3>" +
       '<p style="margin:0 0 8px;color:#555">数据更新时间：' + esc(data.updated_at || "未知") +
-      (coupon ? "｜专属券码：" + esc(coupon) + "（下单时填写，以购买页可用规则为准）" : "") + "</p>" +
+      "" + "</p>" +
       '<table style="width:100%;border-collapse:collapse" border="1" cellpadding="8" cellspacing="0">' +
       "<thead><tr><th>产品</th><th>套餐</th><th>价格</th><th>充值要求</th><th>购买</th></tr></thead><tbody>" +
       rows + "</tbody></table>" +
       '<p style="color:#555;margin:10px 0 4px">充自己账号，拍下后按提示自助完成，约1分钟到账；质保30天。</p>' +
       '<p style="color:#666;font-size:13px;margin:4px 0">' + esc(data.disclaimer || "") + "</p>" +
       '<p style="color:#666;font-size:13px;margin:4px 0">披露：购买链接含合作归因参数（ref=' + esc(ref) +
-      "），本站可能获得分佣，不影响你的购买价格（券码优惠以购买页为准）。</p></div>";
+      "），价格与购买页一致，下单前以购买页实时价格为准。</p></div>";
   }
   function loadViaScript(jsUrl) {
     return new Promise(function (resolve, reject) {

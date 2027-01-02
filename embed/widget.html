@@ -2,10 +2,10 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>价格对比嵌入组件（站长版） · 数卡星球</title>
-<meta name="description" content="一行 script 把数卡星球 AI 订阅价格表嵌入你的页面：数据带更新时间、分佣披露，零维护。">
+<meta name="description" content="一行 script 把数卡星球 AI 订阅价格表嵌入你的页面：数据带更新时间与来源标注，零维护。">
 <link rel="canonical" href="https://shukaplanet.com/embed/widget.html"><link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
 <meta property="og:site_name" content="数卡星球"><meta property="og:title" content="价格对比嵌入组件（站长版） · 数卡星球">
-<meta property="og:description" content="一行 script 把数卡星球 AI 订阅价格表嵌入你的页面：数据带更新时间、分佣披露，零维护。"><meta property="og:type" content="website"><meta property="og:url" content="https://shukaplanet.com/embed/widget.html">
+<meta property="og:description" content="一行 script 把数卡星球 AI 订阅价格表嵌入你的页面：数据带更新时间与来源标注，零维护。"><meta property="og:type" content="website"><meta property="og:url" content="https://shukaplanet.com/embed/widget.html">
 <meta property="og:image" content="https://shukaplanet.com/assets/og-card.png">
 <style>body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#17202a;line-height:1.75}
 .wrap{max-width:820px;margin:0 auto;padding:24px 18px 56px}h1{font-size:26px;margin:8px 0}h2{font-size:19px;margin:30px 0 8px}
@@ -31,11 +31,11 @@ label{display:block;margin:14px 0 6px;font-weight:600}input,select{width:100%;pa
 <div id="shuka-price-widget"></div>
 <h2>一行引入</h2>
 <pre>&lt;div id="shuka-price-widget"&gt;&lt;/div&gt;
-&lt;script src="https://shukaplanet.com/embed/embed.js" data-ref="your-site" data-coupon="YOUR5" data-target="#shuka-price-widget" defer&gt;&lt;/script&gt;</pre>
-<p>把 <code>your-site</code> 换成你的专属 ref、<code>YOUR5</code> 换成专属券码（合作确认时发放，一站一 ref）。数据接口：<a href="/embed/prices.json">prices.json</a>（已配跨站 CORS；fetch 失败时组件自动改用 script 引入 prices.js 兜底）。</p>
+&lt;script src="https://shukaplanet.com/embed/embed.js" data-ref="your-site" data-target="#shuka-price-widget" defer&gt;&lt;/script&gt;</pre>
+<p>把 <code>your-site</code> 换成你的站点标识 ref（一站一 ref，用于统计来源）。数据接口：<a href="/embed/prices.json">prices.json</a>（已配跨站 CORS；fetch 失败时组件自动改用 script 引入 prices.js 兜底）。</p>
 <h2>披露与规则</h2>
 <ul>
-<li>购买链接含合作归因参数，嵌入页可能获得分佣，组件内已写明披露，链接带 sponsored 标记。</li>
+<li>购买链接含来源归因参数，组件内已写明数据来源与自营披露，链接带 sponsored 标记；不买排名，自营行不置顶。</li>
 <li>价格带更新时间与免责声明，下单前以购买页实时价格为准；本站不宣称全网最低价。</li>
 <li>站长不得改动披露文案与价格数字；可调容器宽度与位置。</li>
 <li>组件不收集、不传递任何登录凭据。随时撤下 script 即终止。</li>
