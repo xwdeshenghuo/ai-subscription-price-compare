@@ -408,7 +408,7 @@ def page_youtube_cheap(m, f, date_str):
 
 def page_payment_failed(m, f, date_str):
     path = "guide/chatgpt-payment-failed/"
-    title = "ChatGPT付款失败怎么办2026:Your card has been declined/Payment Was Not Approved排障"
+    title = "ChatGPT付款失败、银行卡被拒怎么办2027：报错原文对照排障"
     plus, go = f["plus"], f["go"]
     answer = ("先看报错原文再动手,别连着重试:Your card has been declined多为发卡行风控或不支持境外线上支付,Payment Was Not Approved多为支付地区与账号地区不符或银行拦截,无法完成验证多为银行3D验证未通过或风控拦截,续费失败多为卡过期、余额不足或银行拦截自动扣款。"
               "官方路径优先:换支持境外支付的卡、联系发卡行放行、核对账单地址后重试。"
@@ -462,7 +462,7 @@ def page_payment_failed(m, f, date_str):
 
 def page_alipay_wechat(m, f, date_str):
     path = "guide/ai-subscription-alipay-wechat/"
-    title = "ChatGPT Plus支付宝怎么买2026:微信支付、国内怎么订阅与代充价格"
+    title = "ChatGPT支付宝/微信充值2027：官方能付吗、国内开通路径与价格"
     plus, go, gemini, claude = f["plus"], f["go"], f["gemini"], f["claude"]
     youtube, grok, checked = f["youtube"], f["grok"], f["checked"]
     answer = (f"ChatGPT官方结账不支持支付宝/微信直接付款(以官网结账页为准);支持支付宝/微信的现实路径是国内渠道代充。"

@@ -87,16 +87,21 @@ def article(m,url,title,desc,markup,day,kind='指南',footer='',active='/guide/'
        <p class="standfirst">{esc(desc)}</p>{strip}
        <div class="prose tool">{markup}</div></article>{asides}</div>{footer}'''
     schema=[{'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in faq]}] if faq else []
+    if url=='/support/':
+        schema.append({'@type':'Organization','name':'数卡星球','url':DOMAIN+'/','email':'shukaplanet@muse.ai','contactPoint':{'@type':'ContactPoint','contactType':'customer support','email':'shukaplanet@muse.ai','url':DOMAIN+'/support/','hoursAvailable':'12:00-22:00'}})
     if not tool and url!='/support/':
         schema.append({'@type':'Article','headline':title,'description':desc,
            'mainEntityOfPage':DOMAIN+url,'dateModified':day,'author':{'@type':'Organization','name':'数卡星球','url':DOMAIN+'/support/'}})
     return shell(url,title,desc,main,active,parent_list,graph=schema,extra=extra,lang='en' if english else 'zh-CN')
 
 def support(m):
-    return article(m,'/support/','售后与信任中心','先确认订单来自哪一家店。自营订单按原订单规则核查，第三方订单请直接联系对应商家。',f'''
+    return article(m,'/support/','数卡星球客服与联系方式','数卡星球客服与联系方式：品牌邮箱 shukaplanet@muse.ai，官网 shukaplanet.com，16688 店铺 https://www.16688.com.cn/shop/S833876，店铺客服 12:00–22:00，自动发货 24 小时。先确认订单来自哪一家店，自营订单按原订单规则核查。',f'''<h2 id="contact-first">数卡星球客服与联系方式</h2>
+    <p>买之前想确认、买之后要售后，都能找到人。品牌邮箱：<a href="mailto:shukaplanet@muse.ai">shukaplanet@muse.ai</a>；官网：<a href="https://shukaplanet.com/">shukaplanet.com</a>；16688 店铺：<a href="https://www.16688.com.cn/shop/S833876" target="_blank" rel="noopener">https://www.16688.com.cn/shop/S833876</a>（店内消息即店铺客服）。店铺客服服务时间 12:00–22:00；自动发货 24 小时，拍下按提示自助完成，约一分钟到账。</p>
+    <p>自营 ChatGPT Plus ¥128/月，充到你自己的账号，简单直接充值，质保30天、封号不保；个人卖家开不出增值税发票，需要发票请先确认再下单。防骗提醒：只认本页公布的联系方式，任何自称客服向你要密码或验证码的，都是骗子。</p>
+    
     <h2 id="terms">自营售后与退款</h2>
     <ol><li>在原交易平台找到订单，核对商品、付款时间和质保期限。保存订单号、报错截图和到账记录。</li>
-    <li>优先联系原订单内的店铺客服。本站公布的频道为 <a href="https://t.me/wzrjjl" rel="noopener noreferrer" target="_blank">@wzrjjl</a>，请在频道核对联络方式。仅向经确认的客服私下提交必要的脱敏材料。</li>
+    <li>优先联系原订单内的店铺客服，或发品牌邮箱 shukaplanet@muse.ai。仅向经确认的客服私下提交必要的脱敏材料。</li>
     <li>在订单标明的质保期内，如因充值未成功、代充操作失误或开通异常导致无法正常使用，可申请核查。确认符合范围后，按对应订单规则补发或处理。</li></ol>
     <blockquote>因账号自身使用环境、网络或 IP 变动、违规操作，或上游风控调整、政策变更、封号等非代充环节原因造成的异常，不在质保赔付范围内。</blockquote>
     <p>退款资格、金额、到账时间依订单约定及交易平台处理结果而定。未明示的条款以16688商品页及订单约定为准。不要在公共频道发布订单号、验证码、令牌、账号密码或支付资料。</p>

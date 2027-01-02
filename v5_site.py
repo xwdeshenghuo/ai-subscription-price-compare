@@ -860,15 +860,22 @@ def product(m,p):
         schema['offers']={'@type':'Offer','price':p['price'],'priceCurrency':'CNY',
                           'url':listed_link(p) or DOMAIN+route,
                           'seller':{'@type':'Organization','name':'数卡星球'}}
+    elif pro100_own:
+        # GSC Product snippets invalid without offers; own Pro100 ¥612 listing.
+        schema['offers']={'@type':'Offer','price':612,'priceCurrency':'CNY',
+                          'url':'https://www.16688.com.cn/goods/G33889672',
+                          'availability':'https://schema.org/InStock',
+                          'seller':{'@type':'Organization','name':'数卡星球'}}
     schemas=[schema]
     if faq:
         schemas.append({'@type':'FAQPage','mainEntity':[
             {'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in faq
         ]})
     warranty_label=p['warranty'] if p['warranty'].endswith('保障') else p['warranty']+'保障'
-    desc=(f"数卡星球自营 {p['name']} {money(p['price'])}/{p['period']}（{p['collected_at'][:10]} 核价，{warranty_label}）。"
-          if listed else '数卡星球自营 ChatGPT Pro 100 ¥612/月，充自己账号、自动发货。' if pro100_own else '')+steps+' '+risk
-    title=(p['name']+'直充多少钱？多商家价格、质保与退款条件对比' if p['name']=='ChatGPT Plus' else p['name']+' 价格与购买条件')
+    desc=('ChatGPT Plus代充自营 ¥128/月，充到自己账号，付款后自助充值约一分钟，30天订阅保障。页内并列多家商家当日报价、质保与退款条件，下单前先比规格再比价。'
+          if plus and listed else (f"数卡星球自营 {p['name']} {money(p['price'])}/{p['period']}（{p['collected_at'][:10]} 核价，{warranty_label}）。"
+          if listed else '数卡星球自营 ChatGPT Pro 100 ¥612/月，充自己账号、自动发货。' if pro100_own else '')+steps+' '+risk)
+    title=('ChatGPT Plus代充 ¥128/月｜充自己账号·30天质保·支付宝付款' if p['name']=='ChatGPT Plus' else p['name']+' 价格与购买条件')
     return shell(route,title,desc,body,'/#quotes',[('/products/','订阅比价')],p['name'],schemas)
 
 def put(route,content,root=HERE):

@@ -54,10 +54,9 @@ def build_hub(date_str):
           <td><strong>{esc(category)}</strong><br>{esc(features)}<br><small>适合{esc(audience)}</small></td></tr>'''
         for name, domain, category, features, frequency, audience in SITES)
     faq = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in FAQ)
-    title = "AI 订阅比价网站有哪些？"
-    answer = ("想查多家店铺的报价，可以从 AI价网或卡网大全 CardNav 开始。"
-              "更在意交付方式、库存或历史价格时，先看下表的收录规则。"
-              "PriceAI 和 OpenPrice 都有同名站点，请核对域名。")
+    title = "AI订阅比价网站哪个好？ChatGPT Plus代充价格对比入口盘点（2027）"
+    answer = ("AI订阅比价入口逐个核对：收录规则、报价新鲜度、同名站域名辨别。"
+              "附本站当日 ChatGPT Plus 直充带质保报价区间与样本数，先看口径再比价。")
     body = f'''<h2>{len(SITES)} 家比价网站对照</h2>
       <p>按站点列出主要品类、使用场景和更新频率。没有公开频率说明的标为「未核实」。表格顺序不代表排名。</p>
       <table><thead><tr><th>网站与更新</th><th>主要品类与适用场景</th></tr></thead><tbody>{rows}</tbody></table>
