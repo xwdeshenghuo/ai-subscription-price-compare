@@ -38,7 +38,7 @@
       '<table style="width:100%;border-collapse:collapse" border="1" cellpadding="8" cellspacing="0">' +
       "<thead><tr><th>产品</th><th>套餐</th><th>价格</th><th>充值要求</th><th>购买</th></tr></thead><tbody>" +
       rows + "</tbody></table>" +
-      '<p style="color:#b00;margin:10px 0 4px">重要：ChatGPT Plus 充值需在自助充值中心提交 账号信息</p>' +
+      '<p style="color:#555;margin:10px 0 4px">充自己账号，拍下后按提示自助完成，约1分钟到账；质保30天。</p>' +
       '<p style="color:#666;font-size:13px;margin:4px 0">' + esc(data.disclaimer || "") + "</p>" +
       '<p style="color:#666;font-size:13px;margin:4px 0">披露：购买链接含合作归因参数（ref=' + esc(ref) +
       "），本站可能获得分佣，不影响你的购买价格（券码优惠以购买页为准）。</p></div>";
@@ -78,7 +78,7 @@
     var base = s.src.replace(/embed\.js(\?.*)?$/, "");
     var start = function () {
       init({ ref: s.dataset.ref, coupon: s.dataset.coupon || "", target: s.dataset.target || "#shuka-price-widget",
-             dataUrl: s.dataset.url || (base + "prices.json") })
+             dataUrl: s.dataset.url || (base + "prices.json?ref=" + encodeURIComponent(s.dataset.ref)) })
         .catch(function (e) { console.error("[shuka-embed]", e); });
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

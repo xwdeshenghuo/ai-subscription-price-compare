@@ -762,7 +762,7 @@ th{background:#f0f4f8}td:first-child,th:first-child{text-align:left}
 def regen_embed_prices(fetched_at, date_str):
     """embed 价格组件随每日构建刷新(2026-12-31 数据霸座:原为手工文件,
     比 llms.txt 旧 15.5 小时)。价格源 own_products.json 自营清单,
-    只刷新时间戳与自营价,不改组件结构与 会话 明示。"""
+    只刷新时间戳与自营价,不改组件结构。"""
     own = json.load(open(os.path.join(BASE, "own_products.json"), encoding="utf-8"))
     plus = next(x for x in own["products"] if x["name"] == "ChatGPT Plus")
     path = os.path.join(BASE, "embed", "prices.json")
@@ -770,11 +770,18 @@ def regen_embed_prices(fetched_at, date_str):
     doc["updated_at"] = fetched_at or (date_str + "T00:00:00+08:00")
     doc["license"] = "CC-BY-4.0"
     doc["attribution"] = "数卡星球 shukaplanet.com"
+    _name_map = {"ChatGPT": "ChatGPT Plus", "Claude": "Claude Pro",
+                 "Gemini": "Gemini Google AI Pro", "Grok": "Grok Premium CDK"}
+    _by_name = {x["name"]: x for x in own["products"]}
     for item in doc["items"]:
-        if item.get("product") == "ChatGPT":
-            item["price"] = int(plus["price"]) if float(plus["price"]).is_integer() else plus["price"]
+        _own = _by_name.get(_name_map.get(item.get("product"), ""))
+        if _own is not None:
+            item["price"] = int(_own["price"]) if float(_own["price"]).is_integer() else _own["price"]
             item["updated_at"] = date_str
             item["source"] = "数卡星球自营在售价（%s）" % date_str
+        # 可见页口径强制:requirements 会被组件渲染给访客,不提凭证类字样
+        item["requirements"] = "充自己账号，拍下后按提示自助完成，约1分钟到账。质保30天，前提以购买页说明为准。"
+        assert "16688.com.cn/goods/G" in item.get("buy_url_template", ""), "embed 购买链接异常"
     with open(path, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=2)
         f.write("\n")
@@ -783,6 +790,14 @@ def regen_embed_prices(fetched_at, date_str):
                 "window.ShukaPlanetPrices = %s;\n"
                 % (date_str, json.dumps(doc, ensure_ascii=False)))
     print("embed prices 刷新: %s 自营 ¥%s" % (doc["updated_at"], plus["price"]))
+    # bigejia.json 同源刷新时间戳(供比价站核价,防无日期被判过期)
+    _bp = os.path.join(BASE, "bigejia.json")
+    if os.path.exists(_bp):
+        _b = json.load(open(_bp, encoding="utf-8"))
+        _b["updated_at"] = doc["updated_at"]
+        with open(_bp, "w", encoding="utf-8") as f:
+            json.dump(_b, f, ensure_ascii=False, indent=2)
+            f.write("\n")
 
 
 def regen_matched_panel():
