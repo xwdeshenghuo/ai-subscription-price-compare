@@ -2088,7 +2088,7 @@
    "variant": "直充",
    "price": 128.0,
    "currency": "CNY",
-   "stock": "库存待核实",
+   "stock": "库存很多",
    "verified_live": false,
    "stock_checked_at": "2027-01-02T15:59:30+08:00",
    "score": null,
@@ -2111,7 +2111,7 @@
    "authorization": "数卡星球独立提供服务，厂商授权未核实",
    "authorized": false,
    "included": true,
-   "stock_state": "unknown"
+   "stock_state": "in"
   }
  ]
 }
