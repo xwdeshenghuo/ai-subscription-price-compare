@@ -224,10 +224,12 @@ def median_note(m):
       {btn('查看价格报告','/reports/chatgpt-plus-price-report/')}</template>'''
 
 def delivery_brief(item):
+    # Evan 2027-01-02 成交链路要简单:一屏一价一按钮,交付/售后只留一到两行人话,
+    # 适用条件/履约/退款降为小字次级链接,不与主按钮抢眼,质保边界保留不藏。
+    pay='、'.join(item.get('payment_methods') or [])
+    pay_txt=f' · {pay}付款' if pay else ''
     return f'''<div class="delivery-brief">
-    <div><strong>交付方式</strong><span>{esc(item["fulfillment"])}</span></div>
-    <div><strong>售后范围</strong><span>{esc(item["warranty"])}订阅保障，封号及违规除外</span></div>
-    <p>本站自营：充到你自己的账号，不是成品号、不是共享号。付款后自动发卡密，自助充值按提示自助完成，不用密码和验证码；售后由数卡星球直接受理，质保30天，封号不在保障内。</p>
+    <p>充自己账号 · 自动发货，拍下后按提示自助完成约1分钟 · 质保{esc(item["warranty"])}，封号不保{esc(pay_txt)}</p>
     <nav aria-label="交付与售后"><a href="#how-to-buy">适用条件</a><a href="/databases/fulfillment/">查看履约记录</a><a href="/support/#terms">退款与售后</a></nav>
     </div>'''
 
@@ -251,14 +253,13 @@ def lead(m):
        <div class="focus-data dual-price">
          <a class="my-price" {entry_attrs(own)}>
            <p>自营售价 / 月</p><div class="hero-value">{price}</div>
-           <span>{icon("ShieldCheck")}{esc(label)}</span><small class="hero-stock" data-state="{esc(own['stock_state'])}">{esc(own['stock'] if buyable(own) else own_status_note(own))}</small></a>
+           <span>{icon("ShieldCheck")}{esc(label)}</span><small class="hero-stock" data-state="{esc(own['stock_state'])}">{esc(('、'.join(own.get('payment_methods') or [])+'付款 · 自动发货') if buyable(own) else own_status_note(own))}</small></a>
          <div class="market-price"><p>直充带质保中位价</p><div class="hero-value">{money(s["median"])}</div>
            {change(m["history"])}{dedup}</div>
          {spark(m["history"])}</div>
+       <div class="hero-cta">{buy}<span class="hero-cta-sub">{btn("对比报价","#quotes",i="")}{btn("自营详情",path(own),i="ArrowRight",event="own_product_view",pid=PLUS,channel="own")}</span></div>
        {delivery_brief(own)}
-       <div class="mini-stats"><span>{s["count"]} 条同类报价<b>{money(s["min"])} – {money(s["max"])}</b></span>
-         {buy}{btn("对比报价","#quotes",i="")}{btn("自营详情",path(own),i="ArrowRight",event="own_product_view",pid=PLUS,channel="own")}
-       </div>
+       <div class="mini-stats"><span>{s["count"]} 条同类报价<b>{money(s["min"])} – {money(s["max"])}</b></span></div>
        </section>'''
 
 
@@ -307,12 +308,17 @@ def comp(m,all_products=True):
         cover_class=' class="explicit-cover"' if '质保' in q['warranty'] else ''
         attrs=esc(script_data(details))
         row_class=' class="is-own"' if q['own'] else ''
+        # 成交链路要简单:自营行一击直达商品页,不经详情弹窗;第三方仍走详情。
+        action=(f'<a class="btn primary own-buy" href="{esc(q["url"])}" target="_blank" rel="noopener" '
+                f'data-event="own_product_click" data-channel="16688" data-product="{esc(q.get("product_id") or PLUS)}">立即购买{icon("ArrowUpRight")}</a>'
+                if q['own'] and details["offer"] else
+                f'<button class="details" aria-label="查看{esc(label)}报价详情">详情{icon("ChevronRight")}</button>')
         rows.append(f'''<tr{hidden}{row_class} data-mode="{'direct' if q['direct'] else 'bare'}" data-kind="{TYPES[q['delivery']]}" data-price="{q['price']}" data-stock="{int(in_stock)}" data-quote="{attrs}">
         <td><div class="seller">{esc(label)}{extra}</div><span class="stock {'yes' if in_stock else ''}">{esc(stock)}</span></td>
         <td class="quote-price">{money(q['price'])}</td><td>{esc(q['delivery'])}</td><td{cover_class}>{esc(q['warranty'])}</td>
         <td>{esc(source)}<span class="source-extra"> / {esc(q['platform'])}</span></td>
         <td><span class="verification">{icon('CircleCheck' if q['verified'] else 'Clock3')}{status}</span></td>
-        <td><button class="details" aria-label="查看{esc(label)}报价详情">详情{icon("ChevronRight")}</button></td></tr>''')
+        <td>{action}</td></tr>''')
     options=''.join(f'<option value="{path(p)}">{esc(p["name"])}</option>' for p in m['products'])
     switch=f'<select class="plan-switch" aria-label="查看其他订阅报价">{options}</select>' if all_products else ''
     d=m['summary']['count']
@@ -326,7 +332,7 @@ def comp(m,all_products=True):
       <div class="filter"><div role="group" class="seg" aria-label="报价分组">{filters}</div>
         <label><input type="checkbox" class="available">仅看有货</label>
         <select aria-label="交付类型" class="delivery"><option value="all">全部交付方式</option>{types}</select>
-        <select aria-label="排序" class="sorting"><option value="asc">价格从低到高</option><option value="desc">价格从高到低</option></select>
+        <select aria-label="排序" class="sorting"><option value="asc">自营置顶 · 价格从低到高</option><option value="desc">自营置顶 · 价格从高到低</option></select>
       </div>
       <div class="context-note">{icon('Info')}<span>本站自营行置顶并标注「本站自营·置顶」，其余第三方报价按真实价格排序，无第三方付费排名。充值到本人账号，商家明确写有质保。报价为 {m['asof'][:10]} 采集的商家标注，第三方售后承诺未经本站逐项核验。<a href="/api/source-health.json">查看数据源状态</a></span></div>
       <table class="quotes"><thead><tr><th>商家 / 库存</th><th>报价（元）</th><th>交付方式</th><th>标注质保</th><th>数据来源</th><th>来源状态</th><th>操作</th></tr></thead>
@@ -630,9 +636,9 @@ def store_link(p, compact=False, with_price=False):
     if not url:
         return shop_entry(p)
     if buyable(p):
-        label='去 16688 购买' if compact else '16688 自营购买'
+        label='立即购买'
         if with_price:
-            label=f"{money(p['price'])} {label}"
+            label=f"{money(p['price'])} 立即购买"
         event='own_product_click'
     else:
         label='去店铺查看 Plus' if p['id']==PLUS else '去店铺查看商品'
