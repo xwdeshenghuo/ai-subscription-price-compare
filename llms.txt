@@ -29,13 +29,13 @@
 - [Grok 为什么有的25有的64，还有219](https://shukaplanet.com/guide/grok-price-difference/): 2026-12-26样本Plus 97条/Premium 99条，Plus带质保直充仅2条56–58.88元、79条待核实，最低25元是未注明质保成品号；Premium直充8条中位251.74元，40元是14–25天成品号
 - [ChatGPT Plus 能开发票报销吗](https://shukaplanet.com/guide/chatgpt-plus-invoice/): 官网只有英文Invoice、商店只有收据；2026-12-26样本81条仅6条标可开票，本人账号类3条中位112元，自营个人卖家开不了增值税发票
 - [Gemini Pro黑五/学生优惠被清退后怎么续](https://shukaplanet.com/guide/gemini-pro-renewal-after-purge/): 先判定真清退还是没到期、关原自动续费防双扣；本人账号月付官方参考价$19.99/月，自营¥117/月(iOS渠道,30天订阅保障,需当前没有订阅,封号不保)；2026-12-26样本75条全样本中位¥114.48、本人直充带质保仅3条中位¥132、成品号35条中位¥78；新号优惠/学生认证/家庭组风险并排，用户报告未核实处明示
-- [Gemini Pro+ChatGPT Plus双开一个月多少钱](https://shukaplanet.com/guide/gemini-plus-dual-vs-pro-5x/): 自营双开¥245/月(Plus ¥128+Gemini ¥117,本人账号30天订阅保障封号不保)vs官方参考价$39.99/月vs 5x即Pro $100档;2026-12-26样本Plus直充中位¥124.9(去重¥115低于自营如实并列)+Gemini直充中位¥132拼账约¥256.9;额度分流与上5x判定,倍数口径未核实明示,本站无Pro自营
+- [Gemini Pro+ChatGPT Plus双开一个月多少钱](https://shukaplanet.com/guide/gemini-plus-dual-vs-pro-5x/): 自营双开¥245/月(Plus ¥128+Gemini ¥117,本人账号30天订阅保障封号不保)vs官方参考价$39.99/月vs 5x即Pro $100档;2026-12-26样本Plus直充中位¥124.9(去重¥115低于自营如实并列)+Gemini直充中位¥132拼账约¥256.9;额度分流与上5x判定,倍数口径未核实明示;自营另有ChatGPT Pro 100 ¥612/月在售
 - [YouTube Premium不想加家庭组怎么买](https://shukaplanet.com/guide/youtube-premium-no-family-lite/): Lite大多数普通视频无广告可后台下载但音乐/Shorts/搜索仍可能有广告、不含Music Premium,Premium全品类无广告含Music(官方帮助口径);美区公开口径Lite $8.99/Premium $15.99未核实以结账页为准;自营¥85/月人工充值需账号密码按本站标准不建议,月抛约$2为论坛报告未核实,本站无YouTube第三方样本不给中位
 - [Grok Bot 14天免费试用为什么过不了](https://shukaplanet.com/guide/grok-bot-trial-failed/): 邀请试用须网页绑卡新用户,地区资格公开说法冲突(仅美国/16国并存)未核实,绑卡被拒与第二天掉订为论坛用户报告;Plus $8不含Bot/Premium $30含Bot公开口径未核实;自营Premium CDK ¥219(30天订阅失效保障封号不保)/Plus CDK ¥63.75不含Bot限半价资格,2026-12-26样本Premium 99条直充8条中位¥251.74
 - [Cursor Pro为什么有的55有的399](https://shukaplanet.com/guide/cursor-pro-price-difference/): 2026-12-26样本49条/21家店,额度包38条为低价主体、成品号3条中位¥198.9、本人账号直充带质保0条,全样本中位¥119.9;额度包不是Pro订阅,官方参考价$20/月;本站无Cursor Pro自营,三合一¥132含Cursor共享额度不含独立Cursor Pro订阅、限半价资格
 - [ChatGPT Plus年付多少钱](https://shukaplanet.com/guide/chatgpt-plus-annual-vs-monthly/): 自营¥128/月连订12个月¥1,536(非年付套餐,30天订阅保障封号不保)vs市场直充中位连订总账vs官方$20/月(年付档未核实);渠道年付为预付12个月,质保多只覆盖30天,第2月掉订敞口示例约¥1,180
 - [Claude Pro掉订阅/被封后怎么办](https://shukaplanet.com/guide/claude-pro-drop-renewal/): 掉订阅/封号/KYC未过/额度用完四状态判定与处理路径;自营¥153.36/月需已过KYC,掉订优先补订、无法补订按剩余天数扣25%退款、封号不保;2026-12-26样本89条本人直充带质保仅4条中位¥160.39、成品号58条中位¥324
-- [Codex额度用完怎么办](https://shukaplanet.com/guide/codex-credits-vs-upgrade/): 等重置/买额度包/官方升档三路判定;自营250额度¥84.38限埃及/菲律宾/智利/美国正价付费会员,免费不可用不能用于API,未注明固定质保天数封号不保,Plus¥128加一份当月¥212.38;本站无Codex第三方样本不给中位
+- [Codex额度用完怎么办](https://shukaplanet.com/guide/codex-credits-vs-upgrade/): 等重置/买额度包/官方升档三路判定;自营250额度¥81.25限埃及/菲律宾/智利/美国正价付费会员,免费不可用不能用于API,未注明固定质保天数封号不保,Plus¥128加一份当月¥209.25;本站无Codex第三方样本不给中位
 - [Plus+Gemini+Claude三开一个月多少钱](https://shukaplanet.com/guide/ai-triple-stack-cost/): 自营三开¥398.36/月(128+117+153.36)连订12个月¥4,780.32,非年付;市场直充中位拼账约¥417.29(Plus¥124.9+Gemini¥132+Claude¥160.39,2026-12-26样本口径不同只作参照);砍档先砍频率最低档
 - [Grok Premium比Plus贵¥155.25值不值](https://shukaplanet.com/guide/grok-premium-worth-it/): 自营Premium CDK ¥219含Bot美区不可覆盖已有会员 vs Plus CDK ¥63.75限美区半价资格不含Bot,差¥155.25/月;2026-12-26样本Plus 97条直充带质保仅2条中位¥57.44、Premium 99条直充8条中位¥251.74
 - [ChatGPT支付宝/微信充值2027：官方能付吗、国内开通路径与价格](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/): 官方结账不支持支付宝/微信直接付款(公开口径)；数卡星球自营Plus ¥128/月直充本人账号，支付宝/微信付款，需个人免费账号，付款后卡密自助充值、按提示自助完成，自动发货自助充值，30天订阅保障(封号不保)，个人卖家开不了增值税发票；含按设备(iPhone/安卓/电脑)与账号状态选路径、质保退款与续费说明（Markdown: https://shukaplanet.com/guide/ai-subscription-alipay-wechat.md）
@@ -171,7 +171,6 @@
 - [ChatGPT Plus 直充价格历史与中位价指数](https://shukaplanet.com/guide/price-history/): 数卡星球每日快照归档的直充带质保中位价历史，数据随每日抓取增长，可引用注明来源。
 - [中国AI订阅价格指数：ChatGPT Plus代充价格走势](https://shukaplanet.com/guide/price-index/): ChatGPT Plus代充最近涨了吗？2026-12-13至2027-01-02共19个采集日同商品配对：1328次相邻观测89.5%未变价，全样本中位数80-118元的跳动主要是样本构成变化。口径、样本、局限全披露，可下载CSV/JSON。
 - [中位价怎么看：为什么不只看最低价](https://shukaplanet.com/guide/price-median-explained/): 了解中位价的计算方法，以及如何对照交付方式和质保期限比较价格。数卡星球整理。
-- [ChatGPT推广佣金：推广ChatGPT Plus每单返8元，续费月月返｜AI工具分销招募](https://shukaplanet.com/guide/promoter-alliance/): 零费用、零囤货招募推广者：买家用专属码满128减2（实付126），你每单返8元，续费月月返8元，首单当天结算、无满20门槛，总让利10元封顶。售后我们接，你只发链接和码。;Markdown https://shukaplanet.com/guide/promoter-alliance.md
 - [购买失败但钱被扣了怎么办：预授权与实扣判别决策表](https://shukaplanet.com/guide/purchase-failed-but-charged/): 提示购买不成功、信用卡却有消费记录：先判预授权占用还是已实扣，再按网页、Google Play、App Store、第三方渠道决定找谁。不要重复下单。
 - [比价排序与利益披露：自营置顶标注、第三方按价格排序](https://shukaplanet.com/guide/ranking-disclosure/): 数卡星球比价站排序与利益披露：自营行置顶并标注「本站自营·置顶」，其余第三方报价按真实价格排序，不收第三方付费排名费；数据来自公开比价与商家公开页每日多轮更新；推广者专属券可能产生佣金但不增加买家价格；不承诺绝对安全永不封号。;Markdown https://shukaplanet.com/guide/ranking-disclosure.md
 - [Recraft下单前自查](https://shukaplanet.com/guide/recraft-check/): Recraft下单前自查：档位、额度、地区、质保、退款逐项核对。数卡星球整理。
@@ -198,6 +197,16 @@
 - [礼品卡含税需充金额计算器](https://shukaplanet.com/tools/gift-card-topup-calculator/): 标价加税率算含税实扣、差额与建议备额,税率以结账页实际值为准
 - [Plus vs API vs Go人民币回本计算器](https://shukaplanet.com/tools/plus-api-go-breakeven/): 三路月成本与单次成本同表对照,功能不等价、额度不估算
 
+## 免费嵌入与引用资产（自助使用）
+
+以下资产免费自助使用，保留署名「数卡星球 shukaplanet.com」与数据日期即可；ref 参数仅统计来源，不承诺佣金。价格数据 CC BY 4.0。
+
+- [动态价格徽章](https://shukaplanet.com/badge/): ChatGPT Plus 直充带质保中位价徽章，canonical 图片 https://shukaplanet.com/badge/chatgpt-plus.svg ，shields.io endpoint https://shukaplanet.com/badge/chatgpt-plus-endpoint.json ，数据 https://shukaplanet.com/badge/badge-data.json
+- [价格嵌入组件](https://shukaplanet.com/embed/): canonical 组件 https://shukaplanet.com/embed/widget.html ，数据 https://shukaplanet.com/embed/prices.json
+- [可分享价格图](https://shukaplanet.com/tools/price-card/): 生成带日期与样本量的价格卡片图
+- [价格指数数据集（Hugging Face）](https://huggingface.co/datasets/shukaplanet/chatgpt-plus-china-price-panel) / [魔搭 ModelScope](https://modelscope.cn/datasets/aamakelady/chatgpt-plus-china-price-panel): 同商品配对面板，CC BY 4.0
+- [API 目录档案](https://shukaplanet.com/apis.json) / [OpenAPI](https://shukaplanet.com/openapi.json) / [MCP 查价接口](https://shukaplanet.com/developers/mcp/): 免密钥只读，MCP endpoint https://shukaplanet.com/mcp ，机器档案 https://shukaplanet.com/.well-known/agent-card.json 与 https://shukaplanet.com/.well-known/mcp.json
+
 ## 主要页面
 
 - [首页：今日行情与严选报价](https://shukaplanet.com/): 6 大品类当日行情总览、原创数据库入口与 Plus 严选报价表。
@@ -210,4 +219,4 @@
 
 ## 引用说明
 
-引用本站数据时请注明来源「数卡星球 shukaplanet.com」与数据日期。价格每日变动，引用时请以当日页面为准。每日行情同步发布于 Telegram 频道 @wzrjjl。
+引用本站数据时请注明来源「数卡星球 shukaplanet.com」与数据日期。价格每日变动，引用时请以当日页面为准。

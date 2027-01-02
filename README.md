@@ -1,7 +1,7 @@
 <!-- LIVE_PRICES_START -->
 # 数卡星球（Shuka Planet）· 海外 AI 订阅每日公开比价数据集
 
-[![ChatGPT Plus 代充行情](https://shukaplanet.com/badge/plus.svg)](https://shukaplanet.com/embed/?utm_source=badge&utm_medium=github-readme&ref=ai-subscription-price-compare)
+[![ChatGPT Plus 代充行情](https://shukaplanet.com/badge/chatgpt-plus.svg)](https://shukaplanet.com/embed/?utm_source=badge&utm_medium=github-readme&ref=ai-subscription-price-compare)
 
 > 官网：https://shukaplanet.com/ ｜ 最近自动采集：**2027-01-02 20:31（北京时间）** ｜ GitHub Actions 每日 4 轮（北京时间 03:30 / 09:30 / 15:30 / 21:30）自动更新并通过单元测试校验。
 
@@ -42,7 +42,7 @@
 <!-- LIVE_PRICES_END -->
 ## 自营披露
 
-本站运营方自营 ChatGPT Plus 本人账号直充，**¥128/月**（2026-12-28 核价，30 天订阅保障，封号不保）。自营条目在比价表中置顶并标注「本站自营·置顶」，其余第三方报价按真实价格排序，无第三方付费排名；第三方报价为公开采集样本，不代表现货或履约保证。
+本站运营方自营 ChatGPT Plus 本人账号直充，**¥128/月**（2027-01-02 核价，30 天订阅保障，封号不保）。自营条目在比价表中置顶并标注「本站自营·置顶」，其余第三方报价按真实价格排序，无第三方付费排名；第三方报价为公开采集样本，不代表现货或履约保证。
 
 ## 免费工具（本站自营站点提供，披露利益关系）
 
@@ -74,7 +74,6 @@ curl https://shukaplanet.com/api/history.json
 - **GPT 和 Gemini 一起订要多少钱？** [按两份月费计算全年预算](https://shukaplanet.com/tools/annual-cost/?utm_source=github#plus-gemini)，也可以[单独比较 Gemini Pro 报价](https://shukaplanet.com/products/gemini-pro/#market-snapshot)。
 - **下次查价** · 可用 GitHub 的 Star 收藏这个仓库。查看[历史价格](https://shukaplanet.com/guide/price-history/?utm_source=github&utm_campaign=price_report)时，注意同一店铺可能有多个报价。
 - **发现标错** · [提交公开报价纠错](https://github.com/xwdeshenghuo/ai-subscription-price-compare/issues/new?template=quote-report.md)。只填写公开信息，请勿提交账号、订单、凭据或聊天截图。
-- **订阅动态** · [Telegram 频道「AI免费额度雷达」](https://t.me/wzrjjl)每天核 AI 免费额度与限免到期，写清截止、门槛、绑卡冻结。只想看本站更新可用 [RSS](https://shukaplanet.com/feed.xml)。
 
 
 ## 推广者 / 引用者工具包（分渠道归因）
@@ -83,7 +82,7 @@ curl https://shukaplanet.com/api/history.json
 
 - GitHub：https://shukaplanet.com/own/?utm_source=github&utm_campaign=creator
 - 知乎 / 掘金 / CSDN：把 `utm_source` 换成 `zhihu` / `juejin` / `csdn`
-- 创作者专属链接生成器：https://shukaplanet.com/partners/（生成后邮件确认佣金条款）
+- 免费嵌入与自助使用：https://shukaplanet.com/guide/promoter-alliance/（免费使用、保留署名、ref 仅统计来源、不承诺佣金）
 
 可直接复制的 Markdown 片段（把 `yourname` 换成你的标识）：
 
@@ -184,8 +183,6 @@ git add prices.json && git commit -m "prices 2026-12-07" && git push
 - 远程 MCP：`https://shukaplanet.com/mcp`（Streamable HTTP，免密钥；工具 `get_price` / `compare_prices` / `list_products`），源码仓 https://github.com/xwdeshenghuo/shuka-price
 - 披露：本仓与 Skill 由数卡星球维护，数卡星球同时经营 AI 订阅店铺；自营价在数据中标注、仅为样本之一，不代表最低价。
 
-## 推广者联盟试点
+## 免费嵌入与自助使用
 
-数卡星球自营 ChatGPT Plus 本人账号直充 ¥128/月、质保 30 天。现招募推广者试点：零费用、零囤货，推广者专属优惠券买家券后 ¥123，推广每单佣金 ¥8，满 ¥20 每周结算；试点佣金总上限 ¥500，一人一券。个人卖家，开不出增值税发票；佣金以实际成交为准，不承诺收入。
-
-申请：发邮件至 qiangengshen@gmail.com，写明你的渠道（社群/教程仓/网站等）。详情：https://shukaplanet.com/guide/promoter-alliance/
+数卡星球的价格徽章、嵌入组件与价格指数数据集免费自助使用：保留署名「数卡星球 shukaplanet.com」与数据日期即可，ref 参数仅统计来源、不承诺佣金。canonical 徽章 https://shukaplanet.com/badge/chatgpt-plus.svg ，组件 https://shukaplanet.com/embed/widget.html ，数据集 https://huggingface.co/datasets/shukaplanet/chatgpt-plus-china-price-panel（CC BY 4.0）。自营 ChatGPT Plus 本人账号直充 ¥128/月、质保 30 天、封号不保；个人卖家，开不出增值税发票。

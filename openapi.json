@@ -2,7 +2,7 @@
  "openapi": "3.0.3",
  "info": {
   "title": "Shuka Planet AI Subscription Public Price API （数卡星球 AI 订阅公开报价 API）",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Free, no-key, read-only JSON API of publicly listed prices for overseas AI subscriptions (ChatGPT Plus, Claude Pro, Gemini Pro, Grok, Cursor Pro and more), collected daily from public listings and split by delivery type: direct top-up to the buyer's own account with a stated warranty, finished accounts, shared accounts and bare low-price offers are never mixed into one median.\n\nDisclosure: the publisher (Shuka Planet, shukaplanet.com) also operates its own shop selling some of these subscriptions; its own offers are labelled separately (own_disclosed / own_plus_cny / own_shop) and kept apart from third-party listings. Third-party figures are listing prices, not transaction prices, and warranty wording is as stated by each merchant, not verified order by order. The publisher does not claim official authorization from OpenAI, Anthropic, Google or other vendors. Prices and stock are governed by the checkout page.\n\nUsage: HTTPS GET, no API key, CORS enabled. Please cache for at least 1 hour and cite \"Shuka Planet shukaplanet.com\" with the data date from the payload. Price data is published under CC BY 4.0 (attribution required, commercial use allowed); site code is MIT-licensed separately.\n\n中文：每日更新的海外 AI 订阅公开报价数据，免密钥只读接口。发布方同时经营自营店铺，自营报价单独标识、与第三方报价分开；第三方为挂牌价非成交价，质保为商家标注、未逐单核验；本站不声称获得厂商官方授权，价格库存以下单页为准。引用请注明「数卡星球 shukaplanet.com」与数据日期，建议缓存至少 1 小时。",
   "contact": {
    "name": "Shuka Planet （数卡星球）",
@@ -1985,6 +1985,151 @@
     "operationId": "getLatestSnapshot",
     "tags": [
      "Prices"
+    ]
+   }
+  },
+  "/embed/prices.json": {
+   "get": {
+    "summary": "嵌入组件价格数据",
+    "description": "Embed widget price data (own disclosed offers). Free to embed with attribution; ref is source statistics only, no commission promised. Data CC BY 4.0.",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "properties": {
+          "updated_at": {
+           "type": "string"
+          },
+          "license": {
+           "type": "string"
+          },
+          "attribution": {
+           "type": "string"
+          },
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "operationId": "getEmbedPrices",
+    "tags": [
+     "Feeds"
+    ]
+   }
+  },
+  "/badge/badge-data.json": {
+   "get": {
+    "summary": "价格徽章数据",
+    "description": "Badge data: direct top-up with stated warranty median, sample size and date. CC BY 4.0.",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       }
+      }
+     }
+    },
+    "operationId": "getBadgeData",
+    "tags": [
+     "Feeds"
+    ]
+   }
+  },
+  "/badge/chatgpt-plus-endpoint.json": {
+   "get": {
+    "summary": "shields.io 徽章 endpoint",
+    "description": "Canonical shields.io endpoint badge payload; legacy /badge/plus.json kept.",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "properties": {
+          "schemaVersion": {
+           "type": "integer"
+          },
+          "label": {
+           "type": "string"
+          },
+          "message": {
+           "type": "string"
+          },
+          "color": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "operationId": "getBadgeEndpoint",
+    "tags": [
+     "Feeds"
+    ]
+   }
+  },
+  "/bigejia.json": {
+   "get": {
+    "summary": "比价站核价数据源",
+    "description": "Own-shop price feed for comparison sites (bigejia.v1), own disclosed offers only.",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "properties": {
+          "format": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "updated_at": {
+           "type": "string"
+          },
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "operationId": "getBigejia",
+    "tags": [
+     "Feeds"
     ]
    }
   }

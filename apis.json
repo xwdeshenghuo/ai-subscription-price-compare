@@ -1,0 +1,44 @@
+{
+  "name": "Shuka Planet AI Subscription Price API （数卡星球 AI 订阅公开报价 API）",
+  "description": "Free, no-key, read-only JSON API of publicly listed prices for overseas AI subscriptions (ChatGPT Plus, Claude Pro, Gemini Pro, Grok, Cursor Pro), collected daily and split by delivery type. Disclosure: the publisher also operates its own shop; own offers are labelled separately and kept apart from third-party listings. Data CC BY 4.0, cite Shuka Planet shukaplanet.com with the data date.",
+  "url": "https://shukaplanet.com/apis.json",
+  "created": "2027-01-02",
+  "modified": "2027-01-02",
+  "specificationVersion": "0.14",
+  "apis": [
+    {
+      "name": "Shuka Planet Price API",
+      "description": "Daily public listing prices, medians, history, matched panel, badge and embed data for AI subscriptions. No API key, CORS enabled, cache at least 1 hour.",
+      "baseURL": "https://shukaplanet.com",
+      "humanURL": "https://shukaplanet.com/developers/mcp/",
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://shukaplanet.com/openapi.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://shukaplanet.com/developers/mcp/"
+        },
+        {
+          "type": "LLMs",
+          "url": "https://shukaplanet.com/llms.txt"
+        }
+      ],
+      "contact": [
+        {
+          "FN": "Shuka Planet",
+          "email": "shukaplanet@muse.ai",
+          "url": "https://shukaplanet.com/"
+        }
+      ]
+    }
+  ],
+  "maintainers": [
+    {
+      "FN": "Shuka Planet",
+      "email": "shukaplanet@muse.ai",
+      "url": "https://shukaplanet.com/"
+    }
+  ]
+}

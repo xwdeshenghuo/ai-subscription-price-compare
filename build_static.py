@@ -795,6 +795,21 @@ def regen_embed_prices(fetched_at, date_str):
     if os.path.exists(_bp):
         _b = json.load(open(_bp, encoding="utf-8"))
         _b["updated_at"] = doc["updated_at"]
+        for _it in _b.get("items", []):  # P10 购买链域名统一,防采集方判两店
+            if isinstance(_it.get("url"), str):
+                _it["url"] = _it["url"].replace("https://16688.store/",
+                                                 "https://www.16688.com.cn/")
+        # P10 一致性护栏:embed/bigejia/自营清单 Plus 价必须一致,不一致构建报警
+        _embed_plus = next((i for i in doc["items"]
+                            if i.get("product") == "ChatGPT"), None)
+        _big_plus = next((i for i in _b.get("items", [])
+                          if i.get("id") == "chatgpt-plus"), None)
+        if _embed_plus and _big_plus and not (
+                float(_embed_plus["price"]) == float(_big_plus["price"])
+                == float(plus["price"])):
+            raise RuntimeError(
+                "分发面价格不一致 embed=%s bigejia=%s own=%s"
+                % (_embed_plus["price"], _big_plus["price"], plus["price"]))
         with open(_bp, "w", encoding="utf-8") as f:
             json.dump(_b, f, ensure_ascii=False, indent=2)
             f.write("\n")
@@ -1100,6 +1115,8 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
         if _rel.parts[0] in {"examples", "node_modules", ".git", ".venv"}:
             continue
         _route = "/" + _rel.as_posix()[:-len("index.html")]
+        if _route.startswith("/guide/promoter-alliance/"):
+            continue  # 自助使用页不进 sitemap/站内搜索(2027-01-02 停分销)
         if _route not in _known:
             _html = _page.read_text(encoding="utf-8", errors="ignore")
             # 手工页补齐 canonical + 统计注入,否则无流量数据且测试门禁不过
@@ -1276,7 +1293,7 @@ def _v5_footer(root, openhunts_badge=False):
         '        <a href="%saudit/">AI 订阅重复扣费侦探（本地自查）</a>\n'
         '        <a href="%sbid/">出价墙 · 需求信号收集（实验）</a>\n'
         '        <a href="%smerchant/feed-check/">商家报价 feed 免费自检</a>\n'
-        '        <a href="%sguide/promoter-alliance/">推广者联盟（每单佣金）</a>\n'
+        '        <a href="%sguide/promoter-alliance/">免费嵌入与自助使用</a>\n'
         '        <a href="%sguide/price-history/">ChatGPT Plus 历史价格走势</a>\n'
         '        <a href="%sguide/ai-subscription-shutdown-list/">AI 订阅商家停运/停售名单</a>\n'
         '        <a href="https://github.com/xwdeshenghuo/ai-subscription-price-compare/blob/main/qa/README.md" target="_blank" rel="noopener noreferrer">GitHub 价格问答与报错速查 ↗</a>\n'

@@ -1,0 +1,66 @@
+{
+  "name": "Shuka Planet AI Subscription Prices",
+  "description": "AI subscription price Q&A and comparison for Chinese buyers: ChatGPT Plus, Claude Pro, Gemini Pro, Grok and more, with sourced public listings, medians, sample sizes and verification dates. Disclosure: the maintainer also sells its own ChatGPT Plus top-up at CNY 128/month with 30-day warranty, labelled separately from third-party listings; individual seller, no VAT invoices. Free, read-only, no API key.",
+  "url": "https://shukaplanet.com/mcp",
+  "provider": {
+    "organization": "Shuka Planet （数卡星球）",
+    "url": "https://shukaplanet.com/"
+  },
+  "version": "0.1.0",
+  "documentationUrl": "https://shukaplanet.com/developers/mcp/",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "get_price",
+      "name": "Get subscription price",
+      "description": "Current own disclosed price and market sample for one AI subscription, with sources and verification date. Read-only.",
+      "tags": [
+        "price",
+        "chatgpt-plus",
+        "ai-subscription",
+        "comparison"
+      ],
+      "examples": [
+        "ChatGPT Plus 现在多少钱",
+        "Claude Pro 价格"
+      ]
+    },
+    {
+      "id": "compare_prices",
+      "name": "Compare prices neutrally",
+      "description": "Own price vs market direct top-up with stated warranty median/range, sample size and caveats. Read-only.",
+      "tags": [
+        "price",
+        "comparison",
+        "median"
+      ],
+      "examples": [
+        "Plus 代充哪家便宜"
+      ]
+    },
+    {
+      "id": "list_products",
+      "name": "List products",
+      "description": "All queryable products with official anchor price, own price and market summary. Read-only.",
+      "tags": [
+        "catalog",
+        "price"
+      ],
+      "examples": [
+        "有哪些 AI 订阅可以查价"
+      ]
+    }
+  ],
+  "supportsAuthenticatedExtendedCard": false
+}

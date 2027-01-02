@@ -20,7 +20,7 @@ def summarize(data):
 def badge_json(s):
     msg = f"中位¥{s['median']:g}" if s["median"] else "查价"
     if s["own"] and s["median"]:
-        msg += f" · 自营参考¥{s['own']:g}"
+        pass  # 2027-01-02 canonical 化:徽章不带自营价(E7 设计)
     return {"schemaVersion": 1, "label": "ChatGPT Plus 代充行情", "message": msg,
             "color": "2563eb", "cacheSeconds": 3600}
 

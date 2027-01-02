@@ -40,7 +40,7 @@
       rows + "</tbody></table>" +
       '<p style="color:#555;margin:10px 0 4px">充自己账号，拍下后按提示自助完成，约1分钟到账；质保30天。</p>' +
       '<p style="color:#666;font-size:13px;margin:4px 0">' + esc(data.disclaimer || "") + "</p>" +
-      '<p style="color:#666;font-size:13px;margin:4px 0">披露：购买链接含合作归因参数（ref=' + esc(ref) +
+      '<p style="color:#666;font-size:13px;margin:4px 0">披露：购买链接含来源统计参数（ref=' + esc(ref) +
       "），价格与购买页一致，下单前以购买页实时价格为准。</p></div>";
   }
   function loadViaScript(jsUrl) {

@@ -1,0 +1,40 @@
+{
+  "name": "com.shukaplanet/shuka-price",
+  "title": "Shuka Planet AI Subscription Prices",
+  "description": "Compare ChatGPT Plus, Claude Pro and Gemini subscription prices across sellers with sourced listings and verification dates. Free read-only MCP endpoint, no API key. Disclosure: the maintainer also sells its own ChatGPT Plus top-up at CNY128/month with 30-day warranty, labelled separately; individual seller, no VAT invoices.",
+  "version": "0.1.0",
+  "websiteUrl": "https://shukaplanet.com",
+  "documentationUrl": "https://shukaplanet.com/developers/mcp/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://shukaplanet.com/mcp"
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_price",
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "compare_prices",
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_products",
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ],
+  "mcpServers": {
+    "shuka-price": {
+      "type": "streamable-http",
+      "url": "https://shukaplanet.com/mcp"
+    }
+  }
+}
