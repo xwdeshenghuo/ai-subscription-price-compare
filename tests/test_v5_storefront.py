@@ -34,7 +34,7 @@ class PublicPages(unittest.TestCase):
                         self.assertGreaterEqual(text.count(store_link(p,with_price=True)),2)
                         # The priced purchase CTA exists only after passing the public safety gate.
                         if not buyable(p):
-                            self.assertNotIn('16688 自营购买',text)
+                            self.assertNotIn('立即购买',text)
                 elif p['id']=='chatgpt-pro-100':
                     # Own Pro100 ¥612 listing exists although the catalog price is unset.
                     self.assertIn('https://www.16688.com.cn/goods/G33889672',text)
@@ -112,6 +112,14 @@ class PublicPages(unittest.TestCase):
             self.assertLess(text.index(plus['url']),text.index('id="quotes"'))
             if u=='/':
                 hero=text.split('class="paper main-price"',1)[1].split('</section>',1)[0]
+                # 主按钮在价格正下方、交付说明之前;底部只留报价信息行
+                self.assertLess(hero.index('class="hero-cta"'),hero.index('class="delivery-brief"'))
+                self.assertLess(hero.index('class="delivery-brief"'),hero.index('class="mini-stats"'))
+                self.assertNotIn('btn primary',hero.split('class="mini-stats"',1)[1])
+                if buyable(plus):
+                    self.assertIn('¥128 立即购买',hero)
+                    self.assertIn('支付宝付款 · 自动发货',hero)
+                    self.assertNotIn('付款入口或支付方式待核实',hero)
                 for kind in ('named','my-price','btn primary'):
                     tag=next(t for t in re.findall('<a [^>]*>',hero) if 'class="'+kind+'"' in t)
                     self.assertIn('href="https://www.16688.com.cn/goods/G36650209"',tag)
@@ -130,6 +138,10 @@ class PublicPages(unittest.TestCase):
             self.assertEqual(prices[1:],sorted(prices[1:]))
             own_row=body.split('<tr')[1:][own_at].split('</tr>',1)[0]
             self.assertIn('本站自营·置顶',own_row)
+            if buyable(plus):
+                # 一击直达商品页,不经详情弹窗
+                self.assertIn('class="btn primary own-buy" href="https://www.16688.com.cn/goods/G36650209"',own_row)
+                self.assertIn('立即购买',own_row)
             self.assertIn('&quot;offer&quot;:'+str(buyable(plus)).lower(),own_row)
         # Only the own shop sees this site as the referrer; other external links stay unlisted.
         official=next(x for x in self.m['products'] if x['id']=='chatgpt-plus')['official_url']
@@ -216,7 +228,7 @@ class PublicPages(unittest.TestCase):
         dock=home.split('class="phone-dock"',1)[1].split('</div>',1)[0]
         self.assertIn('/goods/G36650209',dock)
         self.assertIn(money(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')['price']),dock)
-        self.assertIn('去 16688 购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',dock)
+        self.assertIn('立即购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',dock)
 
     def test_own_on_reading_pages(self):
         """Guide, tool and English pages carry the listing for their topic; service pages do not sell."""
@@ -231,7 +243,7 @@ class PublicPages(unittest.TestCase):
                 self.assertIn('class="own-strip"',main)
                 self.assertIn('class="own-offer"',main)
                 self.assertIn('/goods/G36650209',main)
-                self.assertIn('去 16688 购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',main)
+                self.assertIn('立即购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',main)
         if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')):
             self.assertIn('Shuka Planet store',doc('/en/card-declined/'))
         self.assertNotIn('class="own-offer"',doc('/api/schema/').split('<main',1)[1])
@@ -240,13 +252,13 @@ class PublicPages(unittest.TestCase):
         # The renewal tool is built separately and leads with the own listing as well.
         renew=doc('/tools/renewal-reminder/').split('<main',1)[1].split('</main>',1)[0]
         if not buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')):
-            self.assertNotIn('去 16688 购买',renew)
+            self.assertNotIn('立即购买',renew)
             self.assertNotIn('class="own-strip"',renew)
             return
         self.assertIn('/goods/G36650209',renew)
-        self.assertIn('去 16688 购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',renew)
+        self.assertIn('立即购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',renew)
         # A plan without an own listing says so and sends the reader to the store.
-        missing=[p for p in self.m['products'] if p['price'] is None]
+        missing=[p for p in self.m['products'] if p['price'] is None and p['id']!='chatgpt-pro-100']  # Pro100自营¥612已上架
         self.assertTrue(missing)
         for p in missing:
             text=doc(path(p))
@@ -280,12 +292,12 @@ class PublicPages(unittest.TestCase):
             main=text.split('<main',1)[1].split('</main>',1)[0]
             with self.subTest(u=u):
                 if not buyable(plus):
-                    self.assertNotIn('去 16688 购买',main)
+                    self.assertNotIn('立即购买',main)
                     self.assertNotIn('class="own-strip"',main)
                     self.assertIn('class="own-offer"',main)
                 else:
                     self.assertIn('class="own-strip"',main)
-                    self.assertIn('去 16688 购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',main)
+                    self.assertIn('立即购买' if buyable(next(x for x in self.m['own'] if x['id']=='chatgpt-plus')) else '16688 自营详情',main)
                 self.assertIn('"@type":"FAQPage"',text)
                 self.assertIn('常见问题</h2>',main)
         # The prices in the text are the ledger's, not numbers typed into the page.
@@ -296,7 +308,7 @@ class PublicPages(unittest.TestCase):
         text=doc('/guide/youtube-premium-cheap/')
         main=text.split('<main',1)[1].split('</main>',1)[0]
         self.assertNotIn('class="own-strip"',main)
-        self.assertNotIn('去 16688 购买',main)
+        self.assertNotIn('立即购买',main)
         self.assertIn('店铺要求提供账号密码',main)
         for gone in ('人工发货只需要账号邮箱','是省事选项'):
             self.assertNotIn(gone,text)
