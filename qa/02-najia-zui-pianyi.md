@@ -1,6 +1,6 @@
 # ChatGPT Plus 哪家最便宜？为什么最便宜的不能直接买？
 
-> 数据更新：2027-01-02T16:02:21+08:00（Asia/Shanghai）· 样本 63 条在售报价（站内展示口径，原始采集 65 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
+> 数据更新：2027-01-02T20:31:04+08:00（Asia/Shanghai）· 样本 67 条在售报价（站内展示口径，原始采集 69 条）· 来源：[shukaplanet.com/api/prices.json](https://shukaplanet.com/api/prices.json) · 价格与质保为商家标注，以下单页为准。
 
 全池最低 3 条：
 
@@ -14,9 +14,9 @@
 
 | 店铺 | 价格 | 交付 | 质保（商家标注） | 平台 |
 |---|---|---|---|---|
-| [AI源头(销量第一,发票可开,GP,T /codex源头,有平台保障）](https://www.16688.com.cn/goods/G61369149) | ¥107.31 | 本人账号直充 | 30天 | 16688 |
-| [智汇AI-分销码zhi16688](https://www.16688.store/goods/G22593724) | ¥107.32 | 本人账号直充 | 30天 | 16688 |
-| [SHITAI](https://shitaistore.com/products/ChatGPT%20Plus) | ¥124.9 | 本人账号直充 | 30天 | 自建站 |
+| [奥特曼 ai【源头批发商】招批量代理](https://www.16688.com.cn/goods/G31821846) | ¥107.28 | 本人账号直充 | 未注明 | 16688 |
+| [AI源头(销量第一,发票可开,GP,T /codex源头,有平台保障）](https://www.16688.com.cn/goods/G61369149) | ¥107.29 | 本人账号直充 | 30天 | 16688 |
+| [RuiLao的ai小店](https://ycy.baibaicat.site/item/87) | ¥110 | 本人账号直充 | 全程（标题标注） | 自建站 |
 
 为什么不能只看最低价：交付类型不同（成品号/资格型/直充）、质保天数不同、账号归属与找回风险不同。成品号便宜，但账号不是你的；资格型要求账号满足特定优惠资格。比价前先定交付类型，再在同类型里比价格和质保。
 ---

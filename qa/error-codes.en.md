@@ -1,6 +1,6 @@
 # AI Subscription Payment Error Quick Reference (ChatGPT / Claude / Google)
 
-> Maintained by 数卡星球 (Shuka Planet) · Updated: 2027-01-02T16:02:21+08:00 · Every row cites official sources; official pages prevail if they change. No circumvention, VPN, or SMS-code tutorials here.
+> Maintained by 数卡星球 (Shuka Planet) · Updated: 2027-01-02T20:31:04+08:00 · Every row cites official sources; official pages prevail if they change. No circumvention, VPN, or SMS-code tutorials here.
 > 中文版: [error-codes.md](error-codes.md)
 
 Three rules first: (1) do not retry repeatedly — repeated card attempts can trigger limits; (2) screenshot the exact error text (hide card numbers); (3) whether your bank has a record of the attempt is the first evidence separating a bank decline from a platform block.

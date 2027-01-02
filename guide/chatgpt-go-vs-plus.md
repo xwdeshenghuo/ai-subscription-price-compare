@@ -30,7 +30,7 @@
 
 - **注意地区:**Go有地区限制,下单前看清地区标注与发货说明,地区不符有清退风险。
 
-[[[[延伸阅读:Plus/Pro/Go三档怎么选](https://shukaplanet.com/guide/plus-pro-go/) · Plus实时比价](https://shukaplanet.com/products/chatgpt-plus/) · Go实时比价](https://shukaplanet.com/products/chatgpt-go/) · 订阅回本计算器](https://shukaplanet.com/tools/subscription-calculator/)
+[[[[[延伸阅读:Plus vs API vs Go人民币回本计算器](https://shukaplanet.com/tools/plus-api-go-breakeven/) · Plus/Pro/Go三档怎么选](https://shukaplanet.com/guide/plus-pro-go/) · Plus实时比价](https://shukaplanet.com/products/chatgpt-plus/) · Go实时比价](https://shukaplanet.com/products/chatgpt-go/) · 订阅回本计算器](https://shukaplanet.com/tools/subscription-calculator/)
 
 ## 常见问题
 

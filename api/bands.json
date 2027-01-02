@@ -4,15 +4,15 @@
  "direct_warranty": {
   "n": 6,
   "median_cny": 124.9,
-  "lo_cny": 107.31,
+  "lo_cny": 107.29,
   "hi_cny": 128.0
  },
  "bare": {
-  "n": 57,
-  "median_cny": 89.0
+  "n": 61,
+  "median_cny": 86.0
  },
  "finished_account": {
-  "n": 39,
+  "n": 41,
   "median_cny": 75.0
  },
  "note": "Compare like with like: delivery type and warranty length first. Confirm price/stock on order page."

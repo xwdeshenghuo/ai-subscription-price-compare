@@ -2,11 +2,5 @@
  "checked": "2027-01-02",
  "ledger": "2027-01-02",
  "source": "https://www.16688.com.cn/shop/S833876",
- "observations": {
-  "chatgpt-plus": 128.0,
-  "gemini-pro": 117.0,
-  "codex-credits": 81.25,
-  "grok-plus": 63.75,
-  "claude-pro": 153.36
- }
+ "observations": {}
 }

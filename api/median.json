@@ -4,15 +4,15 @@
  "direct_warranty": {
   "n": 6,
   "median_cny": 124.9,
-  "lo": 107.31,
+  "lo": 107.29,
   "hi": 128.0
  },
  "bare": {
-  "n": 57,
-  "median_cny": 89.0
+  "n": 61,
+  "median_cny": 86.0
  },
  "finished_account": {
-  "n": 39,
+  "n": 41,
   "median_cny": 75.0
  },
  "own_disclosed": {

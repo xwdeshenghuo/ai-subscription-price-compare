@@ -32,7 +32,7 @@
 
 [[[[[[买Plus先看这几页:ChatGPT Plus怎么买](https://shukaplanet.com/guide/chatgpt-plus-how-to-buy/) · ChatGPT Plus支付宝怎么买2026](https://shukaplanet.com/guide/ai-subscription-alipay-wechat/) · ChatGPT付款失败怎么办](https://shukaplanet.com/guide/chatgpt-payment-failed/) · ChatGPT Plus多少钱一个月](https://shukaplanet.com/reports/chatgpt-plus-price-report/) · Plus没到期能提前续费吗](https://shukaplanet.com/guide/plus-renew-early/) · Plus/Claude/Gemini国内各多少钱](https://shukaplanet.com/guide/ai-subscription-price-table/)
 
-[[[延伸阅读:Plus实时比价](https://shukaplanet.com/products/chatgpt-plus/) · Go和Plus区别](https://shukaplanet.com/guide/chatgpt-go-vs-plus/) · 报错代码总表](https://shukaplanet.com/guide/error-codes/)
+[[[[延伸阅读:购买失败却扣款了怎么办](https://shukaplanet.com/guide/purchase-failed-but-charged/) · Plus实时比价](https://shukaplanet.com/products/chatgpt-plus/) · Go和Plus区别](https://shukaplanet.com/guide/chatgpt-go-vs-plus/) · 报错代码总表](https://shukaplanet.com/guide/error-codes/)
 
 ## 常见问题
 
