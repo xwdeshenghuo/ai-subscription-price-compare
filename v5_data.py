@@ -400,7 +400,8 @@ def _figures(m):
     recorded = {
         name: listed[slug]["price"] for name, slug in [
             ("Plus", "chatgpt-plus"), ("Go", "chatgpt-go"),
-            ("Gemini", "gemini-pro"), ("YouTube", "youtube-premium")
+            ("Gemini", "gemini-pro"), ("YouTube", "youtube-premium"),
+            ("Claude", "claude-pro"), ("Grok", "grok-premium")
         ]
     }
     days = re.fullmatch(r"(\d+)天", listed["chatgpt-plus"]["warranty"])

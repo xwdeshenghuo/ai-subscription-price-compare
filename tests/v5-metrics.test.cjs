@@ -26,7 +26,7 @@ async function fixture(t, source, content, sdk = true) {
     await page.close();
     assert.deepEqual(unexpected, []);
   });
-  const url = origin + source + '?email=PRIVATE#PRIVATE';
+  const url = origin + source + (source.includes('?') ? '&' : '?') + 'email=PRIVATE#PRIVATE';
   const markup = '<!doctype html><meta charset="utf-8">' +
     '<link rel="canonical" href="' + origin + source + '"><title>PRIVATE</title>' +
     '<script defer src="/assets/v5-metrics.js"></script>'.repeat(2) +
@@ -112,4 +112,29 @@ test('provider absence or failure cannot break interaction; later clicks count s
   await page.click('button');
   assert.deepEqual(await page.evaluate(() => dataLayer.map(e => e.event)), Array(3).fill('support_click'));
   assert.deepEqual(errors, []);
+});
+
+test('price-card events pass the allowlist and share-card UTM attribution is kept', async t => {
+  const page = await fixture(t,
+    '/tools/price-card/?utm_source=share-card&utm_medium=image&utm_campaign=e3-price-card', '');
+  await page.evaluate(() => {
+    shukaTrack('price_card_generate');
+    shukaTrack('price_card_download');
+    shukaTrack('price_card_share_click');
+  });
+  const calls = await page.evaluate(() => calls);
+  const names = calls.map(e => e.event);
+  for (const name of ['price_card_generate', 'price_card_download', 'price_card_share_click']) {
+    assert.ok(names.includes(name), name);
+    const rec = calls.find(e => e.event === name);
+    assert.equal(rec.channel, 'tool');
+    assert.equal(rec.category, 'tool');
+    assert.equal(rec.src, 'share-card');
+    assert.equal(rec.campaign, 'e3-price-card');
+  }
+  const landing = calls.find(e => e.event === 'landing_view');
+  assert.ok(landing);
+  assert.equal(landing.src, 'share-card');
+  assert.equal(landing.campaign, 'e3-price-card');
+  assert.doesNotMatch(JSON.stringify(calls), /PRIVATE/);
 });

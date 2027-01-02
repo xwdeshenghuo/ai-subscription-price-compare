@@ -6,6 +6,8 @@
   "go_cny": null,
   "gemini_cny": 117.0,
   "youtube_cny": 85,
+  "claude_cny": 153.36,
+  "grok_cny": 219.0,
   "warranty_days": 30,
   "updated": "2027-01-02",
   "note": "Warranty days refer only to Plus. Check stock and terms with each seller."
@@ -14,7 +16,9 @@
   "plus_cny": 3,
   "go_cny": null,
   "gemini_cny": 4,
-  "youtube_cny": 5
+  "youtube_cny": 5,
+  "claude_cny": 3,
+  "grok_cny": 2
  },
  "today_direct_warranty_median_cny": 124.9,
  "note": "Arithmetic on disclosed own prices only; not sales or traffic data."

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT Plus 直充中位价徽章 · 数卡星球</title>
+<meta name="description" content="一行代码把 ChatGPT Plus 直充带质保样本中位价贴进你的文章或 README，价格随每日抓价自动更新，不用回头改。数据整理：数卡星球。">
+<link rel="canonical" href="https://shukaplanet.com/badge/">
+<style>
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:760px;margin:0 auto;padding:24px 16px 48px;line-height:1.7;color:#1f2937}
+h1{font-size:22px}h2{font-size:17px;margin-top:32px}
+pre{background:#f3f4f6;padding:12px;overflow:auto;border-radius:8px;font-size:13px}
+button{padding:6px 14px;border:1px solid #d1d5db;border-radius:8px;background:#fff;cursor:pointer}
+button:hover{background:#f9fafb}
+.note{color:#6b7280;font-size:14px}
+a{color:#2563eb}
+</style>
+  <!-- shuka-analytics -->
+  <script defer src="/assets/v5-metrics.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab" data-domains="shukaplanet.com,www.shukaplanet.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="shukaBeforeSend" referrerpolicy="no-referrer"></script>
+  <!-- /shuka-analytics -->
+</head>
+<body>
+<h1>ChatGPT Plus 直充中位价徽章</h1>
+<p>写 AI 工具教程、清单、比价文章时，价格贴一次就过期。把下面这张徽章贴进文章或 README，显示的数字随本站每日抓价自动更新，你不用再回头改。</p>
+<p><a href="https://shukaplanet.com/?utm_source=badge&amp;utm_medium=image&amp;utm_campaign=price-badge"><img src="/badge/chatgpt-plus.svg" alt="ChatGPT Plus 直充中位价 · 数卡星球"></a></p>
+<p class="note" id="badge-meta">口径数据加载中…（原始数据：<a href="/badge/badge-data.json">badge-data.json</a>）</p>
+
+<h2>嵌入代码（任选一种，点按钮复制）</h2>
+<p>Markdown（GitHub README、论坛、博客）：</p>
+<pre id="code-md">[![ChatGPT Plus 直充中位价](https://shukaplanet.com/badge/chatgpt-plus.svg)](https://shukaplanet.com/?utm_source=badge&amp;utm_medium=image&amp;utm_campaign=price-badge)</pre>
+<button type="button" data-copy="code-md">复制 Markdown</button>
+<p>HTML：</p>
+<pre id="code-html">&lt;a href="https://shukaplanet.com/?utm_source=badge&amp;utm_medium=image&amp;utm_campaign=price-badge"&gt;&lt;img src="https://shukaplanet.com/badge/chatgpt-plus.svg" alt="ChatGPT Plus 直充中位价 · 数卡星球"&gt;&lt;/a&gt;</pre>
+<button type="button" data-copy="code-html">复制 HTML</button>
+<p>Shields.io 动态版（已在用 Shields 的人）：</p>
+<pre id="code-shields">[![ChatGPT Plus 直充中位价](https://img.shields.io/endpoint?url=https://shukaplanet.com/badge/chatgpt-plus-endpoint.json)](https://shukaplanet.com/?utm_source=badge&amp;utm_medium=image&amp;utm_campaign=price-badge)</pre>
+<button type="button" data-copy="code-shields">复制 Shields 版</button>
+
+<h2>口径与护栏</h2>
+<ul>
+<li>显示的是全市场聚合中位价：本人账号直充、商家写明质保的公开挂牌样本中位价（剔除缺货、只保首登、标价低于 ¥60 的条目）。不是本站自家售价；成品号报价与直充不可比，不进样本。</li>
+<li>样本量、抓取时间与口径见 <a href="/badge/badge-data.json">badge-data.json</a>，当日全部报价见<a href="/">数卡星球首页</a>与 <a href="/api/prices.json">api/prices.json</a>，可自行核对。</li>
+<li>数据超过 36 小时未更新，徽章自动改显「价格核实中」，不拿旧价冒充当日行情。</li>
+<li>挂牌价非成交价，下单前以商家页面实时价格与说明为准。</li>
+<li>徽章与数据按 CC BY 4.0 提供，徽章文字即署名；引用请注明：数卡星球 shukaplanet.com。</li>
+</ul>
+<p class="note">本站与 OpenAI 无隶属关系。</p>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var t = document.getElementById(b.getAttribute("data-copy")).textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(t).then(function () { b.textContent = "已复制"; });
+    }
+  });
+});
+fetch("/badge/badge-data.json").then(function (r) { return r.json(); }).then(function (d) {
+  var el = document.getElementById("badge-meta");
+  if (d.median_price != null) {
+    el.textContent = "当前口径：" + d.caliber + "；中位价 ¥" + d.median_price +
+      "，样本 " + d.sample_size + " 条，抓取于 " + d.updated_at + "。";
+  }
+}).catch(function () {});
+</script>
+<script defer src="/assets/market-v5.js"></script></body>
+</html>

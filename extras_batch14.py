@@ -27,7 +27,7 @@ document.querySelectorAll('input').forEach(function(i){i.addEventListener('input
 <div class="out" id="out"></div><script>
 function c(){var m=+document.getElementById('m').value||0,n=Math.max(1,+document.getElementById('n').value||1),v=+document.getElementById('v').value||0;
 out.innerHTML='每月用 '+n+' 次，每次折合约 <b>¥'+(m/n).toFixed(2)+'</b>。'+(v>0?'按单次 ¥'+v+' 算，每月至少用约 <b>'+Math.ceil(m/v)+'</b> 次才回本。':'')+'用得少先看免费档或低价档，别为偶尔用一次订高档。';}
-document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script>""", "../../")
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',c)});c();</script><p>延伸阅读：<a href="/tools/plus-api-go-breakeven/">Plus vs API vs Go人民币回本计算器</a></p>""", "../../")
     # 3 工具:价格涨跌幅
     page("tools/price-change/", "AI订阅涨跌幅计算器：涨了多少、降了多少",
          "填旧价和新价，算涨跌金额与百分比。数卡星球整理，本地计算。",

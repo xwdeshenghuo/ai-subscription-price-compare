@@ -19,7 +19,8 @@ import argparse
 import csv
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from datetime import date as _date
 from email.utils import format_datetime
 from xml.etree import ElementTree as ET
 
@@ -37,6 +38,7 @@ OWN_DISCLOSURE = (
     "不用密码和验证码；质保30天，掉订按剩余天数退/补，封号不保。"
     "下单前以购买页实时价格与说明为准，本站不宣称全网最低价。"
 )
+CALIBER_NOTE = "口径说明：本站三个价格 feed 样本定义不同，数字不同不是矛盾——price-index.xml 为全样本公开挂牌中位（¥60–300、样本量大、含低价裸充）；feed.xml 与 price-changes.xml 为直充带质保子集中位（样本量小、中位通常更高）。引用时请连同采集日期与样本量一起注明。"
 LIMITATIONS = (
     "挂牌价非成交价；样本以 CardNav 公开挂牌为中心、后期并入 PriceAI 与独立站快照，"
     "非全市场；当日全样本中位（未配对）随样本构成变化，不等于同商品涨跌，"
@@ -87,11 +89,19 @@ def build(dataset_dir=DATASET_DIR, out_path=OUT_PATH):
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "title").text = "数卡星球 ChatGPT Plus 中国挂牌价指数"
     ET.SubElement(channel, "link").text = INDEX_PAGE
+    _today = datetime.now(timezone(timedelta(hours=8))).date()
+    _latest_d = _date.fromisoformat(latest["date"])
+    _stale = ""
+    if (_today - _latest_d).days > 1:
+        _stale = (f"注意：最新采集日为 {latest['date']}，此后暂无新采集，"
+                  "本 feed 不冒充当日行情；当日直充带质保行情见 "
+                  "https://shukaplanet.com/feed.xml 。")
     ET.SubElement(channel, "description").text = (
         "ChatGPT Plus 月卡中国公开挂牌价逐日中位与同商品配对变化。"
         f"价格指数数据更新至 {latest['date']}（最新采集日）。"
-        + OWN_DISCLOSURE + LIMITATIONS
+        + _stale + CALIBER_NOTE + OWN_DISCLOSURE + LIMITATIONS
     )
+    ET.SubElement(channel, "ttl").text = "1440"
     ET.SubElement(channel, "language").text = "zh-CN"
     ET.SubElement(channel, "lastBuildDate").text = rfc822(latest["fetched_at"])
     ET.SubElement(channel, "atom:link", {

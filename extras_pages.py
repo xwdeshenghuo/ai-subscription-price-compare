@@ -234,7 +234,7 @@ a.download='renewal.ics';a.click();out.textContent='已生成 renewal.ics，导�
 <tr><td>Go</td><td>轻度使用或初次体验</td><td>自营报价 ¥%s/月，%s</td></tr>
 <tr><td>Plus</td><td>每天都用、主力档</td><td>%s。直充带质保中位价 ¥%s（%d 条，%s）</td></tr>
 <tr><td>Pro</td><td>重度用量、额度敏感</td><td>官方高价档，渠道价差大，下单前逐字核对交付与质保</td></tr></table>
-<p>选档原则：先按用量选档，再比渠道价；不要为了便宜买错档，也不要轻度使用上高价档。已有有效订阅的账号一般不能叠加覆盖充值，等到期再续。完整报价见<a href="../../#quotes">严选报价</a>，年化成本用<a href="../../tools/annual-cost/">年化成本计算器</a>算。</p><p>延伸阅读：<a href="/guide/chatgpt-plus-price/">ChatGPT Plus多少钱一个月</a> · <a href="/guide/chatgpt-plus-how-to-buy/">ChatGPT Plus怎么买</a> · <a href="/guide/ai-subscription-price-table/">Plus/Claude/Gemini国内各多少钱</a></p>"""
+<p>选档原则：先按用量选档，再比渠道价；不要为了便宜买错档，也不要轻度使用上高价档。已有有效订阅的账号一般不能叠加覆盖充值，等到期再续。完整报价见<a href="../../#quotes">严选报价</a>，年化成本用<a href="../../tools/annual-cost/">年化成本计算器</a>算。</p><p>延伸阅读：<a href="/guide/chatgpt-free-enough-check/">免费版够不够用自测</a> · <a href="/guide/chatgpt-plus-usage-limit-reset/">Plus用量限额与重置时间</a> · <a href="/guide/chatgpt-plus-price/">ChatGPT Plus多少钱一个月</a> · <a href="/guide/chatgpt-plus-how-to-buy/">ChatGPT Plus怎么买</a> · <a href="/guide/ai-subscription-price-table/">Plus/Claude/Gemini国内各多少钱</a></p>"""
          % (go["price"] or "—", esc(go["conditions"]), disclosure, st["warr_med"], st["warr_n"], date_str), "../../")
 
     # ---- #41 报错词典页 + 仓库 docs ----
@@ -439,31 +439,23 @@ The operator's recorded Plus price is ¥%s/month as of %s. Confirm eligibility a
             "<pubDate>%s</pubDate><description>%s</description></item>"
             % (esc(p["title"]), SITE, p["slug"], SITE, p["slug"], pub, esc(p["excerpt"])))
     _write("feed.xml",
-           '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+           '<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
            "<title>数卡星球 · AI 订阅行情与排障</title><link>%s</link>"
-           "<description>ChatGPT Plus 等海外 AI 订阅每日报价中位价与付款排障文章。整理：数卡星球。</description>"
-           "<language>zh-CN</language>%s</channel></rss>\n" % (SITE, "".join(items_xml)))
+           "<description>ChatGPT Plus 等海外 AI 订阅每日报价中位价与付款排障文章。整理：数卡星球。"
+           "口径说明：本站三个价格 feed 样本定义不同，数字不同不是矛盾——"
+           "price-index.xml 为全样本公开挂牌中位（¥60–300、样本量大、含低价裸充）；"
+           "feed.xml 与 price-changes.xml 为直充带质保子集中位（样本量小、中位通常更高）。"
+           "引用时请连同采集日期与样本量一起注明。</description>"
+           "<language>zh-CN</language><ttl>360</ttl>"
+           '<atom:link href="%sfeed.xml" rel="self" type="application/rss+xml"/>'
+           "<lastBuildDate>%s</lastBuildDate>%s</channel></rss>\n"
+           % (SITE, SITE, format_datetime(now), "".join(items_xml)))
 
-    # ---- #153 OpenAPI ----
-    _write("openapi.json", json.dumps({
-        "openapi": "3.0.3",
-        "info": {"title": "数卡星球 AI 订阅公开报价 API", "version": "1.0.0",
-                 "description": "每日更新的 ChatGPT Plus 公开报价数据。引用请注明来源：数卡星球 shukaplanet.com。价格库存以下单页为准。",
-                 "contact": {"url": SITE}},
-        "servers": [{"url": SITE.rstrip("/")}],
-        "paths": {
-            "/api/prices.json": {"get": {"summary": "全部报价（带来源字段）",
-                "responses": {"200": {"description": "JSON：source/meta/items"}}}},
-            "/prices.csv": {"get": {"summary": "全部报价 CSV",
-                "responses": {"200": {"description": "CSV 文件"}}}},
-            "/prices.json": {"get": {"summary": "原始抓取报价 JSON",
-                "responses": {"200": {"description": "JSON：meta/items"}}}},
-            "/api/stats.json": {"get": {"summary": "直充带质保统计（样本数/中位价/区间）",
-                "responses": {"200": {"description": "JSON：source/date/direct_warranty"}}}},
-            "/feed.xml": {"get": {"summary": "每日行情 RSS",
-                "responses": {"200": {"description": "RSS 2.0 XML"}}}},
-        },
-    }, ensure_ascii=False, indent=2) + "\n")
+    # ---- #153 OpenAPI(E10 富集版:英文描述/license/schema/example 在 openapi_spec.py,
+    # 每日构建原样写出,v5_public 只补缺不覆盖,防日更回退) ----
+    from openapi_spec import SPEC as _openapi_spec
+    _write("openapi.json", json.dumps(_openapi_spec, ensure_ascii=False, indent=1) + "\n")
 
     # ---- #40 开源查价脚本示例 ----
     _write("examples/query_prices.py", '''#!/usr/bin/env python3

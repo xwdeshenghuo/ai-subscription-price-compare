@@ -23,6 +23,7 @@ SITE = "https://shukaplanet.com/"
 FEED_URL = SITE + "price-changes.xml"
 PAGE_URL = SITE + "price-alerts/"
 CST = timezone(timedelta(hours=8))
+CALIBER_NOTE = "口径说明：本站三个价格 feed 样本定义不同，数字不同不是矛盾——price-index.xml 为全样本公开挂牌中位（¥60–300、样本量大、含低价裸充）；feed.xml 与 price-changes.xml 为直充带质保子集中位（样本量小、中位通常更高）。引用时请连同采集日期与样本量一起注明。"
 
 CATEGORY_NAMES = {
     "claude-pro": "Claude Pro",
@@ -127,14 +128,16 @@ def render_rss(items):
                html.escape(it["guid"]), pub, html.escape(it["description"])))
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<rss version="2.0"><channel>'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
         "<title>数卡星球 · AI 订阅价格变更提醒</title>"
         "<link>%s</link>"
         "<description>ChatGPT Plus、Claude Pro、Gemini Pro 等 AI 订阅直充带质保"
         "样本中位价异动提醒：只在相邻采集日中位价变化时更新，含上一采集日价格对比。"
-        "中位价波动含样本构成变化，不等于某一家商家改价。整理：数卡星球。</description>"
-        "<language>zh-CN</language><lastBuildDate>%s</lastBuildDate>"
-        "%s</channel></rss>\n" % (PAGE_URL, now, "".join(body)))
+        "中位价波动含样本构成变化，不等于某一家商家改价。整理：数卡星球。%s</description>"
+        "<language>zh-CN</language><ttl>360</ttl>"
+        '<atom:link href="%s" rel="self" type="application/rss+xml"/>'
+        "<lastBuildDate>%s</lastBuildDate>"
+        "%s</channel></rss>\n" % (PAGE_URL, CALIBER_NOTE, FEED_URL, now, "".join(body)))
 
 
 def render_page(items):
@@ -182,6 +185,7 @@ border:1px solid #d8d8d2;border-radius:8px;background:#fff;margin:10px 0}}
 <li>只统计直充且商家标注质保的报价样本中位价；相邻两个实际采集日中位价没变，就不发条目。</li>
 <li>中位价波动含样本构成变化，不等于某一家商家改价，也不代表最低价；下单前以商家页面价格与库存为准。</li>
 <li>缺失采集日不补造数据，条目里标注的是实际采集日期。</li>
+<li>口径：本页与 feed.xml 为直充带质保子集中位；全样本挂牌中位见 <a href="/price-index.xml">price-index.xml</a>，样本定义不同、数字不同不是矛盾。</li>
 </ul>
 <h2>最近异动</h2>
 <table><tr><th>采集日</th><th>品类</th><th>上一采集日中位价</th><th>本日中位价</th><th>涨跌</th></tr>

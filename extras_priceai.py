@@ -663,6 +663,13 @@ S833876，在本站单独标注「自营」；第三方商家与本站如有佣�
     # B4 防过期:指数页指南行删具体数字,只留口径+链接(数字以面板接口为准)
     llms = _re.sub(r"(\[中国AI订阅价格指数\]\(https://shukaplanet\.com/guide/price-index/\):)[^\n]*",
                    r"\1 ChatGPT Plus代充最近涨了吗？同商品链接相邻采集日配对面板，区分真实变价与样本构成变化，数字随每日构建更新、以 https://shukaplanet.com/api/matched-panel.json 的 published 日期为准。口径、样本、局限全披露，可下载CSV/JSON。数据 CC BY 4.0。", llms)
+    # E6 工具页不在 guide 自动扫描内,显式登记防日更冲掉(2027-01-02 生座整包)
+    _tools_sec = ("## 订阅成本工具（E6）\n\n"
+                  "- [礼品卡含税需充金额计算器](https://shukaplanet.com/tools/gift-card-topup-calculator/): 标价加税率算含税实扣、差额与建议备额,税率以结账页实际值为准\n"
+                  "- [Plus vs API vs Go人民币回本计算器](https://shukaplanet.com/tools/plus-api-go-breakeven/): 三路月成本与单次成本同表对照,功能不等价、额度不估算\n"
+                  "\n")
+    if "gift-card-topup-calculator" not in llms:
+        llms = llms.replace("## 主要页面", _tools_sec + "## 主要页面", 1)
     write("llms.txt", llms)
     full = ("# 数卡星球 llms-full 全文集（%s生成）\n\n%s\n\n---\n\n" % (date_str, llms)
             + "\n\n---\n\n".join(md_texts[k] for k in sorted(md_texts)))

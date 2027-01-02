@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plus vs API vs Go 回本计算器：人民币口径每月用多少才划算 · 数卡星球</title>
+<meta name="description" content="ChatGPT Plus ¥128、Go官方美元价折算、API按量付费放一张表算：输入每月使用次数与API每千次成本，算三条路的月成本与回本临界次数。">
+<link rel="canonical" href="https://shukaplanet.com/tools/plus-api-go-breakeven/"><link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
+<meta property="og:site_name" content="数卡星球"><meta property="og:title" content="Plus vs API vs Go 回本计算器（人民币口径） · 数卡星球">
+<meta property="og:description" content="输入用量，算Plus、Go、API三条路每月各花多少、临界次数在哪。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://shukaplanet.com/tools/plus-api-go-breakeven/">
+<meta property="og:image" content="https://shukaplanet.com/assets/og-card.png">
+<style>body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#17202a;line-height:1.75}
+.wrap{max-width:820px;margin:0 auto;padding:24px 18px 56px}h1{font-size:26px;margin:8px 0}h2{font-size:19px;margin:30px 0 8px}
+a{color:#0b5cad}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid #d9e2ec;padding:9px 11px;text-align:left;font-size:15px}
+th{background:#f0f4f8}.warn{background:#fff8e1;border-left:3px solid #f9a825;padding:13px 16px;margin:18px 0;font-size:15px}
+.note{background:#f7fafc;border:1px solid #d9e2ec;border-radius:10px;padding:13px 16px;margin:18px 0}
+label{display:block;margin:14px 0 6px;font-weight:600}input{width:100%;padding:10px;font-size:16px;box-sizing:border-box}
+button{background:#0b5cad;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:16px;font-weight:600;margin:16px 8px 0 0;cursor:pointer}
+.result{margin-top:20px;padding:16px;border:1px solid #d9e2ec;border-radius:12px;font-size:17px;white-space:pre-line}
+.by{color:#5b6b7a;font-size:14px}footer{border-top:1px solid #d9e2ec;padding:20px 18px;font-size:13px;color:#5b6b7a;text-align:center}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Plus vs API vs Go 回本计算器","url":"https://shukaplanet.com/tools/plus-api-go-breakeven/","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"provider":{"@type":"Organization","name":"数卡星球","url":"https://shukaplanet.com/"}}</script>
+<!-- shuka-analytics -->
+<script defer src="/assets/v5-metrics.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab" data-domains="shukaplanet.com,www.shukaplanet.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="shukaBeforeSend" referrerpolicy="no-referrer"></script>
+<!-- /shuka-analytics -->
+</head><body><main class="wrap">
+<p><a href="/">数卡星球</a> · <a href="/guide/chatgpt-go-vs-plus/">Go和Plus区别</a></p>
+<h1>Plus vs API vs Go 回本计算器（人民币口径）</h1>
+<p class="by">价格口径日期 2027-01-02 · 数卡星球</p>
+<p>订阅是包月、API 是按量、Go 是低价档——哪条便宜取决于你每月用多少次。填你的用量，三条路放一张表算月成本和临界次数。</p>
+<label>每月使用次数（提问/调用轮次，示例 500）<input id="n" type="number" value="500" min="1" step="10"></label>
+<label>Plus 月价（元，默认本站自营 ¥128/30天，2027-01-02 在售口径，可改）<input id="plus" type="number" value="128" min="0" step="0.01"></label>
+<label>Go 官方标价（美元/月，示例 $8 为公开来源记录，本站自营 Go 暂无在售，以官网结账页为准）<input id="go" type="number" value="8" min="0" step="0.01"></label>
+<label>参考汇率（美元折人民币，示例 7.2，可改；含税实扣以结账页为准）<input id="fx" type="number" value="7.2" min="0" step="0.01"></label>
+<label>API 每千次调用成本（元，示例值 10，请按你所用服务商公开价与单次用量自行折算填入）<input id="api" type="number" value="10" min="0" step="0.01"></label>
+<button id="go2" type="button">算回本</button><button id="copy" type="button">复制结论卡</button>
+<div class="result" id="out">填好后点「算回本」。</div>
+<h2>怎么读结果</h2>
+<table><tr><th>路</th><th>成本形态</th><th>注意</th></tr>
+<tr><td>Plus 包月</td><td>固定月费，用得越多单次越便宜</td><td>额度有上限但官方不公布固定条数，本页不估算额度；功能为完整订阅档。</td></tr>
+<tr><td>Go 低价档</td><td>固定月费，低于 Plus</td><td>本站自营暂无在售；有地区限制，功能与额度弱于 Plus（见 <a href="/guide/chatgpt-go-vs-plus/">Go和Plus区别</a>），折算价不含税。</td></tr>
+<tr><td>API 按量</td><td>用多少付多少，轻量时最便宜</td><td>API 是开发接口，不是聊天订阅：没有现成聊天界面与订阅功能，单次成本随模型与上下文长度变化，上表每千次成本须按你的实际用量折算。</td></tr></table>
+<div class="warn">本页只算钱，不算功能等价：三条路的功能、额度、地区可用性不同，便宜不等于适合。API 示例单价与汇率均为可改的示例值，不是本站报价。</div>
+<div class="note">自营披露：数卡星球自营 ChatGPT Plus ¥128/30天（2027-01-02），充自己账号，简单直接充值、拍下后按提示自助完成约一分钟，质保30天。<a href="https://www.16688.com.cn/goods/G36650209">查看购买页</a>。下单前以购买页实时价格与说明为准。</div>
+<p>相关：<a href="/tools/subscription-vs-api/">订阅还是API盈亏平衡计算器</a> · <a href="/tools/usage-breakeven/">订阅回本计算器</a> · <a href="/guide/true-cost-calculator/">真成本计算器</a> · <a href="/guide/chatgpt-plus-worth-it/">Plus值不值得买自查</a></p>
+</main><footer>数卡星球 shukaplanet.com · 本站非 OpenAI 官方 · 价格标日期，下单前以购买页实时价格为准</footer>
+<script>
+var out=document.getElementById('out');
+function num(id){return parseFloat(document.getElementById(id).value);}
+function calc(){
+  var n=num('n'),plus=num('plus'),go=num('go'),fx=num('fx'),api=num('api');
+  if(!(n>0)||!(plus>=0)||!(go>=0)||!(fx>0)||!(api>=0)){out.textContent='请填写有效的用量与价格。';return null;}
+  var goCny=go*fx, apiMonth=api*n/1000;
+  var rows=[['Plus 包月',plus],['Go 折算（不含税）',goCny],['API 按量',apiMonth]];
+  rows.sort(function(a,b){return a[1]-b[1];});
+  var crit=api>0?Math.ceil(plus/(api/1000)):null;
+  var lines=['每月用 '+n+' 次时：',
+    '· Plus ¥'+plus.toFixed(2)+'/月，单次约 ¥'+(plus/n).toFixed(3),
+    '· Go 约 ¥'+goCny.toFixed(2)+'/月（$'+go+' × '+fx+'，不含税），单次约 ¥'+(goCny/n).toFixed(3),
+    '· API 约 ¥'+apiMonth.toFixed(2)+'/月（每千次 ¥'+api+'）',
+    '纯比钱最便宜：'+rows[0][0]+'（¥'+rows[0][1].toFixed(2)+'/月）。',
+    crit?('API 与 Plus 的临界点约每月 '+crit+' 次：低于它 API 更便宜，高于它 Plus 包月更便宜（功能不等价，见下表）。'):'API 单价为 0 时无临界点。',
+    '—— 数卡星球 Plus vs API vs Go 回本计算器，价格口径 2027-01-02'];
+  out.textContent=lines.join('\n');return lines.join('\n');
+}
+document.getElementById('go2').addEventListener('click',calc);
+document.getElementById('copy').addEventListener('click',function(){var s=calc();if(s&&navigator.clipboard)navigator.clipboard.writeText(s);});
+calc();
+</script></body></html>

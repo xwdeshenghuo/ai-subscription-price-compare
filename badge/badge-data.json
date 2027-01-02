@@ -1,0 +1,12 @@
+{
+  "attribution": "数卡星球 shukaplanet.com",
+  "caliber": "本人账号直充+商家写明质保样本中位价（剔除缺货/只保首登/标价<60）",
+  "currency": "CNY",
+  "license": "CC-BY-4.0",
+  "median_price": 124.9,
+  "product": "ChatGPT Plus",
+  "sample_size": 6,
+  "source": "数卡星球 shukaplanet.com 每日抓价聚合（api/prices.json）",
+  "stale_after_hours": 36,
+  "updated_at": "2027-01-02T16:02:21+08:00"
+}

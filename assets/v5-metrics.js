@@ -31,7 +31,10 @@
     ['renewal_reminder', ['reminder', 'renewal']],
     ['price_alert_create', ['alert', 'alert']],
     ['search_query', ['search', 'all']],
-    ['landing_view', ['site', 'guide']]
+    ['landing_view', ['site', 'guide']],
+    ['price_card_generate', ['tool', 'tool']],
+    ['price_card_download', ['tool', 'tool']],
+    ['price_card_share_click', ['tool', 'tool']]
   ]);
 
   // Only a public static canonical path can identify a source page. From the
@@ -55,7 +58,7 @@
   const utmSources = new Set([
     'telegram', 'zhihu', 'bilibili', 'xiaohongshu', 'toutiao', 'github',
     'ruanyf', 'content', 'dataset', 'tool', 'guide', 'search', 'direct',
-    'share', 'wechat', 'juejin', 'csdn', 'x', 'skill', 'pair', 'embed', 'devto', 'v2ex', 'ai',
+    'share', 'share-card', 'wechat', 'juejin', 'csdn', 'x', 'skill', 'pair', 'embed', 'devto', 'v2ex', 'ai',
     'compare'
   ]);
   // Placements we do not control (e.g. a weekly's link to us) carry no UTM.
@@ -107,7 +110,7 @@
   const utmCampaigns = new Set([
     'daily_price', 'brand_search', 'price_report', 'error_dict',
     'renewal', 'asset_sample', 'checklist', 'weekly', 'referral', 'creator', 'plus_readme',
-    'pair_share', 'shuka_price', 'shuka-price', 'payfail-20261228'
+    'pair_share', 'shuka_price', 'shuka-price', 'payfail-20261228', 'e3-price-card'
   ]);
   function referralSite(host) {
     const raw = host.toLowerCase();

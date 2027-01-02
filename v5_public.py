@@ -39,6 +39,10 @@ def export(model,root=HERE):
     _write_json(root/'api/catalog.json',catalog)
     spec=read(root/'openapi.json')
     for key,(short,description) in ROUTES.items():
+        # E10:富集版端点(schema/example/operationId)不覆盖,只补缺失路由,
+        # 否则每日构建把 openapi.json 冲回空 schema。
+        if '/api/'+key+'.json' in spec.get('paths',{}):
+            continue
         spec['paths']['/api/'+key+'.json']={'get':{
             'summary':short,'description':description,'responses':{'200':{'description':'JSON',
             'content':{'application/json':{'schema':{'type':'object'}}}}}}}

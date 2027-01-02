@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>礼品卡余额不足？含税需充金额计算器 · 数卡星球</title>
+<meta name="description" content="充了20美元礼品卡订阅Plus仍提示余额不足，多半是含税实扣高于标价。输入标价、结账页税率与现有余额，算最低需备余额与还差多少。">
+<link rel="canonical" href="https://shukaplanet.com/tools/gift-card-topup-calculator/"><link rel="icon" href="/assets/brand/planet.svg" type="image/svg+xml">
+<meta property="og:site_name" content="数卡星球"><meta property="og:title" content="礼品卡含税需充金额计算器 · 数卡星球">
+<meta property="og:description" content="标价20美元不等于实扣20美元：按结账页税率算最低需备余额与差额。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://shukaplanet.com/tools/gift-card-topup-calculator/">
+<meta property="og:image" content="https://shukaplanet.com/assets/og-card.png">
+<style>body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#17202a;line-height:1.75}
+.wrap{max-width:820px;margin:0 auto;padding:24px 18px 56px}h1{font-size:26px;margin:8px 0}h2{font-size:19px;margin:30px 0 8px}
+a{color:#0b5cad}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid #d9e2ec;padding:9px 11px;text-align:left;font-size:15px}
+th{background:#f0f4f8}.warn{background:#fff8e1;border-left:3px solid #f9a825;padding:13px 16px;margin:18px 0;font-size:15px}
+.note{background:#f7fafc;border:1px solid #d9e2ec;border-radius:10px;padding:13px 16px;margin:18px 0}
+label{display:block;margin:14px 0 6px;font-weight:600}input,select{width:100%;padding:10px;font-size:16px;box-sizing:border-box}
+button{background:#0b5cad;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:16px;font-weight:600;margin:16px 8px 0 0;cursor:pointer}
+.result{margin-top:20px;padding:16px;border:1px solid #d9e2ec;border-radius:12px;font-size:17px;white-space:pre-line}
+.by{color:#5b6b7a;font-size:14px}footer{border-top:1px solid #d9e2ec;padding:20px 18px;font-size:13px;color:#5b6b7a;text-align:center}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"礼品卡含税需充金额计算器","url":"https://shukaplanet.com/tools/gift-card-topup-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"provider":{"@type":"Organization","name":"数卡星球","url":"https://shukaplanet.com/"}}</script>
+<!-- shuka-analytics -->
+<script defer src="/assets/v5-metrics.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="96126570-9179-40d5-a352-ef0225e488ab" data-domains="shukaplanet.com,www.shukaplanet.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="shukaBeforeSend" referrerpolicy="no-referrer"></script>
+<!-- /shuka-analytics -->
+</head><body><main class="wrap">
+<p><a href="/">数卡星球</a> · <a href="/guide/true-cost-calculator/">真成本计算器</a></p>
+<h1>礼品卡余额不足？含税需充金额计算器</h1>
+<p class="by">核对日期 2027-01-02 · 数卡星球</p>
+<p>充了 $20 礼品卡、余额也显示 $20，订阅 Plus 却提示余额不足——常见原因是<strong>标价不含税，实扣 = 标价 ×（1 + 税率）</strong>，余额刚好等于标价时差的就是税那部分。把结账页显示的税率填进来，算最低需备余额。</p>
+<label>订阅标价（美元，示例为 Plus 官方标价 $20，以结账页为准）<input id="price" type="number" value="20" step="0.01" min="0"></label>
+<label>税率 %（示例值 7，请改成你结账页实际显示的税率；本站不预置各州/各地区税率）<input id="tax" type="number" value="7" step="0.01" min="0"></label>
+<label>礼品卡现有余额（美元，示例 20）<input id="bal" type="number" value="20" step="0.01" min="0"></label>
+<button id="go" type="button">算需充金额</button><button id="copy" type="button">复制结论卡</button>
+<div class="result" id="out">填好后点「算需充金额」。</div>
+<h2>算完还提示不足，再查这三处</h2>
+<table><tr><th>现象</th><th>先查什么</th></tr>
+<tr><td>余额数字对，但币种符号不对（如显示 ¥）</td><td>礼品卡地区与商店账号地区是否一致；币种不一致时余额花不出去，先核对账号地区设置。</td></tr>
+<tr><td>余额 ≥ 含税实扣仍不足</td><td>账号里是否还有未结清的旧订阅欠费或待处理订单，先结清再订阅。</td></tr>
+<tr><td>结账页税额与估算差很多</td><td>税率按账号账单地址所在地区计，以结账页最终显示的含税总额为准，把该税率回填本页重算。</td></tr></table>
+<div class="warn">个案参照（非官方规则）：公开社区帖中有人 $20 礼品卡兑换后订阅仍提示余额不足（V2EX，2026-12-14 主帖子问题）；另一实录帖 Google Play 实付 $21.39 含税（V2EX，2026-10-16）。两者说明含税实扣高于 $20 标价，具体税额因地区而异，本页只做算术，不承诺任何地区的税率。</div>
+<div class="note">不想走礼品卡这条路：数卡星球自营 ChatGPT Plus ¥128/30天（2027-01-02 在售口径，自营披露），充自己账号，简单直接充值、拍下后按提示自助完成约一分钟，质保30天。<a href="https://www.16688.com.cn/goods/G36650209">查看购买页</a>。下单前以购买页实时价格与说明为准。</div>
+<p>相关：<a href="/guide/true-cost-calculator/">AI订阅真成本计算器</a> · <a href="/guide/chatgpt-payment-failed/">付款失败排障</a> · <a href="/guide/purchase-failed-but-charged/">购买失败但扣款了怎么办</a></p>
+</main><footer>数卡星球 shukaplanet.com · 本站非各 AI 产品官方 · 价格标日期，下单前以购买页实时价格为准</footer>
+<script>
+var out=document.getElementById('out');
+function calc(){
+  var p=parseFloat(document.getElementById('price').value),t=parseFloat(document.getElementById('tax').value),b=parseFloat(document.getElementById('bal').value);
+  if(!(p>0)||!(t>=0)||!(b>=0)){out.textContent='请填写有效的标价、税率和余额。';return null;}
+  var total=Math.ceil(p*(1+t/100)*100)/100, diff=Math.max(0,Math.round((total-b)*100)/100);
+  var suggest=Math.ceil(total);
+  var lines=['含税实扣约 $'+total.toFixed(2)+'（标价 $'+p.toFixed(2)+' × (1 + '+t+'%)，向上取整到分）',
+    '现有余额 $'+b.toFixed(2)+'，'+(diff>0?('还差 $'+diff.toFixed(2)+'，这就是「余额不足」的原因。'):'已覆盖含税实扣；若仍提示不足，查币种/地区与未结清欠费。'),
+    '建议礼品卡余额至少备到 $'+suggest+'（整美元向上取整的算术建议，实际面额以购买渠道为准）。',
+    '—— 数卡星球礼品卡需充金额计算器，核对日期 2027-01-02，税率以结账页显示为准'];
+  out.textContent=lines.join('\n');return lines.join('\n');
+}
+document.getElementById('go').addEventListener('click',calc);
+document.getElementById('copy').addEventListener('click',function(){var s=calc();if(s&&navigator.clipboard)navigator.clipboard.writeText(s);});
+calc();
+</script></body></html>

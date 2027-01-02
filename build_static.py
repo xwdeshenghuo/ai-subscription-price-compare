@@ -995,12 +995,18 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
         # 徽章要 mode 字段,原始 data 没有;读 export(market) 刚写好的富集版,
         # 否则 summarize 样本为 0、徽章退化成「查价」。
         with open(os.path.join(BASE,"api","prices.json"),encoding="utf-8") as _f:
-            _s = _mb.summarize(json.load(_f))
+            _pd = json.load(_f)
+            _s = _mb.summarize(_pd)
         os.makedirs(os.path.join(BASE, "badge"), exist_ok=True)
         with open(os.path.join(BASE, "badge", "plus.json"), "w", encoding="utf-8") as _f:
             _f.write(json.dumps(_mb.badge_json(_s), ensure_ascii=False, indent=1))
         with open(os.path.join(BASE, "badge", "plus.svg"), "w", encoding="utf-8") as _f:
             _f.write(_mb.badge_svg(_s))
+        # E7 直充中位价徽章同轮产出(36h 陈旧护栏在生成器侧,靠每轮构建翻面)
+        _spec3 = _ilu.spec_from_file_location(
+            "make_price_badge", os.path.join(BASE, "tools", "make_price_badge.py"))
+        _mpb = _ilu.module_from_spec(_spec3); _spec3.loader.exec_module(_mpb)
+        _mpb.generate(_pd, os.path.join(BASE, "badge"))
     except Exception as _e:
         print("价格徽章生成失败(已跳过): %s" % _e)
     try:  # 商家徽章回路随抓价刷新(认领页+专属徽章),失败不拖垮每日构建

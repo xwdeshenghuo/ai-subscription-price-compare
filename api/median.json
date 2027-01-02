@@ -20,6 +20,8 @@
   "Go": null,
   "Gemini": 117.0,
   "YouTube": 85,
+  "Claude": 153.36,
+  "Grok": 219.0,
   "warranty_days": 30
  }
 }

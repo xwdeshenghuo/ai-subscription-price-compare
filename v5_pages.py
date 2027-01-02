@@ -216,6 +216,7 @@ def publish(m,urls,posts,out):
     for route in ('/guide/price-history/','/tools/renewal-reminder/','/tools/price-alert-threshold/','/merchants/'):
         label=html.unescape(re.search(r'<h1[^>]*>(.*?)</h1>',fixed[route],re.S)[1])
         directory_items[route]=(label,'','',m['asof'][:10],'工具')
+    directory_items['/tools/price-card/']=('AI订阅价格对比图生成器：我的年账单 vs 在售参考价','','',m['asof'][:10],'工具')
     directory_items['/guide/ai-subscription-price-table/']=('国内买ChatGPT Plus/Claude Pro/Gemini Pro各多少钱2026:人民币直充对照总表','','',m['asof'][:10],'指南')
     directory_items['/guide/plus-renew-early/']=('ChatGPT Plus到期怎么续费2026：不能提前叠加、掉会员当天再续','','',m['asof'][:10],'指南')
     directory_items['/guide/chatgpt-plus-price-difference/']=('ChatGPT Plus 为什么有的80多有的118？价差差在哪','','',m['asof'][:10],'指南')

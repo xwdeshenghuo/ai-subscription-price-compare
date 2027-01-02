@@ -40,6 +40,7 @@ border:1px solid #d8d8d2;border-radius:8px;background:#fff;margin:10px 0}
 <li>只统计直充且商家标注质保的报价样本中位价；相邻两个实际采集日中位价没变，就不发条目。</li>
 <li>中位价波动含样本构成变化，不等于某一家商家改价，也不代表最低价；下单前以商家页面价格与库存为准。</li>
 <li>缺失采集日不补造数据，条目里标注的是实际采集日期。</li>
+<li>口径：本页与 feed.xml 为直充带质保子集中位；全样本挂牌中位见 <a href="/price-index.xml">price-index.xml</a>，样本定义不同、数字不同不是矛盾。</li>
 </ul>
 <h2>最近异动</h2>
 <table><tr><th>采集日</th><th>品类</th><th>上一采集日中位价</th><th>本日中位价</th><th>涨跌</th></tr>
@@ -52,5 +53,5 @@ border:1px solid #d8d8d2;border-radius:8px;background:#fff;margin:10px 0}
 var i=document.getElementById('feed-url');i.select();
 if(navigator.clipboard){navigator.clipboard.writeText(i.value);}
 this.textContent='已复制';});</script>
-
-<script defer src="/assets/market-v5.js"></script></body></html>
+<script defer src="/assets/market-v5.js"></script>
+</body></html>
