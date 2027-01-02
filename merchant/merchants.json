@@ -1,38 +1,21 @@
 {
  "source": "数卡星球 https://shukaplanet.com",
- "fetched_at": "2027-01-02 12:49",
+ "fetched_at": "2027-01-02 16:02",
  "note": "商家主报价=直充带质保内最低价（无则全模式最低）；排名为同模式样本内按价排序，不代表质量背书；认领免费且不加分。",
  "merchants": [
   {
-   "slug": "m-7293ef28d8",
-   "shop": "汪汪AI【源头批发商，保障金 2000】欢迎企业和代理对接",
+   "slug": "m-da32784cb8",
+   "shop": "AI源头(销量第一,发票可开,GP,T /codex源头,有平台保障）",
    "platforms": [
     "16688"
    ],
-   "page": "https://shukaplanet.com/merchant/m-7293ef28d8/",
-   "badge_svg": "https://shukaplanet.com/badge/merchant/m-7293ef28d8.svg",
-   "badge_json": "https://shukaplanet.com/badge/merchant/m-7293ef28d8.json",
-   "price": 107.42,
+   "page": "https://shukaplanet.com/merchant/m-da32784cb8/",
+   "badge_svg": "https://shukaplanet.com/badge/merchant/m-da32784cb8.svg",
+   "badge_json": "https://shukaplanet.com/badge/merchant/m-da32784cb8.json",
+   "price": 107.31,
    "mode": "直充带质保",
    "rank_in_mode": 1,
-   "mode_sample": 7,
-   "listings": 1,
-   "own": false,
-   "claimed": false
-  },
-  {
-   "slug": "m-0f911a891f",
-   "shop": "APIHub丨订阅批发站｜渠道供货",
-   "platforms": [
-    "16688"
-   ],
-   "page": "https://shukaplanet.com/merchant/m-0f911a891f/",
-   "badge_svg": "https://shukaplanet.com/badge/merchant/m-0f911a891f.svg",
-   "badge_json": "https://shukaplanet.com/badge/merchant/m-0f911a891f.json",
-   "price": 107.42,
-   "mode": "直充带质保",
-   "rank_in_mode": 2,
-   "mode_sample": 7,
+   "mode_sample": 6,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -46,10 +29,10 @@
    "page": "https://shukaplanet.com/merchant/m-51d852fca6/",
    "badge_svg": "https://shukaplanet.com/badge/merchant/m-51d852fca6.svg",
    "badge_json": "https://shukaplanet.com/badge/merchant/m-51d852fca6.json",
-   "price": 107.43,
+   "price": 107.32,
    "mode": "直充带质保",
-   "rank_in_mode": 3,
-   "mode_sample": 7,
+   "rank_in_mode": 2,
+   "mode_sample": 6,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -65,8 +48,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/shitaistore-com.json",
    "price": 124.9,
    "mode": "直充带质保",
-   "rank_in_mode": 4,
-   "mode_sample": 7,
+   "rank_in_mode": 3,
+   "mode_sample": 6,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -82,8 +65,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/16688-s483955.json",
    "price": 124.9,
    "mode": "直充带质保",
-   "rank_in_mode": 5,
-   "mode_sample": 7,
+   "rank_in_mode": 4,
+   "mode_sample": 6,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -99,8 +82,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/aizzx-me.json",
    "price": 127.0,
    "mode": "直充带质保",
-   "rank_in_mode": 6,
-   "mode_sample": 7,
+   "rank_in_mode": 5,
+   "mode_sample": 6,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -116,8 +99,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/16688-s833876.json",
    "price": 128.0,
    "mode": "直充带质保",
-   "rank_in_mode": 7,
-   "mode_sample": 7,
+   "rank_in_mode": 6,
+   "mode_sample": 6,
    "listings": 1,
    "own": true,
    "claimed": false
@@ -134,7 +117,7 @@
    "price": 62.0,
    "mode": "裸低价",
    "rank_in_mode": 1,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -151,7 +134,7 @@
    "price": 62.0,
    "mode": "裸低价",
    "rank_in_mode": 2,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -168,7 +151,7 @@
    "price": 65.0,
    "mode": "裸低价",
    "rank_in_mode": 3,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -185,7 +168,7 @@
    "price": 65.0,
    "mode": "裸低价",
    "rank_in_mode": 4,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -202,7 +185,7 @@
    "price": 65.0,
    "mode": "裸低价",
    "rank_in_mode": 5,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -219,7 +202,7 @@
    "price": 65.1,
    "mode": "裸低价",
    "rank_in_mode": 6,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -236,7 +219,7 @@
    "price": 66.0,
    "mode": "裸低价",
    "rank_in_mode": 8,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 2,
    "own": false,
    "claimed": false
@@ -253,7 +236,7 @@
    "price": 66.0,
    "mode": "裸低价",
    "rank_in_mode": 7,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -270,7 +253,7 @@
    "price": 66.0,
    "mode": "裸低价",
    "rank_in_mode": 9,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -287,7 +270,7 @@
    "price": 68.0,
    "mode": "裸低价",
    "rank_in_mode": 10,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -304,7 +287,7 @@
    "price": 69.0,
    "mode": "裸低价",
    "rank_in_mode": 11,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -321,7 +304,7 @@
    "price": 69.3,
    "mode": "裸低价",
    "rank_in_mode": 12,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -338,7 +321,24 @@
    "price": 70.0,
    "mode": "裸低价",
    "rank_in_mode": 13,
-   "mode_sample": 58,
+   "mode_sample": 59,
+   "listings": 1,
+   "own": false,
+   "claimed": false
+  },
+  {
+   "slug": "wzyp-leolab",
+   "shop": "LeoLab",
+   "platforms": [
+    "链动小铺"
+   ],
+   "page": "https://shukaplanet.com/merchant/wzyp-leolab/",
+   "badge_svg": "https://shukaplanet.com/badge/merchant/wzyp-leolab.svg",
+   "badge_json": "https://shukaplanet.com/badge/merchant/wzyp-leolab.json",
+   "price": 70.0,
+   "mode": "裸低价",
+   "rank_in_mode": 14,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -354,8 +354,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/wzyp-deqlopdb.json",
    "price": 71.0,
    "mode": "裸低价",
-   "rank_in_mode": 14,
-   "mode_sample": 58,
+   "rank_in_mode": 15,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -371,8 +371,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/wzyp-0909.json",
    "price": 71.5,
    "mode": "裸低价",
-   "rank_in_mode": 15,
-   "mode_sample": 58,
+   "rank_in_mode": 16,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -388,25 +388,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/wzyp-7woxy05q.json",
    "price": 72.0,
    "mode": "裸低价",
-   "rank_in_mode": 16,
-   "mode_sample": 58,
-   "listings": 1,
-   "own": false,
-   "claimed": false
-  },
-  {
-   "slug": "wzyp-leolab",
-   "shop": "LeoLab",
-   "platforms": [
-    "链动小铺"
-   ],
-   "page": "https://shukaplanet.com/merchant/wzyp-leolab/",
-   "badge_svg": "https://shukaplanet.com/badge/merchant/wzyp-leolab.svg",
-   "badge_json": "https://shukaplanet.com/badge/merchant/wzyp-leolab.json",
-   "price": 73.0,
-   "mode": "裸低价",
    "rank_in_mode": 17,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -423,7 +406,7 @@
    "price": 75.0,
    "mode": "裸低价",
    "rank_in_mode": 19,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 2,
    "own": false,
    "claimed": false
@@ -440,7 +423,7 @@
    "price": 75.0,
    "mode": "裸低价",
    "rank_in_mode": 20,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -457,7 +440,7 @@
    "price": 75.0,
    "mode": "裸低价",
    "rank_in_mode": 21,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -474,7 +457,7 @@
    "price": 75.0,
    "mode": "裸低价",
    "rank_in_mode": 22,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -491,7 +474,7 @@
    "price": 75.48,
    "mode": "裸低价",
    "rank_in_mode": 23,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -508,7 +491,7 @@
    "price": 78.0,
    "mode": "裸低价",
    "rank_in_mode": 24,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -525,7 +508,7 @@
    "price": 79.0,
    "mode": "裸低价",
    "rank_in_mode": 25,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -542,7 +525,7 @@
    "price": 80.0,
    "mode": "裸低价",
    "rank_in_mode": 26,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -559,7 +542,7 @@
    "price": 82.5,
    "mode": "裸低价",
    "rank_in_mode": 27,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -576,7 +559,7 @@
    "price": 85.0,
    "mode": "裸低价",
    "rank_in_mode": 28,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -593,7 +576,7 @@
    "price": 85.0,
    "mode": "裸低价",
    "rank_in_mode": 29,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -610,7 +593,7 @@
    "price": 86.0,
    "mode": "裸低价",
    "rank_in_mode": 30,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -627,7 +610,7 @@
    "price": 89.0,
    "mode": "裸低价",
    "rank_in_mode": 31,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -644,7 +627,7 @@
    "price": 89.0,
    "mode": "裸低价",
    "rank_in_mode": 32,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -661,7 +644,7 @@
    "price": 99.0,
    "mode": "裸低价",
    "rank_in_mode": 34,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -678,7 +661,7 @@
    "price": 106.5,
    "mode": "裸低价",
    "rank_in_mode": 35,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -693,24 +676,41 @@
    "price": 107.0,
    "mode": "裸低价",
    "rank_in_mode": 36,
-   "mode_sample": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
   },
   {
-   "slug": "m-62acbdc2b0",
-   "shop": "叮当猫ai 官方直充 有保障",
+   "slug": "m-db15b6561b",
+   "shop": "邪恶美羊羊的AI小店",
    "platforms": [
     "16688"
    ],
-   "page": "https://shukaplanet.com/merchant/m-62acbdc2b0/",
-   "badge_svg": "https://shukaplanet.com/badge/merchant/m-62acbdc2b0.svg",
-   "badge_json": "https://shukaplanet.com/badge/merchant/m-62acbdc2b0.json",
-   "price": 107.42,
+   "page": "https://shukaplanet.com/merchant/m-db15b6561b/",
+   "badge_svg": "https://shukaplanet.com/badge/merchant/m-db15b6561b.svg",
+   "badge_json": "https://shukaplanet.com/badge/merchant/m-db15b6561b.json",
+   "price": 107.32,
    "mode": "裸低价",
    "rank_in_mode": 37,
-   "mode_sample": 58,
+   "mode_sample": 59,
+   "listings": 1,
+   "own": false,
+   "claimed": false
+  },
+  {
+   "slug": "m-8443562efd",
+   "shop": "闪充Ai",
+   "platforms": [
+    "16688"
+   ],
+   "page": "https://shukaplanet.com/merchant/m-8443562efd/",
+   "badge_svg": "https://shukaplanet.com/badge/merchant/m-8443562efd.svg",
+   "badge_json": "https://shukaplanet.com/badge/merchant/m-8443562efd.json",
+   "price": 107.32,
+   "mode": "裸低价",
+   "rank_in_mode": 38,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -726,8 +726,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/wzyp-1haopu.json",
    "price": 108.0,
    "mode": "裸低价",
-   "rank_in_mode": 38,
-   "mode_sample": 58,
+   "rank_in_mode": 39,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -743,8 +743,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/m-f452d02560.json",
    "price": 118.0,
    "mode": "裸低价",
-   "rank_in_mode": 39,
-   "mode_sample": 58,
+   "rank_in_mode": 40,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -760,8 +760,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/wzyp-ednt0djp.json",
    "price": 120.0,
    "mode": "裸低价",
-   "rank_in_mode": 40,
-   "mode_sample": 58,
+   "rank_in_mode": 41,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -777,8 +777,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/wzyp-29l856pi.json",
    "price": 120.0,
    "mode": "裸低价",
-   "rank_in_mode": 41,
-   "mode_sample": 58,
+   "rank_in_mode": 42,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -794,8 +794,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/m-4877b749b8.json",
    "price": 128.0,
    "mode": "裸低价",
-   "rank_in_mode": 42,
-   "mode_sample": 58,
+   "rank_in_mode": 43,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -811,8 +811,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/m-4ed827f6c2.json",
    "price": 129.0,
    "mode": "裸低价",
-   "rank_in_mode": 43,
-   "mode_sample": 58,
+   "rank_in_mode": 44,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -828,8 +828,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/m-8cd6cbfbad.json",
    "price": 133.0,
    "mode": "裸低价",
-   "rank_in_mode": 44,
-   "mode_sample": 58,
+   "rank_in_mode": 45,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -845,8 +845,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/m-546f395444.json",
    "price": 135.0,
    "mode": "裸低价",
-   "rank_in_mode": 45,
-   "mode_sample": 58,
+   "rank_in_mode": 46,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -862,8 +862,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/catfk-ok1.json",
    "price": 139.0,
    "mode": "裸低价",
-   "rank_in_mode": 46,
-   "mode_sample": 58,
+   "rank_in_mode": 47,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -879,8 +879,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/m-d123660765.json",
    "price": 139.0,
    "mode": "裸低价",
-   "rank_in_mode": 47,
-   "mode_sample": 58,
+   "rank_in_mode": 48,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -896,8 +896,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/m-a5c87b84b4.json",
    "price": 139.0,
    "mode": "裸低价",
-   "rank_in_mode": 48,
-   "mode_sample": 58,
+   "rank_in_mode": 49,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -913,8 +913,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/xn-9kq20j616b-com.json",
    "price": 145.69,
    "mode": "裸低价",
-   "rank_in_mode": 49,
-   "mode_sample": 58,
+   "rank_in_mode": 50,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -930,8 +930,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/m-b2394f8bff.json",
    "price": 149.0,
    "mode": "裸低价",
-   "rank_in_mode": 50,
-   "mode_sample": 58,
+   "rank_in_mode": 51,
+   "mode_sample": 59,
    "listings": 2,
    "own": false,
    "claimed": false
@@ -947,8 +947,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/wzyp-ohun0m73.json",
    "price": 165.0,
    "mode": "裸低价",
-   "rank_in_mode": 51,
-   "mode_sample": 58,
+   "rank_in_mode": 52,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -964,8 +964,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/m-5da38bed23.json",
    "price": 166.0,
    "mode": "裸低价",
-   "rank_in_mode": 52,
-   "mode_sample": 58,
+   "rank_in_mode": 53,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -981,8 +981,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/m-e4cf1ce968.json",
    "price": 180.0,
    "mode": "裸低价",
-   "rank_in_mode": 54,
-   "mode_sample": 58,
+   "rank_in_mode": 55,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -998,8 +998,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/kmdian-y4uad1k.json",
    "price": 222.0,
    "mode": "裸低价",
-   "rank_in_mode": 55,
-   "mode_sample": 58,
+   "rank_in_mode": 56,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -1015,8 +1015,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/wzyp-oa13clvq.json",
    "price": 281.65,
    "mode": "裸低价",
-   "rank_in_mode": 56,
-   "mode_sample": 58,
+   "rank_in_mode": 57,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -1032,8 +1032,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/kmdian-5h4v9xj.json",
    "price": 328.0,
    "mode": "裸低价",
-   "rank_in_mode": 57,
-   "mode_sample": 58,
+   "rank_in_mode": 58,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false
@@ -1049,8 +1049,8 @@
    "badge_json": "https://shukaplanet.com/badge/merchant/kmdian-p3vm2nj.json",
    "price": 328.0,
    "mode": "裸低价",
-   "rank_in_mode": 58,
-   "mode_sample": 58,
+   "rank_in_mode": 59,
+   "mode_sample": 59,
    "listings": 1,
    "own": false,
    "claimed": false

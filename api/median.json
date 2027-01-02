@@ -2,14 +2,14 @@
  "date": "2027-01-02",
  "source": "shukaplanet.com",
  "direct_warranty": {
-  "n": 7,
+  "n": 6,
   "median_cny": 124.9,
-  "lo": 107.42,
+  "lo": 107.31,
   "hi": 128.0
  },
  "bare": {
-  "n": 56,
-  "median_cny": 87.5
+  "n": 57,
+  "median_cny": 89.0
  },
  "finished_account": {
   "n": 39,
