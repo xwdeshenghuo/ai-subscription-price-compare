@@ -1,12 +1,12 @@
 {
  "independent_layers": {
-  "total": 10,
-  "shops": 9,
+  "total": 11,
+  "shops": 10,
   "all": {
-   "count": 10,
+   "count": 11,
    "min": 118.0,
-   "median": 137.0,
-   "max": 169.0
+   "median": 139.0,
+   "max": 180.0
   },
   "layers": {
    "直充带质保": {
@@ -17,27 +17,27 @@
    },
    "成品号": null,
    "规格未知": {
-    "count": 5,
+    "count": 6,
     "min": 118.0,
-    "median": 135.0,
-    "max": 166.0
+    "median": 137.0,
+    "max": 180.0
    }
   },
-  "unknown_direct_only": 4,
+  "unknown_direct_only": 5,
   "unknown_warranty_only": 0,
   "no_context": 0,
-  "snapshot_at": "2027-01-02 08:54",
+  "snapshot_at": "2027-01-02 12:48",
   "method": "按独立站公开页原文片段明示词分层（直充+质保两项都明示才算直充带质保，成品号只认价格紧邻原文，其余规格未知不猜）；抓取价带 ¥80–220 且排除成品号语境，成品号层天然被截断，样本小，中位只作量级参考，引用须带样本数"
  },
- "fetched_at": "2027-01-02T08:54:52+08:00",
+ "fetched_at": "2027-01-02T12:49:20+08:00",
  "category": "ChatGPT Plus 代充",
- "total": 64,
- "raw_total": 66,
- "displayed": 64,
+ "total": 63,
+ "raw_total": 65,
+ "displayed": 63,
  "all": {
-  "count": 64,
+  "count": 63,
   "min": 62.0,
-  "median": 89.6,
+  "median": 99.0,
   "max": 328.0
  },
  "by_delivery": {
@@ -50,36 +50,36 @@
   "待核实商品": {
    "count": 15,
    "min": 106.5,
-   "median": 133.0,
-   "max": 169.0
+   "median": 135.0,
+   "max": 180.0
   },
   "成品账号": {
-   "count": 41,
+   "count": 39,
    "min": 62.0,
    "median": 75.0,
    "max": 328.0
   },
   "本人账号直充": {
-   "count": 7,
-   "min": 107.61,
-   "median": 124.9,
+   "count": 8,
+   "min": 107.42,
+   "median": 116.165,
    "max": 128.0
   }
  },
  "warranty_ge_25d": {
-  "count": 35,
+  "count": 34,
   "min": 62.0,
-  "median": 85.0,
+  "median": 87.0,
   "max": 328.0
  },
  "warranty_ge_30d": {
-  "count": 23,
+  "count": 22,
   "min": 65.1,
-  "median": 106.5,
+  "median": 107.42,
   "max": 328.0
  },
  "warranty_distribution": {
-  "30天": 18,
+  "30天": 17,
   "未注明": 18,
   "25天": 7,
   "有质保，期限未明": 6,
@@ -93,25 +93,25 @@
  },
  "platform_distribution": {
   "16688": 14,
-  "链动小铺": 25,
+  "链动小铺": 23,
   "自建站": 4,
   "云猫寄售": 6,
   "卡密小店": 4,
   "未标注": 1,
-  "独立站": 10
+  "独立站": 11
  },
  "filters": "剔除缺货;剔除标题含'首登'(只保首登);剔除标价<60元",
  "sources": [
   "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
   "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条",
-  "独立站商家直爬快照 2027-01-02 08:54 Plus报价 10 条",
+  "独立站商家直爬快照 2027-01-02 12:48 Plus报价 11 条",
   "数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json"
  ],
  "finished_tiers": {
   "整月": {
-   "count": 13,
+   "count": 11,
    "min": 65.0,
-   "median": 73.78,
+   "median": 73.92,
    "max": 108.0
   },
   "残期/短周期": {
@@ -139,11 +139,11 @@
    "max": 139.0
   }
  },
- "filter_truncation": "最低价受过滤阈值截断：本池剔除标价<¥60 的条目（本轮剔除 14 条），所以池内最低价贴近 ¥60 是过滤地板、不是市场最低价，池外更低标价通常对应只保首登/残期/资格限制等不同规格。",
+ "filter_truncation": "最低价受过滤阈值截断：本池剔除标价<¥60 的条目（本轮剔除 15 条），所以池内最低价贴近 ¥60 是过滤地板、不是市场最低价，池外更低标价通常对应只保首登/残期/资格限制等不同规格。",
  "direct_median_anchor": {
-  "sample": 7,
-  "at_median": 2,
-  "note": "直充中位 ¥124.9 来自 7 条样本、其中 2 条恰好挂在这个价上，样本小且含多日未刷新的静态挂牌，中位是单点锚定而非精确市场中位，样本构成一变就会跳，引用时请带样本数。"
+  "sample": 8,
+  "at_median": 0,
+  "note": "直充中位 ¥116.165 来自 8 条样本、其中 0 条恰好挂在这个价上，样本小且含多日未刷新的静态挂牌，中位是单点锚定而非精确市场中位，样本构成一变就会跳，引用时请带样本数。"
  },
  "own_listing": [
   {
@@ -154,9 +154,9 @@
    "url": "https://www.16688.com.cn/goods/G36650209"
   }
  ],
- "stock_known": 54,
- "stock_low_le_10": 21,
- "refreshed_latest": "2027-01-02T08:54:00+08:00",
+ "stock_known": 52,
+ "stock_low_le_10": 16,
+ "refreshed_latest": "2027-01-02T12:48:00+08:00",
  "degraded": "CardNav 第2页抓取失败(403)，停止分页",
  "note": "价格/库存/质保为商家标注与采集记录，以下单页为准；不代表实时核验。"
 }

@@ -22,13 +22,13 @@
    "delivery_label": "卡密自助兑换",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_checked_at": "2027-01-02T04:59:18+08:00",
+   "stock_checked_at": "2027-01-02T12:47:14+08:00",
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2027-01-02T04:59:18+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2027-01-02T12:47:14+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
@@ -47,9 +47,12 @@
    "delivery_label": "本人账号直充",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_checked_at": "2027-01-02T08:52:30+08:00",
-   "payment_methods": [],
-   "payment_checked_at": "2027-01-02T08:52:30+08:00",
+   "stock_checked_at": "2027-01-02T12:47:23+08:00",
+   "payment_methods": [
+    "支付宝",
+    "微信支付"
+   ],
+   "payment_checked_at": "2027-01-02T12:47:23+08:00",
    "stock_check_failed": false,
    "payment_check_failed": false,
    "public_purchase_ready": false
@@ -124,7 +127,7 @@
    "warranty_label": "未注明",
    "coverage": "店铺未注明固定质保天数。账号封禁不在保障范围内。",
    "limits": "仅增加个人使用额度，不含会员订阅。",
-   "stock_label": "库存一般",
+   "stock_label": "库存待核实",
    "highlights": [
     "24 小时全自动充值，充到个人账号的 Codex 额度点数",
     "5 小时或周限额用完后，自动切换使用点数",
@@ -133,13 +136,13 @@
    "delivery_label": "额度包",
    "compensation": "未知",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_checked_at": "2027-01-02T05:00:13+08:00",
+   "stock_checked_at": "2027-01-02T12:47:53+08:00",
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2027-01-02T05:00:13+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2027-01-02T12:47:53+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
@@ -162,13 +165,13 @@
    "delivery_label": "卡密自助兑换",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_checked_at": "2027-01-02T05:00:25+08:00",
+   "stock_checked_at": "2027-01-02T12:48:01+08:00",
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2027-01-02T05:00:25+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2027-01-02T12:48:01+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
@@ -194,13 +197,13 @@
    "delivery_label": "卡密自助兑换",
    "compensation": "掉订优先补订，无法补订按剩余天数扣25%手续费退款·封号不保",
    "fee_note": "退款扣25%手续费，不含平台支付手续费",
-   "stock_checked_at": "2027-01-02T05:00:31+08:00",
+   "stock_checked_at": "2027-01-02T12:48:11+08:00",
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2027-01-02T05:00:31+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2027-01-02T12:48:11+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   },
   {
@@ -223,13 +226,13 @@
    "delivery_label": "卡密自助兑换",
    "compensation": "保掉订阅30天·封号不保",
    "fee_note": "标价即下单页价格，支付手续费以下单页为准",
-   "stock_checked_at": "2027-01-02T05:00:38+08:00",
+   "stock_checked_at": "2027-01-02T12:48:19+08:00",
    "payment_methods": [
     "支付宝"
    ],
-   "payment_checked_at": "2027-01-02T05:00:38+08:00",
-   "stock_check_failed": true,
-   "payment_check_failed": true,
+   "payment_checked_at": "2027-01-02T12:48:19+08:00",
+   "stock_check_failed": false,
+   "payment_check_failed": false,
    "public_purchase_ready": false
   }
  ],

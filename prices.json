@@ -1,13 +1,13 @@
 {
   "meta": {
     "category": "ChatGPT Plus 代充",
-    "fetched_at": "2027-01-02T08:54:52+08:00",
+    "fetched_at": "2027-01-02T12:49:20+08:00",
     "tracker_date": "",
     "catalog_date": "2027-01-02",
     "sources": [
       "CardNav https://cardnav.xyz/market/category/gpt-plus (默认排序前1页，CardNav 第2页抓取失败(403)，停止分页，样本小于全量)",
       "PriceAI 官方公开 feed chatgpt-plus-recharge Top报价 5 条",
-      "独立站商家直爬快照 2027-01-02 08:54 Plus报价 10 条",
+      "独立站商家直爬快照 2027-01-02 12:48 Plus报价 11 条",
       "数卡星球自营清单 own_products.json + 店铺报价清单 data/chain_store_listings.json"
     ],
     "cardnav_total_items": null,
@@ -17,22 +17,22 @@
     "priceai_items": 5,
     "priceai_collection_status": "live",
     "priceai_cache_at": null,
-    "independent_items": 10,
+    "independent_items": 11,
     "source_counts": {
-      "cardnav": 50,
+      "cardnav": 48,
       "priceai": 5,
-      "independent": 10,
+      "independent": 11,
       "tracker": 1
     },
-    "crawled": 115,
+    "crawled": 116,
     "dropped": {
       "out_of_stock": 0,
-      "first_login_only": 36,
-      "price_below_60": 14,
+      "first_login_only": 37,
+      "price_below_60": 15,
       "stale": 0,
       "invalid_price": 0
     },
-    "listed": 66,
+    "listed": 65,
     "own_shops_merged": 1,
     "filters": "剔除缺货;剔除标题含'首登'(只保首登);剔除标价<60元",
     "note": "价格与库存按来源记录，以下单时商家信息为准，台账记录不代表实时核验。"
@@ -52,7 +52,7 @@
       "platform": "16688",
       "source": "cardnav",
       "url": "https://www.16688.com.cn/goods/G14528345",
-      "refreshed": "2027-01-02T07:12:55+08:00"
+      "refreshed": "2027-01-02T11:10:59+08:00"
     },
     {
       "rank": 2,
@@ -62,13 +62,13 @@
       "variant": "Codex",
       "price": 75.0,
       "currency": "CNY",
-      "stock": "3",
+      "stock": "17",
       "score": null,
       "score_type": "product",
       "platform": "16688",
       "source": "cardnav",
       "url": "https://www.16688.com.cn/goods/G66565340",
-      "refreshed": "2027-01-02T07:08:43+08:00"
+      "refreshed": "2027-01-02T12:03:39+08:00"
     },
     {
       "rank": 3,
@@ -78,13 +78,13 @@
       "variant": "G / Codex接码",
       "price": 66.0,
       "currency": "CNY",
-      "stock": "37",
+      "stock": "24",
       "score": null,
       "score_type": "product",
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/96ihhl",
-      "refreshed": "2027-01-02T08:03:50+08:00"
+      "refreshed": "2027-01-02T11:03:25+08:00"
     },
     {
       "rank": 4,
@@ -100,7 +100,7 @@
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/9oiuif",
-      "refreshed": "2027-01-02T07:13:01+08:00"
+      "refreshed": "2027-01-02T12:08:40+08:00"
     },
     {
       "rank": 6,
@@ -116,7 +116,7 @@
       "platform": "自建站",
       "source": "cardnav",
       "url": "https://aizzx.me/item/51",
-      "refreshed": "2027-01-02T08:00:11+08:00"
+      "refreshed": "2027-01-02T11:00:04+08:00"
     },
     {
       "rank": 7,
@@ -132,7 +132,7 @@
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/3hha4d",
-      "refreshed": "2027-01-02T07:14:44+08:00"
+      "refreshed": "2027-01-02T12:09:27+08:00"
     },
     {
       "rank": 9,
@@ -148,7 +148,7 @@
       "platform": "自建站",
       "source": "cardnav",
       "url": "https://shitaistore.com/products/ChatGPT%20Plus",
-      "refreshed": "2027-01-02T03:00:22+08:00"
+      "refreshed": "2027-01-02T11:00:26+08:00"
     },
     {
       "rank": 10,
@@ -164,7 +164,7 @@
       "platform": "16688",
       "source": "cardnav",
       "url": "https://www.16688.com.cn/goods/G69023328",
-      "refreshed": "2027-01-02T08:10:53+08:00"
+      "refreshed": "2027-01-02T09:07:30+08:00"
     },
     {
       "rank": 12,
@@ -180,7 +180,7 @@
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/3kznzx",
-      "refreshed": "2027-01-02T06:08:11+08:00"
+      "refreshed": "2027-01-02T12:19:17+08:00"
     },
     {
       "rank": 13,
@@ -196,7 +196,7 @@
       "platform": "云猫寄售",
       "source": "cardnav",
       "url": "https://catfk.com/item/jnia06",
-      "refreshed": "2027-01-02T04:02:11+08:00"
+      "refreshed": "2027-01-02T12:02:22+08:00"
     },
     {
       "rank": 14,
@@ -212,7 +212,7 @@
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/ycyv4n",
-      "refreshed": "2027-01-02T03:07:21+08:00"
+      "refreshed": "2027-01-02T11:06:42+08:00"
     },
     {
       "rank": 15,
@@ -228,26 +228,10 @@
       "platform": "自建站",
       "source": "cardnav",
       "url": "https://xn--9kq20j616b.com/products/chatgpt-plus",
-      "refreshed": "2027-01-02T03:00:45+08:00"
+      "refreshed": "2027-01-02T11:00:50+08:00"
     },
     {
-      "rank": 16,
-      "shop": "超级棒棒糖小铺",
-      "shop_url": "https://cardnav.xyz/market/shop/wzyp-munxouk6",
-      "title": "【全程质保30天】Plus成品号 | 一个月 | gmail邮箱 | 实卡渠道 已接🐴 ↗",
-      "variant": "OpenAI 成品号",
-      "price": 73.78,
-      "currency": "CNY",
-      "stock": "1",
-      "score": null,
-      "score_type": "product",
-      "platform": "链动小铺",
-      "source": "cardnav",
-      "url": "https://wzyp.cn/item/t9a3tp",
-      "refreshed": "2027-01-02T04:06:52+08:00"
-    },
-    {
-      "rank": 20,
+      "rank": 19,
       "shop": "爱搜 AISO",
       "shop_url": "https://cardnav.xyz/market/shop/16688-aiso",
       "title": "【质保28天】plus成品号月卡，可用Codex，个人独享，日区实卡 ↗",
@@ -260,10 +244,10 @@
       "platform": "16688",
       "source": "cardnav",
       "url": "https://www.16688.com.cn/goods/G56468168",
-      "refreshed": "2027-01-02T07:08:43+08:00"
+      "refreshed": "2027-01-02T12:03:39+08:00"
     },
     {
-      "rank": 22,
+      "rank": 21,
       "shop": "Ai之家",
       "shop_url": "https://cardnav.xyz/market/shop/16688-s531753",
       "title": "(自营)越南渠道鸡PT PLUS 一月成品号｜越南渠道｜质保30天｜质保掉订阅不质保封号｜手动发货，下单前请QQ联系客服 ↗",
@@ -276,10 +260,10 @@
       "platform": "16688",
       "source": "cardnav",
       "url": "https://www.16688.com.cn/goods/G92011277",
-      "refreshed": "2027-01-02T07:12:55+08:00"
+      "refreshed": "2027-01-02T11:10:59+08:00"
     },
     {
-      "rank": 29,
+      "rank": 28,
       "shop": "云三省AI会员速充铺·分店",
       "shop_url": "https://cardnav.xyz/market/shop/kmdian-5h4v9xj",
       "title": "【ChatGP Plus】4个月学生成品号 正价充值可用Codex 质保4个月订阅 ↗",
@@ -292,26 +276,26 @@
       "platform": "卡密小店",
       "source": "cardnav",
       "url": "https://www.kmdian.com/item/KM68493170",
-      "refreshed": "2027-01-02T04:15:10+08:00"
+      "refreshed": "2027-01-02T12:02:47+08:00"
     },
     {
-      "rank": 33,
+      "rank": 32,
       "shop": "changfeng",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-wz8vzfni",
       "title": "🔥【质保28天 🐔PT PLUS独享已接马成品号】#稳定实卡渠道 28至31天会员# ↗",
       "variant": "Plus 成品号",
       "price": 82.5,
       "currency": "CNY",
-      "stock": "7",
+      "stock": "5",
       "score": null,
       "score_type": "product",
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/307w9p",
-      "refreshed": "2027-01-02T03:07:27+08:00"
+      "refreshed": "2027-01-02T11:07:20+08:00"
     },
     {
-      "rank": 34,
+      "rank": 33,
       "shop": "AI源头批发旗舰店",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-subaip",
       "title": "G Plus一个月成品号 - |Gmail|质保28天 全网最稳的UPI|codex成品号 ↗",
@@ -324,10 +308,10 @@
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/wnqtcv",
-      "refreshed": "2027-01-02T03:07:04+08:00"
+      "refreshed": "2027-01-02T11:06:46+08:00"
     },
     {
-      "rank": 42,
+      "rank": 41,
       "shop": "源头Ai供应/招代理",
       "shop_url": "https://cardnav.xyz/market/shop/16688-s122191",
       "title": "【自营】plus成品号 iCloud/gmail邮箱 非日抛/邮箱 一个月成品号 【质保5天】plus - gamil邮箱邮箱（独家渠道） ↗",
@@ -340,10 +324,10 @@
       "platform": "16688",
       "source": "cardnav",
       "url": "https://www.16688.com.cn/goods/G65960284",
-      "refreshed": "2027-01-02T04:06:02+08:00"
+      "refreshed": "2027-01-02T12:05:34+08:00"
     },
     {
-      "rank": 43,
+      "rank": 42,
       "shop": "AI大学",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-ai-university",
       "title": "【已接马质保25天封号和订阅】iCloud邮箱plus月卡成品号质保25天（不可反代） ↗",
@@ -359,7 +343,7 @@
       "refreshed": "2027-01-02T07:14:58+08:00"
     },
     {
-      "rank": 44,
+      "rank": 43,
       "shop": "AI智联",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-aizhilian",
       "title": "【🎉双质保15天】🐔PT plus独享成品号，超稳定，搭配codex巨好用（已接马） ↗",
@@ -372,26 +356,10 @@
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/6ggj20",
-      "refreshed": "2027-01-02T03:06:49+08:00"
+      "refreshed": "2027-01-02T11:04:01+08:00"
     },
     {
       "rank": 46,
-      "shop": "橘子Ai源头🍊越南成品号批发对接马：98qg3007",
-      "shop_url": "https://cardnav.xyz/market/shop/wzyp-kfla",
-      "title": "直登Codex已接马质保30天特殊实卡渠道Plus月卡（成品号） ↗",
-      "variant": "💥质保Plus成品号",
-      "price": 72.0,
-      "currency": "CNY",
-      "stock": "1",
-      "score": null,
-      "score_type": "product",
-      "platform": "链动小铺",
-      "source": "cardnav",
-      "url": "https://wzyp.cn/item/vlr4u3",
-      "refreshed": "2027-01-02T04:09:21+08:00"
-    },
-    {
-      "rank": 48,
       "shop": "海龟Sir的AI代充商店",
       "shop_url": "https://cardnav.xyz/market/shop/caseai.cc",
       "title": "🔥 ChatGPT Plus plus成品号(质保订阅30天) · 默认规格 ↗",
@@ -407,7 +375,7 @@
       "refreshed": "2027-01-02T08:00:13+08:00"
     },
     {
-      "rank": 52,
+      "rank": 50,
       "shop": "dk.dk",
       "shop_url": "https://cardnav.xyz/market/shop/kmdian-y4uad1k",
       "title": "教师版 Plus 18个月 成品号 ↗",
@@ -420,10 +388,10 @@
       "platform": "卡密小店",
       "source": "cardnav",
       "url": "https://www.kmdian.com/item/KM43704246",
-      "refreshed": "2027-01-02T08:10:00+08:00"
+      "refreshed": "2027-01-02T09:00:30+08:00"
     },
     {
-      "rank": 57,
+      "rank": 55,
       "shop": "拉朋友购买可以找客服领优惠卷",
       "shop_url": "https://cardnav.xyz/market/shop/catfk-2l361b33",
       "title": "双质保25天plus实卡独享稳定成品号已接马 ↗",
@@ -436,10 +404,10 @@
       "platform": "云猫寄售",
       "source": "cardnav",
       "url": "https://catfk.com/item/lrhwfj",
-      "refreshed": "2027-01-02T06:00:13+08:00"
+      "refreshed": "2027-01-02T12:11:08+08:00"
     },
     {
-      "rank": 61,
+      "rank": 59,
       "shop": "AI百宝箱",
       "shop_url": "https://cardnav.xyz/market/shop/16688-s959881",
       "title": "直登codex（双质保）Plus质保30天越南实卡新渠道gmail邮箱个人独享成品号 ↗",
@@ -455,7 +423,7 @@
       "refreshed": "2027-01-02T07:09:13+08:00"
     },
     {
-      "rank": 62,
+      "rank": 60,
       "shop": "代理猫",
       "shop_url": "https://cardnav.xyz/market/shop/catfk-saiboxian",
       "title": "【独享成品号】ChatGPT Plus 1个月 全程质保 ↗",
@@ -468,10 +436,10 @@
       "platform": "云猫寄售",
       "source": "cardnav",
       "url": "https://catfk.com/item/3ah58z",
-      "refreshed": "2027-01-02T08:09:41+08:00"
+      "refreshed": "2027-01-02T09:00:12+08:00"
     },
     {
-      "rank": 64,
+      "rank": 63,
       "shop": "驼铃小卖铺",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-tuoling",
       "title": "实卡【已接吗-质保30天】G Plus 帐号 · 支持codex,网页 稳定一个月 ---可开发票 ↗",
@@ -487,7 +455,7 @@
       "refreshed": "2027-01-02T07:12:39+08:00"
     },
     {
-      "rank": 65,
+      "rank": 64,
       "shop": "ai源头厂商",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-giav9gmt",
       "title": "直登codex Plus月卡质保25天gmail越南实卡（超稳成品号） ↗",
@@ -500,10 +468,10 @@
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/f6bi28",
-      "refreshed": "2027-01-02T08:15:16+08:00"
+      "refreshed": "2027-01-02T09:08:50+08:00"
     },
     {
-      "rank": 67,
+      "rank": 66,
       "shop": "iKun AI小铺",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-ikun666",
       "title": "G Plus 半价 成品号 ↗",
@@ -516,10 +484,10 @@
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/lrbvei",
-      "refreshed": "2027-01-02T04:10:12+08:00"
+      "refreshed": "2027-01-02T12:08:06+08:00"
     },
     {
-      "rank": 68,
+      "rank": 67,
       "shop": "521小店",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-521",
       "title": "G Plus 成品号质保30天 ↗",
@@ -532,10 +500,10 @@
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/wdy7cv",
-      "refreshed": "2027-01-02T04:09:28+08:00"
+      "refreshed": "2027-01-02T12:08:58+08:00"
     },
     {
-      "rank": 69,
+      "rank": 68,
       "shop": "游龙Ai - Ai源头供货商",
       "shop_url": "https://cardnav.xyz/market/shop/kmdian-8drte26",
       "title": "PLus 成品号-包登陆Codex【30天质保】 ↗",
@@ -548,10 +516,10 @@
       "platform": "卡密小店",
       "source": "cardnav",
       "url": "https://www.kmdian.com/item/KM17955141",
-      "refreshed": "2027-01-02T04:02:30+08:00"
+      "refreshed": "2027-01-02T12:02:42+08:00"
     },
     {
-      "rank": 70,
+      "rank": 69,
       "shop": "龙腾专卖店",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-deqlopdb",
       "title": "稳定好货|还剩18天左右|PLUS成品已接|带邮箱url ↗",
@@ -564,10 +532,10 @@
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/gcyxnz",
-      "refreshed": "2027-01-02T03:08:03+08:00"
+      "refreshed": "2027-01-02T11:07:43+08:00"
     },
     {
-      "rank": 71,
+      "rank": 70,
       "shop": "🛍 壹号铺",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-1haopu",
       "title": "【封退】GP Plus月卡质保30天超稳成品号 ↗",
@@ -580,10 +548,10 @@
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/sfvzks",
-      "refreshed": "2027-01-02T06:04:56+08:00"
+      "refreshed": "2027-01-02T12:17:15+08:00"
     },
     {
-      "rank": 74,
+      "rank": 73,
       "shop": "即刻智联AI（对接马∶ok1）",
       "shop_url": "https://cardnav.xyz/market/shop/catfk-ok1",
       "title": "GPT PLUS 成品号（不是充值），质保25天不掉订阅，不质保封号，可开发票 ↗",
@@ -599,7 +567,7 @@
       "refreshed": "2027-01-02T08:00:37+08:00"
     },
     {
-      "rank": 76,
+      "rank": 75,
       "shop": "自我放飞",
       "shop_url": "https://cardnav.xyz/market/shop/catfk-i8wo6j9o",
       "title": "双质保25天plus实卡独享稳定成品号已接马 ↗",
@@ -612,10 +580,10 @@
       "platform": "云猫寄售",
       "source": "cardnav",
       "url": "https://catfk.com/item/9y7shl",
-      "refreshed": "2027-01-02T04:02:20+08:00"
+      "refreshed": "2027-01-02T12:02:32+08:00"
     },
     {
-      "rank": 78,
+      "rank": 77,
       "shop": "smallbanana",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-fpg7wkl2",
       "title": "【成品plus】质保25天，适合个人使用，已接🐎 ↗",
@@ -631,7 +599,7 @@
       "refreshed": "2027-01-02T07:14:09+08:00"
     },
     {
-      "rank": 79,
+      "rank": 78,
       "shop": "志颖",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-ohun0m73",
       "title": "plus成品号120天3人拼车】plus订阅拼车120天 全程质保🔥 ↗",
@@ -647,7 +615,7 @@
       "refreshed": "2027-01-02T08:04:37+08:00"
     },
     {
-      "rank": 80,
+      "rank": 79,
       "shop": "LeoLab",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-leolab",
       "title": "直登Codex已接马Plus月卡质保30天gmail越南实卡（超稳成品号） ↗",
@@ -663,7 +631,7 @@
       "refreshed": "2027-01-02T07:10:44+08:00"
     },
     {
-      "rank": 81,
+      "rank": 80,
       "shop": "AAA批发商",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-oa13clvq",
       "title": "Codex Plus 3个月 成品号 质保订阅 正价卡充 ↗",
@@ -676,26 +644,26 @@
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/gppil5",
-      "refreshed": "2027-01-02T04:11:00+08:00"
+      "refreshed": "2027-01-02T12:10:37+08:00"
     },
     {
-      "rank": 82,
+      "rank": 81,
       "shop": "HZ-AI",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-hzapi",
       "title": "直登codex Plus月卡质保25天gmail越南实卡（超稳成品号） ↗",
       "variant": "Codex 成品号",
       "price": 66.0,
       "currency": "CNY",
-      "stock": "39",
+      "stock": "24",
       "score": null,
       "score_type": "product",
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/yqhygs",
-      "refreshed": "2027-01-02T03:05:51+08:00"
+      "refreshed": "2027-01-02T11:05:34+08:00"
     },
     {
-      "rank": 83,
+      "rank": 82,
       "shop": "布布AI（售后qq群：1141707347）",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-sssyyy",
       "title": "【质保30天】Codex Plus [菲区] CDK 质保订阅30天 ↗",
@@ -708,10 +676,10 @@
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/fcoa4p",
-      "refreshed": "2027-01-02T02:10:00+08:00"
+      "refreshed": "2027-01-02T09:10:42+08:00"
     },
     {
-      "rank": 84,
+      "rank": 83,
       "shop": "小咪AI直营",
       "shop_url": "https://cardnav.xyz/market/shop/16688-s786295",
       "title": "【质保一周】 越南实卡 Plus 一个月独享成品plus - gamil邮箱邮箱（全网独家渠道 双保7天） ↗",
@@ -724,10 +692,10 @@
       "platform": "16688",
       "source": "cardnav",
       "url": "https://www.16688.com.cn/goods/G98038563",
-      "refreshed": "2027-01-02T03:02:54+08:00"
+      "refreshed": "2027-01-02T11:02:33+08:00"
     },
     {
-      "rank": 86,
+      "rank": 85,
       "shop": "byy",
       "shop_url": "https://cardnav.xyz/market/shop/catfk-d415ugyw",
       "title": "【质保】奥特曼 菲区Plus 半价成品号 ↗",
@@ -740,26 +708,26 @@
       "platform": "云猫寄售",
       "source": "cardnav",
       "url": "https://catfk.com/item/u62k4e",
-      "refreshed": "2027-01-02T04:02:13+08:00"
+      "refreshed": "2027-01-02T12:02:25+08:00"
     },
     {
-      "rank": 88,
+      "rank": 87,
       "shop": "林远AI小栈",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-3vw2hrbj",
       "title": "质保30天plus实卡独享稳定成品号（可开发票）售后稳定!-质保订阅-封号双保 ↗",
       "variant": "Plus 成品号",
       "price": 78.0,
       "currency": "CNY",
-      "stock": "6",
+      "stock": "12",
       "score": null,
       "score_type": "product",
       "platform": "链动小铺",
       "source": "cardnav",
       "url": "https://wzyp.cn/item/ak9fkm",
-      "refreshed": "2027-01-02T04:10:41+08:00"
+      "refreshed": "2027-01-02T12:10:39+08:00"
     },
     {
-      "rank": 89,
+      "rank": 88,
       "shop": "GPT-CDK",
       "shop_url": "https://cardnav.xyz/market/shop/gpt-cdk.com",
       "title": "ChatGPT Plus 独享成品号 · 菲区半价成品号 · 月卡 ↗",
@@ -772,10 +740,10 @@
       "platform": "自建站",
       "source": "cardnav",
       "url": "https://gpt-cdk.com/products/chatgpt-plus-account",
-      "refreshed": "2027-01-02T03:00:19+08:00"
+      "refreshed": "2027-01-02T11:00:20+08:00"
     },
     {
-      "rank": 91,
+      "rank": 90,
       "shop": "折月",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-29l856pi",
       "title": "OpenAI Plus正价代充【菲律宾渠道】【带官方账单】【质保一个月】【可开票】 ↗",
@@ -791,7 +759,7 @@
       "refreshed": "2027-01-02T08:07:48+08:00"
     },
     {
-      "rank": 92,
+      "rank": 91,
       "shop": "云三省AI会员速充铺",
       "shop_url": "https://cardnav.xyz/market/shop/kmdian-p3vm2nj",
       "title": "【ChatGP Plus】4个月学生认证成品号 正价充值可用Codex 质保4个月订阅 ↗",
@@ -804,10 +772,10 @@
       "platform": "卡密小店",
       "source": "cardnav",
       "url": "https://www.kmdian.com/item/KM16544182",
-      "refreshed": "2027-01-02T04:02:40+08:00"
+      "refreshed": "2027-01-02T12:02:53+08:00"
     },
     {
-      "rank": 97,
+      "rank": 96,
       "shop": "格林AI聚合",
       "shop_url": "https://cardnav.xyz/market/shop/16688-gelinai",
       "title": "【菲区实付成品号plus】iCloud邮箱plus会员实卡支付可续费可升级有官方账单 ↗",
@@ -820,10 +788,10 @@
       "platform": "16688",
       "source": "cardnav",
       "url": "https://www.16688.com.cn/goods/G34757606",
-      "refreshed": "2027-01-02T04:03:29+08:00"
+      "refreshed": "2027-01-02T12:03:46+08:00"
     },
     {
-      "rank": 100,
+      "rank": 99,
       "shop": "鲨鱼辣椒",
       "shop_url": "https://cardnav.xyz/market/shop/wzyp-shayulajiao",
       "title": "🔥【质保28天 🐔PT PLUS独享已接马成品号】#稳定实卡渠道 28至31天会员# ↗",
@@ -852,39 +820,7 @@
       "platform": "",
       "source": "priceai",
       "url": "https://xmkami.com/item/2",
-      "refreshed": "2027-01-02T08:35:20.540000+08:00"
-    },
-    {
-      "rank": null,
-      "shop": "叮当猫ai 官方直充 有保障",
-      "shop_url": "",
-      "title": "🔥 🔥 Gt.P— Plus 🔥【菲区正价直充】24小时自助充值🔥",
-      "variant": "ChatGPT Plus 正价代充",
-      "price": 107.61,
-      "currency": "CNY",
-      "stock": "284",
-      "score": null,
-      "score_type": "product",
-      "platform": "16688",
-      "source": "priceai",
-      "url": "https://www.16688.com.cn/goods/G46172207",
-      "refreshed": "2027-01-02T08:53:47.492000+08:00"
-    },
-    {
-      "rank": null,
-      "shop": "星绘AI小店",
-      "shop_url": "",
-      "title": "【Plus】 正价代充 月卡 质保30天",
-      "variant": "ChatGPT Plus 正价代充",
-      "price": 107.61,
-      "currency": "CNY",
-      "stock": "104",
-      "score": null,
-      "score_type": "product",
-      "platform": "16688",
-      "source": "priceai",
-      "url": "https://www.16688.com.cn/goods/G88707994",
-      "refreshed": "2027-01-02T08:53:26.661000+08:00"
+      "refreshed": "2027-01-02T12:35:21.481000+08:00"
     },
     {
       "rank": null,
@@ -892,31 +828,63 @@
       "shop_url": "",
       "title": "🔥🔥🔥【官网直充，新手友好】GT-P Plus 质保订阅30天 | 同步官方售后 | 自助充值 | 支持续费升级",
       "variant": "ChatGPT Plus 正价代充",
-      "price": 107.62,
+      "price": 107.42,
       "currency": "CNY",
-      "stock": "12",
+      "stock": "79",
       "score": null,
       "score_type": "product",
       "platform": "16688",
       "source": "priceai",
       "url": "https://www.16688.com.cn/goods/G53932615",
-      "refreshed": "2027-01-02T08:53:31.089000+08:00"
+      "refreshed": "2027-01-02T12:43:55.017000+08:00"
     },
     {
       "rank": null,
-      "shop": "科技喵仔AI-企业店铺-分销码MIAOZAI911",
+      "shop": "叮当猫ai 官方直充 有保障",
       "shop_url": "",
-      "title": "💥【官方直充】GT-P Plus 1个月会员充自己号（1号1卡1付）同步官方售后 可开票",
+      "title": "🔥 🔥 Gt.P— Plus 🔥【菲区正价直充】24小时自助充值🔥",
       "variant": "ChatGPT Plus 正价代充",
-      "price": 107.63,
+      "price": 107.42,
       "currency": "CNY",
-      "stock": "10",
+      "stock": "242",
       "score": null,
       "score_type": "product",
       "platform": "16688",
       "source": "priceai",
-      "url": "https://www.16688.com.cn/goods/G48041614",
-      "refreshed": "2027-01-02T08:53:43.473000+08:00"
+      "url": "https://www.16688.com.cn/goods/G46172207",
+      "refreshed": "2027-01-02T12:43:40.519000+08:00"
+    },
+    {
+      "rank": null,
+      "shop": "APIHub丨订阅批发站｜渠道供货",
+      "shop_url": "",
+      "title": "【官网正价直充】 Plus 1个月｜ 质保30天售后同步官方 充自己号｜24H全自动秒充丨不可开发票",
+      "variant": "ChatGPT Plus 正价代充",
+      "price": 107.42,
+      "currency": "CNY",
+      "stock": "382",
+      "score": null,
+      "score_type": "product",
+      "platform": "16688",
+      "source": "priceai",
+      "url": "https://www.16688.com.cn/goods/G49307465",
+      "refreshed": "2027-01-02T12:43:37.453000+08:00"
+    },
+    {
+      "rank": null,
+      "shop": "智汇AI-分销码zhi16688",
+      "shop_url": "",
+      "title": "【官方正价充值】菲区plus/质保订阅30天/售后稳定/充值自己号码",
+      "variant": "ChatGPT Plus 正价代充",
+      "price": 107.43,
+      "currency": "CNY",
+      "stock": "259",
+      "score": null,
+      "score_type": "product",
+      "platform": "16688",
+      "source": "priceai",
+      "url": "https://www.16688.com.cn/goods/G22593724",
+      "refreshed": "2027-01-02T12:43:32.816000+08:00"
     },
     {
       "rank": null,
@@ -932,7 +900,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://kw.yaoyao.chat/",
-      "refreshed": "2027-01-02T08:54:00+08:00"
+      "refreshed": "2027-01-02T12:48:00+08:00"
     },
     {
       "rank": null,
@@ -948,7 +916,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://pay2gpt.com/",
-      "refreshed": "2027-01-02T08:54:00+08:00"
+      "refreshed": "2027-01-02T12:48:00+08:00"
     },
     {
       "rank": null,
@@ -964,7 +932,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://getvip.pro/chatgpt-plus",
-      "refreshed": "2027-01-02T08:54:00+08:00"
+      "refreshed": "2027-01-02T12:48:00+08:00"
     },
     {
       "rank": null,
@@ -980,7 +948,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://pluskoala.com/",
-      "refreshed": "2027-01-02T08:54:00+08:00"
+      "refreshed": "2027-01-02T12:48:00+08:00"
     },
     {
       "rank": null,
@@ -996,7 +964,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://pluskoala.com/",
-      "refreshed": "2027-01-02T08:54:00+08:00"
+      "refreshed": "2027-01-02T12:48:00+08:00"
     },
     {
       "rank": null,
@@ -1012,7 +980,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://oksub.net/",
-      "refreshed": "2027-01-02T08:54:00+08:00"
+      "refreshed": "2027-01-02T12:48:00+08:00"
     },
     {
       "rank": null,
@@ -1028,7 +996,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://12gpt.com/",
-      "refreshed": "2027-01-02T08:54:00+08:00"
+      "refreshed": "2027-01-02T12:48:00+08:00"
     },
     {
       "rank": null,
@@ -1044,7 +1012,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://oachong.com/",
-      "refreshed": "2027-01-02T08:54:00+08:00"
+      "refreshed": "2027-01-02T12:48:00+08:00"
     },
     {
       "rank": null,
@@ -1060,7 +1028,7 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://cgptplus.com/",
-      "refreshed": "2027-01-02T08:54:00+08:00"
+      "refreshed": "2027-01-02T12:48:00+08:00"
     },
     {
       "rank": null,
@@ -1076,7 +1044,23 @@
       "platform": "独立站",
       "source": "independent",
       "url": "https://www.shichangstore.com/chatgpt-daichong/",
-      "refreshed": "2027-01-02T08:54:00+08:00"
+      "refreshed": "2027-01-02T12:48:00+08:00"
+    },
+    {
+      "rank": null,
+      "shop": "扣德斯AI",
+      "shop_url": "",
+      "title": "ChatGPT Plus 月付 ¥180档（独立站公开页标价，规格以商家页为准）",
+      "variant": "独立站",
+      "price": 180.0,
+      "currency": "CNY",
+      "stock": "",
+      "score": null,
+      "score_type": "product",
+      "platform": "独立站",
+      "source": "independent",
+      "url": "https://czdy.codexplus.vip/",
+      "refreshed": "2027-01-02T12:48:00+08:00"
     },
     {
       "rank": null,
@@ -1086,9 +1070,9 @@
       "variant": "直充",
       "price": 128.0,
       "currency": "CNY",
-      "stock": "",
+      "stock": "库存一般",
       "verified_live": false,
-      "stock_checked_at": "",
+      "stock_checked_at": "2027-01-02T12:47:14+08:00",
       "score": null,
       "score_type": "shop",
       "platform": "16688",
