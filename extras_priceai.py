@@ -185,9 +185,18 @@ def build_priceai(page, write, st, kept, date_str, esc, tool_css, urls):
         """Product+FAQPage结构化数据(2026-12-13 GEO定版)。
         自营价/库存同源own_products.json;Plus市场区间来自当日抓价st;
         未上架品不标任何offer,不冒充在售。FAQ用页面已有问答,不新编。"""
+        _schema_names = {
+            "chatgpt-plus": "ChatGPT Plus 月付直充 本人账号 30天",
+            "claude-pro": "Claude Pro 官方充值 CDK 本人账号 月付",
+            "gemini-pro": "Gemini Google AI Pro iOS渠道月卡 本人账号 30天",
+            "youtube-premium": "YouTube Premium 人工充值 本人账号 月付",
+            "codex-credits": "Codex 250额度 额度包 个人账号",
+            "grok-plus": "Grok Plus CDK 美区半价资格 月付",
+            "grok-premium": "Grok Premium CDK 美区兑换码 月付",
+        }
         product = {
             "@type": "Product",
-            "name": name,
+            "name": _schema_names.get(slug, name),
             "description": geo,
             "url": SITE + "products/%s/" % slug,
             "image": SITE + "assets/og-card.png",
@@ -197,16 +206,20 @@ def build_priceai(page, write, st, kept, date_str, esc, tool_css, urls):
         if own_name and own_name in own:
             p = own[own_name]
             stock = p.get("stock")
-            offers.append({
+            _label = str(p.get("stock_label") or "")
+            _offer = {
                 "@type": "Offer",
                 "price": p["price"],
                 "priceCurrency": "CNY",
-                "availability": ("https://schema.org/OutOfStock"
-                                 if stock is not None and stock <= 0
-                                 else "https://schema.org/InStock"),
                 "url": p["url"],
                 "seller": {"@type": "Organization", "name": "数卡星球"},
-            })
+            }
+            # availability只按真实库存标:缺货OutOfStock、明确有货InStock、待核实不标
+            if (stock is not None and stock <= 0) or "缺货" in _label:
+                _offer["availability"] = "https://schema.org/OutOfStock"
+            elif any(k in _label for k in ("库存很多", "库存一般", "余")):
+                _offer["availability"] = "https://schema.org/InStock"
+            offers.append(_offer)
         if slug == "chatgpt-plus" and st.get("warr_lo") and st.get("warr_hi"):
             offers.append({
                 "@type": "AggregateOffer",

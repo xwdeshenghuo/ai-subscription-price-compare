@@ -677,6 +677,43 @@ def listing_rows(pid):
             f'<div class="paper grid-box"><table class="quotes"><thead><tr><th>商家</th><th>报价（元）</th><th>商品</th><th>库存</th><th>平台</th></tr></thead>'
             f'<tbody>{trs}</tbody></table></div></section>')
 
+
+# OpenPrice自建商城JSON-LD(2027-01-02):name须含品名+类型+时长要素,
+# availability只按真实库存状态标,未知不标(不造假)。
+SCHEMA_NAMES={
+ 'chatgpt-plus':'ChatGPT Plus 月付直充 本人账号 30天',
+ 'claude-pro':'Claude Pro 官方充值 CDK 本人账号 月付',
+ 'gemini-pro':'Gemini Google AI Pro iOS渠道月卡 本人账号 30天',
+ 'youtube-premium':'YouTube Premium 人工充值 本人账号 月付',
+ 'bundle-premium':'三合一Premium半价 自助兑换 月付',
+ 'codex-credits':'Codex 250额度 额度包 个人账号',
+ 'grok-plus':'Grok Plus CDK 美区半价资格 月付',
+ 'grok-premium':'Grok Premium CDK 美区兑换码 月付',
+}
+def schema_name(p):
+    return SCHEMA_NAMES.get(p['id']) or f"{p['name']} {p.get('delivery') or ''} {p.get('period') or ''}".strip()
+def schema_availability(p):
+    state=p.get('stock_state')
+    if state=='in': return 'https://schema.org/InStock'
+    if state=='out': return 'https://schema.org/OutOfStock'
+    return None
+def own_product_schema(p):
+    offer={'@type':'Offer','price':p['price'],'priceCurrency':'CNY',
+           'url':listed_link(p) or DOMAIN+path(p),
+           'seller':{'@type':'Organization','name':'数卡星球'}}
+    av=schema_availability(p)
+    if av: offer['availability']=av
+    return {'@type':'Product','name':schema_name(p),
+            'brand':{'@type':'Brand','name':p['brand']},
+            'url':DOMAIN+path(p),'image':DOMAIN+'/assets/og-card.png',
+            'offers':offer}
+def own_itemlist(m):
+    items=[own_product_schema(p) for p in m['own'] if p['price'] is not None]
+    return {'@type':'ItemList','name':'数卡星球自营商品',
+            'numberOfItems':len(items),
+            'itemListElement':[{'@type':'ListItem','position':i,'item':it}
+                               for i,it in enumerate(items,1)]}
+
 def own(m):
     cards=[]
     for p in m['own']:
@@ -710,7 +747,7 @@ def own(m):
      <section class="paper"><h2>能不能拼车共享？先分流再买</h2><dl><div><dt>ChatGPT Plus / Claude Pro</dt><dd>个人订阅，无独立席位。共享登录会共用对话、设置与额度，不要把账号密码给他人；要独享选下方直充到自己账号。</dd></div><div><dt>Gemini / Google AI Pro</dt><dd>家庭组权益以 Google 官方资格与地区为准，成员用各自账号；下单前核对家庭组状态，已有订阅不要叠加。</dd></div><div><dt>多人办公</dt><dd>选官方 Team/Business，每人独立账号；个人拼车省的钱抵不过封号与隐私风险。</dd></div></dl></section>
      <section class="paper"><h2>2人同行，各自独立开通</h2><p>不是合租拼车：两人各自用自己的账号独立下单、独立交付。把下面这段发给朋友或群里，对方从链接进来选品，你不用垫付、不用共享账号。拼单优惠以16688商品页当时活动为准，无活动时按商品页价格下单。</p><button class="btn primary" type="button" onclick="copyPair(this)">复制同行邀请文案</button> <span id="pairMsg" aria-live="polite"></span><script>function copyPair(b){{var t='我准备开AI订阅，数卡星球自营Plus ¥128/月、Gemini ¥117/月、Claude Pro ¥153.36/月，各自独立账号开通不是合租，价格质保以商品页为准，一起看看：https://shukaplanet.com/own/?utm_source=pair&utm_campaign=pair_share';navigator.clipboard.writeText(t).then(function(){{document.getElementById('pairMsg').textContent='已复制，发给朋友即可。'}}).catch(function(){{document.getElementById('pairMsg').textContent=t}})}}</script></section>
      <p class="method">{icon('Info')}自营订单由数卡星球提供售后。下单前请在商品页核对账号资格、保障范围和退款规则。</p>'''
-    return shell('/own/','自营商城','查看数卡星球自营订阅与额度商品的价格、适用账号、交付方式和售后范围。',body,'/own/')
+    return shell('/own/','自营商城','查看数卡星球自营订阅与额度商品的价格、适用账号、交付方式和售后范围。',body,'/own/',graph=[own_itemlist(m)])
 
 GUIDANCE={
     'chatgpt-plus':('使用个人免费账号自助兑换。在订阅设置中核对套餐名称与到期日。','已扣款但会员未生效怎么办？','保留订单号和脱敏后的账单截图，在原订单页联系客服核查，避免重复付款。'),
@@ -868,12 +905,14 @@ def product(m,p):
     <aside class="paper alternatives"><h2>相关订阅</h2>{related}</aside></div>
     <section class="block">{section('相关指南','全部指南','/guide/')}{reads()}</section>
     <div class="phone-dock">{caution}{actions}</div>'''
-    schema={'@type':'Product','name':p['name'],'brand':{'@type':'Brand','name':p['brand']},
+    schema={'@type':'Product','name':schema_name(p) if listed else p['name'],'brand':{'@type':'Brand','name':p['brand']},
             'description':steps,'url':DOMAIN+route,'image':DOMAIN+'/assets/og-card.png'}
     if p['price'] is not None:
         schema['offers']={'@type':'Offer','price':p['price'],'priceCurrency':'CNY',
                           'url':listed_link(p) or DOMAIN+route,
                           'seller':{'@type':'Organization','name':'数卡星球'}}
+        _av=schema_availability(p)
+        if _av: schema['offers']['availability']=_av
     elif pro100_own:
         # GSC Product snippets invalid without offers; own Pro100 ¥612 listing.
         schema['offers']={'@type':'Offer','price':612,'priceCurrency':'CNY',

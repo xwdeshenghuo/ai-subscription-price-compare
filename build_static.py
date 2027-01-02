@@ -799,6 +799,10 @@ def regen_embed_prices(fetched_at, date_str):
             if isinstance(_it.get("url"), str):
                 _it["url"] = _it["url"].replace("https://16688.store/",
                                                  "https://www.16688.com.cn/")
+            # url保持16688购买直达(既有消费方口径);site_url为本站商品页,
+            # 供要求自有网站链接的采集方(货名单规格)读取,增字段不改旧口径
+            if _it.get("id"):
+                _it["site_url"] = "https://shukaplanet.com/products/%s/" % _it["id"]
         # P10 一致性护栏:embed/bigejia/自营清单 Plus 价必须一致,不一致构建报警
         _embed_plus = next((i for i in doc["items"]
                             if i.get("product") == "ChatGPT"), None)
@@ -964,6 +968,7 @@ def build(prices_path="prices.json", out_html="index.html", out_sitemap="sitemap
     all_urls.append((SITE_URL+"embed/", date_str, "weekly", "0.6"))
     all_urls.append((SITE_URL+"archive/price-timeseries/", date_str, "daily", "0.7"))
     all_urls.append((SITE_URL+"support/", date_str, "monthly", "0.7"))
+    all_urls.append((SITE_URL+"extension-privacy/", date_str, "monthly", "0.3"))
     # Include every rendered product, even when it has no legacy landing page.
     # lastmod 用数据日期不用构建日期(2026-12-30 Y线:多品类采集失败时
     # 品类数据停在旧日,sitemap 却报今日更新,属虚增新鲜度)。

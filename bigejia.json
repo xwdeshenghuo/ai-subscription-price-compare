@@ -9,7 +9,8 @@
       "price": 128,
       "status": "in_stock",
       "stock": 28,
-      "url": "https://www.16688.com.cn/goods/G36650209"
+      "url": "https://www.16688.com.cn/goods/G36650209",
+      "site_url": "https://shukaplanet.com/products/chatgpt-plus/"
     },
     {
       "id": "claude-pro",
@@ -17,7 +18,8 @@
       "price": 153.36,
       "status": "in_stock",
       "stock": 284,
-      "url": "https://www.16688.com.cn/goods/G78356231"
+      "url": "https://www.16688.com.cn/goods/G78356231",
+      "site_url": "https://shukaplanet.com/products/claude-pro/"
     },
     {
       "id": "gemini-pro",
@@ -25,7 +27,8 @@
       "price": 117,
       "status": "in_stock",
       "stock": 152,
-      "url": "https://www.16688.com.cn/goods/G83576458"
+      "url": "https://www.16688.com.cn/goods/G83576458",
+      "site_url": "https://shukaplanet.com/products/gemini-pro/"
     },
     {
       "id": "grok-premium",
@@ -33,7 +36,8 @@
       "price": 219,
       "status": "in_stock",
       "stock": 125,
-      "url": "https://www.16688.com.cn/goods/G44681835"
+      "url": "https://www.16688.com.cn/goods/G44681835",
+      "site_url": "https://shukaplanet.com/products/grok-premium/"
     }
   ],
   "updated_at": "2027-01-02T20:31:04+08:00"

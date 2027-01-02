@@ -133,7 +133,7 @@ def catalog(m):
         <strong>{esc(p['name'])}</strong><span>{esc(p['conditions']).replace(',', '，')}{ui.conflict(p)}</span>
         <b>{ui.money(p['price'])}</b>{icon('ChevronRight')}</a>{buy}</div>''')
     main=intro('全部订阅与额度','自营售价 · 逐件核价至 '+ui.own_checked(m)+'　可直接购买，或进入详情查看交付条件与官方渠道。',ui.search())
-    return shell('/products/','订阅商品与价格目录','比较不同订阅的自营售价、适用条件、额度及官方渠道。',main+'<div class="paper catalog">'+''.join(rows)+'</div>','/#quotes',crumb='订阅比价')
+    return shell('/products/','订阅商品与价格目录','比较不同订阅的自营售价、适用条件、额度及官方渠道。',main+'<div class="paper catalog">'+''.join(rows)+'</div>','/#quotes',crumb='订阅比价',graph=[ui.own_itemlist(m)])
 
 def directory(items,blog=False):
     if blog:
@@ -188,7 +188,7 @@ def publish(m,urls,posts,out):
     fixed.update({path(p):ui.product(m,p) for p in m['products']})
     fixed['/merchants/']=v5_history.archive(m)
     # 静态资产页(嵌入组件/价格档案):登记路由索引,内容原样保留不重渲染
-    for _route in ('/embed/','/archive/price-timeseries/','/partners/','/accounts/','/verify/'):
+    for _route in ('/embed/','/archive/price-timeseries/','/partners/','/accounts/','/verify/','/extension-privacy/'):
         _f=HERE/_route.strip('/')/'index.html'
         if _f.is_file():
             import analytics
