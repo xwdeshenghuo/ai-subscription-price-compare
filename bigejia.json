@@ -1,0 +1,15 @@
+{
+  "format": "bigejia.v1",
+  "name": "数卡星球",
+  "currency": "CNY",
+  "items": [
+    {
+      "id": "chatgpt-plus",
+      "title": "ChatGPT Plus 月付直充 本人账号 30天订阅保障",
+      "price": 128,
+      "status": "in_stock",
+      "stock": 29,
+      "url": "https://16688.store/goods/G36650209"
+    }
+  ]
+}
